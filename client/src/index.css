@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+*{
+  font-family: "Outfit", sans-serif;
+}
+
+@theme {
+  --color-primary: #2563EB;
+  --color-primary-dull: #1F58D8;
+  --color-light: #F1F5F9;
+  --color-borderColor: #c4c7d2;
+}
+
+@layer components {
+  .contact-input {
+    @apply w-full border border-borderColor rounded-lg px-4 py-3 text-gray-700 outline-none placeholder:text-gray-400 transition focus:border-primary focus:ring-2 focus:ring-primary/15;
+  }
+}
