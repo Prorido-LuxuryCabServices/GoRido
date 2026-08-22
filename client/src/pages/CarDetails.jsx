@@ -1,171 +1,266 @@
-import React, { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { assets } from '../assets/assets'
-import Loader from '../components/Loader'
-import { useAppContext } from '../context/AppContext'
-import toast from 'react-hot-toast'
-import { getCarViewImages } from '../carViewImages'
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
+import { assets } from '../assets/assets';
+import Loader from '../components/Loader';
+import SEO from '../components/SEO';
+import { useAppContext } from '../context/AppContext';
+import { getCarViewImages } from '../carViewImages';
 
 const CarDetails = () => {
-  const { id } = useParams()
-  const navigate = useNavigate()
-  const { cars, axios, pickupDate, setPickupDate, returnDate, setReturnDate, token, setShowLogin } = useAppContext()
-  const [car, setCar] = useState(null)
-  const [activeView, setActiveView] = useState('f3qv')
-  const currency = import.meta.env.VITE_CURRENCY
-  const today = new Date().toISOString().split('T')[0]
-
-  const handleSubmit = async (event) => {
-    event.preventDefault()
-
-    if (!token) {
-      setShowLogin(true)
-      return
-    }
-
-    try {
-      const { data } = await axios.post('/api/bookings/create', {
-        car: id,
-        pickupDate,
-        returnDate,
-      })
-
-      if (data.success) {
-        toast.success(data.message)
-        navigate(`/booking-confirmation/${data.bookingId}`)
-      } else {
-        toast.error(data.message)
-      }
-    } catch (error) {
-      toast.error(error.message)
-    }
-  }
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { cars, currency, setBookingDraft } = useAppContext();
+  const [car, setCar] = useState(null);
+  const [activeView, setActiveView] = useState('f3qv');
+  const [selectedService, setSelectedService] = useState('outstation_oneway');
 
   useEffect(() => {
-    setCar(cars.find((item) => item._id === id) || null)
-    setActiveView('f3qv')
-  }, [cars, id])
+    setCar(cars.find((item) => item._id === id) || null);
+    setActiveView('f3qv');
+  }, [cars, id]);
 
-  if (!car) return <Loader />
+  if (!car) return <Loader />;
 
   const specifications = [
-    { icon: assets.users_icon, label: `${car.seating_capacity} Seats` },
+    { icon: assets.users_icon, label: `${car.seating_capacity} Passenger Seats` },
     { icon: assets.fuel_icon, label: car.fuel_type },
     { icon: assets.car_icon, label: car.transmission },
     { icon: assets.location_icon, label: car.location },
-  ]
+  ];
 
-  const viewImages = getCarViewImages(car)
+  const viewImages = getCarViewImages(car);
   const carViews = [
     { key: 'front', label: 'Front' },
     { key: 'inside', label: 'Inside' },
     { key: 'side', label: 'Side' },
     { key: 'rear', label: 'Rear' },
-  ]
-  const mainImage = viewImages[activeView] || viewImages.f3qv || car.image
+  ];
+  const mainImage = viewImages[activeView] || viewImages.f3qv || car.image;
+
+  const handleProceedToBooking = () => {
+    setBookingDraft((prev) => ({
+      ...prev,
+      selectedCarId: car._id,
+      serviceType: selectedService,
+      pickupLocation: car.location || 'New York'
+    }));
+    navigate(`/booking?carId=${car._id}&serviceType=${selectedService}&pickupLocation=${car.location || ''}`);
+    window.scrollTo(0, 0);
+  };
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": `${car.brand} ${car.model} (${car.year})`,
+    "image": car.image,
+    "description": car.description,
+    "offers": {
+      "@type": "Offer",
+      "price": car.pricePerDay,
+      "priceCurrency": "INR",
+      "availability": car.isAvaliable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+    }
+  };
 
   return (
-    <main className='px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32'>
-      <div className='mx-auto max-w-7xl'>
-        <button
-          onClick={() => navigate('/cars')}
-          className='mb-7 flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-primary cursor-pointer'
-        >
-          <img src={assets.arrow_icon} alt='' className='h-3.5 rotate-180 opacity-70' />
-          Back to all cars
-        </button>
+    <main className="px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
+      <SEO
+        title={`${car.brand} ${car.model} (${car.year}) - Rent from ${currency}${car.pricePerDay}/day`}
+        description={`Rent ${car.brand} ${car.model} (${car.year}) in ${car.location}. ${car.seating_capacity} seats, ${car.transmission}, ${car.fuel_type}. Available for outstation and city hire.`}
+        schema={schema}
+      />
 
-        <div className='grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] xl:gap-12'>
+      <div className="mx-auto max-w-7xl">
+        <Link
+          to="/cars"
+          className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-primary cursor-pointer"
+        >
+          <img src={assets.arrow_icon} alt="" className="h-3.5 rotate-180 opacity-70" />
+          Back to all fleet vehicles
+        </Link>
+
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
+          {/* Left Column: Photos & Details */}
           <section>
-            <div className='overflow-hidden rounded-2xl border border-borderColor bg-light shadow-sm'>
-              <div className='aspect-[16/9] w-full'>
-                <img src={mainImage} alt={`${car.brand} ${car.model} ${activeView} view`} className='h-full w-full object-cover' />
+            <div className="overflow-hidden rounded-3xl border border-borderColor bg-white shadow-sm">
+              <div className="aspect-[16/9] w-full">
+                <img
+                  src={mainImage}
+                  alt={`${car.brand} ${car.model} ${activeView} view`}
+                  className="h-full w-full object-cover"
+                />
               </div>
             </div>
 
-            <div className='mt-3 grid grid-cols-4 gap-2 sm:gap-3'>
+            {/* Angle Views */}
+            <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
               {carViews.map(({ key, label }) => {
-                const isActive = activeView === key
-                const image = viewImages[key]
+                const isActive = activeView === key;
+                const image = viewImages[key];
 
                 return (
                   <button
                     key={key}
-                    type='button'
+                    type="button"
                     onClick={() => image && setActiveView(key)}
                     aria-pressed={isActive}
                     disabled={!image}
-                    className={`group relative min-h-16 overflow-hidden rounded-lg border text-xs font-medium transition ${image ? 'cursor-pointer' : 'cursor-not-allowed bg-light'} ${isActive ? 'border-primary ring-2 ring-primary/15 shadow-sm' : 'border-borderColor'} ${image ? 'hover:border-primary/50' : ''}`}
+                    className={`group relative min-h-16 overflow-hidden rounded-xl border text-xs font-medium transition ${
+                      image ? 'cursor-pointer' : 'cursor-not-allowed bg-light'
+                    } ${
+                      isActive
+                        ? 'border-primary ring-2 ring-primary/20 shadow-sm'
+                        : 'border-borderColor'
+                    } ${image ? 'hover:border-primary/50' : ''}`}
                   >
-                    {image ? <>
-                      <img src={image} alt={`${car.brand} ${car.model} ${label} view`} className='absolute inset-0 h-full w-full object-cover transition group-hover:scale-105' />
-                      <span className={`absolute inset-x-0 bottom-0 bg-white/90 py-1 text-center ${isActive ? 'text-primary' : 'text-gray-700'}`}>{label}</span>
-                    </> : <span className='px-1 text-center leading-tight text-gray-500'>{label}<span className='mt-1 block text-[10px]'>Currently not available</span></span>}
+                    {image ? (
+                      <>
+                        <img
+                          src={image}
+                          alt={`${car.brand} ${car.model} ${label} view`}
+                          className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105"
+                        />
+                        <span
+                          className={`absolute inset-x-0 bottom-0 bg-white/90 py-1 text-center font-bold ${
+                            isActive ? 'text-primary' : 'text-gray-700'
+                          }`}
+                        >
+                          {label}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="px-1 text-center leading-tight text-gray-500">
+                        {label}
+                        <span className="mt-1 block text-[10px]">Not available</span>
+                      </span>
+                    )}
                   </button>
-                )
+                );
               })}
             </div>
 
-            <div className='mt-7 border-b border-borderColor pb-6'>
-              <h1 className='text-2xl font-semibold tracking-tight text-gray-800 sm:text-3xl'>{car.brand} {car.model}</h1>
-              <p className='mt-1 text-sm text-gray-500'>{car.category} <span aria-hidden='true'>&bull;</span> {car.year}</p>
+            {/* Title & Category Header */}
+            <div className="mt-8 border-b border-borderColor pb-6">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 text-primary">
+                  {car.category}
+                </span>
+                {car.isAvaliable ? (
+                  <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> Available Now
+                  </span>
+                ) : (
+                  <span className="text-xs font-semibold text-red-500">Currently Booked</span>
+                )}
+              </div>
+              <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl mt-2">
+                {car.brand} {car.model}
+              </h1>
+              <p className="mt-1 text-sm text-gray-500">
+                Model Year {car.year} • Registered in {car.location}
+              </p>
             </div>
 
-            <div className='grid grid-cols-2 gap-y-5 border-b border-borderColor py-6 sm:grid-cols-4'>
+            {/* Specifications Grid */}
+            <div className="grid grid-cols-2 gap-y-6 border-b border-borderColor py-6 sm:grid-cols-4">
               {specifications.map(({ icon, label }) => (
-                <div key={label} className='flex flex-col items-center gap-2 px-2 text-center text-sm text-gray-600'>
-                  <img src={icon} alt='' className='h-5 w-5' />
-                  <span>{label}</span>
+                <div key={label} className="flex flex-col items-center gap-2 px-2 text-center text-sm text-gray-700">
+                  <img src={icon} alt="" className="h-5 w-5" />
+                  <span className="font-semibold">{label}</span>
                 </div>
               ))}
             </div>
 
-            <div className='pt-7'>
-              <h2 className='text-lg font-semibold text-gray-800'>Description</h2>
-              <p className='mt-2 max-w-3xl leading-7 text-gray-600'>{car.description}</p>
+            {/* Description */}
+            <div className="pt-7">
+              <h2 className="text-lg font-bold text-gray-900">About This Vehicle</h2>
+              <p className="mt-2 max-w-3xl leading-7 text-gray-600 text-sm sm:text-base">
+                {car.description}
+              </p>
             </div>
 
-            <div className='pt-7'>
-              <h2 className='text-lg font-semibold text-gray-800'>Features</h2>
-              <ul className='mt-3 grid grid-cols-1 gap-2 text-sm text-gray-600 sm:grid-cols-2'>
-                {['360 Camera', 'Bluetooth', 'GPS', 'Heated Seats', 'Rear View Mirror'].map((feature) => (
-                  <li key={feature} className='flex items-center gap-2'>
-                    <img src={assets.check_icon} className='h-4 w-4' alt='' />
-                    {feature}
+            {/* Features */}
+            <div className="pt-7">
+              <h2 className="text-lg font-bold text-gray-900">Included Amenities & Features</h2>
+              <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-gray-700 sm:grid-cols-2">
+                {(car.features && car.features.length > 0
+                  ? car.features
+                  : ['Air Conditioning & Heater', 'Bluetooth Audio & Handsfree', 'GPS Navigation System', 'Dual Front Airbags', 'Spacious Boot Space']
+                ).map((feature) => (
+                  <li key={feature} className="flex items-center gap-2.5">
+                    <span className="w-5 h-5 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-bold text-xs">
+                      ✓
+                    </span>
+                    <span>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </section>
 
-          <form
-            onSubmit={handleSubmit}
-            className='rounded-2xl border border-borderColor bg-white p-5 shadow-lg sm:p-6 lg:sticky lg:top-6'
-          >
-            <div className='flex items-baseline justify-between border-b border-borderColor pb-5'>
-              <p className='text-2xl font-semibold text-gray-800'>{currency}{car.pricePerDay}</p>
-              <span className='text-sm text-gray-500'>per day</span>
+          {/* Right Column: Pricing Card & Direct Booking */}
+          <div className="rounded-3xl border border-borderColor bg-white p-6 shadow-xl lg:sticky lg:top-24">
+            <div className="border-b border-borderColor pb-5">
+              <span className="text-xs font-bold text-gray-400 uppercase">Tariff Overview</span>
+              <div className="flex items-baseline justify-between mt-1">
+                <p className="text-3xl font-extrabold text-gray-900">
+                  {currency}{car.pricePerDay}
+                </p>
+                <span className="text-sm font-semibold text-gray-500">per day</span>
+              </div>
+              <div className="mt-2 text-xs text-primary font-bold">
+                Outstation Rate: {currency}{car.pricePerKm || 13} / km
+              </div>
             </div>
 
-            <div className='space-y-4 pt-5'>
-              <label className='block text-sm font-medium text-gray-700' htmlFor='pickup-date'>
-                Pickup date
-                <input value={pickupDate} onChange={(event) => setPickupDate(event.target.value)} type='date' min={today} required id='pickup-date' className='mt-1.5 w-full rounded-lg border border-borderColor bg-white px-3 py-2.5 text-gray-700 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15' />
-              </label>
+            <div className="space-y-4 pt-5">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                  Select Booking Type
+                </label>
+                <select
+                  value={selectedService}
+                  onChange={(e) => setSelectedService(e.target.value)}
+                  className="w-full rounded-xl border border-borderColor bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary"
+                >
+                  <option value="outstation_oneway">Outstation One-Way</option>
+                  <option value="outstation_roundtrip">Outstation Round-Trip</option>
+                  <option value="local_hourly">Local Hourly Package</option>
+                  <option value="airport_transfer">Airport Transfer</option>
+                  <option value="daily_rental">Daily Self-Drive</option>
+                </select>
+              </div>
 
-              <label className='block text-sm font-medium text-gray-700' htmlFor='return-date'>
-                Return date
-                <input value={returnDate} onChange={(event) => setReturnDate(event.target.value)} type='date' min={pickupDate || today} required id='return-date' className='mt-1.5 w-full rounded-lg border border-borderColor bg-white px-3 py-2.5 text-gray-700 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15' />
-              </label>
+              <div className="p-3.5 rounded-xl bg-light/60 text-xs text-gray-600 space-y-1.5 border border-borderColor/60">
+                <div className="flex justify-between">
+                  <span>Base Booking Deposit:</span>
+                  <span className="font-semibold text-gray-900">{currency}{car.baseFare || 450}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Included Kilometers:</span>
+                  <span className="font-semibold text-gray-900">250 KM / Day</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Toll & Tax Breakdown:</span>
+                  <span className="font-semibold text-gray-900">Transparent GST</span>
+                </div>
+              </div>
             </div>
 
-            <button className='mt-6 w-full rounded-lg bg-primary py-3 font-medium text-white transition hover:bg-primary-dull cursor-pointer'>Book Now</button>
-            <p className='mt-3 text-center text-xs text-gray-500'>No credit card required to reserve</p>
-          </form>
+            <button
+              onClick={handleProceedToBooking}
+              className="mt-6 w-full rounded-xl bg-primary hover:bg-primary-dull py-3.5 text-sm font-bold text-white transition shadow-md hover:shadow-lg cursor-pointer"
+            >
+              Proceed to Dynamic Booking ➔
+            </button>
+            <p className="mt-3 text-center text-xs text-gray-400">
+              Instant confirmation • Free cancellation up to 4 hrs
+            </p>
+          </div>
         </div>
       </div>
     </main>
-  )
-}
+  );
+};
 
-export default CarDetails
+export default CarDetails;

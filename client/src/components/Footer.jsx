@@ -6,108 +6,111 @@ import { Link } from "react-router-dom";
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay },
+  viewport: { once: true },
+  transition: { duration: 0.5, delay },
 });
 
 const Footer = () => {
   return (
-    <footer className="px-6 md:px-16 lg:px-24 xl:px-32 mt-48 text-sm text-gray-500">
-      <motion.div
-        {...fadeUp(0)}
-        className="flex flex-wrap justify-between items-start gap-10 pb-10 border-b border-borderColor"
-      >
-        <div className="max-w-sm">
-          <motion.img
-            {...fadeUp(0.2)}
-            src={assets.logo}
-            alt="logo"
-            className="h-9 mb-3"
-          />
-
-          <motion.p {...fadeUp(0.3)} className="leading-relaxed">
-            Premium car rental service with a wide selection of luxury and
-            everyday vehicles for all your driving needs.
-          </motion.p>
-
-          <motion.div
-            {...fadeUp(0.4)}
-            className="flex items-center gap-4 mt-6"
-          >
-            {[assets.facebook_logo, assets.instagram_logo, assets.twitter_logo, assets.gmail_logo].map(
-              (logo, i) => (
-                <a key={i} href="#">
-                  <img src={logo} className="w-5 h-5 hover:opacity-70 transition" />
-                </a>
-              )
-            )}
-          </motion.div>
-        </div>
-
+    <footer className="bg-white border-t border-borderColor/70 pt-16 pb-8 text-sm text-gray-500">
+      <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
         <motion.div
-          {...fadeUp(0.3)}
-          className="flex flex-wrap justify-between w-full md:w-1/2 gap-10"
+          {...fadeUp(0)}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-borderColor/60"
         >
-          <div>
-            <h2 className="text-base font-medium text-gray-900 uppercase tracking-wide">
-              Quick Links
+          {/* Brand Col (Col 4) */}
+          <div className="lg:col-span-4">
+            <Link to="/" className="inline-block mb-4">
+              <img
+                src={assets.logo}
+                alt="GoRido"
+                className="h-10 w-auto"
+              />
+            </Link>
+
+            <p className="text-gray-600 text-sm leading-relaxed max-w-sm">
+              GoRido is a premier intercity car rental and mobility platform offering outstation one-way cabs, airport transfers, and hourly city rentals with transparent dynamic pricing.
+            </p>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-3 mt-6">
+              {[assets.facebook_logo, assets.instagram_logo, assets.twitter_logo, assets.gmail_logo].map(
+                (logo, i) => (
+                  <a
+                    key={i}
+                    href="#"
+                    className="w-9 h-9 rounded-full bg-light border border-borderColor flex items-center justify-center hover:border-primary hover:bg-primary/10 transition"
+                  >
+                    <img src={logo} className="w-4 h-4 opacity-70 hover:opacity-100 transition" alt="social" />
+                  </a>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* Quick Links (Col 2) */}
+          <div className="lg:col-span-2 sm:col-span-1">
+            <h2 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+              Mobility Services
             </h2>
-            <ul className="mt-4 flex flex-col gap-2">
-              <li><Link className="hover:text-gray-700 transition" to="/">Home</Link></li>
-              <li><Link className="hover:text-gray-700 transition" to="/cars">Browse Cars</Link></li>
-              <li><a className="hover:text-gray-700 transition" href="#">List Your Car</a></li>
-              <li><Link className="hover:text-gray-700 transition" to="/about">About Us</Link></li>
-              <li><Link className="hover:text-gray-700 transition" to="/contact">Contact Us</Link></li>
+            <ul className="mt-4 flex flex-col gap-2.5 text-sm text-gray-600">
+              <li><Link className="hover:text-primary transition" to="/services">All Services</Link></li>
+              <li><Link className="hover:text-primary transition" to="/booking?serviceType=outstation_oneway">Outstation Cabs</Link></li>
+              <li><Link className="hover:text-primary transition" to="/booking?serviceType=airport_transfer">Airport Transfers</Link></li>
+              <li><Link className="hover:text-primary transition" to="/booking?serviceType=local_hourly">Hourly Rentals</Link></li>
+              <li><Link className="hover:text-primary transition" to="/cars">Browse Fleet</Link></li>
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-base font-medium text-gray-900 uppercase tracking-wide">
-              Resources
+          {/* Resources & Legal (Col 3) */}
+          <div className="lg:col-span-3 sm:col-span-1">
+            <h2 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+              Legal & Support
             </h2>
-            <ul className="mt-4 flex flex-col gap-2">
-              <li><Link className="hover:text-gray-700 transition" to="/blog">Blog</Link></li>
-              <li><Link className="hover:text-gray-700 transition" to="/faq">Help Center</Link></li>
-              {["Terms of Service", "Privacy Policy", "Insurance"].map((item) => (
-                <li key={item}>
-                  <a className="hover:text-gray-700 transition" href="#">{item}</a>
-                </li>
-              ))}
+            <ul className="mt-4 flex flex-col gap-2.5 text-sm text-gray-600">
+              <li><Link className="hover:text-primary transition" to="/faq">Help Center & FAQs</Link></li>
+              <li><Link className="hover:text-primary transition" to="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link className="hover:text-primary transition" to="/terms-of-service">Terms of Service</Link></li>
+              <li><Link className="hover:text-primary transition" to="/cancellation-refund">Cancellation & Refund</Link></li>
+              <li><Link className="hover:text-primary transition" to="/blog">Travel Blog</Link></li>
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-base font-medium text-gray-900 uppercase tracking-wide">
-              Contact
+          {/* Contact (Col 3) */}
+          <div className="lg:col-span-3">
+            <h2 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+              24/7 Helpline
             </h2>
-            <ul className="mt-4 flex flex-col gap-2">
-              <li>1234 Luxury Drive</li>
-              <li>San Francisco, CA 94107</li>
-              <li>+1 234 567890</li>
-              <li>info@example.com</li>
+            <ul className="mt-4 flex flex-col gap-2.5 text-sm text-gray-600">
+              <li>📍 1234 Luxury Drive, Suite 500</li>
+              <li>🏙️ San Francisco, CA 94107</li>
+              <li>📞 +1 (800) 555-RIDO</li>
+              <li>✉️ support@gorido.com</li>
+              <li className="pt-2">
+                <Link
+                  to="/booking"
+                  className="inline-block text-xs font-bold text-primary hover:underline"
+                >
+                  Book Instant Ride ➔
+                </Link>
+              </li>
             </ul>
           </div>
         </motion.div>
-      </motion.div>
 
-      <motion.div
-        {...fadeUp(0.5)}
-        className="flex flex-col md:flex-row gap-3 items-center justify-between py-6 text-gray-600"
-      >
-        <p>© {new Date().getFullYear()} Brand. All rights reserved.</p>
+        {/* Bottom Copyright */}
+        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between pt-8 text-xs text-gray-500">
+          <p>© {new Date().getFullYear()} GoRido Mobility Inc. All rights reserved.</p>
 
-        <ul className="flex items-center gap-4">
-          {["Privacy", "Terms", "Cookies"].map((item, i) => (
-            <React.Fragment key={item}>
-              <li>
-                <a className="hover:text-gray-800 transition" href="#">
-                  {item}
-                </a>
-              </li>
-              {i < 2 && <span>|</span>}
-            </React.Fragment>
-          ))}
-        </ul>
-      </motion.div>
+          <ul className="flex items-center gap-4 text-gray-600">
+            <li><Link className="hover:text-primary transition" to="/privacy-policy">Privacy</Link></li>
+            <li>•</li>
+            <li><Link className="hover:text-primary transition" to="/terms-of-service">Terms</Link></li>
+            <li>•</li>
+            <li><Link className="hover:text-primary transition" to="/cancellation-refund">Refund SLA</Link></li>
+          </ul>
+        </div>
+      </div>
     </footer>
   );
 };

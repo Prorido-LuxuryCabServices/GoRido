@@ -1,59 +1,86 @@
-import React, { useState } from 'react'
-import Navbar from './components/Navbar'
-import { Route, Routes, useLocation } from 'react-router-dom'
-import Home from './pages/Home'
-import CarDetails from './pages/CarDetails'
-import Cars from './pages/Cars'
-import MyBookings from './pages/MyBookings'
-import BookingConfirmation from './pages/BookingConfirmation'
-import Contact from './pages/Contact'
-import About from './pages/About'
-import Faq from './pages/Faq'
-import Blog from './pages/Blog'
-import Footer from './components/Footer'
-import Layout from './pages/owner/Layout'
-import Dashboard from './pages/owner/Dashboard'
-import AddCar from './pages/owner/AddCar'
-import ManageCars from './pages/owner/ManageCars'
-import ManageBookings from './pages/owner/ManageBookings'
-import Login from './components/Login'
-import { Toaster } from 'react-hot-toast'
-import { useAppContext } from './context/AppContext'
+import React from 'react';
+import Navbar from './components/Navbar';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import Home from './pages/Home';
+import Services from './pages/Services';
+import Cars from './pages/Cars';
+import Booking from './pages/Booking';
+import CarDetails from './pages/CarDetails';
+import MyBookings from './pages/MyBookings';
+import BookingConfirmation from './pages/BookingConfirmation';
+import Contact from './pages/Contact';
+import About from './pages/About';
+import Faq from './pages/Faq';
+import Blog from './pages/Blog';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
+import CancellationRefund from './pages/CancellationRefund';
+import Footer from './components/Footer';
+
+// Admin / Owner Pages
+import Layout from './pages/owner/Layout';
+import Dashboard from './pages/owner/Dashboard';
+import AddCar from './pages/owner/AddCar';
+import ManageCars from './pages/owner/ManageCars';
+import ManageBookings from './pages/owner/ManageBookings';
+import ManageServices from './pages/owner/ManageServices';
+import ManagePricing from './pages/owner/ManagePricing';
+import ManageCustomers from './pages/owner/ManageCustomers';
+import ManageEnquiries from './pages/owner/ManageEnquiries';
+import ManagePayments from './pages/owner/ManagePayments';
+
+import Login from './components/Login';
+import { Toaster } from 'react-hot-toast';
+import { useAppContext } from './context/AppContext';
 
 const App = () => {
-
-  const {showLogin} = useAppContext()
-  const isOwnerPath = useLocation().pathname.startsWith('/owner')
+  const { showLogin } = useAppContext();
+  const isOwnerPath = useLocation().pathname.startsWith('/owner');
 
   return (
     <>
-     <Toaster />
-      {showLogin && <Login/>}
+      <Toaster position="top-right" />
+      {showLogin && <Login />}
 
-      {!isOwnerPath && <Navbar/>}
+      {!isOwnerPath && <Navbar />}
 
-    <Routes>
-      <Route path='/' element={<Home/>}/>
-      <Route path='/car-details/:id' element={<CarDetails/>}/>
-      <Route path='/cars' element={<Cars/>}/>
-      <Route path='/my-bookings' element={<MyBookings/>}/>
-      <Route path='/booking-confirmation/:bookingId' element={<BookingConfirmation/>}/>
-      <Route path='/contact' element={<Contact/>}/>
-      <Route path='/about' element={<About/>}/>
-      <Route path='/faq' element={<Faq/>}/>
-      <Route path='/blog' element={<Blog/>}/>
-      <Route path='/owner' element={<Layout />}>
-        <Route index element={<Dashboard />}/>
-        <Route path="add-car" element={<AddCar />}/>
-        <Route path="manage-cars" element={<ManageCars />}/>
-        <Route path="manage-bookings" element={<ManageBookings />}/>
-      </Route>
-    </Routes>
+      <Routes>
+        {/* Core Public Pages */}
+        <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/cars" element={<Cars />} />
+        <Route path="/fleet" element={<Cars />} />
+        <Route path="/booking" element={<Booking />} />
+        <Route path="/car-details/:id" element={<CarDetails />} />
+        <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/blog" element={<Blog />} />
 
-    {!isOwnerPath && <Footer />}
-    
+        {/* Legal Pages */}
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-service" element={<TermsOfService />} />
+        <Route path="/cancellation-refund" element={<CancellationRefund />} />
+
+        {/* Admin Panel Nested Routes */}
+        <Route path="/owner" element={<Layout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="manage-bookings" element={<ManageBookings />} />
+          <Route path="manage-cars" element={<ManageCars />} />
+          <Route path="add-car" element={<AddCar />} />
+          <Route path="manage-services" element={<ManageServices />} />
+          <Route path="manage-pricing" element={<ManagePricing />} />
+          <Route path="manage-customers" element={<ManageCustomers />} />
+          <Route path="manage-enquiries" element={<ManageEnquiries />} />
+          <Route path="manage-payments" element={<ManagePayments />} />
+        </Route>
+      </Routes>
+
+      {!isOwnerPath && <Footer />}
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;

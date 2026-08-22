@@ -1,151 +1,297 @@
-import React, { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { assets } from '../assets/assets'
-import Loader from '../components/Loader'
-import { useAppContext } from '../context/AppContext'
-import toast from 'react-hot-toast'
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { assets } from '../assets/assets';
+import Loader from '../components/Loader';
+import SEO from '../components/SEO';
+import { useAppContext } from '../context/AppContext';
+import toast from 'react-hot-toast';
 
-const formatDate = (date) => new Intl.DateTimeFormat('en-US', {
-  day: 'numeric', month: 'short', year: 'numeric',
-}).format(new Date(date))
+const formatDate = (date) =>
+  new Intl.DateTimeFormat('en-US', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(date));
 
 const BookingConfirmation = () => {
-  const { bookingId } = useParams()
-  const navigate = useNavigate()
-  const { axios, currency, token, setShowLogin } = useAppContext()
-  const [booking, setBooking] = useState(null)
-  const [notFound, setNotFound] = useState(false)
+  const { bookingId } = useParams();
+  const navigate = useNavigate();
+  const { axios, currency, token, setShowLogin } = useAppContext();
+  const [booking, setBooking] = useState(null);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     const fetchBooking = async () => {
-      if (!token) return
+      if (!token) return;
 
       try {
-        const { data } = await axios.get(`/api/bookings/${bookingId}`)
+        const { data } = await axios.get(`/api/bookings/${bookingId}`);
         if (data.success) {
-          setBooking(data.booking)
+          setBooking(data.booking);
         } else {
-          setNotFound(true)
-          toast.error(data.message)
+          setNotFound(true);
+          toast.error(data.message);
         }
       } catch (error) {
-        setNotFound(true)
-        toast.error(error.message)
+        setNotFound(true);
+        toast.error(error.message);
       }
-    }
+    };
 
-    fetchBooking()
-  }, [axios, bookingId, token])
+    fetchBooking();
+  }, [axios, bookingId, token]);
 
   useEffect(() => {
     if (!token) {
-      setShowLogin(true)
-      navigate('/')
+      setShowLogin(true);
+      navigate('/');
     }
-  }, [navigate, setShowLogin, token])
+  }, [navigate, setShowLogin, token]);
 
-  if (!token || (!booking && !notFound)) return <Loader />
+  const handlePrintInvoice = () => {
+    window.print();
+  };
+
+  if (!token || (!booking && !notFound)) return <Loader />;
 
   if (notFound) {
     return (
-      <main className='flex min-h-[55vh] items-center justify-center px-6'>
-        <div className='max-w-md rounded-2xl border border-borderColor bg-white p-8 text-center shadow-sm'>
-          <h1 className='text-2xl font-semibold text-gray-800'>Booking not found</h1>
-          <p className='mt-2 text-gray-500'>This confirmation is unavailable or belongs to a different account.</p>
-          <Link to='/my-bookings' className='mt-6 inline-flex rounded-lg bg-primary px-5 py-2.5 font-medium text-white'>View My Bookings</Link>
+      <main className="flex min-h-[60vh] items-center justify-center px-6">
+        <div className="max-w-md rounded-3xl border border-borderColor bg-white p-8 text-center shadow-lg">
+          <span className="text-4xl">🔍</span>
+          <h1 className="text-2xl font-bold text-gray-900 mt-3">Booking Not Found</h1>
+          <p className="mt-2 text-sm text-gray-500">
+            This confirmation is unavailable or belongs to a different account.
+          </p>
+          <Link
+            to="/my-bookings"
+            className="mt-6 inline-flex rounded-xl bg-primary px-6 py-2.5 font-semibold text-white text-sm"
+          >
+            View My Bookings
+          </Link>
         </div>
       </main>
-    )
+    );
   }
 
-  const { car } = booking
-  const rentalDays = Math.max(1, Math.ceil((new Date(booking.returnDate) - new Date(booking.pickupDate)) / (1000 * 60 * 60 * 24)))
-  const confirmationCode = booking._id.slice(-8).toUpperCase()
-  const specifications = [
-    { icon: assets.users_icon, label: `${car.seating_capacity} Seats` },
-    { icon: assets.fuel_icon, label: car.fuel_type },
-    { icon: assets.car_icon, label: car.transmission },
-    { icon: assets.location_icon, label: car.location },
-  ]
+  const { car } = booking;
+  const rentalDays = Math.max(
+    1,
+    Math.ceil((new Date(booking.returnDate) - new Date(booking.pickupDate)) / (1000 * 60 * 60 * 24))
+  );
+  const confirmationCode = booking._id.slice(-8).toUpperCase();
+  const isPaid = booking.paymentStatus === 'paid';
 
   return (
-    <main className='bg-light px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32'>
-      <div className='mx-auto max-w-6xl'>
-        <div className='rounded-2xl border border-borderColor bg-white px-5 py-6 shadow-sm sm:px-8'>
-          <Link to='/cars' className='inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-primary'>
-            <img src={assets.arrow_icon} alt='' className='h-3.5 rotate-180 opacity-70' />
-            Back to all cars
-          </Link>
+    <main className="bg-light/40 px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 min-h-screen">
+      <SEO
+        title={`Booking Confirmed #${confirmationCode}`}
+        description="Your GoRido journey reservation summary, route details, and printable invoice receipt."
+      />
 
-          <div className='mt-8 grid gap-8 border-b border-borderColor pb-8 lg:grid-cols-[1fr_18rem] lg:items-center'>
+      <div className="mx-auto max-w-5xl">
+        {/* Printable Tax Invoice Container */}
+        <div className="rounded-3xl border border-borderColor/80 bg-white px-6 py-8 shadow-sm sm:px-10 print:border-none print:shadow-none">
+          {/* Top Actions (Hidden on Print) */}
+          <div className="flex items-center justify-between border-b border-borderColor/60 pb-6 print:hidden">
+            <Link
+              to="/cars"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 transition hover:text-primary"
+            >
+              <img src={assets.arrow_icon} alt="" className="h-3 rotate-180 opacity-70" />
+              Browse More Cars
+            </Link>
+
+            <div className="flex items-center gap-3">
+              <button
+                onClick={handlePrintInvoice}
+                className="px-4 py-2 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
+              >
+                <span>🖨️</span> Print Tax Invoice / Receipt
+              </button>
+              <Link
+                to="/my-bookings"
+                className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition"
+              >
+                My Bookings
+              </Link>
+            </div>
+          </div>
+
+          {/* Invoice / Confirmation Header */}
+          <div className="mt-8 grid gap-8 border-b border-borderColor/70 pb-8 lg:grid-cols-[1fr_20rem] lg:items-center">
             <div>
-              <div className='flex items-center gap-2 text-sm font-medium text-green-600'>
-                <span className='flex h-5 w-5 items-center justify-center rounded-full bg-green-500 text-xs text-white'>✓</span>
-                Booking confirmed
+              <div className="flex items-center gap-2 text-xs font-bold text-green-700 bg-green-50 w-fit px-3 py-1 rounded-full border border-green-200">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-green-600 text-[10px] text-white">✓</span>
+                Reservation {booking.status.toUpperCase()}
               </div>
-              <h1 className='mt-3 text-3xl font-semibold tracking-tight text-gray-800'>Thank you for choosing CarRent!</h1>
-              <p className='mt-2 max-w-xl text-gray-500'>Your booking request has been received. We have saved the details below for your reference.</p>
+
+              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900">
+                Thank you for choosing GoRido!
+              </h1>
+              <p className="mt-2 max-w-xl text-sm text-gray-600 leading-relaxed">
+                Your reservation has been recorded in our dispatch system. We have sent confirmation details to your registered email and mobile.
+              </p>
             </div>
 
-            <div className='border-l border-borderColor pl-5 text-sm'>
-              <div className='relative pb-6 before:absolute before:-left-[1.32rem] before:top-1 before:h-2 before:w-2 before:rounded-full before:bg-primary'>
-                <p className='font-medium text-gray-800'>Pick-up</p>
-                <p className='mt-1 text-gray-500'>{formatDate(booking.pickupDate)}</p>
-                <p className='text-gray-500'>{car.location}</p>
+            {/* Route Timeline Box */}
+            <div className="border-l-2 border-primary/40 pl-6 text-xs sm:text-sm space-y-4 bg-light/40 p-4 rounded-2xl">
+              <div>
+                <p className="font-bold text-gray-900 uppercase tracking-wider text-[11px] text-primary">
+                  Pickup Location & Time
+                </p>
+                <p className="font-semibold text-gray-800 mt-0.5">{booking.pickupLocation}</p>
+                <p className="text-gray-500">
+                  {formatDate(booking.pickupDate)} at {booking.pickupTime || '10:00 AM'}
+                </p>
               </div>
-              <div className='relative before:absolute before:-left-[1.32rem] before:top-1 before:h-2 before:w-2 before:rounded-full before:bg-primary'>
-                <p className='font-medium text-gray-800'>Drop-off</p>
-                <p className='mt-1 text-gray-500'>{formatDate(booking.returnDate)}</p>
-                <p className='text-gray-500'>{car.location}</p>
+
+              <div>
+                <p className="font-bold text-gray-900 uppercase tracking-wider text-[11px] text-primary">
+                  Drop-off / Destination
+                </p>
+                <p className="font-semibold text-gray-800 mt-0.5">
+                  {booking.dropLocation || booking.pickupLocation}
+                </p>
+                <p className="text-gray-500">{formatDate(booking.returnDate)}</p>
               </div>
             </div>
           </div>
 
-          <h2 className='mt-8 text-xl font-semibold text-gray-800'>Here’s your rental summary</h2>
-
-          <div className='mt-5 grid gap-5 lg:grid-cols-2'>
-            <section className='rounded-xl border border-borderColor p-5'>
-              <h3 className='font-semibold text-gray-800'>Booking Details</h3>
-              <dl className='mt-5 space-y-4 text-sm'>
-                <div className='flex justify-between gap-4'><dt className='text-gray-500'>Reservation number</dt><dd className='font-medium text-gray-800'>#{booking._id.slice(-10).toUpperCase()}</dd></div>
-                <div className='flex justify-between gap-4'><dt className='text-gray-500'>Confirmation code</dt><dd className='font-medium text-gray-800'>{confirmationCode}</dd></div>
-                <div className='flex justify-between gap-4'><dt className='text-gray-500'>Rental days</dt><dd className='font-medium text-gray-800'>{rentalDays}</dd></div>
-                <div className='flex justify-between gap-4'><dt className='text-gray-500'>Booking status</dt><dd className='rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium capitalize text-primary'>{booking.status}</dd></div>
+          {/* Booking & Payment Details Grid */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {/* Booking Details Card */}
+            <section className="rounded-2xl border border-borderColor p-6 bg-light/20">
+              <h3 className="font-bold text-gray-900 text-base">Booking Information</h3>
+              <dl className="mt-4 space-y-3 text-xs sm:text-sm">
+                <div className="flex justify-between">
+                  <dt className="text-gray-500">Reservation ID:</dt>
+                  <dd className="font-bold text-gray-900">#{booking._id.slice(-8).toUpperCase()}</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-gray-500">Confirmation Code:</dt>
+                  <dd className="font-bold text-primary font-mono">{confirmationCode}</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-gray-500">Service Category:</dt>
+                  <dd className="font-semibold text-gray-800 capitalize">
+                    {booking.serviceType ? booking.serviceType.replace('_', ' ') : 'Standard Rental'}
+                  </dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-gray-500">Passenger Count:</dt>
+                  <dd className="font-semibold text-gray-800">{booking.passengerCount || 1} Passenger(s)</dd>
+                </div>
+                <div className="flex justify-between items-center">
+                  <dt className="text-gray-500">Booking Status:</dt>
+                  <dd className={`px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${
+                    booking.status === 'confirmed'
+                      ? 'bg-green-100 text-green-700'
+                      : booking.status === 'completed'
+                      ? 'bg-blue-100 text-blue-700'
+                      : booking.status === 'cancelled'
+                      ? 'bg-red-100 text-red-700'
+                      : 'bg-amber-100 text-amber-700'
+                  }`}>
+                    {booking.status}
+                  </dd>
+                </div>
               </dl>
             </section>
 
-            <section className='rounded-xl border border-borderColor p-5'>
-              <h3 className='font-semibold text-gray-800'>Payment Summary</h3>
-              <dl className='mt-5 space-y-4 text-sm'>
-                <div className='flex justify-between gap-4'><dt className='text-gray-500'>{currency}{car.pricePerDay} × {rentalDays} day{rentalDays > 1 ? 's' : ''}</dt><dd className='font-medium text-gray-800'>{currency}{booking.price}</dd></div>
-                <div className='flex justify-between gap-4'><dt className='text-gray-500'>Tax</dt><dd className='font-medium text-gray-800'>{currency}0</dd></div>
-                <div className='border-t border-borderColor pt-4'><div className='flex items-end justify-between gap-4'><div><dt className='font-semibold text-gray-800'>Total rental price</dt><dd className='mt-1 text-xs text-gray-500'>Overall price; payment is handled separately.</dd></div><dd className='text-2xl font-semibold text-gray-800'>{currency}{booking.price}</dd></div></div>
+            {/* Payment & Invoice Summary Card */}
+            <section className="rounded-2xl border border-borderColor p-6 bg-light/20">
+              <div className="flex justify-between items-center">
+                <h3 className="font-bold text-gray-900 text-base">Payment Summary</h3>
+                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
+                  isPaid ? 'bg-green-600 text-white' : 'bg-amber-500 text-white'
+                }`}>
+                  {isPaid ? 'PAID (Razorpay)' : 'PAY ON PICKUP'}
+                </span>
+              </div>
+
+              <dl className="mt-4 space-y-3 text-xs sm:text-sm">
+                <div className="flex justify-between">
+                  <dt className="text-gray-500">Base Fare / Daily Tariff:</dt>
+                  <dd className="font-medium text-gray-800">{currency}{booking.basePrice || car.pricePerDay}</dd>
+                </div>
+                {booking.driverAllowance > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-gray-500">Driver & Toll Allowance:</dt>
+                    <dd className="font-medium text-gray-800">{currency}{booking.driverAllowance}</dd>
+                  </div>
+                )}
+                {booking.taxAmount > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-gray-500">GST Government Tax (5%):</dt>
+                    <dd className="font-medium text-gray-800">{currency}{booking.taxAmount}</dd>
+                  </div>
+                )}
+                {booking.discountAmount > 0 && (
+                  <div className="flex justify-between text-green-600 font-medium">
+                    <dt>Coupon Discount ({booking.couponCode}):</dt>
+                    <dd>- {currency}{booking.discountAmount}</dd>
+                  </div>
+                )}
+                <div className="border-t border-borderColor pt-3">
+                  <div className="flex justify-between items-baseline">
+                    <dt className="font-bold text-gray-900 text-sm">Total Paid / Due:</dt>
+                    <dd className="text-xl font-extrabold text-primary">{currency}{booking.price}</dd>
+                  </div>
+                </div>
               </dl>
             </section>
 
-            <section className='rounded-xl border border-borderColor p-5 lg:col-span-2'>
-              <h3 className='font-semibold text-gray-800'>Car Specifications</h3>
-              <div className='mt-4 grid gap-5 sm:grid-cols-[11rem_1fr] sm:items-center'>
-                <img src={car.image} alt={`${car.brand} ${car.model}`} className='aspect-video w-full rounded-lg object-cover' />
+            {/* Vehicle Details (Full Span) */}
+            <section className="rounded-2xl border border-borderColor p-6 lg:col-span-2">
+              <h3 className="font-bold text-gray-900 text-base mb-4">Assigned Vehicle Details</h3>
+              <div className="grid gap-6 sm:grid-cols-[14rem_1fr] sm:items-center">
+                <img
+                  src={car.image}
+                  alt={`${car.brand} ${car.model}`}
+                  className="aspect-video w-full rounded-2xl object-cover bg-light border border-borderColor"
+                />
                 <div>
-                  <h4 className='text-lg font-semibold text-gray-800'>{car.brand} {car.model}</h4>
-                  <p className='mt-1 text-sm text-gray-500'>{car.category} <span aria-hidden='true'>&bull;</span> {car.year}</p>
-                  <div className='mt-5 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4'>
-                    {specifications.map(({ icon, label }) => <div key={label} className='flex items-center gap-2 text-gray-600'><img src={icon} alt='' className='h-4 w-4' />{label}</div>)}
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-primary/10 text-primary">
+                      {car.category}
+                    </span>
+                    <span className="text-xs text-gray-500">• Model Year {car.year}</span>
+                  </div>
+                  <h4 className="text-xl font-bold text-gray-900 mt-1">
+                    {car.brand} {car.model}
+                  </h4>
+                  <p className="text-xs text-gray-500 mt-1">{car.description}</p>
+                  <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-gray-700">
+                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">👥 {car.seating_capacity} Seats</div>
+                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">⛽ {car.fuel_type}</div>
+                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">⚙️ {car.transmission}</div>
+                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">📍 {car.location}</div>
                   </div>
                 </div>
               </div>
             </section>
           </div>
 
-          <div className='mt-8 flex flex-col-reverse gap-3 border-t border-borderColor pt-6 sm:flex-row sm:justify-end'>
-            <Link to='/cars' className='rounded-lg border border-borderColor px-5 py-2.5 text-center font-medium text-gray-700 transition hover:bg-light'>Continue browsing</Link>
-            <Link to='/my-bookings' className='rounded-lg bg-primary px-5 py-2.5 text-center font-medium text-white transition hover:bg-primary-dull'>View My Bookings</Link>
+          {/* Bottom Footer Actions */}
+          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-borderColor pt-6 sm:flex-row sm:justify-end print:hidden">
+            <Link
+              to="/cars"
+              className="rounded-xl border border-borderColor px-6 py-3 text-center text-xs font-semibold text-gray-700 transition hover:bg-light"
+            >
+              Book Another Journey
+            </Link>
+            <Link
+              to="/my-bookings"
+              className="rounded-xl bg-primary hover:bg-primary-dull px-6 py-3 text-center text-xs font-bold text-white transition shadow-md"
+            >
+              Go to My Bookings
+            </Link>
           </div>
         </div>
       </div>
     </main>
-  )
-}
+  );
+};
 
-export default BookingConfirmation
+export default BookingConfirmation;

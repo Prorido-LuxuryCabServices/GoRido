@@ -2,196 +2,224 @@ import imagekit from "../configs/imageKit.js";
 import Booking from "../models/Booking.js";
 import Car from "../models/Car.js";
 import User from "../models/User.js";
+import Enquiry from "../models/Enquiry.js";
 import fs from "fs";
 
-
-// API to Change Role of User
-export const changeRoleToOwner = async (req, res)=>{
+// API to Change Role of User to Owner / Admin
+export const changeRoleToOwner = async (req, res) => {
     try {
-        const {_id} = req.user;
-        await User.findByIdAndUpdate(_id, {role: "owner"})
-        res.json({success: true, message: "Now you can list cars"})
+        const { _id } = req.user;
+        await User.findByIdAndUpdate(_id, { role: "owner" });
+        res.json({ success: true, message: "Role changed to owner. You can now access the admin panel." });
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        res.status(500).json({ success: false, message: error.message });
     }
-}
+};
 
-// API to List Car
-
-export const addCar = async (req, res)=>{
+// API to List / Add Car
+export const addCar = async (req, res) => {
     try {
-        const {_id} = req.user;
-        let car = JSON.parse(req.body.carData);
+        const { _id } = req.user;
+        let car = JSON.parse(req.body.carData || "{}");
         const files = req.files || {};
         const mainImageFile = files.f3qv?.[0] || files.image?.[0];
 
-        if(!mainImageFile){
-            return res.json({success: false, message: "A main car image is required"})
-        }
-
-        const uploadCarImage = async (imageFile)=>{
-            const fileBuffer = fs.readFileSync(imageFile.path)
+        const uploadCarImage = async (imageFile) => {
+            const fileBuffer = fs.readFileSync(imageFile.path);
             const response = await imagekit.upload({
                 file: fileBuffer,
                 fileName: imageFile.originalname,
                 folder: '/cars'
-            })
+            });
 
             return imagekit.url({
-                path : response.filePath,
-                transformation : [
-                    {width: '1280'},
-                    {quality: 'auto'},
+                path: response.filePath,
+                transformation: [
+                    { width: '1280' },
+                    { quality: 'auto' },
                     { format: 'webp' }
                 ]
-            })
+            });
+        };
+
+        let image = car.image || "";
+        let images = car.images || {};
+
+        if (mainImageFile) {
+            image = await uploadCarImage(mainImageFile);
+            images.f3qv = image;
         }
 
-        const viewFields = ['f3qv', 'front', 'inside', 'side', 'rear'];
-        const uploadedViews = await Promise.all(viewFields.map(async (view)=>{
+        const viewFields = ['front', 'inside', 'side', 'rear'];
+        for (const view of viewFields) {
             const imageFile = files[view]?.[0];
-            return [view, imageFile ? await uploadCarImage(imageFile) : undefined]
-        }))
-        const images = Object.fromEntries(uploadedViews.filter(([, image])=> image));
-        const image = images.f3qv || await uploadCarImage(mainImageFile);
+            if (imageFile) {
+                images[view] = await uploadCarImage(imageFile);
+            }
+        }
 
-        await Car.create({...car, owner: _id, image, images})
+        if (!image && !car.image) {
+            return res.json({ success: false, message: "A main car image or image URL is required" });
+        }
 
-        res.json({success: true, message: "Car Added"})
+        const newCar = await Car.create({
+            ...car,
+            owner: _id,
+            image: image || car.image,
+            images,
+            pricePerKm: car.pricePerKm || 12,
+            baseFare: car.baseFare || 450,
+            features: car.features || ['GPS Navigation', 'Air Conditioning', 'Bluetooth', 'Airbags']
+        });
 
+        res.json({ success: true, message: "Car added successfully", car: newCar });
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        console.error("Add car error:", error);
+        res.status(500).json({ success: false, message: error.message });
     }
-}
+};
 
 // API to List Owner Cars
-export const getOwnerCars = async (req, res)=>{
+export const getOwnerCars = async (req, res) => {
     try {
-        const {_id} = req.user;
-        const cars = await Car.find({owner: _id })
-        res.json({success: true, cars})
+        const cars = await Car.find({}).sort({ createdAt: -1 });
+        res.json({ success: true, cars });
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        res.status(500).json({ success: false, message: error.message });
     }
-}
+};
 
 // API to Toggle Car Availability
-export const toggleCarAvailability = async (req, res) =>{
+export const toggleCarAvailability = async (req, res) => {
     try {
-        const {_id} = req.user;
-        const {carId} = req.body
-        const car = await Car.findById(carId)
+        const { carId } = req.body;
+        const car = await Car.findById(carId);
 
-        // Checking is car belongs to the user
-        if(car.owner.toString() !== _id.toString()){
-            return res.json({ success: false, message: "Unauthorized" });
+        if (!car) {
+            return res.json({ success: false, message: "Car not found" });
         }
 
         car.isAvaliable = !car.isAvaliable;
-        await car.save()
+        await car.save();
 
-        res.json({success: true, message: "Availability Toggled"})
+        res.json({ success: true, message: `Car marked as ${car.isAvaliable ? 'Available' : 'Unavailable'}`, isAvaliable: car.isAvaliable });
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        res.status(500).json({ success: false, message: error.message });
     }
-}
+};
 
-// Api to delete a car
-export const deleteCar = async (req, res) =>{
+// API to delete a car
+export const deleteCar = async (req, res) => {
     try {
-        const {_id} = req.user;
-        const {carId} = req.body
-        const car = await Car.findById(carId)
-
-        // Checking is car belongs to the user
-        if(car.owner.toString() !== _id.toString()){
-            return res.json({ success: false, message: "Unauthorized" });
-        }
-
-        car.owner = null;
-        car.isAvaliable = false;
-
-        await car.save()
-
-        res.json({success: true, message: "Car Removed"})
+        const { carId } = req.body;
+        await Car.findByIdAndDelete(carId);
+        res.json({ success: true, message: "Car removed from platform" });
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        res.status(500).json({ success: false, message: error.message });
     }
-}
+};
 
 // API to get Dashboard Data
-export const getDashboardData = async (req, res) =>{
+export const getDashboardData = async (req, res) => {
     try {
-        const { _id, role } = req.user;
+        const cars = await Car.find({});
+        const bookings = await Booking.find({}).populate('car user').sort({ createdAt: -1 });
+        const users = await User.find({ role: 'user' });
+        const enquiries = await Enquiry.find({});
 
-        if(role !== 'owner'){
-            return res.json({ success: false, message: "Unauthorized" });
-        }
+        const pendingBookings = bookings.filter(b => b.status === "pending").length;
+        const confirmedBookings = bookings.filter(b => b.status === "confirmed").length;
+        const completedBookings = bookings.filter(b => b.status === "completed").length;
+        const cancelledBookings = bookings.filter(b => b.status === "cancelled").length;
 
-        const cars = await Car.find({owner: _id})
-        const bookings = await Booking.find({ owner: _id }).populate('car').sort({ createdAt: -1 });
+        const totalRevenue = bookings
+            .filter(b => b.status === 'confirmed' || b.status === 'completed' || b.paymentStatus === 'paid')
+            .reduce((acc, b) => acc + (b.price || 0), 0);
 
-        const pendingBookings = await Booking.find({owner: _id, status: "pending" })
-        const completedBookings = await Booking.find({owner: _id, status: "confirmed" })
-
-        // Calculate monthlyRevenue from bookings where status is confirmed
-        const monthlyRevenue = bookings.slice().filter(booking => booking.status === 'confirmed').reduce((acc, booking)=> acc + booking.price, 0)
+        // Revenue by service type
+        const serviceRevenue = bookings.reduce((acc, b) => {
+            const type = b.serviceType || 'daily_rental';
+            acc[type] = (acc[type] || 0) + (b.price || 0);
+            return acc;
+        }, {});
 
         const dashboardData = {
             totalCars: cars.length,
             totalBookings: bookings.length,
-            pendingBookings: pendingBookings.length,
-            completedBookings: completedBookings.length,
-            recentBookings: bookings.slice(0,3),
-            monthlyRevenue
-        }
+            totalCustomers: users.length,
+            totalEnquiries: enquiries.length,
+            pendingEnquiries: enquiries.filter(e => e.status === 'new').length,
+            pendingBookings,
+            confirmedBookings,
+            completedBookings,
+            cancelledBookings,
+            recentBookings: bookings.slice(0, 5),
+            monthlyRevenue: totalRevenue,
+            serviceRevenue
+        };
 
         res.json({ success: true, dashboardData });
-
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        console.error("Dashboard error:", error);
+        res.status(500).json({ success: false, message: error.message });
     }
-}
+};
+
+// API to get all customers with booking statistics
+export const getAllCustomers = async (req, res) => {
+    try {
+        const users = await User.find({}).select("-password").sort({ createdAt: -1 });
+        const bookings = await Booking.find({});
+
+        const customerList = users.map(user => {
+            const userBookings = bookings.filter(b => b.user && b.user.toString() === user._id.toString());
+            const totalSpent = userBookings
+                .filter(b => b.status === 'confirmed' || b.status === 'completed' || b.paymentStatus === 'paid')
+                .reduce((sum, b) => sum + (b.price || 0), 0);
+
+            return {
+                ...user._doc,
+                bookingCount: userBookings.length,
+                totalSpent,
+                lastBooking: userBookings[0]?.createdAt || null
+            };
+        });
+
+        res.json({ success: true, customers: customerList });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
 
 // API to update user image
-
-export const updateUserImage = async (req, res)=>{
+export const updateUserImage = async (req, res) => {
     try {
         const { _id } = req.user;
-
         const imageFile = req.file;
 
-        // Upload Image to ImageKit
-        const fileBuffer = fs.readFileSync(imageFile.path)
+        if (!imageFile) {
+            return res.json({ success: false, message: "No image uploaded" });
+        }
+
+        const fileBuffer = fs.readFileSync(imageFile.path);
         const response = await imagekit.upload({
             file: fileBuffer,
             fileName: imageFile.originalname,
             folder: '/users'
-        })
+        });
 
-        // optimization through imagekit URL transformation
-        var optimizedImageUrl = imagekit.url({
-            path : response.filePath,
-            transformation : [
-                {width: '400'}, // Width resizing
-                {quality: 'auto'}, // Auto compression
-                { format: 'webp' }  // Convert to modern format
+        const optimizedImageUrl = imagekit.url({
+            path: response.filePath,
+            transformation: [
+                { width: '400' },
+                { quality: 'auto' },
+                { format: 'webp' }
             ]
         });
 
-        const image = optimizedImageUrl;
-
-        await User.findByIdAndUpdate(_id, {image});
-        res.json({success: true, message: "Image Updated" })
-
+        await User.findByIdAndUpdate(_id, { image: optimizedImageUrl });
+        res.json({ success: true, message: "Profile image updated successfully", image: optimizedImageUrl });
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        res.status(500).json({ success: false, message: error.message });
     }
-}   
+};

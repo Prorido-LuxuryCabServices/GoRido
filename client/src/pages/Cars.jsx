@@ -1,110 +1,357 @@
-import React, { useEffect, useState } from 'react'
-import Title from '../components/Title'
-import { assets, dummyCarData } from '../assets/assets'
-import CarCard from '../components/CarCard'
-import { useSearchParams } from 'react-router-dom'
-import { useAppContext } from '../context/AppContext'
-import toast from 'react-hot-toast'
-import { motion } from 'motion/react'
+import React, { useEffect, useState } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
+import Title from '../components/Title';
+import SEO from '../components/SEO';
+import { assets } from '../assets/assets';
+import { useAppContext } from '../context/AppContext';
+
+const MotionDiv = motion.div;
+
+const categories = ['All', 'Sedan', 'SUV', 'Luxury', 'Hatchback', 'Tempo'];
+const fuelTypes = ['All', 'Petrol', 'Diesel', 'Hybrid', 'Electric', 'CNG'];
+const transmissions = ['All', 'Automatic', 'Manual'];
 
 const Cars = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const pickupLocationParam = searchParams.get('pickupLocation');
+  const pickupDateParam = searchParams.get('pickupDate');
+  const returnDateParam = searchParams.get('returnDate');
 
-  // getting search params from url
-  const [searchParams] = useSearchParams()
-  const pickupLocation = searchParams.get('pickupLocation')
-  const pickupDate = searchParams.get('pickupDate')
-  const returnDate = searchParams.get('returnDate')
+  const { cars, currency, setBookingDraft } = useAppContext();
 
-  const {cars, axios} = useAppContext()
+  const [input, setInput] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedFuel, setSelectedFuel] = useState('All');
+  const [selectedTransmission, setSelectedTransmission] = useState('All');
+  const [sortBy, setSortBy] = useState('featured');
+  const [filteredCars, setFilteredCars] = useState([]);
 
-  const [input, setInput] = useState('')
+  useEffect(() => {
+    let result = [...cars];
 
-  const isSearchData = pickupLocation && pickupDate && returnDate
-  const [filteredCars, setFilteredCars] = useState([])
-
-  const applyFilter = async ()=>{
-     
-    if(input === ''){
-      setFilteredCars(cars)
-      return null
+    // Search query filter
+    if (input.trim()) {
+      const q = input.toLowerCase();
+      result = result.filter(
+        (c) =>
+          c.brand.toLowerCase().includes(q) ||
+          c.model.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q) ||
+          (c.location && c.location.toLowerCase().includes(q))
+      );
     }
 
-    const filtered = cars.slice().filter((car)=>{
-      return car.brand.toLowerCase().includes(input.toLowerCase())
-      || car.model.toLowerCase().includes(input.toLowerCase())  
-      || car.category.toLowerCase().includes(input.toLowerCase())  
-      || car.transmission.toLowerCase().includes(input.toLowerCase())
-    })
-    setFilteredCars(filtered)
-  }
-
-  const searchCarAvailablity = async () =>{
-    const {data} = await axios.post('/api/bookings/check-availability', {location: pickupLocation, pickupDate, returnDate})
-    if (data.success) {
-      setFilteredCars(data.availableCars)
-      if(data.availableCars.length === 0){
-        toast('No cars available')
-      }
-      return null
+    // Category filter
+    if (selectedCategory !== 'All') {
+      result = result.filter((c) => c.category.toLowerCase() === selectedCategory.toLowerCase());
     }
-  }
 
-  useEffect(()=>{
-    isSearchData && searchCarAvailablity()
-  },[])
+    // Fuel filter
+    if (selectedFuel !== 'All') {
+      result = result.filter((c) => c.fuel_type.toLowerCase().includes(selectedFuel.toLowerCase()));
+    }
 
-  useEffect(()=>{
-    cars.length > 0 && !isSearchData && applyFilter()
-  },[input, cars])
+    // Transmission filter
+    if (selectedTransmission !== 'All') {
+      result = result.filter((c) => c.transmission.toLowerCase() === selectedTransmission.toLowerCase());
+    }
+
+    // Sort
+    if (sortBy === 'price-low') {
+      result.sort((a, b) => a.pricePerDay - b.pricePerDay);
+    } else if (sortBy === 'price-high') {
+      result.sort((a, b) => b.pricePerDay - a.pricePerDay);
+    } else if (sortBy === 'seats') {
+      result.sort((a, b) => b.seating_capacity - a.seating_capacity);
+    }
+
+    setFilteredCars(result);
+  }, [input, selectedCategory, selectedFuel, selectedTransmission, sortBy, cars]);
+
+  const handleBookNow = (car) => {
+    setBookingDraft((prev) => ({
+      ...prev,
+      selectedCarId: car._id,
+      pickupLocation: car.location || 'New York'
+    }));
+    navigate(`/booking?carId=${car._id}&pickupLocation=${car.location || ''}`);
+    window.scrollTo(0, 0);
+  };
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "GoRido Vehicle Fleet",
+    "itemListElement": filteredCars.slice(0, 10).map((c, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "name": `${c.brand} ${c.model}`,
+      "description": c.description,
+      "image": c.image
+    }))
+  };
 
   return (
-    <div>
+    <div className="bg-light/30 min-h-screen pb-20">
+      <SEO
+        title="Explore Vehicle Fleet & Transparent Pricing"
+        description="Browse GoRido's premium fleet of sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day tariffs with verified chauffeurs."
+        schema={schema}
+      />
 
-      <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+      {/* Header Banner */}
+      <div className="bg-light py-14 px-6 md:px-16 lg:px-24 xl:px-32 text-center border-b border-borderColor/60">
+        <MotionDiv
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          transition={{ duration: 0.5 }}
+          className="max-w-4xl mx-auto"
+        >
+          <span className="text-primary text-xs font-bold uppercase tracking-wider">
+            GoRido Fleet Catalog
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">
+            Explore Our Premium Fleet
+          </h1>
+          <p className="text-gray-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+            Choose from a wide variety of verified, air-conditioned, and sanitized vehicles for city errands, airport transfers, or multi-day outstation road trips.
+          </p>
 
-      className='flex flex-col items-center py-20 bg-light max-md:px-4'>
-        <Title title='Available Cars' subTitle='Browse our selection of premium vehicles available for your next adventure'/>
+          {/* Search Input */}
+          <div className="flex items-center bg-white px-4 mt-6 max-w-xl mx-auto h-13 rounded-2xl shadow-sm border border-borderColor/80">
+            <img src={assets.search_icon} alt="" className="w-4 h-4 mr-3 opacity-60" />
+            <input
+              onChange={(e) => setInput(e.target.value)}
+              value={input}
+              type="text"
+              placeholder="Search by brand (e.g. BMW, Toyota, Honda), model, or city..."
+              className="w-full h-full outline-none text-gray-700 text-sm"
+            />
+            {input && (
+              <button
+                onClick={() => setInput('')}
+                className="text-xs text-gray-400 hover:text-gray-600 font-semibold cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </MotionDiv>
+      </div>
 
-        <motion.div
+      {/* Filter Bar */}
+      <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
+        <div className="bg-white rounded-2xl p-5 border border-borderColor/70 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          {/* Category Tabs */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-gray-400 uppercase mr-1">Category:</span>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                  selectedCategory === cat
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'bg-light text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Dropdown Filters */}
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              value={selectedFuel}
+              onChange={(e) => setSelectedFuel(e.target.value)}
+              className="px-3 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer"
+            >
+              <option value="All">All Fuel Types</option>
+              {fuelTypes.filter(f => f !== 'All').map(f => (
+                <option key={f} value={f}>{f}</option>
+              ))}
+            </select>
+
+            <select
+              value={selectedTransmission}
+              onChange={(e) => setSelectedTransmission(e.target.value)}
+              className="px-3 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer"
+            >
+              <option value="All">All Transmissions</option>
+              {transmissions.filter(t => t !== 'All').map(t => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="px-3 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="seats">Capacity: Seats</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Cars Counter */}
+        <div className="flex items-center justify-between mt-6 text-sm text-gray-500">
+          <p>
+            Showing <strong>{filteredCars.length}</strong> vehicle{filteredCars.length !== 1 ? 's' : ''}
+          </p>
+          {(selectedCategory !== 'All' || selectedFuel !== 'All' || selectedTransmission !== 'All' || input) && (
+            <button
+              onClick={() => {
+                setSelectedCategory('All');
+                setSelectedFuel('All');
+                setSelectedTransmission('All');
+                setInput('');
+              }}
+              className="text-primary text-xs font-semibold hover:underline cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
+
+        {/* Cars Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+          {filteredCars.map((car, index) => (
+            <MotionDiv
+              key={car._id || index}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-
-        className='flex items-center bg-white px-4 mt-6 max-w-140 w-full h-12 rounded-full shadow'>
-          <img src={assets.search_icon} alt="" className='w-4.5 h-4.5 mr-2'/>
-
-          <input onChange={(e)=> setInput(e.target.value)} value={input} type="text" placeholder='Search by make, model, or features' className='w-full h-full outline-none text-gray-500'/>
-
-          <img src={assets.filter_icon} alt="" className='w-4.5 h-4.5 ml-2'/>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6, duration: 0.5 }}
-
-      className='px-6 md:px-16 lg:px-24 xl:px-32 mt-10'>
-        <p className='text-gray-500 xl:px-20 max-w-7xl mx-auto'>Showing {filteredCars.length} Cars</p>
-
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-4 xl:px-20 max-w-7xl mx-auto'>
-          {filteredCars.map((car, index)=> (
-            <motion.div key={index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 * index, duration: 0.4 }}
+              transition={{ delay: 0.05 * index, duration: 0.4 }}
+              className="group bg-white rounded-3xl overflow-hidden border border-borderColor/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
-              <CarCard car={car}/>
-            </motion.div>
+              <div>
+                {/* Image Box */}
+                <div
+                  onClick={() => {
+                    navigate(`/car-details/${car._id}`);
+                    window.scrollTo(0, 0);
+                  }}
+                  className="relative aspect-[16/10] overflow-hidden bg-light cursor-pointer"
+                >
+                  <img
+                    src={car.image}
+                    alt={`${car.brand} ${car.model}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-primary font-bold text-xs px-2.5 py-1 rounded-full shadow-xs">
+                    {car.category}
+                  </div>
+                  {car.isAvaliable ? (
+                    <div className="absolute top-3 right-3 bg-emerald-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
+                      Available
+                    </div>
+                  ) : (
+                    <div className="absolute top-3 right-3 bg-red-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
+                      Booked
+                    </div>
+                  )}
+                  <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right">
+                    <span className="font-bold text-base">{currency}{car.pricePerDay}</span>
+                    <span className="text-[10px] text-gray-300"> / day</span>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-5">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h3
+                        onClick={() => {
+                          navigate(`/car-details/${car._id}`);
+                          window.scrollTo(0, 0);
+                        }}
+                        className="text-lg font-bold text-gray-900 group-hover:text-primary transition cursor-pointer"
+                      >
+                        {car.brand} {car.model}
+                      </h3>
+                      <p className="text-xs text-gray-400 mt-0.5">
+                        {car.year} • {car.location}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-xs font-bold text-gray-700">
+                        {currency}{car.pricePerKm || 13}/km
+                      </span>
+                      <span className="block text-[10px] text-gray-400">Outstation rate</span>
+                    </div>
+                  </div>
+
+                  {/* Specs Grid */}
+                  <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-borderColor/60 text-xs text-gray-600">
+                    <div className="flex items-center gap-1.5">
+                      <img src={assets.users_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                      <span>{car.seating_capacity} Seats</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <img src={assets.fuel_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                      <span>{car.fuel_type}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <img src={assets.car_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                      <span>{car.transmission}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <img src={assets.location_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                      <span>{car.location}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="p-5 pt-0 flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    navigate(`/car-details/${car._id}`);
+                    window.scrollTo(0, 0);
+                  }}
+                  className="flex-1 py-2.5 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer"
+                >
+                  View Details
+                </button>
+                <button
+                  onClick={() => handleBookNow(car)}
+                  className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer"
+                >
+                  Book Trip ➔
+                </button>
+              </div>
+            </MotionDiv>
           ))}
         </div>
-      </motion.div>
 
+        {filteredCars.length === 0 && (
+          <div className="text-center py-20 bg-white rounded-3xl border border-borderColor mt-6 p-8">
+            <span className="text-4xl">🚗</span>
+            <h3 className="text-lg font-bold text-gray-800 mt-3">No vehicles found</h3>
+            <p className="text-sm text-gray-500 mt-1">Try adjusting your filters or search keywords.</p>
+            <button
+              onClick={() => {
+                setSelectedCategory('All');
+                setSelectedFuel('All');
+                setSelectedTransmission('All');
+                setInput('');
+              }}
+              className="mt-4 px-5 py-2 bg-primary text-white text-xs font-semibold rounded-xl"
+            >
+              Reset All Filters
+            </button>
+          </div>
+        )}
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Cars
+export default Cars;

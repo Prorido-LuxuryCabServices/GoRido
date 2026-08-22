@@ -1,0 +1,338 @@
+import Service from "../models/Service.js";
+import PricingRule from "../models/PricingRule.js";
+import Coupon from "../models/Coupon.js";
+import Car from "../models/Car.js";
+
+export const seedInitialData = async () => {
+    try {
+        // 1. Seed Services if empty
+        const serviceCount = await Service.countDocuments();
+        if (serviceCount === 0) {
+            const initialServices = [
+                {
+                    name: "Outstation Cabs",
+                    slug: "outstation-cabs",
+                    serviceType: "outstation_oneway",
+                    tagline: "Comfortable intercity travel with verified chauffeurs",
+                    description: "Book reliable one-way or round-trip cabs for outstation journeys. Transparent per-km rates with zero hidden charges and included driver allowances.",
+                    features: ["Doorstep Pickup & Drop", "Zero Return Fare for One-Way", "All-India GPS-enabled Fleet", "Sanitized AC Vehicles"],
+                    startingPrice: 12,
+                    pricingUnit: "per km",
+                    icon: "car_icon",
+                    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
+                    order: 1
+                },
+                {
+                    name: "Airport Transfers",
+                    slug: "airport-transfers",
+                    serviceType: "airport_transfer",
+                    tagline: "On-time airport pickups and drop-offs guaranteed",
+                    description: "Flight delay tracking, complimentary 45-minute waiting time, and meet-and-greet service at terminal arrival gates for hassle-free airport transit.",
+                    features: ["Flight Delay Tracking", "Meet & Greet Service", "Fixed Transparent Fares", "Luggage Assistance"],
+                    startingPrice: 799,
+                    pricingUnit: "fixed package",
+                    icon: "location_icon",
+                    image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800",
+                    order: 2
+                },
+                {
+                    name: "Hourly City Rentals",
+                    slug: "hourly-city-rentals",
+                    serviceType: "local_hourly",
+                    tagline: "Flexible local cabs for shopping, meetings, and errands",
+                    description: "Rent a car with chauffeur for multiple stops across the city. Available in 4 hr / 40 km, 8 hr / 80 km, and 12 hr / 120 km customizable packages.",
+                    features: ["Multiple Stops Allowed", "Chauffeur on Standby", "Flexible Hourly Extension", "Fuel & Toll Clear Policies"],
+                    startingPrice: 1199,
+                    pricingUnit: "per 4 hrs",
+                    icon: "users_icon",
+                    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800",
+                    order: 3
+                },
+                {
+                    name: "Daily Self-Drive",
+                    slug: "daily-self-drive",
+                    serviceType: "daily_rental",
+                    tagline: "Drive unlimited miles with premium self-drive vehicles",
+                    description: "Choose from our curated fleet of sedans, luxury SUVs, and hatchbacks. Comprehensive insurance, instant contactless delivery, and 24/7 roadside assist.",
+                    features: ["Unlimited Kilometers", "Comprehensive Insurance", "Contactless Vehicle Handover", "24/7 Roadside Assistance"],
+                    startingPrice: 1499,
+                    pricingUnit: "per day",
+                    icon: "car_icon",
+                    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800",
+                    order: 4
+                },
+                {
+                    name: "Corporate Mobility",
+                    slug: "corporate-mobility",
+                    serviceType: "corporate",
+                    tagline: "Executive travel solutions and employee fleet management",
+                    description: "Dedicated account managers, monthly billing statements, premium executive sedans, and priority dispatch for corporate clients.",
+                    features: ["Monthly Consolidated Invoicing", "Premium Luxury Executive Cars", "Priority Customer Support", "Dedicated Chauffeur Training"],
+                    startingPrice: 2499,
+                    pricingUnit: "per day",
+                    icon: "users_icon",
+                    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800",
+                    order: 5
+                },
+                {
+                    name: "Weddings & Special Events",
+                    slug: "weddings-events",
+                    serviceType: "wedding",
+                    tagline: "Make your celebrations unforgettable with luxury convoys",
+                    description: "Decorated vintage & luxury cars, vintage Rolls Royce, BMW 7-series, and Mercedes S-class with uniformed chauffeurs for your grand occasions.",
+                    features: ["Custom Floral Decor", "Uniformed Professional Chauffeur", "Convoys Available", "Red Carpet Arrival"],
+                    startingPrice: 7999,
+                    pricingUnit: "per event",
+                    icon: "star_icon",
+                    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800",
+                    order: 6
+                }
+            ];
+            await Service.insertMany(initialServices);
+            console.log("Seeded initial GoRido services");
+        }
+
+        // 2. Seed Pricing Rules if empty
+        const ruleCount = await PricingRule.countDocuments();
+        if (ruleCount === 0) {
+            const initialRules = [
+                {
+                    serviceType: "outstation_oneway",
+                    vehicleCategory: "Sedan",
+                    title: "Outstation One-Way Sedan",
+                    baseFare: 600,
+                    includedKm: 0,
+                    perKmRate: 13,
+                    driverAllowance: 300,
+                    nightCharge: 250,
+                    gstPercentage: 5,
+                    description: "Sedan outstation one-way pricing rule"
+                },
+                {
+                    serviceType: "outstation_oneway",
+                    vehicleCategory: "SUV",
+                    title: "Outstation One-Way SUV",
+                    baseFare: 800,
+                    includedKm: 0,
+                    perKmRate: 18,
+                    driverAllowance: 400,
+                    nightCharge: 250,
+                    gstPercentage: 5,
+                    description: "SUV outstation one-way pricing rule"
+                },
+                {
+                    serviceType: "outstation_roundtrip",
+                    vehicleCategory: "Sedan",
+                    title: "Outstation Round-Trip Sedan",
+                    baseFare: 500,
+                    includedKm: 0,
+                    perKmRate: 12,
+                    driverAllowance: 300,
+                    nightCharge: 250,
+                    gstPercentage: 5,
+                    description: "Sedan outstation round-trip (min 250km/day)"
+                },
+                {
+                    serviceType: "outstation_roundtrip",
+                    vehicleCategory: "SUV",
+                    title: "Outstation Round-Trip SUV",
+                    baseFare: 700,
+                    includedKm: 0,
+                    perKmRate: 16,
+                    driverAllowance: 400,
+                    nightCharge: 250,
+                    gstPercentage: 5,
+                    description: "SUV outstation round-trip (min 250km/day)"
+                },
+                {
+                    serviceType: "local_hourly",
+                    vehicleCategory: "All",
+                    title: "Local City Hourly Package",
+                    baseFare: 1199,
+                    includedKm: 40,
+                    perKmRate: 14,
+                    perHourRate: 120,
+                    driverAllowance: 0,
+                    nightCharge: 200,
+                    gstPercentage: 5,
+                    description: "Local city rental package (4h/40km base)"
+                },
+                {
+                    serviceType: "airport_transfer",
+                    vehicleCategory: "All",
+                    title: "Airport Transfer Standard",
+                    baseFare: 799,
+                    includedKm: 25,
+                    perKmRate: 15,
+                    driverAllowance: 0,
+                    nightCharge: 200,
+                    gstPercentage: 5,
+                    description: "Airport pickup / drop standard package"
+                },
+                {
+                    serviceType: "daily_rental",
+                    vehicleCategory: "All",
+                    title: "Daily Self-Drive Rental",
+                    baseFare: 1499,
+                    includedKm: 250,
+                    perKmRate: 10,
+                    driverAllowance: 0,
+                    nightCharge: 0,
+                    gstPercentage: 5,
+                    description: "Standard daily rental rule"
+                }
+            ];
+            await PricingRule.insertMany(initialRules);
+            console.log("Seeded initial GoRido dynamic pricing rules");
+        }
+
+        // 3. Seed Promo Coupons if empty
+        const couponCount = await Coupon.countDocuments();
+        if (couponCount === 0) {
+            const initialCoupons = [
+                {
+                    code: "GORIDO10",
+                    discountPercentage: 10,
+                    maxDiscount: 500,
+                    minBookingAmount: 1000,
+                    description: "Get 10% off up to ₹500 on all GoRido bookings"
+                },
+                {
+                    code: "WELCOME500",
+                    discountPercentage: 15,
+                    maxDiscount: 500,
+                    minBookingAmount: 2000,
+                    description: "Welcome offer: 15% discount up to ₹500"
+                },
+                {
+                    code: "OUTSTATION20",
+                    discountPercentage: 20,
+                    maxDiscount: 1000,
+                    minBookingAmount: 4000,
+                    description: "Special outstation discount: 20% off up to ₹1,000"
+                }
+            ];
+            await Coupon.insertMany(initialCoupons);
+            console.log("Seeded initial GoRido promo coupons");
+        }
+
+        // 4. Seed sample cars with dynamic pricing if cars empty
+        const carCount = await Car.countDocuments();
+        if (carCount === 0) {
+            const sampleCars = [
+                {
+                    brand: "Honda",
+                    model: "City",
+                    image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=800",
+                    year: 2023,
+                    category: "Sedan",
+                    seating_capacity: 4,
+                    baggage_capacity: 3,
+                    fuel_type: "Petrol",
+                    transmission: "Automatic",
+                    pricePerDay: 1800,
+                    pricePerKm: 13,
+                    baseFare: 600,
+                    location: "New York",
+                    description: "Spacious premium sedan with plush leather seats, quiet cabin, and outstanding mileage.",
+                    features: ["GPS Navigation", "Air Conditioning", "Bluetooth Audio", "Dual Airbags", "Cruise Control"],
+                    isAvaliable: true
+                },
+                {
+                    brand: "Toyota",
+                    model: "Innova Crysta",
+                    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
+                    year: 2024,
+                    category: "SUV",
+                    seating_capacity: 7,
+                    baggage_capacity: 5,
+                    fuel_type: "Diesel",
+                    transmission: "Manual",
+                    pricePerDay: 2800,
+                    pricePerKm: 18,
+                    baseFare: 800,
+                    location: "Los Angeles",
+                    description: "The gold standard of long-distance family travel. Captain seats, superior legroom, and powerful highway performance.",
+                    features: ["Rear AC Vents", "Captain Seats", "Ample Boot Space", "Touchscreen Infotainment", "USB Charging Ports"],
+                    isAvaliable: true
+                },
+                {
+                    brand: "Mercedes-Benz",
+                    model: "E-Class",
+                    image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=800",
+                    year: 2024,
+                    category: "Luxury",
+                    seating_capacity: 4,
+                    baggage_capacity: 3,
+                    fuel_type: "Petrol",
+                    transmission: "Automatic",
+                    pricePerDay: 6500,
+                    pricePerKm: 35,
+                    baseFare: 2000,
+                    location: "Chicago",
+                    description: "Executive luxury with ambient lighting, reclining rear seats, Burmester surround sound, and unmatched prestige.",
+                    features: ["Panoramic Sunroof", "Burmester Audio", "Reclining Rear Seats", "Ambient Lighting", "360 Camera"],
+                    isAvaliable: true
+                },
+                {
+                    brand: "Maruti Suzuki",
+                    model: "Swift Dzire",
+                    image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=800",
+                    year: 2023,
+                    category: "Sedan",
+                    seating_capacity: 4,
+                    baggage_capacity: 2,
+                    fuel_type: "CNG / Petrol",
+                    transmission: "Manual",
+                    pricePerDay: 1300,
+                    pricePerKm: 11,
+                    baseFare: 450,
+                    location: "Houston",
+                    description: "Economical and reliable city and outstation cab. Highly fuel-efficient with comfortable legroom.",
+                    features: ["Air Conditioning", "Power Windows", "Bluetooth System", "Clean Interiors"],
+                    isAvaliable: true
+                },
+                {
+                    brand: "Hyundai",
+                    model: "Creta",
+                    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800",
+                    year: 2024,
+                    category: "SUV",
+                    seating_capacity: 5,
+                    baggage_capacity: 4,
+                    fuel_type: "Diesel",
+                    transmission: "Automatic",
+                    pricePerDay: 2400,
+                    pricePerKm: 16,
+                    baseFare: 700,
+                    location: "New York",
+                    description: "Modern compact SUV with panoramic sunroof, ventilated front seats, and commanding road presence.",
+                    features: ["Panoramic Sunroof", "Ventilated Seats", "Bose Premium Sound", "Drive Modes", "Traction Control"],
+                    isAvaliable: true
+                },
+                {
+                    brand: "Force",
+                    model: "Urbania Luxury Tempo",
+                    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=800",
+                    year: 2024,
+                    category: "Tempo",
+                    seating_capacity: 12,
+                    baggage_capacity: 10,
+                    fuel_type: "Diesel",
+                    transmission: "Manual",
+                    pricePerDay: 4800,
+                    pricePerKm: 26,
+                    baseFare: 1500,
+                    location: "Los Angeles",
+                    description: "Luxury group travel van with individual AC vents, reclining push-back seats, LED reading lights, and huge luggage bay.",
+                    features: ["Pushback Luxury Seats", "Individual AC Vents", "Huge Luggage Compartment", "LED TV & Sound", "Air Suspension"],
+                    isAvaliable: true
+                }
+            ];
+            await Car.insertMany(sampleCars);
+            console.log("Seeded initial GoRido fleet");
+        }
+    } catch (error) {
+        console.error("Seeder error:", error.message);
+    }
+};

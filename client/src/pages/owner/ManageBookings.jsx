@@ -1,99 +1,334 @@
-import React, { useEffect, useState } from 'react'
-import Title from '../../components/owner/Title'
-import { useAppContext } from '../../context/AppContext'
-import toast from 'react-hot-toast'
+import React, { useEffect, useState } from 'react';
+import Title from '../../components/owner/Title';
+import { useAppContext } from '../../context/AppContext';
+import toast from 'react-hot-toast';
 
 const ManageBookings = () => {
+  const { currency, axios } = useAppContext();
 
-  const { currency, axios } = useAppContext()
+  const [bookings, setBookings] = useState([]);
+  const [filteredBookings, setFilteredBookings] = useState([]);
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedBooking, setSelectedBooking] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const [bookings, setBookings] = useState([])
-
-  const fetchOwnerBookings = async ()=>{
+  const fetchOwnerBookings = async () => {
     try {
-      const { data } = await axios.get('/api/bookings/owner')
-      data.success ? setBookings(data.bookings) : toast.error(data.message)
-    } catch (error) {
-      toast.error(error.message)
-    }
-  }
-
-  const changeBookingStatus = async (bookingId, status)=>{
-    try {
-      const { data } = await axios.post('/api/bookings/change-status', {bookingId, status})
-      if(data.success){
-        toast.success(data.message)
-        fetchOwnerBookings()
-      }else{
-        toast.error(data.message)
+      setLoading(true);
+      const { data } = await axios.get('/api/bookings/owner');
+      if (data.success) {
+        setBookings(data.bookings);
+      } else {
+        toast.error(data.message);
       }
-      
     } catch (error) {
-      toast.error(error.message)
+      toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
-  useEffect(()=>{
-    fetchOwnerBookings()
-  },[])
+  const changeBookingStatus = async (bookingId, status, paymentStatus) => {
+    try {
+      const payload = { bookingId };
+      if (status) payload.status = status;
+      if (paymentStatus) payload.paymentStatus = paymentStatus;
+
+      const { data } = await axios.post('/api/bookings/change-status', payload);
+      if (data.success) {
+        toast.success(data.message);
+        fetchOwnerBookings();
+        if (selectedBooking && selectedBooking._id === bookingId) {
+          setSelectedBooking((prev) => ({ ...prev, ...payload }));
+        }
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
+  useEffect(() => {
+    fetchOwnerBookings();
+  }, []);
+
+  useEffect(() => {
+    let result = [...bookings];
+
+    if (statusFilter !== 'all') {
+      result = result.filter((b) => b.status === statusFilter);
+    }
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(
+        (b) =>
+          (b.customerName && b.customerName.toLowerCase().includes(q)) ||
+          (b.customerPhone && b.customerPhone.includes(q)) ||
+          (b.car && `${b.car.brand} ${b.car.model}`.toLowerCase().includes(q)) ||
+          (b.pickupLocation && b.pickupLocation.toLowerCase().includes(q))
+      );
+    }
+
+    setFilteredBookings(result);
+  }, [statusFilter, searchQuery, bookings]);
 
   return (
-    <div className='px-4 pt-10 md:px-10 w-full'>
-      
-      <Title title="Manage Bookings" subTitle="Track all customer bookings, approve or cancel requests, and manage booking statuses."/>
+    <div className="px-4 py-8 md:px-10 w-full min-h-screen bg-light/20">
+      <Title
+        title="Manage Reservations"
+        subTitle="Track and modify all customer bookings, change trip statuses (Pending ➔ Confirmed ➔ Completed ➔ Cancelled), and audit payment statuses."
+      />
 
-      <div className='max-w-3xl w-full rounded-md overflow-hidden border border-borderColor mt-6'>
+      {/* Filter & Search Bar */}
+      <div className="bg-white rounded-2xl p-4 border border-borderColor shadow-xs my-6 flex flex-wrap items-center justify-between gap-4">
+        {/* Status Tabs */}
+        <div className="flex flex-wrap gap-2">
+          {['all', 'pending', 'confirmed', 'completed', 'cancelled'].map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase transition cursor-pointer ${
+                statusFilter === st
+                  ? 'bg-primary text-white shadow-xs'
+                  : 'bg-light text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              {st}
+            </button>
+          ))}
+        </div>
 
-        <table className='w-full border-collapse text-left text-sm text-gray-600'>
-          <thead className='text-gray-500'>
-            <tr>
-              <th className="p-3 font-medium">Car</th>
-              <th className="p-3 font-medium max-md:hidden">Date Range</th>
-              <th className="p-3 font-medium">Total</th>
-              <th className="p-3 font-medium max-md:hidden">Payment</th>
-              <th className="p-3 font-medium">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bookings.map((booking, index)=>(
-              <tr key={index} className='border-t border-borderColor text-gray-500'>
-
-                <td className='p-3 flex items-center gap-3'>
-                  <img src={booking.car.image} alt="" className='h-12 w-12 aspect-square rounded-md object-cover'/>
-                  <p className='font-medium max-md:hidden'>{booking.car.brand} {booking.car.model}</p>
-                </td>
-
-                <td className='p-3 max-md:hidden'>
-                  {booking.pickupDate.split('T')[0]} to {booking.returnDate.split('T')[0]}
-                </td>
-
-                <td className='p-3'>{currency}{booking.price}</td>
-
-                <td className='p-3 max-md:hidden'>
-                  <span className='bg-gray-100 px-3 py-1 rounded-full text-xs'>offline</span>
-                </td>
-
-                <td className='p-3'>
-                  {booking.status === 'pending' ? (
-                    <select onChange={e=> changeBookingStatus(booking._id, e.target.value)} value={booking.status} className='px-2 py-1.5 mt-1 text-gray-500 border border-borderColor rounded-md outline-none'>
-                      <option value="pending">Pending</option>
-                      <option value="cancelled">Cancelled</option>
-                      <option value="confirmed">Confirmed</option>
-                    </select>
-                  ): (
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${booking.status === 'confirmed' ? 'bg-green-100 text-green-500' : 'bg-red-100 text-red-500'}`}>{booking.status}</span>
-                  )}
-                </td>
-
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
+        {/* Search */}
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search by customer, phone, car, city..."
+          className="px-4 py-2 rounded-xl border border-borderColor text-xs outline-none focus:border-primary w-full sm:w-64 bg-white"
+        />
       </div>
 
-    </div>
-  )
-}
+      {/* Bookings Table */}
+      <div className="bg-white rounded-3xl overflow-hidden border border-borderColor shadow-xs">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs sm:text-sm text-gray-600">
+            <thead className="bg-light/60 text-gray-500 font-bold uppercase text-[11px] border-b border-borderColor">
+              <tr>
+                <th className="p-4">Car & Service</th>
+                <th className="p-4">Customer</th>
+                <th className="p-4 max-md:hidden">Route & Schedule</th>
+                <th className="p-4">Total Fare</th>
+                <th className="p-4">Payment</th>
+                <th className="p-4">Status</th>
+                <th className="p-4 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-borderColor/60">
+              {filteredBookings.map((booking) => (
+                <tr key={booking._id} className="hover:bg-light/30 transition">
+                  {/* Car & Service */}
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={booking.car?.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
+                        alt=""
+                        className="h-10 w-12 rounded-lg object-cover bg-light shrink-0"
+                      />
+                      <div>
+                        <p className="font-bold text-gray-900">
+                          {booking.car ? `${booking.car.brand} ${booking.car.model}` : 'Vehicle'}
+                        </p>
+                        <span className="text-[10px] font-semibold text-primary uppercase">
+                          {booking.serviceType ? booking.serviceType.replace('_', ' ') : 'Rental'}
+                        </span>
+                      </div>
+                    </div>
+                  </td>
 
-export default ManageBookings
+                  {/* Customer */}
+                  <td className="p-4">
+                    <p className="font-semibold text-gray-900">{booking.customerName || booking.user?.name || 'Customer'}</p>
+                    <p className="text-[11px] text-gray-400">{booking.customerPhone || booking.user?.email || ''}</p>
+                  </td>
+
+                  {/* Route */}
+                  <td className="p-4 max-md:hidden text-xs">
+                    <p className="font-semibold text-gray-800">{booking.pickupLocation} {booking.dropLocation && `➔ ${booking.dropLocation}`}</p>
+                    <p className="text-gray-400 mt-0.5">
+                      {booking.pickupDate?.split('T')[0]} ({booking.pickupTime || '10:00 AM'})
+                    </p>
+                  </td>
+
+                  {/* Fare */}
+                  <td className="p-4 font-extrabold text-primary">
+                    {currency}{booking.price}
+                  </td>
+
+                  {/* Payment Status Dropdown */}
+                  <td className="p-4">
+                    <select
+                      value={booking.paymentStatus || 'pending'}
+                      onChange={(e) => changeBookingStatus(booking._id, null, e.target.value)}
+                      className={`px-2 py-1 rounded-lg text-xs font-bold uppercase outline-none border cursor-pointer ${
+                        booking.paymentStatus === 'paid'
+                          ? 'bg-green-50 text-green-700 border-green-200'
+                          : booking.paymentStatus === 'failed'
+                          ? 'bg-red-50 text-red-700 border-red-200'
+                          : 'bg-amber-50 text-amber-700 border-amber-200'
+                      }`}
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="paid">Paid</option>
+                      <option value="failed">Failed</option>
+                      <option value="refunded">Refunded</option>
+                    </select>
+                  </td>
+
+                  {/* Trip Status Dropdown */}
+                  <td className="p-4">
+                    <select
+                      value={booking.status || 'pending'}
+                      onChange={(e) => changeBookingStatus(booking._id, e.target.value, null)}
+                      className={`px-2 py-1 rounded-lg text-xs font-bold uppercase outline-none border cursor-pointer ${
+                        booking.status === 'confirmed'
+                          ? 'bg-green-50 text-green-700 border-green-200'
+                          : booking.status === 'completed'
+                          ? 'bg-blue-50 text-blue-700 border-blue-200'
+                          : booking.status === 'cancelled'
+                          ? 'bg-red-50 text-red-700 border-red-200'
+                          : 'bg-amber-50 text-amber-700 border-amber-200'
+                      }`}
+                    >
+                      <option value="pending">Pending</option>
+                      <option value="confirmed">Confirmed</option>
+                      <option value="completed">Completed</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select>
+                  </td>
+
+                  {/* Actions */}
+                  <td className="p-4 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedBooking(booking)}
+                      className="px-3 py-1.5 rounded-lg bg-light hover:bg-primary hover:text-white text-xs font-bold transition cursor-pointer"
+                    >
+                      Details
+                    </button>
+                  </td>
+                </tr>
+              ))}
+
+              {filteredBookings.length === 0 && !loading && (
+                <tr>
+                  <td colSpan="7" className="p-8 text-center text-gray-400">
+                    No reservations matching current criteria.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Booking Details Modal */}
+      {selectedBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-borderColor max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-borderColor/60 pb-3">
+              <div>
+                <span className="text-xs font-bold text-primary uppercase">
+                  Booking #{selectedBooking._id.slice(-8).toUpperCase()}
+                </span>
+                <h3 className="text-xl font-bold text-gray-900">Reservation Details</h3>
+              </div>
+              <button
+                onClick={() => setSelectedBooking(null)}
+                className="w-8 h-8 rounded-full bg-light text-gray-500 font-bold flex items-center justify-center cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-4 text-xs sm:text-sm">
+              <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-light/50">
+                <div>
+                  <span className="text-gray-400 text-[11px] block uppercase">Customer</span>
+                  <p className="font-bold text-gray-900">{selectedBooking.customerName || selectedBooking.user?.name}</p>
+                  <p className="text-gray-500">{selectedBooking.customerPhone || selectedBooking.user?.email}</p>
+                </div>
+                <div>
+                  <span className="text-gray-400 text-[11px] block uppercase">Assigned Car</span>
+                  <p className="font-bold text-gray-900">{selectedBooking.car?.brand} {selectedBooking.car?.model}</p>
+                  <p className="text-gray-500">{selectedBooking.car?.category} • {selectedBooking.car?.location}</p>
+                </div>
+              </div>
+
+              <div>
+                <span className="text-gray-400 text-[11px] block uppercase">Trip Route & Timings</span>
+                <p className="font-semibold text-gray-800">
+                  {selectedBooking.pickupLocation} {selectedBooking.dropLocation && `➔ ${selectedBooking.dropLocation}`}
+                </p>
+                <p className="text-gray-500 text-xs">
+                  {selectedBooking.pickupDate?.split('T')[0]} ({selectedBooking.pickupTime || '10:00 AM'}) to {selectedBooking.returnDate?.split('T')[0]}
+                </p>
+              </div>
+
+              {selectedBooking.additionalRequirements && (
+                <div className="p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs">
+                  <strong>Special Instructions:</strong> {selectedBooking.additionalRequirements}
+                </div>
+              )}
+
+              {/* Price Breakdown */}
+              <div className="p-4 rounded-2xl border border-borderColor space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <span>Base Price:</span>
+                  <span className="font-semibold">{currency}{selectedBooking.basePrice || selectedBooking.price}</span>
+                </div>
+                {selectedBooking.driverAllowance > 0 && (
+                  <div className="flex justify-between">
+                    <span>Driver Allowance:</span>
+                    <span className="font-semibold">{currency}{selectedBooking.driverAllowance}</span>
+                  </div>
+                )}
+                {selectedBooking.taxAmount > 0 && (
+                  <div className="flex justify-between">
+                    <span>GST Tax (5%):</span>
+                    <span className="font-semibold">{currency}{selectedBooking.taxAmount}</span>
+                  </div>
+                )}
+                {selectedBooking.discountAmount > 0 && (
+                  <div className="flex justify-between text-green-600">
+                    <span>Discount ({selectedBooking.couponCode}):</span>
+                    <span>- {currency}{selectedBooking.discountAmount}</span>
+                  </div>
+                )}
+                <div className="border-t border-borderColor pt-2 flex justify-between text-sm font-bold">
+                  <span>Total Amount:</span>
+                  <span className="text-primary">{currency}{selectedBooking.price}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-borderColor flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setSelectedBooking(null)}
+                className="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-bold cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ManageBookings;

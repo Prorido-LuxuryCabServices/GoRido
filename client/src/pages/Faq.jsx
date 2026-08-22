@@ -1,114 +1,221 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
-import { assets } from '../assets/assets'
+import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import SEO from '../components/SEO';
+import { assets } from '../assets/assets';
 
-const MotionMain = motion.main
-const MotionSection = motion.section
-const MotionDiv = motion.div
+const MotionMain = motion.main;
+const MotionSection = motion.section;
+const MotionDiv = motion.div;
 
 const faqGroups = [
   {
-    title: 'Booking & Reservations',
+    title: 'Booking & Vehicle Reservations',
     questions: [
-      ['How do I book a car with CarRental?', 'Choose a vehicle, select your pickup location and rental dates, then complete your booking from the car details page.'],
-      ['Can I modify or cancel my reservation?', 'Yes. Contact our support team with your booking details and we will help you review the available options.'],
-      ['What are the age requirements for renting a car?', 'Drivers must meet the minimum age requirement shown during booking and hold a valid driving licence.'],
-      ['Are there any hidden fees in the rental cost?', 'No. We aim to keep pricing clear. Your total is shown before you submit a booking request.'],
-      ['How can I extend my rental period?', 'Please contact us before your return time so we can confirm whether an extension is available.'],
+      ['How do I book an outstation cab or rental with GoRido?', 'Simply select your desired service (Outstation One-Way/Round-Trip, Hourly City Rental, or Airport Transfer), enter your pickup location and dates, choose your preferred vehicle category, and complete your reservation with instant confirmation.'],
+      ['Can I book a one-way outstation cab without paying return fare?', 'Yes! GoRido specializes in dedicated one-way intercity cabs. You pay only for the one-way distance travelled with zero dead-mileage or return fare charges.'],
+      ['Are the vehicles sanitized and air-conditioned?', 'All GoRido vehicles undergo a comprehensive 40-point safety check, regular mechanical servicing, and sanitization before every trip. Working air conditioning is guaranteed.'],
+      ['Can I choose a specific car model like Innova Crysta or Honda City?', 'Yes, during Step 3 of our booking wizard, you can select the exact car model and view its seating capacity, baggage allowance, fuel type, and photos.'],
     ],
   },
   {
-    title: 'Car Pickup & Return',
+    title: 'Dynamic Pricing Engine & Tariffs',
     questions: [
-      ['Where can I pick up my rental car?', 'Pickup is arranged at the location displayed on the vehicle listing and confirmed with your booking.'],
-      ['What do I need to bring for car pickup?', 'Bring your valid driving licence, booking confirmation, and any identification required for your rental.'],
-      ['What is the process for returning the car?', 'Return the vehicle to the agreed location at the scheduled time and follow the handover instructions provided by our team.'],
-      ['Can I return the car after business hours?', 'Availability varies by location. Contact us in advance so we can arrange the appropriate return option.'],
-      ['Do you offer one-way rentals?', 'One-way rentals may be available depending on the vehicle and locations. Contact support to check your request.'],
+      ['How does the GoRido Dynamic Pricing Engine calculate fares?', 'Our dynamic pricing engine calculates your fare transparently based on base fare, per-km distance rate for your vehicle category, included package hours/kms, night driving allowances (10 PM – 6 AM), and statutory 5% GST tax.'],
+      ['Are tolls, parking fees, and state taxes included?', 'Driver allowance is included in outstation fares. Toll taxes, state border entry taxes, and parking fees are either itemized transparently or payable directly at actuals.'],
+      ['Are there any hidden fees or surge multipliers during peak hours?', 'No. We pride ourselves on 100% price transparency. Your complete itemized fare breakdown is presented before you pay, with zero surprise surge markups.'],
+      ['How do I apply promotional coupon codes?', 'Enter your promo code (e.g. GORIDO10) in Step 4 of the booking wizard. The discount is calculated and deducted immediately from your total fare.'],
     ],
   },
   {
-    title: 'Payment & Billing',
+    title: 'Airport Transfers & Punctuality',
     questions: [
-      ['What payment methods are accepted?', 'Accepted payment options are shown during the booking process. Contact us if you need help with a payment method.'],
-      ['Is a security deposit required?', 'A security deposit may be required depending on the vehicle and booking. Any requirement is communicated before confirmation.'],
-      ['How is the rental cost calculated?', 'The total is based on the vehicle daily price and the selected rental period.'],
-      ['Can I use my own insurance for the rental?', 'Insurance requirements can vary. Please contact us with your policy details before booking.'],
-      ['What if I have a question about my billing statement?', 'Our support team can review your booking and help clarify charges on your statement.'],
+      ['What happens if my flight is delayed?', 'Our operations system automatically tracks your flight number in real time. Your chauffeur will adjust their arrival time accordingly, and we include 45 minutes of complimentary waiting time from the actual flight touch-down.'],
+      ['Where will I meet my chauffeur at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details and live tracking links are SMSed 2 hours before pickup.'],
+      ['Is there sufficient luggage space in airport cabs?', 'Yes. Our Sedan models accommodate 2-3 standard suitcases, while our SUV and Innova models easily hold 4-6 large suitcases.'],
     ],
   },
   {
-    title: 'Additional Services',
+    title: 'Payments, Razorpay & Invoices',
     questions: [
-      ['Do you offer child safety seats?', 'Availability depends on the location and vehicle. Contact us before booking to request one.'],
-      ['Can I add an additional driver to the rental?', 'Additional drivers may be added when they meet the same driving and identification requirements.'],
-      ['Do you offer GPS navigation systems?', 'Some vehicles include navigation features. Check the vehicle details or contact us for help choosing one.'],
-      ['What should I do in case of an accident or breakdown?', 'Make sure everyone is safe, follow local emergency guidance, and contact our support team as soon as possible.'],
-      ['Are pets allowed in the rental cars?', 'Pet policies depend on the vehicle. Contact us before booking so we can confirm the available options.'],
+      ['What payment methods does GoRido accept?', 'We accept all major Credit/Debit Cards, UPI (Google Pay, PhonePe, Paytm), Netbanking, and Wallets via secure Razorpay checkout. We also offer "Pay on Pickup" cash options.'],
+      ['Will I receive an official GST Tax Invoice for business reimbursement?', 'Yes! Immediately after booking confirmation, you can view and download or print a compliant GST tax invoice from your confirmation page or "My Bookings" portal.'],
+      ['Is my online payment secure?', 'All transactions are processed through Razorpay with 256-bit SSL encryption and strict PCI-DSS compliance.'],
     ],
   },
-]
+  {
+    title: 'Cancellation & Refund Policies',
+    questions: [
+      ['Can I cancel or reschedule my booking?', 'Yes. You can cancel or reschedule anytime from your "My Bookings" dashboard or by calling our 24/7 helpline.'],
+      ['What is the cancellation and refund policy?', 'Cancellations made up to 4 hours prior to the scheduled pickup time receive a 100% full refund with zero cancellation penalty. Refunds are credited back to your original payment method within 5-7 business days via Razorpay.'],
+    ],
+  },
+];
 
 const Faq = () => {
-  const [openQuestion, setOpenQuestion] = useState('0-0')
+  const [openQuestion, setOpenQuestion] = useState('0-0');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const toggleQuestion = (id) => setOpenQuestion((current) => current === id ? '' : id)
+  const toggleQuestion = (id) => setOpenQuestion((current) => (current === id ? '' : id));
+
+  const filteredGroups = useMemo(() => {
+    if (!searchQuery.trim()) return faqGroups;
+    const q = searchQuery.toLowerCase();
+    return faqGroups
+      .map((group) => ({
+        ...group,
+        questions: group.questions.filter(
+          ([question, answer]) =>
+            question.toLowerCase().includes(q) || answer.toLowerCase().includes(q)
+        ),
+      }))
+      .filter((group) => group.questions.length > 0);
+  }, [searchQuery]);
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqGroups.flatMap((group) =>
+      group.questions.map(([q, a]) => ({
+        "@type": "Question",
+        "name": q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": a
+        }
+      }))
+    )
+  };
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
-      <section className="relative overflow-hidden bg-light">
-        <div className="absolute inset-0 bg-gradient-to-r from-light via-light/90 to-primary/10" />
-        <div className="relative px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto min-h-75 py-12 md:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
-          <MotionDiv initial={{ opacity: 0, x: -22 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-            <p className="text-sm text-gray-500">Home <span className="mx-2">/</span> FAQ</p>
-            <h1 className="text-3xl md:text-4xl font-semibold text-gray-900 mt-3">Frequently Asked <span className="text-primary">Questions</span></h1>
-            <p className="text-gray-600 mt-4 max-w-xl">Everything you need to know before you get on the road.</p>
-          </MotionDiv>
-          <MotionDiv initial={{ opacity: 0, x: 22 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55, delay: 0.1 }} className="w-full max-w-sm md:max-w-md">
-            <img src={assets.banner_car_image} alt="Car rental vehicle" className="w-full drop-shadow-lg" />
+    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-light/30">
+      <SEO
+        title="Frequently Asked Questions & Help Center"
+        description="Find answers to common questions about GoRido outstation cab bookings, dynamic pricing, airport flight tracking, Razorpay payments, and cancellation refunds."
+        schema={schema}
+      />
+
+      {/* Header Banner */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-light to-transparent py-16 md:py-20">
+        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
+          <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <span className="text-primary text-xs uppercase tracking-widest font-bold px-3 py-1 bg-primary/10 rounded-full">
+              GoRido Help Center
+            </span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mt-3">
+              Frequently Asked <span className="text-primary">Questions</span>
+            </h1>
+            <p className="text-gray-600 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+              Everything you need to know about our services, pricing engine, airport pickups, and payment policies.
+            </p>
+
+            {/* Search Input */}
+            <div className="flex items-center bg-white px-4 mt-6 max-w-lg mx-auto h-12 rounded-2xl shadow-sm border border-borderColor">
+              <img src={assets.search_icon} alt="" className="w-4 h-4 mr-3 opacity-60" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search FAQ (e.g. outstation, refund, flight delay, GST)..."
+                className="w-full h-full outline-none text-gray-700 text-sm"
+              />
+              {searchQuery && (
+                <button onClick={() => setSearchQuery('')} className="text-xs text-gray-400 font-semibold cursor-pointer">
+                  Clear
+                </button>
+              )}
+            </div>
           </MotionDiv>
         </div>
       </section>
 
-      <MotionSection initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.5 }} className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-16 md:py-22">
+      {/* FAQ Groups Section */}
+      <MotionSection
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.5 }}
+        className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
-          {faqGroups.map((group, groupIndex) => (
-            <section key={group.title}>
-              <h2 className="text-lg font-semibold text-gray-900 mb-5">{group.title}</h2>
+          {filteredGroups.map((group, groupIndex) => (
+            <section key={group.title} className="bg-white rounded-3xl p-6 sm:p-8 border border-borderColor shadow-sm">
+              <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-primary" />
+                {group.title}
+              </h2>
               <div className="space-y-3">
                 {group.questions.map(([question, answer], questionIndex) => {
-                  const id = `${groupIndex}-${questionIndex}`
-                  const isOpen = openQuestion === id
+                  const id = `${groupIndex}-${questionIndex}`;
+                  const isOpen = openQuestion === id;
                   return (
-                    <div key={question} className={`border rounded-lg transition ${isOpen ? 'border-primary/30 bg-primary/5' : 'border-borderColor bg-white'}`}>
-                      <button type="button" onClick={() => toggleQuestion(id)} aria-expanded={isOpen} className="w-full flex items-center justify-between gap-4 px-4 py-3 text-left text-sm font-medium text-gray-800 cursor-pointer">
+                    <div
+                      key={question}
+                      className={`border rounded-2xl transition duration-200 ${
+                        isOpen ? 'border-primary/40 bg-primary/5 shadow-2xs' : 'border-borderColor/70 bg-light/30'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleQuestion(id)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-gray-800 cursor-pointer"
+                      >
                         <span>{question}</span>
-                        <span className={`text-primary text-xl leading-none transition-transform ${isOpen ? 'rotate-45' : ''}`} aria-hidden="true">+</span>
+                        <span
+                          className={`text-primary text-xl font-bold transition-transform duration-200 ${
+                            isOpen ? 'rotate-45 text-primary' : ''
+                          }`}
+                        >
+                          +
+                        </span>
                       </button>
-                      {isOpen && <div className="px-4 pb-4 text-sm leading-6 text-gray-600">{answer}</div>}
+                      {isOpen && (
+                        <div className="px-4 pb-4 text-xs sm:text-sm leading-relaxed text-gray-600 border-t border-primary/10 pt-2">
+                          {answer}
+                        </div>
+                      )}
                     </div>
-                  )
+                  );
                 })}
               </div>
             </section>
           ))}
         </div>
+
+        {filteredGroups.length === 0 && (
+          <div className="text-center py-16 bg-white rounded-3xl border border-borderColor p-8">
+            <span className="text-3xl">❓</span>
+            <p className="text-gray-600 font-bold mt-2">No matching questions found</p>
+            <p className="text-xs text-gray-400 mt-1">Please try searching with different keywords or contact our support team.</p>
+          </div>
+        )}
       </MotionSection>
 
-      <MotionSection initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5 }} className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pb-4">
-        <div className="relative overflow-hidden rounded-2xl bg-primary px-7 py-9 md:px-12 md:py-11 flex flex-col md:flex-row items-center justify-between gap-7 text-white">
-          <div className="absolute -right-20 -top-28 w-72 h-72 rounded-full bg-white/10" />
+      {/* Support Banner CTA */}
+      <MotionSection
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+        className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pb-16"
+      >
+        <div className="relative overflow-hidden rounded-3xl bg-primary px-8 py-10 md:px-12 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-white shadow-xl">
           <div className="relative">
-            <p className="text-white/75 text-sm uppercase tracking-widest font-semibold">Still need help?</p>
-            <h2 className="text-3xl font-semibold mt-2">We are here for your journey.</h2>
-            <p className="text-white/80 mt-3">Our team is ready to help with any question about your rental.</p>
+            <span className="text-white/80 text-xs font-bold uppercase tracking-wider">Still Need Assistance?</span>
+            <h2 className="text-2xl sm:text-3xl font-bold mt-1">Our 24/7 support desk is here for you.</h2>
+            <p className="text-white/80 text-sm mt-2">Get direct answers from our mobility coordinators in minutes.</p>
           </div>
-          <Link to="/contact" className="relative shrink-0 px-7 py-3 rounded-lg bg-white text-primary hover:bg-gray-100 transition font-medium">Contact us</Link>
+          <Link
+            to="/contact"
+            className="relative shrink-0 px-8 py-3.5 rounded-xl bg-white text-primary hover:bg-gray-100 transition font-bold text-sm shadow"
+          >
+            Contact 24/7 Desk ➔
+          </Link>
         </div>
       </MotionSection>
     </MotionMain>
-  )
-}
+  );
+};
 
-export default Faq
+export default Faq;

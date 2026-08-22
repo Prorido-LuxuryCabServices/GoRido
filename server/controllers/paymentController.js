@@ -1,0 +1,151 @@
+import Razorpay from "razorpay";
+import crypto from "crypto";
+import Booking from "../models/Booking.js";
+
+// Initialize Razorpay instance if keys are available
+const getRazorpayInstance = () => {
+    const key_id = process.env.RAZORPAY_KEY_ID;
+    const key_secret = process.env.RAZORPAY_KEY_SECRET;
+
+    if (key_id && key_secret && key_id !== "your_razorpay_key_id") {
+        return new Razorpay({ key_id, key_secret });
+    }
+    return null;
+};
+
+// API: Create Razorpay Order
+export const createRazorpayOrder = async (req, res) => {
+    try {
+        const { bookingId, amount } = req.body;
+
+        if (!bookingId || !amount) {
+            return res.json({ success: false, message: "Booking ID and amount are required" });
+        }
+
+        const booking = await Booking.findById(bookingId);
+        if (!booking) {
+            return res.json({ success: false, message: "Booking not found" });
+        }
+
+        const razorpay = getRazorpayInstance();
+
+        if (razorpay) {
+            const options = {
+                amount: Math.round(amount * 100), // Amount in paise
+                currency: "INR",
+                receipt: `rcpt_${booking._id.toString().slice(-8)}`,
+                notes: {
+                    bookingId: booking._id.toString(),
+                    serviceType: booking.serviceType || "rental"
+                }
+            };
+
+            const order = await razorpay.orders.create(options);
+
+            booking.razorpayOrderId = order.id;
+            await booking.save();
+
+            return res.json({
+                success: true,
+                orderId: order.id,
+                amount: order.amount,
+                currency: order.currency,
+                key: process.env.RAZORPAY_KEY_ID,
+                isLive: true
+            });
+        } else {
+            // Test Mode Fallback (Allows end-to-end testing when live Razorpay keys are pending)
+            const mockOrderId = `order_test_${Date.now()}_${Math.random().toString(36).substring(7)}`;
+            booking.razorpayOrderId = mockOrderId;
+            await booking.save();
+
+            return res.json({
+                success: true,
+                orderId: mockOrderId,
+                amount: Math.round(amount * 100),
+                currency: "INR",
+                key: process.env.RAZORPAY_KEY_ID || "rzp_test_GoRidoDemo",
+                isLive: false,
+                message: "Test mode payment simulation initialized"
+            });
+        }
+    } catch (error) {
+        console.error("Razorpay create order error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Verify Razorpay Payment Signature
+export const verifyRazorpayPayment = async (req, res) => {
+    try {
+        const { bookingId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
+
+        const booking = await Booking.findById(bookingId);
+        if (!booking) {
+            return res.json({ success: false, message: "Booking not found" });
+        }
+
+        const secret = process.env.RAZORPAY_KEY_SECRET;
+        const razorpay = getRazorpayInstance();
+
+        let isSignatureValid = false;
+
+        if (razorpay && secret && razorpaySignature) {
+            const body = razorpayOrderId + "|" + razorpayPaymentId;
+            const expectedSignature = crypto
+                .createHmac("sha256", secret)
+                .update(body.toString())
+                .digest("hex");
+
+            isSignatureValid = expectedSignature === razorpaySignature;
+        } else {
+            // Test mode verification
+            isSignatureValid = true;
+        }
+
+        if (isSignatureValid) {
+            booking.paymentStatus = "paid";
+            booking.status = "confirmed";
+            booking.paymentMethod = "razorpay";
+            booking.razorpayPaymentId = razorpayPaymentId || `pay_sim_${Date.now()}`;
+            booking.razorpaySignature = razorpaySignature || "test_signature";
+            await booking.save();
+
+            return res.json({
+                success: true,
+                message: "Payment successfully verified and booking confirmed!",
+                booking
+            });
+        } else {
+            booking.paymentStatus = "failed";
+            await booking.save();
+
+            return res.json({
+                success: false,
+                message: "Payment verification failed. Invalid signature."
+            });
+        }
+    } catch (error) {
+        console.error("Razorpay verification error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Admin: Get Payment Transactions
+export const getPaymentTransactions = async (req, res) => {
+    try {
+        const payments = await Booking.find({
+            $or: [
+                { paymentStatus: "paid" },
+                { paymentMethod: "razorpay" },
+                { razorpayPaymentId: { $exists: true, $ne: "" } }
+            ]
+        })
+            .populate("car user")
+            .sort({ updatedAt: -1 });
+
+        res.json({ success: true, payments });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
