@@ -12,7 +12,7 @@ const CarDetails = () => {
   const { cars, currency, setBookingDraft } = useAppContext();
   const [car, setCar] = useState(null);
   const [activeView, setActiveView] = useState('f3qv');
-  const [selectedService, setSelectedService] = useState('outstation_oneway');
+  const [selectedService, setSelectedService] = useState('airport_transfer');
 
   useEffect(() => {
     setCar(cars.find((item) => item._id === id) || null);
@@ -223,11 +223,10 @@ const CarDetails = () => {
                   onChange={(e) => setSelectedService(e.target.value)}
                   className="w-full rounded-xl border border-borderColor bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary"
                 >
+                  <option value="airport_transfer">Airport Transfer</option>
                   <option value="outstation_oneway">Outstation One-Way</option>
                   <option value="outstation_roundtrip">Outstation Round-Trip</option>
                   <option value="local_hourly">Local Hourly Package</option>
-                  <option value="airport_transfer">Airport Transfer</option>
-                  <option value="daily_rental">Daily Self-Drive</option>
                 </select>
               </div>
 

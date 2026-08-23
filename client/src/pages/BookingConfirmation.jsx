@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { assets } from '../assets/assets';
 import Loader from '../components/Loader';
 import SEO from '../components/SEO';
+import RouteMap from '../components/RouteMap';
 import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 
@@ -156,6 +157,16 @@ const BookingConfirmation = () => {
                 <p className="text-gray-500">{formatDate(booking.returnDate)}</p>
               </div>
             </div>
+          </div>
+
+          {/* Interactive Google Map Route Section (Hidden on Print) */}
+          <div className="mt-8 print:hidden">
+            <RouteMap
+              pickupLocation={booking.pickupLocation}
+              dropLocation={booking.dropLocation}
+              distanceKm={booking.distanceKm || 150}
+              serviceType={booking.serviceType || 'outstation_oneway'}
+            />
           </div>
 
           {/* Booking & Payment Details Grid */}

@@ -4,11 +4,18 @@ import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'react-hot-toast';
 import { useAppContext } from '../context/AppContext';
 import SEO from '../components/SEO';
-import { assets, cityList } from '../assets/assets';
+import RouteMap from '../components/RouteMap';
+import { assets, cityList, airportList } from '../assets/assets';
 
 const MotionDiv = motion.div;
 
 const serviceOptions = [
+  {
+    type: 'airport_transfer',
+    title: 'Airport Transfer',
+    desc: 'Guaranteed on-time pickup & flight delay tracking.',
+    badge: 'Fixed Package'
+  },
   {
     type: 'outstation_oneway',
     title: 'Outstation One-Way',
@@ -26,18 +33,6 @@ const serviceOptions = [
     title: 'Local City Hourly',
     desc: 'Flexible rental by the hour with unlimited stops.',
     badge: 'Multiple Stops'
-  },
-  {
-    type: 'airport_transfer',
-    title: 'Airport Transfer',
-    desc: 'Guaranteed on-time pickup & flight delay tracking.',
-    badge: 'Fixed Package'
-  },
-  {
-    type: 'daily_rental',
-    title: 'Daily Self-Drive',
-    desc: 'Drive unlimited miles with verified clean cars.',
-    badge: 'Flexible'
   }
 ];
 
@@ -73,13 +68,13 @@ const Booking = () => {
 
   // Form State
   const [serviceType, setServiceType] = useState(
-    searchParams.get('serviceType') || bookingDraft.serviceType || 'outstation_oneway'
+    searchParams.get('serviceType') || bookingDraft.serviceType || 'airport_transfer'
   );
   const [pickupLocation, setPickupLocation] = useState(
-    searchParams.get('pickupLocation') || bookingDraft.pickupLocation || 'New York'
+    searchParams.get('pickupLocation') || bookingDraft.pickupLocation || 'Mumbai'
   );
   const [dropLocation, setDropLocation] = useState(
-    searchParams.get('dropLocation') || bookingDraft.dropLocation || 'Boston'
+    searchParams.get('dropLocation') || bookingDraft.dropLocation || 'Mumbai CSMIA T1'
   );
   const [pickupDate, setPickupDate] = useState(
     searchParams.get('pickupDate') || bookingDraft.pickupDate || new Date().toISOString().split('T')[0]
@@ -91,6 +86,13 @@ const Booking = () => {
   const [packageHours, setPackageHours] = useState(bookingDraft.packageHours || 8);
   const [distanceKm, setDistanceKm] = useState(bookingDraft.distanceKm || 180);
   const [selectedCar, setSelectedCar] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  // Dynamic Categories from Cars Fleet
+  const categories = ['All', ...new Set(cars.map((c) => c.category).filter(Boolean))];
+  const filteredCars = selectedCategory === 'All'
+    ? cars
+    : cars.filter((c) => c.category?.toLowerCase() === selectedCategory.toLowerCase());
 
   // Customer Details Form
   const [customerName, setCustomerName] = useState(user?.name || bookingDraft.customerName || '');
@@ -517,21 +519,39 @@ const Booking = () => {
                     </div>
 
                     {/* Destination / Drop Location (If Outstation or Airport) */}
-                    {serviceType !== 'local_hourly' && (
+                    {serviceType === 'airport_transfer' ? (
                       <div>
                         <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          {serviceType === 'airport_transfer' ? 'Airport / Terminal Name *' : 'Drop-off City / Destination *'}
+                          Select Airport / Terminal Name *
                         </label>
-                        <input
-                          type="text"
+                        <select
                           value={dropLocation}
                           onChange={(e) => setDropLocation(e.target.value)}
-                          placeholder="e.g. JFK Airport, Boston, Philadelphia..."
                           className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                           required
-                        />
+                        >
+                          {airportList.map((apt) => (
+                            <option key={apt} value={apt}>{apt}</option>
+                          ))}
+                        </select>
                       </div>
-                    )}
+                    ) : serviceType !== 'local_hourly' ? (
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
+                          Drop-off City / Destination *
+                        </label>
+                        <select
+                          value={dropLocation}
+                          onChange={(e) => setDropLocation(e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                          required
+                        >
+                          {cityList.filter(c => c !== pickupLocation).map((city) => (
+                            <option key={city} value={city}>{city}</option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : null}
 
                     {/* Hourly Package Selection (If Local Hourly) */}
                     {serviceType === 'local_hourly' && (
@@ -562,12 +582,24 @@ const Booking = () => {
                       </div>
                     )}
 
-                    {/* Estimated Distance (If Outstation) */}
+                    {/* Estimated Distance & Google Maps Route (If Outstation or Airport) */}
+                    {serviceType !== 'local_hourly' && (
+                      <div className="pt-2">
+                        <RouteMap
+                          pickupLocation={pickupLocation}
+                          dropLocation={dropLocation}
+                          distanceKm={distanceKm}
+                          serviceType={serviceType}
+                          onDistanceChange={(newDist) => setDistanceKm(newDist)}
+                        />
+                      </div>
+                    )}
+
                     {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
                       <div>
                         <div className="flex justify-between items-center mb-1.5">
                           <label className="text-xs font-semibold uppercase tracking-wider text-gray-700">
-                            Estimated One-Way Distance: <span className="text-primary font-bold">{distanceKm} KM</span>
+                            Fine-tune Highway Distance: <span className="text-primary font-bold">{distanceKm} KM</span>
                           </label>
                           <span className="text-xs text-gray-400">Slide to adjust</span>
                         </div>
@@ -643,15 +675,47 @@ const Booking = () => {
                   exit={{ opacity: 0, x: 15 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                    Step 3: Select Your Vehicle
-                  </h2>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Choose from our fleet of verified and sanitized cars.
-                  </p>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-borderColor/60">
+                    <div>
+                      <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+                        Step 3: Select Your Vehicle
+                      </h2>
+                      <p className="text-sm text-gray-500 mt-1">
+                        Choose from our fleet of verified and sanitized cars ({filteredCars.length} available).
+                      </p>
+                    </div>
+
+                    {/* Category Filter on Right Side */}
+                    <div className="flex items-center gap-2 self-start sm:self-center bg-light/80 px-3.5 py-1.5 rounded-2xl border border-borderColor shadow-2xs">
+                      <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Category:</span>
+                      <select
+                        value={selectedCategory}
+                        onChange={(e) => setSelectedCategory(e.target.value)}
+                        className="px-3 py-1.5 rounded-xl border border-borderColor bg-white text-xs font-bold text-gray-800 outline-none focus:border-primary cursor-pointer"
+                      >
+                        {categories.map((cat) => (
+                          <option key={cat} value={cat}>
+                            {cat === 'All' ? `All (${cars.length})` : `${cat} (${cars.filter((c) => c.category === cat).length})`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
 
                   <div className="space-y-4 mt-6">
-                    {cars.map((car) => {
+                    {filteredCars.length === 0 ? (
+                      <div className="p-8 text-center bg-gray-50 rounded-2xl border border-borderColor text-gray-500 text-sm">
+                        No vehicles found in category <span className="font-bold text-gray-700">"{selectedCategory}"</span>.
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCategory('All')}
+                          className="ml-2 text-primary font-bold hover:underline cursor-pointer"
+                        >
+                          View all
+                        </button>
+                      </div>
+                    ) : (
+                      filteredCars.map((car) => {
                       const isSelected = selectedCar?._id === car._id;
                       return (
                         <div
@@ -701,7 +765,7 @@ const Booking = () => {
                           </div>
                         </div>
                       );
-                    })}
+                    }))}
                   </div>
                 </MotionDiv>
               )}
@@ -1056,6 +1120,34 @@ const Booking = () => {
                     <p className="text-xs text-gray-400 mt-1">Includes GST tax & driver allowance</p>
                   </div>
                 )}
+
+                {/* Quick Continue Button in Sidebar */}
+                <div className="pt-4 mt-2 border-t border-borderColor/60">
+                  {step < 6 ? (
+                    <button
+                      type="button"
+                      onClick={handleNextStep}
+                      disabled={step === 3 && !selectedCar}
+                      className={`w-full py-3.5 px-4 text-sm font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer ${
+                        step === 3 && !selectedCar
+                          ? 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none'
+                          : 'bg-primary hover:bg-primary-dull text-white shadow-primary/25 hover:shadow-lg active:scale-[0.98]'
+                      }`}
+                    >
+                      <span>{step === 3 ? 'Continue with Selected Car' : 'Continue'}</span>
+                      <span>→</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleFinalizeBooking}
+                      disabled={isLoading}
+                      className="w-full py-3.5 px-4 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-xl transition shadow-lg cursor-pointer flex items-center justify-center gap-2 active:scale-[0.98]"
+                    >
+                      {isLoading ? 'Processing Reservation...' : `Confirm & Pay ${currency}${fareCalculation?.totalPrice || ''}`}
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 

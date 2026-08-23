@@ -10,19 +10,6 @@ export const seedInitialData = async () => {
         if (serviceCount === 0) {
             const initialServices = [
                 {
-                    name: "Outstation Cabs",
-                    slug: "outstation-cabs",
-                    serviceType: "outstation_oneway",
-                    tagline: "Comfortable intercity travel with verified chauffeurs",
-                    description: "Book reliable one-way or round-trip cabs for outstation journeys. Transparent per-km rates with zero hidden charges and included driver allowances.",
-                    features: ["Doorstep Pickup & Drop", "Zero Return Fare for One-Way", "All-India GPS-enabled Fleet", "Sanitized AC Vehicles"],
-                    startingPrice: 12,
-                    pricingUnit: "per km",
-                    icon: "car_icon",
-                    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
-                    order: 1
-                },
-                {
                     name: "Airport Transfers",
                     slug: "airport-transfers",
                     serviceType: "airport_transfer",
@@ -33,6 +20,19 @@ export const seedInitialData = async () => {
                     pricingUnit: "fixed package",
                     icon: "location_icon",
                     image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800",
+                    order: 1
+                },
+                {
+                    name: "Outstation Cabs",
+                    slug: "outstation-cabs",
+                    serviceType: "outstation_oneway",
+                    tagline: "Comfortable intercity travel with verified chauffeurs",
+                    description: "Book reliable one-way or round-trip cabs for outstation journeys. Transparent per-km rates with zero hidden charges and included driver allowances.",
+                    features: ["Doorstep Pickup & Drop", "Zero Return Fare for One-Way", "All-India GPS-enabled Fleet", "Sanitized AC Vehicles"],
+                    startingPrice: 12,
+                    pricingUnit: "per km",
+                    icon: "car_icon",
+                    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
                     order: 2
                 },
                 {
@@ -49,19 +49,6 @@ export const seedInitialData = async () => {
                     order: 3
                 },
                 {
-                    name: "Daily Self-Drive",
-                    slug: "daily-self-drive",
-                    serviceType: "daily_rental",
-                    tagline: "Drive unlimited miles with premium self-drive vehicles",
-                    description: "Choose from our curated fleet of sedans, luxury SUVs, and hatchbacks. Comprehensive insurance, instant contactless delivery, and 24/7 roadside assist.",
-                    features: ["Unlimited Kilometers", "Comprehensive Insurance", "Contactless Vehicle Handover", "24/7 Roadside Assistance"],
-                    startingPrice: 1499,
-                    pricingUnit: "per day",
-                    icon: "car_icon",
-                    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800",
-                    order: 4
-                },
-                {
                     name: "Corporate Mobility",
                     slug: "corporate-mobility",
                     serviceType: "corporate",
@@ -72,7 +59,7 @@ export const seedInitialData = async () => {
                     pricingUnit: "per day",
                     icon: "users_icon",
                     image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800",
-                    order: 5
+                    order: 4
                 },
                 {
                     name: "Weddings & Special Events",
@@ -85,7 +72,7 @@ export const seedInitialData = async () => {
                     pricingUnit: "per event",
                     icon: "star_icon",
                     image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800",
-                    order: 6
+                    order: 5
                 }
             ];
             await Service.insertMany(initialServices);

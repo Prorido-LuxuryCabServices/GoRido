@@ -4,6 +4,17 @@ import Car from "../models/Car.js";
 import User from "../models/User.js";
 import Enquiry from "../models/Enquiry.js";
 import fs from "fs";
+import { syncFleetFromGoogleSheet } from "../utils/sheetSync.js";
+
+// API to Sync Fleet Directly from Google Sheet
+export const syncGoogleSheetFleet = async (req, res) => {
+    try {
+        const result = await syncFleetFromGoogleSheet();
+        res.json(result);
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
 
 // API to Change Role of User to Owner / Admin
 export const changeRoleToOwner = async (req, res) => {

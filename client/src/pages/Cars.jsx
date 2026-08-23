@@ -5,6 +5,7 @@ import Title from '../components/Title';
 import SEO from '../components/SEO';
 import { assets } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
+import { getCarViewImages } from '../carViewImages';
 
 const MotionDiv = motion.div;
 
@@ -240,7 +241,7 @@ const Cars = () => {
                   className="relative aspect-[16/10] overflow-hidden bg-light cursor-pointer"
                 >
                   <img
-                    src={car.image}
+                    src={getCarViewImages(car)?.f3qv || getCarViewImages(car)?.front || car.image}
                     alt={`${car.brand} ${car.model}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />

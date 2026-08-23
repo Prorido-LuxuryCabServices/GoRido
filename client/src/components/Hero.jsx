@@ -1,26 +1,25 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { assets, cityList } from '../assets/assets';
+import { assets, cityList, airportList } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
 
 const MotionDiv = motion.div;
 
 const tabOptions = [
+  { id: 'airport_transfer', label: 'Airport Cab', icon: '✈️' },
   { id: 'outstation_oneway', label: 'Outstation One-Way', icon: '🛣️' },
   { id: 'outstation_roundtrip', label: 'Outstation Round-Trip', icon: '🔄' },
   { id: 'local_hourly', label: 'Hourly Rental', icon: '⏱️' },
-  { id: 'airport_transfer', label: 'Airport Cab', icon: '✈️' },
-  { id: 'daily_rental', label: 'Daily Self-Drive', icon: '🔑' },
 ];
 
 const Hero = () => {
   const navigate = useNavigate();
   const { setBookingDraft } = useAppContext();
 
-  const [activeTab, setActiveTab] = useState('outstation_oneway');
-  const [pickupLocation, setPickupLocation] = useState('New York');
-  const [dropLocation, setDropLocation] = useState('Boston');
+  const [activeTab, setActiveTab] = useState('airport_transfer');
+  const [pickupLocation, setPickupLocation] = useState('Mumbai');
+  const [dropLocation, setDropLocation] = useState('Mumbai CSMIA T1');
   const [pickupDate, setPickupDate] = useState(new Date().toISOString().split('T')[0]);
   const [returnDate, setReturnDate] = useState(new Date(Date.now() + 86400000).toISOString().split('T')[0]);
   const [pickupTime, setPickupTime] = useState('10:00 AM');
@@ -119,19 +118,37 @@ const Hero = () => {
             </div>
 
             {/* Destination / Duration */}
-            {activeTab !== 'local_hourly' ? (
+            {activeTab === 'airport_transfer' ? (
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-                  {activeTab === 'airport_transfer' ? 'Airport / Terminal' : 'Destination'}
+                  Select Airport / Terminal
                 </label>
-                <input
-                  type="text"
+                <select
                   value={dropLocation}
                   onChange={(e) => setDropLocation(e.target.value)}
-                  placeholder="e.g. JFK, Boston..."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-borderColor text-sm text-gray-800 bg-white outline-none focus:border-primary"
                   required
-                />
+                >
+                  {airportList.map((apt) => (
+                    <option key={apt} value={apt}>{apt}</option>
+                  ))}
+                </select>
+              </div>
+            ) : activeTab !== 'local_hourly' ? (
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                  Destination City
+                </label>
+                <select
+                  value={dropLocation}
+                  onChange={(e) => setDropLocation(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-borderColor text-sm text-gray-800 bg-white outline-none focus:border-primary"
+                  required
+                >
+                  {cityList.filter(c => c !== pickupLocation).map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
               </div>
             ) : (
               <div>

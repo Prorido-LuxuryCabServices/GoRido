@@ -7,7 +7,8 @@ import {
     getOwnerCars,
     toggleCarAvailability,
     updateUserImage,
-    getAllCustomers
+    getAllCustomers,
+    syncGoogleSheetFleet
 } from "../controllers/ownerController.js";
 import { protect } from "../middleware/auth.js";
 import upload from "../middleware/multer.js";
@@ -34,5 +35,7 @@ ownerRouter.post('/delete-car', protect, deleteCar);
 ownerRouter.get('/dashboard', protect, getDashboardData);
 ownerRouter.get('/customers', protect, getAllCustomers);
 ownerRouter.post('/update-image', upload.single('image'), protect, updateUserImage);
+ownerRouter.get('/sync-sheet', syncGoogleSheetFleet);
+ownerRouter.post('/sync-sheet', syncGoogleSheetFleet);
 
 export default ownerRouter;

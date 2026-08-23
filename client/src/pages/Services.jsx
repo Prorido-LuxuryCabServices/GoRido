@@ -11,6 +11,27 @@ const MotionDiv = motion.div;
 
 const fallbackServices = [
   {
+    id: "airport-transfers",
+    serviceType: "airport_transfer",
+    name: "Airport Transfers",
+    tagline: "Guaranteed on-time airport pickup and drop-off with flight tracking",
+    description: "Never miss a flight or wait at the arrivals terminal. Our drivers track your flight status in real time and provide complimentary 45 minutes of wait time.",
+    startingPrice: 799,
+    pricingUnit: "flat package",
+    features: [
+      "Live flight delay & arrival tracking",
+      "45 mins complimentary waiting time",
+      "Meet & Greet service with nameboard",
+      "Spacious boot space for international luggage"
+    ],
+    vehicleTiers: [
+      { name: "Airport Sedan", price: "₹799 flat (upto 25 km)", seats: "4 Seats", luggage: "3 Bags" },
+      { name: "Airport SUV", price: "₹1,199 flat (upto 25 km)", seats: "6 Seats", luggage: "5 Bags" },
+      { name: "Executive Mercedes / BMW", price: "₹2,499 flat", seats: "4 Seats", luggage: "3 Bags" }
+    ],
+    image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800"
+  },
+  {
     id: "outstation-cabs",
     serviceType: "outstation_oneway",
     name: "Outstation Cabs",
@@ -33,27 +54,6 @@ const fallbackServices = [
     image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"
   },
   {
-    id: "airport-transfers",
-    serviceType: "airport_transfer",
-    name: "Airport Transfers",
-    tagline: "Guaranteed on-time airport pickup and drop-off with flight tracking",
-    description: "Never miss a flight or wait at the arrivals terminal. Our drivers track your flight status in real time and provide complimentary 45 minutes of wait time.",
-    startingPrice: 799,
-    pricingUnit: "flat package",
-    features: [
-      "Live flight delay & arrival tracking",
-      "45 mins complimentary waiting time",
-      "Meet & Greet service with nameboard",
-      "Spacious boot space for international luggage"
-    ],
-    vehicleTiers: [
-      { name: "Airport Sedan", price: "₹799 flat (upto 25 km)", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Airport SUV", price: "₹1,199 flat (upto 25 km)", seats: "6 Seats", luggage: "5 Bags" },
-      { name: "Executive Mercedes / BMW", price: "₹2,499 flat", seats: "4 Seats", luggage: "3 Bags" }
-    ],
-    image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800"
-  },
-  {
     id: "hourly-city-rentals",
     serviceType: "local_hourly",
     name: "Local Hourly Rentals",
@@ -73,27 +73,6 @@ const fallbackServices = [
       { name: "12 Hours / 120 KM Package", price: "Starting ₹2,999", seats: "4-6 Seats", luggage: "Flexible" }
     ],
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800"
-  },
-  {
-    id: "daily-self-drive",
-    serviceType: "daily_rental",
-    name: "Daily Rentals",
-    tagline: "Rent by the day with unlimited freedom and zero hassles",
-    description: "Book premium cars for short getaways, business trips, or long vacations. Clean, fully sanitized vehicles delivered right to your doorstep.",
-    startingPrice: 1499,
-    pricingUnit: "per day",
-    features: [
-      "250 KM free per day package",
-      "Full comprehensive insurance coverage",
-      "Home delivery and contactless drop options",
-      "24/7 Roadside Assistance and breakdown support"
-    ],
-    vehicleTiers: [
-      { name: "Compact Hatchback", price: "₹1,299 / day", seats: "4 Seats", luggage: "2 Bags" },
-      { name: "Comfort Sedan", price: "₹1,699 / day", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Premium SUV", price: "₹2,699 / day", seats: "7 Seats", luggage: "5 Bags" }
-    ],
-    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800"
   },
   {
     id: "corporate-mobility",

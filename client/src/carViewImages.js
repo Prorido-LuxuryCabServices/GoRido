@@ -26,9 +26,26 @@ const imageGroups = Object.entries(imageFiles).reduce((groups, [path, image]) =>
 }, {})
 
 export const getCarViewImages = (car) => {
+  if (!car) return {}
   const uploadedViews = car.images || {}
 
   if (Object.values(uploadedViews).some(Boolean)) return uploadedViews
 
-  return imageGroups[normalize(`${car.brand}${car.model}`)] || {}
+  const brandNorm = normalize(car.brand || '')
+  const modelNorm = normalize(car.model || '')
+  const key = normalize(`${car.brand || ''}${car.model || ''}`)
+
+  if (imageGroups[key]) return imageGroups[key]
+
+  // Secondary match: check if any group key contains brand and model or vice-versa
+  const foundKey = Object.keys(imageGroups).find(k => {
+    if (key && (k.includes(key) || key.includes(k))) return true
+    if (modelNorm && (k.includes(modelNorm) || modelNorm.includes(k))) return true
+    if (brandNorm && modelNorm && k.includes(brandNorm) && k.includes(modelNorm)) return true
+    return false
+  })
+
+  if (foundKey) return imageGroups[foundKey]
+
+  return {}
 }

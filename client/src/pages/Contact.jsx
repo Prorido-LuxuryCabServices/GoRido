@@ -243,6 +243,51 @@ const Contact = () => {
             </div>
           </form>
         </MotionSection>
+
+        {/* Google Maps Location Section */}
+        <MotionSection
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mt-16 bg-white border border-borderColor/80 rounded-3xl overflow-hidden shadow-lg"
+        >
+          <div className="p-6 sm:p-8 bg-light/40 border-b border-borderColor flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="text-primary text-xs font-bold uppercase tracking-wider">
+                Visit Our Headquarters & Service Hubs
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
+                GoRido Global Mobility Center
+              </h3>
+              <p className="text-xs text-gray-500 mt-0.5">
+                1234 Luxury Drive, Suite 500, San Francisco, CA 94107
+              </p>
+            </div>
+
+            <a
+              href="https://maps.google.com/?q=1234+Luxury+Drive+San+Francisco+CA+94107"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
+            >
+              <span>🗺️</span> Open in Google Maps ↗
+            </a>
+          </div>
+
+          <div className="w-full h-80 sm:h-96 relative bg-gray-100">
+            <iframe
+              title="GoRido Headquarters Map"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=San+Francisco+Financial+District&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            />
+          </div>
+        </MotionSection>
       </div>
     </MotionMain>
   );
