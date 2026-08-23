@@ -400,22 +400,20 @@ const Booking = () => {
                   key={st.num}
                   onClick={() => st.num < step && setStep(st.num)}
                   disabled={st.num > step}
-                  className={`flex items-center gap-2 text-xs sm:text-sm font-medium transition ${
-                    isCurrent
+                  className={`flex items-center gap-2 text-xs sm:text-sm font-medium transition ${isCurrent
                       ? 'text-primary font-bold'
                       : isCompleted
-                      ? 'text-gray-800 hover:text-primary cursor-pointer'
-                      : 'text-gray-400 cursor-not-allowed'
-                  }`}
+                        ? 'text-gray-800 hover:text-primary cursor-pointer'
+                        : 'text-gray-400 cursor-not-allowed'
+                    }`}
                 >
                   <span
-                    className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold transition ${
-                      isCurrent
+                    className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold transition ${isCurrent
                         ? 'bg-primary text-white shadow-sm ring-4 ring-primary/15'
                         : isCompleted
-                        ? 'bg-green-500 text-white'
-                        : 'bg-gray-100 text-gray-400'
-                    }`}
+                          ? 'bg-green-500 text-white'
+                          : 'bg-gray-100 text-gray-400'
+                      }`}
                   >
                     {isCompleted ? '✓' : st.num}
                   </span>
@@ -456,11 +454,10 @@ const Booking = () => {
                         <div
                           key={opt.type}
                           onClick={() => setServiceType(opt.type)}
-                          className={`p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between ${
-                            isSelected
+                          className={`p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between ${isSelected
                               ? 'border-primary bg-primary/5 shadow-md'
                               : 'border-borderColor hover:border-gray-300 bg-white'
-                          }`}
+                            }`}
                         >
                           <div>
                             <div className="flex items-center justify-between">
@@ -468,9 +465,8 @@ const Booking = () => {
                                 {opt.badge}
                               </span>
                               <div
-                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                                  isSelected ? 'border-primary bg-primary' : 'border-gray-300'
-                                }`}
+                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-primary bg-primary' : 'border-gray-300'
+                                  }`}
                               >
                                 {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
                               </div>
@@ -568,11 +564,10 @@ const Booking = () => {
                                 setPackageHours(pkg.hours);
                                 setDistanceKm(pkg.distance);
                               }}
-                              className={`p-3 rounded-xl border text-center transition cursor-pointer ${
-                                packageHours === pkg.hours
+                              className={`p-3 rounded-xl border text-center transition cursor-pointer ${packageHours === pkg.hours
                                   ? 'border-primary bg-primary/5 text-primary font-bold shadow-xs'
                                   : 'border-borderColor text-gray-700 hover:border-gray-300'
-                              }`}
+                                }`}
                             >
                               <div className="text-sm font-bold">{pkg.hours} Hours</div>
                               <div className="text-xs text-gray-500 mt-0.5">{pkg.distance} KM included</div>
@@ -716,56 +711,54 @@ const Booking = () => {
                       </div>
                     ) : (
                       filteredCars.map((car) => {
-                      const isSelected = selectedCar?._id === car._id;
-                      return (
-                        <div
-                          key={car._id}
-                          onClick={() => setSelectedCar(car)}
-                          className={`p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col sm:flex-row items-center gap-5 ${
-                            isSelected
-                              ? 'border-primary bg-primary/5 shadow-md'
-                              : 'border-borderColor hover:border-gray-300 bg-white'
-                          }`}
-                        >
-                          <img
-                            src={car.image}
-                            alt={`${car.brand} ${car.model}`}
-                            className="w-full sm:w-44 h-28 object-cover rounded-xl bg-light"
-                          />
-                          <div className="flex-1 w-full">
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-light text-primary">
-                                {car.category}
-                              </span>
-                              <div
-                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                                  isSelected ? 'border-primary bg-primary' : 'border-gray-300'
-                                }`}
-                              >
-                                {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
+                        const isSelected = selectedCar?._id === car._id;
+                        return (
+                          <div
+                            key={car._id}
+                            onClick={() => setSelectedCar(car)}
+                            className={`p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col sm:flex-row items-center gap-5 ${isSelected
+                                ? 'border-primary bg-primary/5 shadow-md'
+                                : 'border-borderColor hover:border-gray-300 bg-white'
+                              }`}
+                          >
+                            <img
+                              src={car.image}
+                              alt={`${car.brand} ${car.model}`}
+                              className="w-full sm:w-44 h-28 object-cover rounded-xl bg-light"
+                            />
+                            <div className="flex-1 w-full">
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-light text-primary">
+                                  {car.category}
+                                </span>
+                                <div
+                                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-primary bg-primary' : 'border-gray-300'
+                                    }`}
+                                >
+                                  {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
+                                </div>
+                              </div>
+                              <h3 className="text-lg font-bold text-gray-900 mt-1">
+                                {car.brand} {car.model}
+                              </h3>
+                              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mt-2">
+                                <span>👥 {car.seating_capacity} Seats</span>
+                                <span>🧳 {car.baggage_capacity || 2} Bags</span>
+                                <span>⛽ {car.fuel_type}</span>
+                                <span>⚙️ {car.transmission}</span>
                               </div>
                             </div>
-                            <h3 className="text-lg font-bold text-gray-900 mt-1">
-                              {car.brand} {car.model}
-                            </h3>
-                            <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mt-2">
-                              <span>👥 {car.seating_capacity} Seats</span>
-                              <span>🧳 {car.baggage_capacity || 2} Bags</span>
-                              <span>⛽ {car.fuel_type}</span>
-                              <span>⚙️ {car.transmission}</span>
+                            <div className="text-right shrink-0">
+                              <div className="text-lg font-bold text-primary">
+                                {currency}{car.pricePerDay}
+                              </div>
+                              <span className="text-xs text-gray-400">
+                                or {currency}{car.pricePerKm || 13}/km
+                              </span>
                             </div>
                           </div>
-                          <div className="text-right shrink-0">
-                            <div className="text-lg font-bold text-primary">
-                              {currency}{car.pricePerDay}
-                            </div>
-                            <span className="text-xs text-gray-400">
-                              or {currency}{car.pricePerKm || 13}/km
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    }))}
+                        );
+                      }))}
                   </div>
                 </MotionDiv>
               )}
@@ -975,11 +968,10 @@ const Booking = () => {
                     {/* Razorpay Option */}
                     <div
                       onClick={() => setPaymentMethod('razorpay')}
-                      className={`p-5 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between ${
-                        paymentMethod === 'razorpay'
+                      className={`p-5 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between ${paymentMethod === 'razorpay'
                           ? 'border-primary bg-primary/5 shadow-sm'
                           : 'border-borderColor hover:border-gray-300'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-4">
                         <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
@@ -998,11 +990,10 @@ const Booking = () => {
                     {/* Pay on Pickup Option */}
                     <div
                       onClick={() => setPaymentMethod('pay_on_pickup')}
-                      className={`p-5 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between ${
-                        paymentMethod === 'pay_on_pickup'
+                      className={`p-5 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between ${paymentMethod === 'pay_on_pickup'
                           ? 'border-primary bg-primary/5 shadow-sm'
                           : 'border-borderColor hover:border-gray-300'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-4">
                         <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
@@ -1128,11 +1119,10 @@ const Booking = () => {
                       type="button"
                       onClick={handleNextStep}
                       disabled={step === 3 && !selectedCar}
-                      className={`w-full py-3.5 px-4 text-sm font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer ${
-                        step === 3 && !selectedCar
+                      className={`w-full py-3.5 px-4 text-sm font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer ${step === 3 && !selectedCar
                           ? 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none'
                           : 'bg-primary hover:bg-primary-dull text-white shadow-primary/25 hover:shadow-lg active:scale-[0.98]'
-                      }`}
+                        }`}
                     >
                       <span>{step === 3 ? 'Continue with Selected Car' : 'Continue'}</span>
                       <span>→</span>

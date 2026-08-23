@@ -5,10 +5,22 @@ import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 import { motion } from 'motion/react';
 
+const servicesList = [
+  { name: 'Premium Airport Transfer', path: '/services#premium-airport-transfer' },
+  { name: 'Chauffeur-Driven Luxury Car Rental', path: '/services#chauffeur-luxury-rental' },
+  { name: 'Wedding Car Rental', path: '/services#wedding-car-rental' },
+  { name: 'Intercity Outstation Cabs', path: '/services#intercity-outstation-cabs' },
+  { name: 'Corporate Cab Service', path: '/services#corporate-cab-service' },
+  { name: 'Hourly Cabs', path: '/services#hourly-cabs' },
+  { name: 'Private Group Van Rental', path: '/services#private-group-van-rental' },
+  { name: 'Luxury Group Charter Coach', path: '/services#luxury-group-charter-coach' },
+];
+
 const Navbar = () => {
   const { setShowLogin, user, logout, isOwner, axios, setIsOwner } = useAppContext();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [servicesDropdown, setServicesDropdown] = useState(false);
   const navigate = useNavigate();
 
   const changeRole = async () => {
@@ -44,33 +56,93 @@ const Navbar = () => {
       </Link>
 
       {/* Desktop Navigation Links */}
-      <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-gray-600">
-        {menuLinks.map((link, index) => (
-          <Link
-            key={index}
-            to={link.path}
-            className={`transition hover:text-primary ${
-              location.pathname === link.path ? 'text-primary font-bold' : ''
+      <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-semibold text-gray-600">
+        <Link
+          to="/"
+          className={`transition hover:text-primary ${
+            location.pathname === '/' ? 'text-primary font-bold' : ''
+          }`}
+        >
+          Home
+        </Link>
+
+        {/* Our Services Dropdown */}
+        <div 
+          className="relative group"
+          onMouseEnter={() => setServicesDropdown(true)}
+          onMouseLeave={() => setServicesDropdown(false)}
+        >
+          <button
+            type="button"
+            onClick={() => navigate('/services')}
+            className={`flex items-center gap-1.5 transition hover:text-primary cursor-pointer py-2 ${
+              location.pathname.startsWith('/services') ? 'text-primary font-bold' : ''
             }`}
           >
-            {link.name}
-          </Link>
-        ))}
+            <span>Our Services</span>
+            <span className="text-xs transition-transform duration-200 group-hover:rotate-180">▾</span>
+          </button>
+
+          {/* Dropdown Menu */}
+          {servicesDropdown && (
+            <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-borderColor/80 py-2.5 px-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              {servicesList.map((srv, idx) => (
+                <Link
+                  key={idx}
+                  to={srv.path}
+                  onClick={() => setServicesDropdown(false)}
+                  className="block px-3.5 py-2.5 rounded-xl text-xs font-semibold text-gray-700 hover:bg-primary/10 hover:text-primary transition"
+                >
+                  {srv.name}
+                </Link>
+              ))}
+              <div className="border-t border-borderColor/60 mt-1.5 pt-1.5 px-2">
+                <Link
+                  to="/services"
+                  onClick={() => setServicesDropdown(false)}
+                  className="block py-1.5 text-center text-xs font-bold text-primary hover:underline"
+                >
+                  View All Services →
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+
         <Link
-          to="/faq"
+          to="/cars"
           className={`transition hover:text-primary ${
-            location.pathname === '/faq' ? 'text-primary font-bold' : ''
+            location.pathname === '/cars' ? 'text-primary font-bold' : ''
           }`}
         >
-          FAQ
+          Our Fleet
         </Link>
+
         <Link
-          to="/blog"
+          to="/booking"
           className={`transition hover:text-primary ${
-            location.pathname === '/blog' ? 'text-primary font-bold' : ''
+            location.pathname === '/booking' ? 'text-primary font-bold' : ''
           }`}
         >
-          Blog
+          Book Now
+        </Link>
+
+        <Link
+          to="/about"
+          className={`transition hover:text-primary ${
+            location.pathname === '/about' ? 'text-primary font-bold' : ''
+          }`}
+        >
+          About
+        </Link>
+
+        <Link
+          to="/contact"
+          className={`transition hover:text-primary ${
+            location.pathname === '/contact' ? 'text-primary font-bold' : ''
+          }`}
+        >
+          Contact
         </Link>
       </nav>
 

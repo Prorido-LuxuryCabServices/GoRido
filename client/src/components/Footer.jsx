@@ -82,10 +82,10 @@ const Footer = () => {
               24/7 Helpline
             </h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-gray-600">
-              <li>📍 1234 Luxury Drive, Suite 500</li>
-              <li>🏙️ San Francisco, CA 94107</li>
-              <li>📞 +1 (800) 555-RIDO</li>
-              <li>✉️ support@gorido.com</li>
+              <li>📍 #9, B7, Local Shopping Complex, D6</li>
+              <li>🏙️ Sector D, Vasant Kunj, New Delhi 110070</li>
+              <li>📞 +91 9108670001</li>
+              <li>✉️ cs@gorido.in</li>
               <li className="pt-2">
                 <Link
                   to="/booking"

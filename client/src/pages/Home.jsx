@@ -21,15 +21,15 @@ const Home = () => {
     "name": "GoRido Car Rental & Mobility",
     "image": "https://gorido.com/assets/logo.svg",
     "url": "https://gorido.com",
-    "telephone": "+18005557436",
-    "priceRange": "$$",
+    "telephone": "+919108670001",
+    "priceRange": "₹₹",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "1234 Luxury Drive",
-      "addressLocality": "San Francisco",
-      "addressRegion": "CA",
-      "postalCode": "94107",
-      "addressCountry": "US"
+      "streetAddress": "#9, B7, Local Shopping Complex, D6, Sector D, Vasant Kunj",
+      "addressLocality": "New Delhi",
+      "addressRegion": "Delhi",
+      "postalCode": "110070",
+      "addressCountry": "IN"
     },
     "description": "GoRido offers outstation one-way cabs, local hourly rentals, and airport transfer services with transparent dynamic pricing."
   };

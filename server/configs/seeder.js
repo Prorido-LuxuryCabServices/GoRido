@@ -10,10 +10,10 @@ export const seedInitialData = async () => {
         if (serviceCount === 0) {
             const initialServices = [
                 {
-                    name: "Airport Transfers",
-                    slug: "airport-transfers",
+                    name: "Premium Airport Transfer",
+                    slug: "premium-airport-transfer",
                     serviceType: "airport_transfer",
-                    tagline: "On-time airport pickups and drop-offs guaranteed",
+                    tagline: "On-time airport pickups and drop-offs with flight tracking",
                     description: "Flight delay tracking, complimentary 45-minute waiting time, and meet-and-greet service at terminal arrival gates for hassle-free airport transit.",
                     features: ["Flight Delay Tracking", "Meet & Greet Service", "Fixed Transparent Fares", "Luggage Assistance"],
                     startingPrice: 799,
@@ -23,21 +23,60 @@ export const seedInitialData = async () => {
                     order: 1
                 },
                 {
-                    name: "Outstation Cabs",
-                    slug: "outstation-cabs",
+                    name: "Chauffeur-Driven Luxury Car Rental",
+                    slug: "chauffeur-luxury-rental",
+                    serviceType: "luxury",
+                    tagline: "Ultra-premium chauffeur-driven luxury sedans and flagship SUVs",
+                    description: "Experience royal luxury with Rolls Royce, Mercedes Maybach, BMW 7-Series, Mercedes S-Class, and Audi A8 with trained elite suit-clad chauffeurs.",
+                    features: ["Elite Suit-Clad Chauffeurs", "Rolls Royce & Maybach", "Complimentary Refreshments & Wi-Fi", "VIP Protocol Transit"],
+                    startingPrice: 18999,
+                    pricingUnit: "per package",
+                    icon: "star_icon",
+                    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800",
+                    order: 2
+                },
+                {
+                    name: "Wedding Car Rental",
+                    slug: "wedding-car-rental",
+                    serviceType: "wedding",
+                    tagline: "Exquisite luxury bridal cars and coordinated guest convoys",
+                    description: "Decorated vintage & luxury cars, vintage Rolls Royce, BMW 7-series, and Mercedes S-class with uniformed chauffeurs for your grand occasions.",
+                    features: ["Custom Floral Decor", "Uniformed Professional Chauffeur", "Convoys Available", "Red Carpet Arrival"],
+                    startingPrice: 7999,
+                    pricingUnit: "per event",
+                    icon: "star_icon",
+                    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800",
+                    order: 3
+                },
+                {
+                    name: "Intercity Outstation Cabs",
+                    slug: "intercity-outstation-cabs",
                     serviceType: "outstation_oneway",
                     tagline: "Comfortable intercity travel with verified chauffeurs",
-                    description: "Book reliable one-way or round-trip cabs for outstation journeys. Transparent per-km rates with zero hidden charges and included driver allowances.",
+                    description: "Book reliable one-way or round-trip cabs for outstation journeys across 100+ cities. Transparent per-km rates with zero hidden charges.",
                     features: ["Doorstep Pickup & Drop", "Zero Return Fare for One-Way", "All-India GPS-enabled Fleet", "Sanitized AC Vehicles"],
                     startingPrice: 12,
                     pricingUnit: "per km",
                     icon: "car_icon",
                     image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
-                    order: 2
+                    order: 4
                 },
                 {
-                    name: "Hourly City Rentals",
-                    slug: "hourly-city-rentals",
+                    name: "Corporate Cab Service",
+                    slug: "corporate-cab-service",
+                    serviceType: "corporate",
+                    tagline: "Executive travel solutions and employee fleet management",
+                    description: "Dedicated account managers, monthly billing statements, premium executive sedans, and priority dispatch for corporate clients.",
+                    features: ["Monthly Consolidated Invoicing", "Premium Luxury Executive Cars", "Priority Customer Support", "Dedicated Chauffeur Training"],
+                    startingPrice: 2499,
+                    pricingUnit: "per day",
+                    icon: "users_icon",
+                    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800",
+                    order: 5
+                },
+                {
+                    name: "Hourly Cabs",
+                    slug: "hourly-cabs",
                     serviceType: "local_hourly",
                     tagline: "Flexible local cabs for shopping, meetings, and errands",
                     description: "Rent a car with chauffeur for multiple stops across the city. Available in 4 hr / 40 km, 8 hr / 80 km, and 12 hr / 120 km customizable packages.",
@@ -46,33 +85,33 @@ export const seedInitialData = async () => {
                     pricingUnit: "per 4 hrs",
                     icon: "users_icon",
                     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800",
-                    order: 3
+                    order: 6
                 },
                 {
-                    name: "Corporate Mobility",
-                    slug: "corporate-mobility",
-                    serviceType: "corporate",
-                    tagline: "Executive travel solutions and employee fleet management",
-                    description: "Dedicated account managers, monthly billing statements, premium executive sedans, and priority dispatch for corporate clients.",
-                    features: ["Monthly Consolidated Invoicing", "Premium Luxury Executive Cars", "Priority Customer Support", "Dedicated Chauffeur Training"],
-                    startingPrice: 2499,
+                    name: "Private Group Van Rental",
+                    slug: "private-group-van-rental",
+                    serviceType: "van_rental",
+                    tagline: "Spacious luxury vans & tempo travelers for family and group tours",
+                    description: "Premium Force Urbania, Tempo Travelers (12 to 26 seats), and Toyota VIP Commuters with reclining pushback seats, dual AC, and luggage space.",
+                    features: ["Pushback Reclining Seats", "Force Urbania & Tempo 12-26 Seats", "Massive Luggage Capacity", "Experienced Highway Drivers"],
+                    startingPrice: 3499,
                     pricingUnit: "per day",
                     icon: "users_icon",
-                    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800",
-                    order: 4
+                    image: "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800",
+                    order: 7
                 },
                 {
-                    name: "Weddings & Special Events",
-                    slug: "weddings-events",
-                    serviceType: "wedding",
-                    tagline: "Make your celebrations unforgettable with luxury convoys",
-                    description: "Decorated vintage & luxury cars, vintage Rolls Royce, BMW 7-series, and Mercedes S-class with uniformed chauffeurs for your grand occasions.",
-                    features: ["Custom Floral Decor", "Uniformed Professional Chauffeur", "Convoys Available", "Red Carpet Arrival"],
-                    startingPrice: 7999,
-                    pricingUnit: "per event",
-                    icon: "star_icon",
-                    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800",
-                    order: 5
+                    name: "Luxury Group Charter Coach",
+                    slug: "luxury-group-charter-coach",
+                    serviceType: "charter_coach",
+                    tagline: "Deluxe multi-axle Volvo & BharatBenz charter buses for large groups",
+                    description: "Premium large-scale group transit for weddings, corporate offsites, and tours. Fleet includes 35 to 55-seater Volvo, Scania, and BharatBenz coaches.",
+                    features: ["Volvo 9600 & BharatBenz Coaches", "35 to 55 Passenger Capacities", "On-board Charging & Screens", "2-Driver Crew for Highway Routes"],
+                    startingPrice: 18500,
+                    pricingUnit: "per day",
+                    icon: "car_icon",
+                    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=800",
+                    order: 8
                 }
             ];
             await Service.insertMany(initialServices);

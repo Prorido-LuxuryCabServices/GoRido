@@ -153,11 +153,10 @@ const Cars = () => {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                  selectedCategory === cat
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${selectedCategory === cat
                     ? 'bg-primary text-white shadow-xs'
                     : 'bg-light text-gray-600 hover:bg-gray-200'
-                }`}
+                  }`}
               >
                 {cat}
               </button>
