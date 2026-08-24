@@ -1,45 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
 import { useAppContext } from '../context/AppContext';
 import SEO from '../components/SEO';
-import RouteMap from '../components/RouteMap';
-import { assets, cityList, airportList } from '../assets/assets';
+import { getCarViewImages } from '../carViewImages';
 
 const MotionDiv = motion.div;
 
-const serviceOptions = [
-  {
-    type: 'airport_transfer',
-    title: 'Airport Transfer',
-    desc: 'Guaranteed on-time pickup & flight delay tracking.',
-    badge: 'Fixed Package'
-  },
-  {
-    type: 'outstation_oneway',
-    title: 'Outstation One-Way',
-    desc: 'Pay for one-way distance only. Zero return fare.',
-    badge: 'Popular'
-  },
-  {
-    type: 'outstation_roundtrip',
-    title: 'Outstation Round-Trip',
-    desc: 'Multi-day intercity travel with dedicated chauffeur.',
-    badge: 'Best for Roadtrips'
-  },
-  {
-    type: 'local_hourly',
-    title: 'Local City Hourly',
-    desc: 'Flexible rental by the hour with unlimited stops.',
-    badge: 'Multiple Stops'
-  }
-];
-
-const hourlyPackages = [
-  { hours: 4, distance: 40, label: '4 Hours / 40 KM' },
-  { hours: 8, distance: 80, label: '8 Hours / 80 KM' },
-  { hours: 12, distance: 120, label: '12 Hours / 120 KM' }
+const richAirportList = [
+  "Delhi IGI T1 – Delhi (T1)",
+  "Delhi IGI T2 – Delhi (T2)",
+  "Delhi IGI T3 – Delhi (T3)",
+  "Mumbai CSMIA T1 – Domestic",
+  "Mumbai CSMIA T2 – International",
+  "Bengaluru Kempegowda T1 (BLR)",
+  "Bengaluru Kempegowda T2 (BLR)",
+  "Hyderabad Rajiv Gandhi Intl (HYD)",
+  "Chennai International (MAA)",
+  "Kolkata NSCB International (CCU)",
+  "Ahmedabad Sardar Vallabhbhai Patel (AMD)",
+  "Pune International Airport (PNQ)",
+  "Jaipur International Airport (JAI)",
+  "Chandigarh Shaheed Bhagat Singh (IXC)",
+  "Lucknow CCS Airport (LKO)",
+  "Goa Dabolim Airport (GOI)",
+  "Goa Manohar Intl Airport Mopa (GOX)",
+  "Kochi Cochin International (COK)"
 ];
 
 const Booking = () => {
@@ -51,1107 +38,1041 @@ const Booking = () => {
     token,
     user,
     setShowLogin,
-    calculateFare,
+    calculateAirportFare,
     validateCoupon,
-    bookingDraft,
-    setBookingDraft,
     axios
   } = useAppContext();
 
-  // Step state (1: Service, 2: Route, 3: Vehicle, 4: Price & Coupon, 5: Customer Details, 6: Payment)
-  const [step, setStep] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
-  const [fareCalculation, setFareCalculation] = useState(null);
-  const [couponInput, setCouponInput] = useState('');
-  const [couponApplied, setCouponApplied] = useState(null);
-  const [couponLoading, setCouponLoading] = useState(false);
+  // Primary Booking Flow Step (1: Form & Vehicle Selection, 2: Checkout & Billing)
+  const [viewStep, setViewStep] = useState(1);
 
-  // Form State
-  const [serviceType, setServiceType] = useState(
-    searchParams.get('serviceType') || bookingDraft.serviceType || 'airport_transfer'
+  // Main Service Tab: airport_transfer | city_service | outstation_service
+  const [mainService, setMainService] = useState('airport_transfer');
+
+  // Airport Transfer Sub-type: airport_pickup | airport_drop
+  const [airportTripType, setAirportTripType] = useState('airport_pickup');
+
+  // Form Fields
+  const [selectedAirport, setSelectedAirport] = useState(
+    searchParams.get('airport') || 'Delhi IGI T1 – Delhi (T1)'
   );
-  const [pickupLocation, setPickupLocation] = useState(
-    searchParams.get('pickupLocation') || bookingDraft.pickupLocation || 'Mumbai'
+  const [streetAddress, setStreetAddress] = useState(
+    'J-3/51 J-extension laxmi nagar near murti wali gali'
   );
-  const [dropLocation, setDropLocation] = useState(
-    searchParams.get('dropLocation') || bookingDraft.dropLocation || 'Mumbai CSMIA T1'
+  const [addressState, setAddressState] = useState('Delhi');
+  const [addressCity, setAddressCity] = useState('New Delhi');
+  const [addressPinCode, setAddressPinCode] = useState('110092');
+
+  // Date and Time
+  const todayStr = new Date().toISOString().split('T')[0];
+  const [travelDate, setTravelDate] = useState(
+    searchParams.get('date') || todayStr
   );
-  const [pickupDate, setPickupDate] = useState(
-    searchParams.get('pickupDate') || bookingDraft.pickupDate || new Date().toISOString().split('T')[0]
-  );
-  const [returnDate, setReturnDate] = useState(
-    searchParams.get('returnDate') || bookingDraft.returnDate || new Date(Date.now() + 86400000).toISOString().split('T')[0]
-  );
-  const [pickupTime, setPickupTime] = useState(bookingDraft.pickupTime || '10:00 AM');
-  const [packageHours, setPackageHours] = useState(bookingDraft.packageHours || 8);
-  const [distanceKm, setDistanceKm] = useState(bookingDraft.distanceKm || 180);
-  const [selectedCar, setSelectedCar] = useState(null);
+  const [travelTime, setTravelTime] = useState('17:19');
+
+  // Extra KM Calculator
+  const [extraKmInput, setExtraKmInput] = useState(12);
+
+  // Filters
+  const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedBrand, setSelectedBrand] = useState('All');
+  const [selectedSeating, setSelectedSeating] = useState('All');
 
-  // Dynamic Categories from Cars Fleet
-  const categories = ['All', ...new Set(cars.map((c) => c.category).filter(Boolean))];
-  const filteredCars = selectedCategory === 'All'
-    ? cars
-    : cars.filter((c) => c.category?.toLowerCase() === selectedCategory.toLowerCase());
+  // Selected Vehicle
+  const [selectedCar, setSelectedCar] = useState(null);
+  const [activeImageAngle, setActiveImageAngle] = useState('f3qv');
 
-  // Customer Details Form
-  const [customerName, setCustomerName] = useState(user?.name || bookingDraft.customerName || '');
-  const [customerPhone, setCustomerPhone] = useState(user?.phone || bookingDraft.customerPhone || '');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || bookingDraft.customerEmail || '');
-  const [passengerCount, setPassengerCount] = useState(bookingDraft.passengerCount || 1);
-  const [additionalRequirements, setAdditionalRequirements] = useState(bookingDraft.additionalRequirements || '');
-  const [paymentMethod, setPaymentMethod] = useState('razorpay');
+  // Live Fare Breakdown (from backend)
+  const [fareData, setFareData] = useState(null);
+  const [isFareLoading, setIsFareLoading] = useState(false);
 
-  // Pre-select car if carId param exists
+  // Checkout fields
+  const [carDecorated, setCarDecorated] = useState('No');
+  const [petAccompanied, setPetAccompanied] = useState('No');
+  const [isTraveller, setIsTraveller] = useState(true);
+
+  const [customerName, setCustomerName] = useState(user?.name || 'Hussain Asghar');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || 'hussainasghar017@gmail.com');
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || '09953340793');
+  const [flightNumber, setFlightNumber] = useState('AI 302');
+
+  const [passengerName, setPassengerName] = useState('');
+  const [passengerPhone, setPassengerPhone] = useState('');
+
+  const [couponCode, setCouponCode] = useState('');
+  const [couponApplied, setCouponApplied] = useState(null);
+  const [isBookingSubmitting, setIsBookingSubmitting] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState('pay_on_pickup');
+
+  // Populate first car as default selection once fleet loads
   useEffect(() => {
-    const carId = searchParams.get('carId');
-    if (carId && cars.length > 0) {
-      const match = cars.find(c => c._id === carId);
-      if (match) {
-        setSelectedCar(match);
+    if (cars.length > 0 && !selectedCar) {
+      const defaultCar =
+        cars.find((c) => c.model?.toLowerCase().includes('aura') || c.name?.toLowerCase().includes('aura')) ||
+        cars.find((c) => c.model?.toLowerCase().includes('etios') || c.name?.toLowerCase().includes('etios')) ||
+        cars[0];
+      setSelectedCar(defaultCar);
+    }
+  }, [cars, selectedCar]);
+
+  // Derive unique categories and brands
+  const availableCategories = useMemo(() => {
+    const set = new Set(cars.map((c) => c.category).filter(Boolean));
+    return ['All Categories', ...Array.from(set)];
+  }, [cars]);
+
+  const availableBrands = useMemo(() => {
+    const set = new Set(cars.map((c) => c.brand).filter(Boolean));
+    return ['All Brands', ...Array.from(set)];
+  }, [cars]);
+
+  // Filtered cars list
+  const filteredCars = useMemo(() => {
+    return cars.filter((car) => {
+      const name = (car.name || `${car.brand} ${car.model}`).toLowerCase();
+      const matchesSearch =
+        !searchTerm ||
+        name.includes(searchTerm.toLowerCase()) ||
+        car.brand?.toLowerCase().includes(searchTerm.toLowerCase());
+
+      const matchesCat =
+        selectedCategory === 'All' ||
+        selectedCategory === 'All Categories' ||
+        car.category?.toLowerCase() === selectedCategory.toLowerCase();
+
+      const matchesBrand =
+        selectedBrand === 'All' ||
+        selectedBrand === 'All Brands' ||
+        car.brand?.toLowerCase() === selectedBrand.toLowerCase();
+
+      let matchesSeating = true;
+      if (selectedSeating === '4 Seater') {
+        matchesSeating = (car.seating_capacity || 4) <= 4;
+      } else if (selectedSeating === '5-7 Seater') {
+        const cap = car.seating_capacity || 4;
+        matchesSeating = cap >= 5 && cap <= 7;
+      } else if (selectedSeating === '8+ Seater') {
+        matchesSeating = (car.seating_capacity || 4) >= 8;
       }
-    }
-  }, [searchParams, cars]);
 
-  // Update customer fields when user logs in
-  useEffect(() => {
-    if (user) {
-      if (!customerName) setCustomerName(user.name);
-      if (!customerEmail) setCustomerEmail(user.email);
-      if (!customerPhone && user.phone) setCustomerPhone(user.phone);
-    }
-  }, [user]);
+      return matchesSearch && matchesCat && matchesBrand && matchesSeating;
+    });
+  }, [cars, searchTerm, selectedCategory, selectedBrand, selectedSeating]);
 
-  // Recalculate dynamic fare whenever parameters change
+  // Request authoritative fare calculation from backend whenever inputs change
   useEffect(() => {
-    const updateFare = async () => {
+    const fetchBackendFare = async () => {
       if (!selectedCar) return;
+      setIsFareLoading(true);
+      try {
+        const payload = {
+          carId: selectedCar._id,
+          tripSubtype: airportTripType,
+          airportName: selectedAirport,
+          extraKm: Number(extraKmInput) || 0,
+          addons: {
+            carDecorated: carDecorated === 'Yes',
+            petAccompanied: petAccompanied === 'Yes'
+          },
+          couponCode: couponApplied?.code || couponCode || ''
+        };
 
-      const calcParams = {
-        serviceType,
-        carId: selectedCar._id,
-        distanceKm: Number(distanceKm) || 100,
-        packageHours: Number(packageHours) || 8,
-        pickupDate,
-        returnDate: serviceType === 'outstation_roundtrip' || serviceType === 'daily_rental' ? returnDate : pickupDate,
-        pickupTime,
-        couponCode: couponApplied?.code || ''
-      };
-
-      const res = await calculateFare(calcParams);
-      if (res && res.success) {
-        setFareCalculation(res);
+        const res = await calculateAirportFare(payload);
+        if (res && res.success) {
+          setFareData(res);
+        } else {
+          // Fallback optimistic estimation
+          const base = selectedCar.airport_base_price || 3870;
+          const extraKmRate = selectedCar.extra_km_rate || 23;
+          const extraAmount = (Number(extraKmInput) || 0) * extraKmRate;
+          const total = base + 150 + 170 + extraAmount + (carDecorated === 'Yes' ? 500 : 0) + (petAccompanied === 'Yes' ? 300 : 0);
+          setFareData({
+            fareBreakdown: {
+              baseFare: base,
+              airportEntryFee: 150,
+              airportToll: 170,
+              extraKm: Number(extraKmInput) || 0,
+              extraKmRate,
+              extraKmAmount: extraAmount,
+              addonAmount: (carDecorated === 'Yes' ? 500 : 0) + (petAccompanied === 'Yes' ? 300 : 0),
+              subtotal: total,
+              discount: 0,
+              totalPayable: total
+            },
+            packageLimits: {
+              includedKm: selectedCar.airport_included_km || 50,
+              includedHours: selectedCar.airport_included_hours || 2
+            },
+            extraRates: {
+              extraKmRate,
+              extraHourRate: selectedCar.extra_hour_rate || 230,
+              waitingPerHour: selectedCar.waiting_per_hour || 230
+            }
+          });
+        }
+      } catch (err) {
+        console.error('Fare error:', err);
+      } finally {
+        setIsFareLoading(false);
       }
     };
 
-    updateFare();
-  }, [serviceType, selectedCar, distanceKm, packageHours, pickupDate, returnDate, pickupTime, couponApplied]);
+    const timer = setTimeout(fetchBackendFare, 150);
+    return () => clearTimeout(timer);
+  }, [selectedCar, airportTripType, selectedAirport, extraKmInput, carDecorated, petAccompanied, couponApplied]);
 
-  // Handle Coupon Application
-  const handleApplyCoupon = async (e) => {
+  // Car multi-angle views
+  const carImages = useMemo(() => getCarViewImages(selectedCar), [selectedCar]);
+
+  const activeImageSrc =
+    carImages[activeImageAngle] ||
+    carImages.f3qv ||
+    carImages.front ||
+    selectedCar?.image ||
+    'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800';
+
+  const handleProceedToPayment = () => {
+    if (!selectedCar) { toast.error('Please select a vehicle'); return; }
+    if (!streetAddress.trim()) { toast.error('Please provide the address'); return; }
+    if (!travelDate) { toast.error('Please select travel date'); return; }
+    setViewStep(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSubmitBooking = async (e) => {
     e.preventDefault();
-    if (!couponInput.trim()) {
-      toast.error('Please enter a valid coupon code');
-      return;
-    }
+    if (!token) { toast.error('Please login to proceed'); setShowLogin(true); return; }
+    if (!customerName || !customerPhone || !customerEmail) { toast.error('Please fill all required billing details'); return; }
 
-    setCouponLoading(true);
-    const amount = fareCalculation?.subtotal || (selectedCar ? selectedCar.pricePerDay : 1500);
-    const res = await validateCoupon(couponInput, amount);
-    setCouponLoading(false);
-
-    if (res.success) {
-      setCouponApplied(res.coupon);
-      toast.success(res.message);
-    } else {
-      toast.error(res.message || 'Invalid coupon code');
-    }
-  };
-
-  const handleRemoveCoupon = () => {
-    setCouponApplied(null);
-    setCouponInput('');
-    toast.success('Coupon removed');
-  };
-
-  // Step Validation & Navigation
-  const handleNextStep = () => {
-    if (step === 1) {
-      if (!serviceType) {
-        toast.error('Please select a service type');
-        return;
-      }
-      setStep(2);
-    } else if (step === 2) {
-      if (!pickupLocation || !pickupDate) {
-        toast.error('Please select pickup location and date');
-        return;
-      }
-      if ((serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && !dropLocation) {
-        toast.error('Please enter destination / drop location');
-        return;
-      }
-      setStep(3);
-    } else if (step === 3) {
-      if (!selectedCar) {
-        toast.error('Please select a vehicle to proceed');
-        return;
-      }
-      setStep(4);
-    } else if (step === 4) {
-      setStep(5);
-    } else if (step === 5) {
-      if (!customerName || !customerEmail || !customerPhone) {
-        toast.error('Please fill in your name, email, and phone number');
-        return;
-      }
-      if (!token) {
-        setShowLogin(true);
-        toast('Please login or create an account to finalize your booking');
-        return;
-      }
-      setStep(6);
-    }
-    window.scrollTo({ top: 120, behavior: 'smooth' });
-  };
-
-  // Process Booking & Razorpay Payment
-  const handleFinalizeBooking = async () => {
-    if (!token) {
-      setShowLogin(true);
-      return;
-    }
-
-    setIsLoading(true);
-
+    setIsBookingSubmitting(true);
     try {
-      // 1. Create Booking in database
-      const bookingPayload = {
+      const fullAddress = `${streetAddress}, ${addressCity}, ${addressState} - ${addressPinCode}`;
+      const pickupLoc = airportTripType === 'airport_pickup' ? selectedAirport : fullAddress;
+      const dropLoc   = airportTripType === 'airport_pickup' ? fullAddress : selectedAirport;
+
+      const payload = {
         car: selectedCar._id,
-        serviceType,
-        pickupLocation,
-        dropLocation: serviceType === 'local_hourly' ? 'Local City Area' : dropLocation,
-        pickupDate,
-        returnDate: serviceType === 'outstation_roundtrip' || serviceType === 'daily_rental' ? returnDate : pickupDate,
-        pickupTime,
-        passengerCount: Number(passengerCount) || 1,
-        customerName,
-        customerPhone,
-        customerEmail,
-        additionalRequirements,
-        distanceKm: Number(distanceKm) || 0,
-        packageHours: Number(packageHours) || 0,
+        serviceType: 'airport_transfer',
+        tripSubtype: airportTripType,
+        airportName: selectedAirport,
+        flightNumber: flightNumber || 'N/A',
+        pickupLocation: pickupLoc,
+        dropLocation: dropLoc,
+        addressState, addressCity, addressPinCode,
+        pickupDate: travelDate,
+        returnDate: travelDate,
+        pickupTime: travelTime,
+        customerName, customerPhone, customerEmail,
+        isTraveller,
+        passengerDetails: isTraveller
+          ? { name: customerName, phone: customerPhone, email: customerEmail }
+          : { name: passengerName, phone: passengerPhone },
+        addons: { carDecorated: carDecorated === 'Yes', petAccompanied: petAccompanied === 'Yes' },
+        extraKm: Number(extraKmInput) || 0,
+        distanceKm: selectedCar.airport_included_km || 50,
+        packageHours: selectedCar.airport_included_hours || 2,
         couponCode: couponApplied?.code || '',
         paymentMethod
       };
 
-      const { data: bookingRes } = await axios.post('/api/bookings/create', bookingPayload);
-
-      if (!bookingRes.success) {
-        toast.error(bookingRes.message);
-        setIsLoading(false);
-        return;
-      }
-
-      const bookingId = bookingRes.bookingId;
-      const totalAmount = fareCalculation?.totalPrice || bookingRes.booking.price;
-
-      // 2. If Pay On Pickup / Cash
-      if (paymentMethod === 'pay_on_pickup') {
-        toast.success('Booking placed successfully! You can pay upon pickup.');
-        navigate(`/booking-confirmation/${bookingId}`);
-        return;
-      }
-
-      // 3. If Razorpay selected
-      const { data: orderRes } = await axios.post('/api/payment/create-order', {
-        bookingId,
-        amount: totalAmount
-      });
-
-      if (!orderRes.success) {
-        toast.error(orderRes.message || 'Payment initiation failed');
-        navigate(`/booking-confirmation/${bookingId}`);
-        return;
-      }
-
-      // Check if Razorpay SDK is available on window
-      const loadRazorpayScript = () => {
-        return new Promise((resolve) => {
-          if (window.Razorpay) {
-            resolve(true);
-            return;
-          }
-          const script = document.createElement('script');
-          script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-          script.onload = () => resolve(true);
-          script.onerror = () => resolve(false);
-          document.body.appendChild(script);
-        });
-      };
-
-      const isScriptLoaded = await loadRazorpayScript();
-
-      if (isScriptLoaded && orderRes.isLive && window.Razorpay) {
-        // Open live Razorpay Checkout Modal
-        const options = {
-          key: orderRes.key,
-          amount: orderRes.amount,
-          currency: orderRes.currency || 'INR',
-          name: 'GoRido Car Rental',
-          description: `Booking #${bookingId.slice(-6).toUpperCase()}`,
-          order_id: orderRes.orderId,
-          prefill: {
-            name: customerName,
-            email: customerEmail,
-            contact: customerPhone
-          },
-          theme: {
-            color: '#2563EB'
-          },
-          handler: async (response) => {
-            const verifyRes = await axios.post('/api/payment/verify', {
-              bookingId,
-              razorpayOrderId: response.razorpay_order_id,
-              razorpayPaymentId: response.razorpay_payment_id,
-              razorpaySignature: response.razorpay_signature
-            });
-
-            if (verifyRes.data.success) {
-              toast.success('Payment verified! Booking confirmed.');
-            } else {
-              toast.error(verifyRes.data.message);
-            }
-            navigate(`/booking-confirmation/${bookingId}`);
-          },
-          modal: {
-            ondismiss: () => {
-              toast('Payment pending. You can complete payment from My Bookings.');
-              navigate(`/booking-confirmation/${bookingId}`);
-            }
-          }
-        };
-
-        const razorpayInstance = new window.Razorpay(options);
-        razorpayInstance.open();
+      const { data } = await axios.post('/api/bookings/create', payload);
+      if (data.success) {
+        toast.success('Airport transfer booked successfully!');
+        navigate(`/booking-confirmation/${data.bookingId}`);
       } else {
-        // Test Simulation Mode verification (when live Razorpay keys are not yet configured)
-        const simRes = await axios.post('/api/payment/verify', {
-          bookingId,
-          razorpayOrderId: orderRes.orderId,
-          razorpayPaymentId: `pay_sim_${Date.now()}`,
-          razorpaySignature: 'simulated_signature'
-        });
-
-        toast.success('Payment completed via GoRido Secure Checkout!');
-        navigate(`/booking-confirmation/${bookingId}`);
+        toast.error(data.message || 'Failed to initiate booking');
       }
-    } catch (error) {
-      console.error('Booking submission error:', error);
-      toast.error(error.message || 'Something went wrong processing your booking');
+    } catch (err) {
+      console.error('Booking error:', err);
+      toast.error(err.response?.data?.message || err.message || 'Something went wrong');
     } finally {
-      setIsLoading(false);
+      setIsBookingSubmitting(false);
     }
   };
 
-  const stepsList = [
-    { num: 1, title: 'Service' },
-    { num: 2, title: 'Route' },
-    { num: 3, title: 'Vehicle' },
-    { num: 4, title: 'Pricing' },
-    { num: 5, title: 'Details' },
-    { num: 6, title: 'Payment' }
-  ];
+  const handleApplyCoupon = async () => {
+    if (!couponCode.trim()) return;
+    try {
+      const subtotal = fareData?.fareBreakdown?.subtotal || 3870;
+      const res = await validateCoupon(couponCode, subtotal);
+      if (res.success) { setCouponApplied(res.coupon); toast.success(res.message); }
+      else { toast.error(res.message); }
+    } catch { toast.error('Could not apply coupon'); }
+  };
 
   return (
-    <div className="min-h-screen bg-light/30 pb-20">
+    <div className="min-h-screen bg-light/40 py-8 px-4 sm:px-6 lg:px-8">
       <SEO
-        title="Instant Multi-Step Car Booking"
-        description="Book outstation cabs, airport transfers, and hourly city rentals with real-time dynamic pricing calculation and secure Razorpay payment."
+        title="Airport Transfer Booking | GoRido"
+        description="Book premium chauffeur-driven airport transfers with transparent fixed pricing, luggage tracking, and verified luxury fleet."
       />
 
-      {/* Header Banner */}
-      <div className="bg-white border-b border-borderColor/70 py-8 px-6 md:px-16 lg:px-24">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
-            <span className="text-primary text-xs font-bold uppercase tracking-wider">
-              GoRido Booking System
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
-              Customize & Reserve Your Journey
-            </h1>
-          </div>
-          <div className="text-right">
-            <span className="text-xs text-gray-500">Need help? 24/7 Helpline</span>
-            <p className="text-sm font-semibold text-primary">+1 (800) 555-RIDO</p>
-          </div>
-        </div>
-      </div>
+      <div className="max-w-5xl mx-auto space-y-6">
 
-      {/* Stepper Progress Bar */}
-      <div className="bg-white border-b border-borderColor/60 sticky top-0 z-30 shadow-xs">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-          <div className="flex items-center justify-between">
-            {stepsList.map((st) => {
-              const isCompleted = step > st.num;
-              const isCurrent = step === st.num;
-              return (
-                <button
-                  key={st.num}
-                  onClick={() => st.num < step && setStep(st.num)}
-                  disabled={st.num > step}
-                  className={`flex items-center gap-2 text-xs sm:text-sm font-medium transition ${isCurrent
-                      ? 'text-primary font-bold'
-                      : isCompleted
-                        ? 'text-gray-800 hover:text-primary cursor-pointer'
-                        : 'text-gray-400 cursor-not-allowed'
-                    }`}
-                >
-                  <span
-                    className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold transition ${isCurrent
-                        ? 'bg-primary text-white shadow-sm ring-4 ring-primary/15'
-                        : isCompleted
-                          ? 'bg-green-500 text-white'
-                          : 'bg-gray-100 text-gray-400'
-                      }`}
-                  >
-                    {isCompleted ? '✓' : st.num}
-                  </span>
-                  <span className="hidden md:inline">{st.title}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+        {/* ================================================= */}
+        {/* STEP 1 — Vehicle Showcase + Form + Cars List       */}
+        {/* ================================================= */}
+        {viewStep === 1 && (
+          <>
+            {/* --- Top Vehicle Showcase Card (Image 1 top) --- */}
+            {selectedCar && (
+              <MotionDiv
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-borderColor/70"
+              >
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
+                  {selectedCar.name || `${selectedCar.brand} ${selectedCar.model}`}
+                </h1>
 
-      {/* Main Booking Container */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left / Main Wizard Flow (Col 8) */}
-          <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-borderColor/70 shadow-sm">
-            <AnimatePresence mode="wait">
-              {/* STEP 1: Select Service */}
-              {step === 1 && (
-                <MotionDiv
-                  key="step1"
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 15 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                    Step 1: Choose Your Service
-                  </h2>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Select how you wish to travel with GoRido today.
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-                    {serviceOptions.map((opt) => {
-                      const isSelected = serviceType === opt.type;
-                      return (
-                        <div
-                          key={opt.type}
-                          onClick={() => setServiceType(opt.type)}
-                          className={`p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between ${isSelected
-                              ? 'border-primary bg-primary/5 shadow-md'
-                              : 'border-borderColor hover:border-gray-300 bg-white'
-                            }`}
-                        >
-                          <div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-light text-primary">
-                                {opt.badge}
-                              </span>
-                              <div
-                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-primary bg-primary' : 'border-gray-300'
-                                  }`}
-                              >
-                                {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
-                              </div>
-                            </div>
-                            <h3 className="font-bold text-gray-900 mt-3 text-base">{opt.title}</h3>
-                            <p className="text-xs text-gray-500 mt-1 leading-relaxed">{opt.desc}</p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </MotionDiv>
-              )}
-
-              {/* STEP 2: Route & Schedule */}
-              {step === 2 && (
-                <MotionDiv
-                  key="step2"
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 15 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                    Step 2: Route & Schedule
-                  </h2>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Provide your pickup, destination, and travel timings.
-                  </p>
-
-                  <div className="space-y-4 mt-6">
-                    {/* Pickup Location */}
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Pickup City / Location *
-                      </label>
-                      <select
-                        value={pickupLocation}
-                        onChange={(e) => setPickupLocation(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-                      >
-                        {cityList.map((city) => (
-                          <option key={city} value={city}>{city}</option>
-                        ))}
-                      </select>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  {/* Left: Car Preview + Angle Thumbnails */}
+                  <div className="lg:col-span-6 flex flex-col items-center">
+                    <div className="relative w-full h-64 sm:h-72 bg-light rounded-xl border border-borderColor/60 p-4 flex items-center justify-center overflow-hidden group">
+                      <img
+                        src={activeImageSrc}
+                        alt={selectedCar.name}
+                        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
                     </div>
 
-                    {/* Destination / Drop Location (If Outstation or Airport) */}
-                    {serviceType === 'airport_transfer' ? (
+                    {/* Multi-angle Thumbnails */}
+                    <div className="flex flex-wrap gap-2 mt-4 justify-center">
+                      {[
+                        { key: 'f3qv', label: 'Front 3/4' },
+                        { key: 'front', label: 'Front' },
+                        { key: 'inside', label: 'Inside' },
+                        { key: 'side', label: 'Side' },
+                        { key: 'rear', label: 'Rear' }
+                      ].map((item) => {
+                        const imgUrl = carImages[item.key] || selectedCar.image;
+                        const isActive = activeImageAngle === item.key;
+                        return (
+                          <button
+                            key={item.key}
+                            type="button"
+                            onClick={() => setActiveImageAngle(item.key)}
+                            className={`w-14 h-11 rounded-lg border p-1 bg-white overflow-hidden transition cursor-pointer ${
+                              isActive
+                                ? 'border-primary ring-2 ring-primary/20 scale-105'
+                                : 'border-borderColor hover:border-gray-400 opacity-75 hover:opacity-100'
+                            }`}
+                          >
+                            <img src={imgUrl} alt={item.label} className="w-full h-full object-contain" />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Right: Specs & Guarantee Badges */}
+                  <div className="lg:col-span-6 space-y-4">
+                    <p className="text-sm text-gray-600 italic leading-relaxed">
+                      {selectedCar.description ||
+                        `Choose a chauffeur driven ${selectedCar.name || selectedCar.model} (Seating: ${selectedCar.seating || selectedCar.seating_capacity}) in India for airport transfers, corporate travel, and city rides. Enjoy spacious seating, smooth performance, and professional chauffeur service across major locations.`}
+                    </p>
+
+                    <div className="py-3 border-y border-borderColor/60 space-y-2.5">
+                      <div className="flex items-center gap-3 text-gray-700">
+                        <span className="text-primary font-bold w-5 text-center">₹</span>
+                        <span className="text-sm">
+                          Starting from{' '}
+                          <strong className="text-gray-900 text-base">
+                            {currency} {Number(selectedCar.starting_from || selectedCar.airport_base_price || 3799).toLocaleString('en-IN')}
+                          </strong>
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-3 text-gray-700">
+                        <span className="text-gray-400 w-5 text-center text-base">🧳</span>
+                        <span className="text-sm">
+                          Luggage:{' '}
+                          <strong className="text-gray-900">
+                            {selectedCar.luggage || `${selectedCar.baggage_capacity || 2} medium + 2 small`}
+                          </strong>
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-3 text-gray-700">
+                        <span className="text-gray-400 w-5 text-center text-base">🪑</span>
+                        <span className="text-sm">
+                          Seating:{' '}
+                          <strong className="text-gray-900">
+                            {selectedCar.seating || selectedCar.seating_capacity || 4}
+                          </strong>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 3 Guarantee Badges */}
+                    <div className="grid grid-cols-3 gap-3 pt-1">
+                      {[
+                        { icon: '🏠', label: 'DOOR TO DOOR\nSERVICE' },
+                        { icon: '🛡️', label: 'SAFE AND SECURE\nTRAVEL' },
+                        { icon: '⭐', label: 'BEST LUXURY\nSERVICE' }
+                      ].map((badge) => (
+                        <div
+                          key={badge.label}
+                          className="bg-light border border-borderColor/70 rounded-xl p-3 text-center flex flex-col items-center justify-center gap-1.5"
+                        >
+                          <span className="text-xl">{badge.icon}</span>
+                          <span className="text-[10px] font-bold tracking-wider text-gray-700 uppercase whitespace-pre-line leading-tight">
+                            {badge.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </MotionDiv>
+            )}
+
+            {/* --- "Book Now!" Form Card (Images 1 & 2) --- */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-borderColor/70 space-y-5">
+              <div className="text-center">
+                <span className="text-primary text-xs font-bold uppercase tracking-wider">
+                  Instant Booking
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">Book Now!</h2>
+              </div>
+
+              {/* Service Type Tabs */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { key: 'airport_transfer', label: 'Airport Transfer' },
+                  { key: 'city_service', label: 'City Service' },
+                  { key: 'outstation_service', label: 'Outstation Service' }
+                ].map((s) => {
+                  const isActive = mainService === s.key;
+                  return (
+                    <button
+                      key={s.key}
+                      type="button"
+                      onClick={() => setMainService(s.key)}
+                      className={`py-3 px-4 rounded-xl font-semibold text-sm transition border cursor-pointer ${
+                        isActive
+                          ? 'bg-primary text-white border-primary shadow-xs'
+                          : 'bg-light text-gray-600 border-borderColor hover:bg-gray-100'
+                      }`}
+                    >
+                      {s.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Airport Sub-Tabs */}
+              {mainService === 'airport_transfer' && (
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { key: 'airport_pickup', label: 'Airport Pickup' },
+                    { key: 'airport_drop', label: 'Airport Drop' }
+                  ].map((t) => {
+                    const isActive = airportTripType === t.key;
+                    return (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => setAirportTripType(t.key)}
+                        className={`py-3 px-4 rounded-xl font-semibold text-sm transition border cursor-pointer ${
+                          isActive
+                            ? 'bg-primary/10 text-primary border-primary ring-1 ring-primary'
+                            : 'bg-light text-gray-600 border-borderColor hover:bg-gray-100'
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Form Fields */}
+              <div className="bg-light/60 rounded-2xl p-5 border border-borderColor/70 space-y-4">
+
+                {/* Row 1: Airport + Address (swapped based on trip type) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {airportTripType === 'airport_pickup' ? (
+                    <>
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Select Airport / Terminal Name *
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Select Pickup Airport <span className="text-red-500">*</span>
                         </label>
                         <select
-                          value={dropLocation}
-                          onChange={(e) => setDropLocation(e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-                          required
+                          value={selectedAirport}
+                          onChange={(e) => setSelectedAirport(e.target.value)}
+                          className="w-full bg-white border border-borderColor rounded-xl px-4 py-3 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 cursor-pointer"
                         >
-                          {airportList.map((apt) => (
+                          {richAirportList.map((apt) => (
                             <option key={apt} value={apt}>{apt}</option>
                           ))}
                         </select>
                       </div>
-                    ) : serviceType !== 'local_hourly' ? (
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Drop-off City / Destination *
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Complete Drop Address <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={streetAddress}
+                          onChange={(e) => setStreetAddress(e.target.value)}
+                          placeholder="House no, Street, Landmark"
+                          className="w-full bg-white border border-borderColor rounded-xl px-4 py-3 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 placeholder:text-gray-400"
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Complete Pickup Address <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={streetAddress}
+                          onChange={(e) => setStreetAddress(e.target.value)}
+                          placeholder="House no, Street, Landmark"
+                          className="w-full bg-white border border-borderColor rounded-xl px-4 py-3 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 placeholder:text-gray-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                          Select Drop Airport <span className="text-red-500">*</span>
                         </label>
                         <select
-                          value={dropLocation}
-                          onChange={(e) => setDropLocation(e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-                          required
+                          value={selectedAirport}
+                          onChange={(e) => setSelectedAirport(e.target.value)}
+                          className="w-full bg-white border border-borderColor rounded-xl px-4 py-3 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 cursor-pointer"
                         >
-                          {cityList.filter(c => c !== pickupLocation).map((city) => (
-                            <option key={city} value={city}>{city}</option>
+                          {richAirportList.map((apt) => (
+                            <option key={apt} value={apt}>{apt}</option>
                           ))}
                         </select>
                       </div>
-                    ) : null}
+                    </>
+                  )}
+                </div>
 
-                    {/* Hourly Package Selection (If Local Hourly) */}
-                    {serviceType === 'local_hourly' && (
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Select Hourly Package *
-                        </label>
-                        <div className="grid grid-cols-3 gap-3">
-                          {hourlyPackages.map((pkg) => (
-                            <button
-                              key={pkg.hours}
-                              type="button"
-                              onClick={() => {
-                                setPackageHours(pkg.hours);
-                                setDistanceKm(pkg.distance);
-                              }}
-                              className={`p-3 rounded-xl border text-center transition cursor-pointer ${packageHours === pkg.hours
-                                  ? 'border-primary bg-primary/5 text-primary font-bold shadow-xs'
-                                  : 'border-borderColor text-gray-700 hover:border-gray-300'
-                                }`}
-                            >
-                              <div className="text-sm font-bold">{pkg.hours} Hours</div>
-                              <div className="text-xs text-gray-500 mt-0.5">{pkg.distance} KM included</div>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                {/* Row 2: State, City, PIN */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {[
+                    { label: 'State', value: addressState, setter: setAddressState },
+                    { label: 'City', value: addressCity, setter: setAddressCity },
+                    { label: 'PIN Code', value: addressPinCode, setter: setAddressPinCode }
+                  ].map((f) => (
+                    <div key={f.label}>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1.5">{f.label}</label>
+                      <input
+                        type="text"
+                        value={f.value}
+                        onChange={(e) => f.setter(e.target.value)}
+                        className="w-full bg-white border border-borderColor rounded-xl px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                      />
+                    </div>
+                  ))}
+                </div>
 
-                    {/* Estimated Distance & Google Maps Route (If Outstation or Airport) */}
-                    {serviceType !== 'local_hourly' && (
-                      <div className="pt-2">
-                        <RouteMap
-                          pickupLocation={pickupLocation}
-                          dropLocation={dropLocation}
-                          distanceKm={distanceKm}
-                          serviceType={serviceType}
-                          onDistanceChange={(newDist) => setDistanceKm(newDist)}
-                        />
-                      </div>
-                    )}
+                {/* Row 3: Date & Time */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      Date <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      value={travelDate}
+                      min={todayStr}
+                      onChange={(e) => setTravelDate(e.target.value)}
+                      className="w-full bg-white border border-borderColor rounded-xl px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      Time <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="time"
+                      value={travelTime}
+                      onChange={(e) => setTravelTime(e.target.value)}
+                      className="w-full bg-white border border-borderColor rounded-xl px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                    {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
-                      <div>
-                        <div className="flex justify-between items-center mb-1.5">
-                          <label className="text-xs font-semibold uppercase tracking-wider text-gray-700">
-                            Fine-tune Highway Distance: <span className="text-primary font-bold">{distanceKm} KM</span>
-                          </label>
-                          <span className="text-xs text-gray-400">Slide to adjust</span>
-                        </div>
-                        <input
-                          type="range"
-                          min="50"
-                          max="1000"
-                          step="10"
-                          value={distanceKm}
-                          onChange={(e) => setDistanceKm(Number(e.target.value))}
-                          className="w-full accent-primary h-2 bg-gray-200 rounded-lg cursor-pointer"
-                        />
-                      </div>
-                    )}
+            {/* --- Cars List + Package Details (Images 1 & 3) --- */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-borderColor/70 space-y-5">
 
-                    {/* Dates & Times */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Pickup Date *
-                        </label>
-                        <input
-                          type="date"
-                          min={new Date().toISOString().split('T')[0]}
-                          value={pickupDate}
-                          onChange={(e) => setPickupDate(e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-                          required
-                        />
-                      </div>
+              {/* Filter Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <input
+                  type="text"
+                  placeholder="Search cars..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full border border-borderColor rounded-xl px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 placeholder:text-gray-400"
+                />
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-sm text-gray-700 bg-white outline-none focus:border-primary cursor-pointer"
+                >
+                  {availableCategories.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+                <select
+                  value={selectedBrand}
+                  onChange={(e) => setSelectedBrand(e.target.value)}
+                  className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-sm text-gray-700 bg-white outline-none focus:border-primary cursor-pointer"
+                >
+                  {availableBrands.map((b) => <option key={b} value={b}>{b}</option>)}
+                </select>
+                <select
+                  value={selectedSeating}
+                  onChange={(e) => setSelectedSeating(e.target.value)}
+                  className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-sm text-gray-700 bg-white outline-none focus:border-primary cursor-pointer"
+                >
+                  <option value="All">All Seating</option>
+                  <option value="4 Seater">1–4 Seater</option>
+                  <option value="5-7 Seater">5–7 Seater</option>
+                  <option value="8+ Seater">8+ Seater</option>
+                </select>
+              </div>
 
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Pickup Time *
-                        </label>
-                        <select
-                          value={pickupTime}
-                          onChange={(e) => setPickupTime(e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-                        >
-                          {['06:00 AM', '08:00 AM', '10:00 AM', '12:00 PM', '02:00 PM', '04:00 PM', '06:00 PM', '08:00 PM', '10:00 PM', '11:30 PM'].map((t) => (
-                            <option key={t} value={t}>{t}</option>
-                          ))}
-                        </select>
-                      </div>
+              {/* Cars Scrollable List */}
+              <div className="space-y-3 max-h-[450px] overflow-y-auto pr-1">
+                {filteredCars.map((car) => {
+                  const isSelected = selectedCar?._id === car._id;
+                  const carPrice = car.airport_base_price || car.pricePerDay || 3870;
 
-                      {(serviceType === 'outstation_roundtrip' || serviceType === 'daily_rental') && (
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                            Return Date *
-                          </label>
-                          <input
-                            type="date"
-                            min={pickupDate}
-                            value={returnDate}
-                            onChange={(e) => setReturnDate(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-                            required
+                  return (
+                    <div
+                      key={car._id}
+                      onClick={() => { setSelectedCar(car); setActiveImageAngle('f3qv'); }}
+                      className={`cursor-pointer rounded-xl p-4 transition-all flex items-center justify-between border ${
+                        isSelected
+                          ? 'border-primary ring-2 ring-primary/15 bg-primary/5'
+                          : 'border-borderColor/70 hover:border-gray-400 hover:bg-light/60'
+                      }`}
+                    >
+                      <div className="flex items-center gap-4 sm:gap-5">
+                        <div className="w-24 h-16 sm:w-28 flex-shrink-0 bg-light rounded-lg p-1.5 border border-borderColor/60 flex items-center justify-center">
+                          <img
+                            src={car.image}
+                            alt={car.name || car.model}
+                            className="max-h-full max-w-full object-contain"
                           />
                         </div>
-                      )}
+                        <div>
+                          <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                            {car.name || `${car.brand} ${car.model}`}
+                          </h3>
+                          <p className="text-xs text-gray-500 mt-0.5">
+                            {car.category || 'Sedan'} • {car.seating || car.seating_capacity || 4} Seating • {car.luggage || `${car.baggage_capacity || 2} medium + 2 small`}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="text-right flex-shrink-0">
+                        <div className="text-lg sm:text-xl font-bold text-gray-900">
+                          {currency}{Number(carPrice).toLocaleString('en-IN')}
+                        </div>
+                        <div className="text-[11px] text-gray-400 font-medium">Base Price</div>
+                      </div>
                     </div>
+                  );
+                })}
+
+                {filteredCars.length === 0 && (
+                  <div className="text-center py-10 text-gray-400 text-sm">
+                    No vehicles match the selected filter criteria.
                   </div>
-                </MotionDiv>
-              )}
+                )}
+              </div>
 
-              {/* STEP 3: Vehicle Selection */}
-              {step === 3 && (
-                <MotionDiv
-                  key="step3"
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 15 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-borderColor/60">
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                        Step 3: Select Your Vehicle
-                      </h2>
-                      <p className="text-sm text-gray-500 mt-1">
-                        Choose from our fleet of verified and sanitized cars ({filteredCars.length} available).
-                      </p>
+              {/* Trip Package Details Card (Image 3) */}
+              {selectedCar && (
+                <div className="bg-light/60 rounded-2xl p-6 border border-borderColor/70 space-y-5 mt-2">
+                  <div>
+                    <h3 className="text-lg font-bold text-gray-900">Trip Package Details</h3>
+                    <p className="text-xs text-gray-500 mt-0.5">Fare calculated on included distance & time</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {/* Package Limits + Extra KM */}
+                    <div className="bg-white p-4 rounded-xl border border-borderColor/70 space-y-3">
+                      <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Package Limits</h4>
+                      <ul className="space-y-2 text-xs text-gray-700">
+                        <li className="flex items-center gap-2">
+                          <span className="text-primary font-bold">✔</span>
+                          Upto {selectedCar.airport_included_km || 50} kms one-way
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <span className="text-primary font-bold">✔</span>
+                          Upto {selectedCar.airport_included_hours || 2} hrs duration
+                        </li>
+                      </ul>
+                      <div className="pt-3 border-t border-borderColor/60 flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-gray-700">Add extra km</span>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            min="0"
+                            value={extraKmInput}
+                            onChange={(e) => setExtraKmInput(e.target.value)}
+                            className="w-14 border border-borderColor rounded-lg px-2 py-1 text-center text-xs font-semibold text-gray-800 outline-none focus:border-primary"
+                          />
+                          <span className="text-xs font-bold text-primary">
+                            + {currency}{((Number(extraKmInput) || 0) * (selectedCar.extra_km_rate || 23)).toLocaleString('en-IN')} added
+                          </span>
+                        </div>
+                      </div>
                     </div>
 
-                    {/* Category Filter on Right Side */}
-                    <div className="flex items-center gap-2 self-start sm:self-center bg-light/80 px-3.5 py-1.5 rounded-2xl border border-borderColor shadow-2xs">
-                      <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Category:</span>
-                      <select
-                        value={selectedCategory}
-                        onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="px-3 py-1.5 rounded-xl border border-borderColor bg-white text-xs font-bold text-gray-800 outline-none focus:border-primary cursor-pointer"
-                      >
-                        {categories.map((cat) => (
-                          <option key={cat} value={cat}>
-                            {cat === 'All' ? `All (${cars.length})` : `${cat} (${cars.filter((c) => c.category === cat).length})`}
-                          </option>
+                    {/* Inclusions */}
+                    <div className="bg-white p-4 rounded-xl border border-borderColor/70 space-y-3">
+                      <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Inclusions</h4>
+                      <ul className="space-y-2 text-xs text-gray-700">
+                        {['30 mins waiting', 'Driver Charges', 'Fuel'].map((item) => (
+                          <li key={item} className="flex items-center gap-2 text-green-700">
+                            <span>✔</span> {item}
+                          </li>
                         ))}
-                      </select>
+                      </ul>
+                    </div>
+
+                    {/* Exclusions */}
+                    <div className="bg-white p-4 rounded-xl border border-borderColor/70 space-y-3">
+                      <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Exclusions</h4>
+                      <ul className="space-y-1.5 text-xs text-gray-600">
+                        <li className="text-amber-700 font-medium">
+                          + After limit: {currency}{selectedCar.extra_km_rate || 23}/km
+                        </li>
+                        <li className="text-amber-700 font-medium">
+                          + Extra time: {currency}{selectedCar.extra_hour_rate || 230}/hr
+                        </li>
+                        <li className="text-amber-700 font-medium">
+                          + Waiting: {currency}{selectedCar.waiting_per_hour || 230}/hr
+                        </li>
+                        {['Toll', 'Parking Charges', 'State Permit', 'Taxes'].map((ex) => (
+                          <li key={ex} className="flex items-center gap-2 text-gray-500 pt-0.5">
+                            <span className="text-red-400 font-bold">✖</span> {ex}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
-                  <div className="space-y-4 mt-6">
-                    {filteredCars.length === 0 ? (
-                      <div className="p-8 text-center bg-gray-50 rounded-2xl border border-borderColor text-gray-500 text-sm">
-                        No vehicles found in category <span className="font-bold text-gray-700">"{selectedCategory}"</span>.
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCategory('All')}
-                          className="ml-2 text-primary font-bold hover:underline cursor-pointer"
-                        >
-                          View all
-                        </button>
-                      </div>
-                    ) : (
-                      filteredCars.map((car) => {
-                        const isSelected = selectedCar?._id === car._id;
-                        return (
-                          <div
-                            key={car._id}
-                            onClick={() => setSelectedCar(car)}
-                            className={`p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col sm:flex-row items-center gap-5 ${isSelected
-                                ? 'border-primary bg-primary/5 shadow-md'
-                                : 'border-borderColor hover:border-gray-300 bg-white'
-                              }`}
-                          >
-                            <img
-                              src={car.image}
-                              alt={`${car.brand} ${car.model}`}
-                              className="w-full sm:w-44 h-28 object-cover rounded-xl bg-light"
-                            />
-                            <div className="flex-1 w-full">
-                              <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-light text-primary">
-                                  {car.category}
-                                </span>
-                                <div
-                                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-primary bg-primary' : 'border-gray-300'
-                                    }`}
-                                >
-                                  {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
-                                </div>
-                              </div>
-                              <h3 className="text-lg font-bold text-gray-900 mt-1">
-                                {car.brand} {car.model}
-                              </h3>
-                              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mt-2">
-                                <span>👥 {car.seating_capacity} Seats</span>
-                                <span>🧳 {car.baggage_capacity || 2} Bags</span>
-                                <span>⛽ {car.fuel_type}</span>
-                                <span>⚙️ {car.transmission}</span>
-                              </div>
-                            </div>
-                            <div className="text-right shrink-0">
-                              <div className="text-lg font-bold text-primary">
-                                {currency}{car.pricePerDay}
-                              </div>
-                              <span className="text-xs text-gray-400">
-                                or {currency}{car.pricePerKm || 13}/km
-                              </span>
-                            </div>
-                          </div>
-                        );
-                      }))}
+                  {/* Proceed to Payment */}
+                  <div className="flex justify-center pt-2">
+                    <button
+                      type="button"
+                      onClick={handleProceedToPayment}
+                      className="px-10 py-3.5 bg-primary hover:bg-primary-dull text-white font-semibold text-sm rounded-xl shadow-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
+                    >
+                      Proceed to Payment
+                    </button>
                   </div>
-                </MotionDiv>
+                </div>
               )}
+            </div>
+          </>
+        )}
 
-              {/* STEP 4: Price Breakdown & Coupon */}
-              {step === 4 && (
-                <MotionDiv
-                  key="step4"
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 15 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                    Step 4: Fare Breakdown & Offers
+        {/* ================================================= */}
+        {/* STEP 2 — Checkout & Billing (Image 4)              */}
+        {/* ================================================= */}
+        {viewStep === 2 && selectedCar && (
+          <MotionDiv
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-5"
+          >
+            {/* Back Button */}
+            <button
+              type="button"
+              onClick={() => { setViewStep(1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 hover:text-primary transition cursor-pointer"
+            >
+              ← Back to Edit Details
+            </button>
+
+            {/* Car Summary Header */}
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-borderColor/70 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div className="w-24 h-16 sm:w-28 flex-shrink-0 bg-light rounded-lg p-1 border border-borderColor/60 flex items-center justify-center">
+                  <img
+                    src={selectedCar.image}
+                    alt={selectedCar.name || selectedCar.model}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
+                <div>
+                  <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+                    {selectedCar.name || `${selectedCar.brand} ${selectedCar.model}`}
                   </h2>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Transparent pricing calculated by the GoRido Dynamic Pricing Engine.
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    {selectedCar.category} • {selectedCar.seating || selectedCar.seating_capacity} Seater • {selectedAirport}
                   </p>
+                </div>
+              </div>
+              <div className="text-right flex-shrink-0">
+                <div className="text-xl sm:text-2xl font-extrabold text-primary">
+                  {currency}{Number(fareData?.fareBreakdown?.totalPayable || 4466).toLocaleString('en-IN')}
+                </div>
+                <div className="text-xs text-gray-400">estimated payable</div>
+              </div>
+            </div>
 
-                  {/* Promo Coupon Applicator */}
-                  <div className="mt-6 p-4 rounded-2xl bg-light/50 border border-borderColor">
-                    <form onSubmit={handleApplyCoupon} className="flex gap-2">
-                      <input
-                        type="text"
-                        value={couponInput}
-                        onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                        placeholder="Enter Promo Code (e.g. GORIDO10)"
-                        className="flex-1 px-4 py-2.5 rounded-xl border border-borderColor bg-white text-sm uppercase font-semibold outline-none focus:border-primary"
-                      />
+            {/* Fare Breakdown */}
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-borderColor/70 space-y-3">
+              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Fare Breakdown</h3>
+              <div className="space-y-0">
+                {[
+                  { label: 'Base Car Fare', amount: Number(fareData?.fareBreakdown?.baseFare || selectedCar.airport_base_price || 3870) },
+                  { label: `Airport Entry Fee (${selectedAirport?.split('–')[0]?.trim() || 'Airport'})`, amount: 150 },
+                  { label: 'Airport Toll (Car)', amount: 170 },
+                  ...(Number(extraKmInput) > 0 ? [{
+                    label: `Pre-requested Extra KM (${extraKmInput} KM × ${currency}${selectedCar.extra_km_rate || 23})`,
+                    amount: (Number(extraKmInput) || 0) * (selectedCar.extra_km_rate || 23)
+                  }] : []),
+                  ...(carDecorated === 'Yes' ? [{ label: 'Car Decoration Add-on', amount: 500 }] : []),
+                  ...(petAccompanied === 'Yes' ? [{ label: 'Pet Accompanied Add-on', amount: 300 }] : []),
+                ].map((row, i, arr) => (
+                  <div
+                    key={row.label}
+                    className={`flex justify-between py-2.5 text-sm text-gray-700 ${i < arr.length - 1 ? 'border-b border-borderColor/60' : ''}`}
+                  >
+                    <span>{row.label}</span>
+                    <span className="font-semibold text-gray-900">{currency}{Number(row.amount).toLocaleString('en-IN')}</span>
+                  </div>
+                ))}
+                {couponApplied && (
+                  <div className="flex justify-between py-2.5 text-sm font-semibold text-green-700">
+                    <span>Coupon Discount ({couponApplied.code})</span>
+                    <span>− {currency}{Number(couponApplied.discount).toLocaleString('en-IN')}</span>
+                  </div>
+                )}
+                <div className="flex justify-between pt-3 mt-1 border-t border-borderColor text-sm font-bold text-gray-900">
+                  <span>Total Estimated Payable</span>
+                  <span className="text-primary text-base">
+                    {currency}{Number(fareData?.fareBreakdown?.totalPayable || 4466).toLocaleString('en-IN')}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Package Limits & Extra Charges */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white rounded-2xl p-5 shadow-sm border border-borderColor/70 space-y-3">
+                <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Package Limits</h4>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-light p-3 rounded-xl border border-borderColor/60 text-center">
+                    <span className="text-[11px] text-gray-500 block">Included Distance</span>
+                    <strong className="text-sm text-gray-900">Upto {selectedCar.airport_included_km || 50} km</strong>
+                  </div>
+                  <div className="bg-light p-3 rounded-xl border border-borderColor/60 text-center">
+                    <span className="text-[11px] text-gray-500 block">Included Duration</span>
+                    <strong className="text-sm text-gray-900">Upto {selectedCar.airport_included_hours || 2} hrs</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-5 shadow-sm border border-borderColor/70 space-y-3">
+                <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Extra Charges (if exceeded)</h4>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { label: 'Extra km', rate: `${currency}${selectedCar.extra_km_rate || 23}/km` },
+                    { label: 'Extra hour', rate: `${currency}${selectedCar.extra_hour_rate || 230}/hr` },
+                    { label: 'Waiting', rate: `${currency}${selectedCar.waiting_per_hour || 230}/hr` }
+                  ].map((item) => (
+                    <div key={item.label} className="bg-light p-2.5 rounded-xl border border-borderColor/60 text-center">
+                      <span className="text-[10px] text-gray-500 block">{item.label}</span>
+                      <strong className="text-xs text-gray-900">{item.rate}</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Disclaimer */}
+            <div className="text-[11px] text-gray-500 italic bg-light/60 p-4 rounded-xl border border-borderColor/60 leading-relaxed">
+              Disclaimer: This is an estimated fare. The final amount may increase if the trip exceeds included kilometers/time, due to waiting, tolls, route changes, night surcharges, or peak-season pricing. Contact customer care for hill station / holiday reservations.
+            </div>
+
+            {/* Add-ons */}
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-borderColor/70 space-y-4">
+              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Add-ons</h3>
+              {[
+                { label: 'Car would be decorated?', value: carDecorated, setter: setCarDecorated, yesLabel: 'Yes (+₹500)' },
+                { label: 'Accompanied with a pet?', value: petAccompanied, setter: setPetAccompanied, yesLabel: 'Yes (+₹300)' }
+              ].map((addon) => (
+                <div
+                  key={addon.label}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-light/60 rounded-xl border border-borderColor/60"
+                >
+                  <span className="text-sm font-medium text-gray-700">{addon.label}</span>
+                  <select
+                    value={addon.value}
+                    onChange={(e) => addon.setter(e.target.value)}
+                    className="bg-white border border-borderColor rounded-lg px-3 py-1.5 text-xs text-gray-700 outline-none focus:border-primary cursor-pointer"
+                  >
+                    <option value="No">No</option>
+                    <option value="Yes">{addon.yesLabel}</option>
+                  </select>
+                </div>
+              ))}
+            </div>
+
+            {/* Billing Details Form */}
+            <form onSubmit={handleSubmitBooking} className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-borderColor/70 space-y-5">
+              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">Billing Details</h3>
+
+              <div className="space-y-4">
+                {[
+                  { label: 'Full Name', type: 'text', value: customerName, setter: setCustomerName, required: true },
+                  { label: 'Billing Email Address', type: 'email', value: customerEmail, setter: setCustomerEmail, required: true },
+                  { label: 'Phone', type: 'tel', value: customerPhone, setter: setCustomerPhone, required: true },
+                  { label: 'Flight Number', type: 'text', value: flightNumber, setter: setFlightNumber, required: true, placeholder: 'e.g. AI 302 / 6E 2145' }
+                ].map((field) => (
+                  <div key={field.label}>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                      {field.label} {field.required && <span className="text-red-500">*</span>}
+                    </label>
+                    <input
+                      type={field.type}
+                      required={field.required}
+                      value={field.value}
+                      onChange={(e) => field.setter(e.target.value)}
+                      placeholder={field.placeholder || ''}
+                      className="w-full bg-light/60 border border-borderColor rounded-xl px-4 py-3 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 placeholder:text-gray-400"
+                    />
+                  </div>
+                ))}
+
+                {/* Traveller Switcher */}
+                <div className="pt-2">
+                  <label className="block text-xs font-semibold text-gray-700 mb-2">
+                    Are you the traveller? <span className="text-red-500">*</span>
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      { value: true, label: 'Yes, I am the traveller' },
+                      { value: false, label: 'No, booking for someone else' }
+                    ].map((opt) => (
                       <button
-                        type="submit"
-                        disabled={couponLoading}
-                        className="px-5 py-2.5 bg-primary hover:bg-primary-dull text-white text-sm font-semibold rounded-xl transition cursor-pointer"
+                        key={String(opt.value)}
+                        type="button"
+                        onClick={() => setIsTraveller(opt.value)}
+                        className={`py-3 px-4 rounded-xl text-xs font-semibold transition border cursor-pointer ${
+                          isTraveller === opt.value
+                            ? 'bg-primary/10 text-primary border-primary ring-1 ring-primary'
+                            : 'bg-light text-gray-600 border-borderColor hover:bg-gray-100'
+                        }`}
                       >
-                        {couponLoading ? 'Applying...' : 'Apply'}
+                        {opt.label}
                       </button>
-                    </form>
-
-                    {couponApplied && (
-                      <div className="flex items-center justify-between mt-3 text-xs bg-green-50 text-green-700 px-3 py-2 rounded-lg border border-green-200">
-                        <span>Coupon <strong>{couponApplied.code}</strong> applied ({couponApplied.discountPercentage}% off)</span>
-                        <button
-                          type="button"
-                          onClick={handleRemoveCoupon}
-                          className="text-red-500 font-bold hover:underline cursor-pointer"
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    )}
+                    ))}
                   </div>
+                </div>
 
-                  {/* Itemized Table */}
-                  {fareCalculation && (
-                    <div className="mt-6 space-y-3 text-sm">
-                      <div className="flex justify-between py-2 border-b border-borderColor/60">
-                        <span className="text-gray-600">Base Fare / Package</span>
-                        <span className="font-semibold text-gray-900">{currency}{fareCalculation.basePrice}</span>
-                      </div>
-                      {fareCalculation.extraKmCharges > 0 && (
-                        <div className="flex justify-between py-2 border-b border-borderColor/60">
-                          <span className="text-gray-600">Distance Tariff ({distanceKm} KM @ {currency}{fareCalculation.perKmRate}/km)</span>
-                          <span className="font-semibold text-gray-900">{currency}{fareCalculation.extraKmCharges}</span>
-                        </div>
-                      )}
-                      {fareCalculation.driverAllowance > 0 && (
-                        <div className="flex justify-between py-2 border-b border-borderColor/60">
-                          <span className="text-gray-600">Driver Allowance & Toll Allowance</span>
-                          <span className="font-semibold text-gray-900">{currency}{fareCalculation.driverAllowance}</span>
-                        </div>
-                      )}
-                      {fareCalculation.nightCharges > 0 && (
-                        <div className="flex justify-between py-2 border-b border-borderColor/60">
-                          <span className="text-gray-600">Night Drive Allowance</span>
-                          <span className="font-semibold text-gray-900">{currency}{fareCalculation.nightCharges}</span>
-                        </div>
-                      )}
-                      {fareCalculation.discountAmount > 0 && (
-                        <div className="flex justify-between py-2 border-b border-borderColor/60 text-green-600 font-medium">
-                          <span>Promo Discount</span>
-                          <span>- {currency}{fareCalculation.discountAmount}</span>
-                        </div>
-                      )}
-                      <div className="flex justify-between py-2 border-b border-borderColor/60">
-                        <span className="text-gray-600">GST Government Tax ({fareCalculation.gstPercentage}%)</span>
-                        <span className="font-semibold text-gray-900">{currency}{fareCalculation.taxAmount}</span>
-                      </div>
-                      <div className="flex justify-between py-3 text-lg font-bold text-gray-900">
-                        <span>Total Estimated Fare</span>
-                        <span className="text-primary">{currency}{fareCalculation.totalPrice}</span>
-                      </div>
-                    </div>
-                  )}
-                </MotionDiv>
-              )}
-
-              {/* STEP 5: Customer Details */}
-              {step === 5 && (
-                <MotionDiv
-                  key="step5"
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 15 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                    Step 5: Passenger & Contact Details
-                  </h2>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Enter the passenger details for driver dispatch and SMS updates.
-                  </p>
-
-                  <div className="space-y-4 mt-6">
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        value={customerName}
-                        onChange={(e) => setCustomerName(e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary"
-                        required
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Passenger Details (if booking for someone else) */}
+                {!isTraveller && (
+                  <div className="p-4 bg-light/60 rounded-xl border border-borderColor/70 space-y-3">
+                    <h4 className="text-xs font-bold text-gray-800">Passenger Details</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Mobile Number *
-                        </label>
+                        <label className="block text-[11px] font-semibold text-gray-600 mb-1">Passenger Full Name *</label>
+                        <input
+                          type="text"
+                          required
+                          value={passengerName}
+                          onChange={(e) => setPassengerName(e.target.value)}
+                          placeholder="Passenger Name"
+                          className="w-full bg-white border border-borderColor rounded-lg px-3 py-2 text-xs text-gray-700 outline-none focus:border-primary"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-gray-600 mb-1">Passenger Phone *</label>
                         <input
                           type="tel"
-                          value={customerPhone}
-                          onChange={(e) => setCustomerPhone(e.target.value)}
-                          placeholder="+1 (555) 019-2834"
-                          className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary"
                           required
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Email Address *
-                        </label>
-                        <input
-                          type="email"
-                          value={customerEmail}
-                          onChange={(e) => setCustomerEmail(e.target.value)}
-                          placeholder="john@example.com"
-                          className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary"
-                          required
+                          value={passengerPhone}
+                          onChange={(e) => setPassengerPhone(e.target.value)}
+                          placeholder="Passenger Phone"
+                          className="w-full bg-white border border-borderColor rounded-lg px-3 py-2 text-xs text-gray-700 outline-none focus:border-primary"
                         />
                       </div>
                     </div>
+                  </div>
+                )}
 
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Passenger Count
-                      </label>
-                      <select
-                        value={passengerCount}
-                        onChange={(e) => setPassengerCount(Number(e.target.value))}
-                        className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary"
+                {/* Promo Code */}
+                <div className="pt-2 border-t border-borderColor/60">
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">Have a promo coupon code?</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      placeholder="Enter promo code (e.g. WELCOME100)"
+                      value={couponCode}
+                      onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                      className="w-full bg-light/60 border border-borderColor rounded-xl px-4 py-2.5 text-xs text-gray-700 outline-none focus:border-primary uppercase placeholder:text-gray-400 placeholder:normal-case"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleApplyCoupon}
+                      className="px-5 py-2.5 bg-gray-900 hover:bg-gray-700 text-white rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer transition"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                </div>
+
+                {/* Payment Method */}
+                <div className="pt-2 border-t border-borderColor/60 space-y-2">
+                  <label className="block text-xs font-semibold text-gray-700">Payment Method</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      { key: 'pay_on_pickup', label: 'Pay Chauffeur on Pickup' },
+                      { key: 'razorpay', label: 'Online Payment (UPI/Cards)' }
+                    ].map((pm) => (
+                      <button
+                        key={pm.key}
+                        type="button"
+                        onClick={() => setPaymentMethod(pm.key)}
+                        className={`p-3 rounded-xl text-xs font-medium border text-left flex items-center gap-2 cursor-pointer transition ${
+                          paymentMethod === pm.key
+                            ? 'bg-primary/10 text-primary border-primary ring-1 ring-primary'
+                            : 'bg-light text-gray-600 border-borderColor hover:bg-gray-100'
+                        }`}
                       >
-                        {[1, 2, 3, 4, 5, 6, 7, 8, 10, 12].map((num) => (
-                          <option key={num} value={num}>{num} Passenger{num > 1 ? 's' : ''}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Special Instructions / Additional Requirements (Optional)
-                      </label>
-                      <textarea
-                        value={additionalRequirements}
-                        onChange={(e) => setAdditionalRequirements(e.target.value)}
-                        placeholder="Need child safety seat, pet-friendly vehicle, extra luggage space, flight number..."
-                        rows="3"
-                        className="w-full px-4 py-3 rounded-xl border border-borderColor bg-white text-sm outline-none focus:border-primary resize-y"
-                      />
-                    </div>
+                        <div className={`w-3.5 h-3.5 rounded-full border-2 flex-shrink-0 ${
+                          paymentMethod === pm.key ? 'border-primary bg-primary' : 'border-gray-400'
+                        }`} />
+                        {pm.label}
+                      </button>
+                    ))}
                   </div>
-                </MotionDiv>
-              )}
-
-              {/* STEP 6: Payment Method & Confirmation */}
-              {step === 6 && (
-                <MotionDiv
-                  key="step6"
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 15 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
-                    Step 6: Payment & Confirmation
-                  </h2>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Select your preferred payment method to complete the reservation.
-                  </p>
-
-                  <div className="space-y-4 mt-6">
-                    {/* Razorpay Option */}
-                    <div
-                      onClick={() => setPaymentMethod('razorpay')}
-                      className={`p-5 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between ${paymentMethod === 'razorpay'
-                          ? 'border-primary bg-primary/5 shadow-sm'
-                          : 'border-borderColor hover:border-gray-300'
-                        }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
-                          💳
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-gray-900 text-base">Razorpay Online Payment</h4>
-                          <p className="text-xs text-gray-500">Credit/Debit Cards, UPI, Netbanking & Wallets (Instant Confirmation)</p>
-                        </div>
-                      </div>
-                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${paymentMethod === 'razorpay' ? 'border-primary bg-primary' : 'border-gray-300'}`}>
-                        {paymentMethod === 'razorpay' && <div className="w-2 h-2 rounded-full bg-white" />}
-                      </div>
-                    </div>
-
-                    {/* Pay on Pickup Option */}
-                    <div
-                      onClick={() => setPaymentMethod('pay_on_pickup')}
-                      className={`p-5 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between ${paymentMethod === 'pay_on_pickup'
-                          ? 'border-primary bg-primary/5 shadow-sm'
-                          : 'border-borderColor hover:border-gray-300'
-                        }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
-                          💵
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-gray-900 text-base">Pay On Pickup / Handover</h4>
-                          <p className="text-xs text-gray-500">Pay cash or UPI directly to chauffeur upon car arrival</p>
-                        </div>
-                      </div>
-                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${paymentMethod === 'pay_on_pickup' ? 'border-primary bg-primary' : 'border-gray-300'}`}>
-                        {paymentMethod === 'pay_on_pickup' && <div className="w-2 h-2 rounded-full bg-white" />}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 p-4 rounded-xl bg-gray-50 text-xs text-gray-600 border border-borderColor/60">
-                    🔒 All transactions are encrypted with 256-bit SSL security. By continuing, you agree to the GoRido Terms of Service and Cancellation Policy.
-                  </div>
-                </MotionDiv>
-              )}
-            </AnimatePresence>
-
-            {/* Navigation Buttons */}
-            <div className="flex items-center justify-between mt-8 pt-6 border-t border-borderColor/70">
-              {step > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setStep(step - 1)}
-                  className="px-6 py-3 border border-borderColor hover:border-gray-400 text-gray-700 text-sm font-semibold rounded-xl transition cursor-pointer"
-                >
-                  ← Back
-                </button>
-              ) : (
-                <div />
-              )}
-
-              {step < 6 ? (
-                <button
-                  type="button"
-                  onClick={handleNextStep}
-                  className="px-8 py-3 bg-primary hover:bg-primary-dull text-white text-sm font-semibold rounded-xl transition shadow-md hover:shadow-lg cursor-pointer"
-                >
-                  Continue →
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleFinalizeBooking}
-                  disabled={isLoading}
-                  className="px-8 py-3.5 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-xl transition shadow-lg cursor-pointer flex items-center gap-2"
-                >
-                  {isLoading ? 'Processing Reservation...' : `Confirm & Pay ${currency}${fareCalculation?.totalPrice || ''}`}
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Right Summary Card (Col 4) */}
-          <div className="lg:col-span-4 sticky top-24 space-y-6">
-            <div className="bg-white rounded-3xl p-6 border border-borderColor/70 shadow-sm">
-              <h3 className="font-bold text-gray-900 text-lg border-b border-borderColor/60 pb-3">
-                Booking Summary
-              </h3>
-
-              <div className="mt-4 space-y-3 text-sm">
-                <div>
-                  <span className="text-xs text-gray-400 block uppercase">Service</span>
-                  <span className="font-semibold text-gray-800 capitalize">
-                    {serviceType.replace('_', ' ')}
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-xs text-gray-400 block uppercase">Trip Route</span>
-                  <span className="font-semibold text-gray-800">
-                    {pickupLocation} {dropLocation && `➔ ${dropLocation}`}
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-xs text-gray-400 block uppercase">Date & Time</span>
-                  <span className="font-semibold text-gray-800">
-                    {pickupDate} at {pickupTime}
-                  </span>
-                </div>
-
-                {selectedCar && (
-                  <div className="pt-3 border-t border-borderColor/60">
-                    <span className="text-xs text-gray-400 block uppercase">Selected Vehicle</span>
-                    <div className="flex items-center gap-3 mt-1.5">
-                      <img
-                        src={selectedCar.image}
-                        alt=""
-                        className="w-14 h-10 object-cover rounded-lg bg-light"
-                      />
-                      <div>
-                        <p className="font-bold text-gray-900 text-sm">
-                          {selectedCar.brand} {selectedCar.model}
-                        </p>
-                        <p className="text-xs text-gray-500">{selectedCar.category}</p>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {fareCalculation && (
-                  <div className="pt-3 border-t border-borderColor/60">
-                    <div className="flex justify-between items-baseline">
-                      <span className="font-bold text-gray-900">Total Price</span>
-                      <span className="text-2xl font-bold text-primary">
-                        {currency}{fareCalculation.totalPrice}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-400 mt-1">Includes GST tax & driver allowance</p>
-                  </div>
-                )}
-
-                {/* Quick Continue Button in Sidebar */}
-                <div className="pt-4 mt-2 border-t border-borderColor/60">
-                  {step < 6 ? (
-                    <button
-                      type="button"
-                      onClick={handleNextStep}
-                      disabled={step === 3 && !selectedCar}
-                      className={`w-full py-3.5 px-4 text-sm font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer ${step === 3 && !selectedCar
-                          ? 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none'
-                          : 'bg-primary hover:bg-primary-dull text-white shadow-primary/25 hover:shadow-lg active:scale-[0.98]'
-                        }`}
-                    >
-                      <span>{step === 3 ? 'Continue with Selected Car' : 'Continue'}</span>
-                      <span>→</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={handleFinalizeBooking}
-                      disabled={isLoading}
-                      className="w-full py-3.5 px-4 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-xl transition shadow-lg cursor-pointer flex items-center justify-center gap-2 active:scale-[0.98]"
-                    >
-                      {isLoading ? 'Processing Reservation...' : `Confirm & Pay ${currency}${fareCalculation?.totalPrice || ''}`}
-                    </button>
-                  )}
                 </div>
               </div>
-            </div>
 
-            {/* Quick Guarantees Card */}
-            <div className="bg-primary/5 rounded-2xl p-5 border border-primary/20 text-xs space-y-2 text-gray-700">
-              <div className="flex items-center gap-2 font-bold text-primary">
-                <span>🛡️</span> GoRido Travel Assurance
+              {/* Submit */}
+              <div className="pt-4">
+                <button
+                  type="submit"
+                  disabled={isBookingSubmitting}
+                  className="w-full py-4 bg-primary hover:bg-primary-dull text-white font-bold text-base rounded-xl shadow-sm transition-all active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {isBookingSubmitting
+                    ? 'Securing Your Booking...'
+                    : `Confirm & Book Transfer • ${currency}${Number(fareData?.fareBreakdown?.totalPayable || 4466).toLocaleString('en-IN')}`}
+                </button>
               </div>
-              <p>• Verified, polite, background-checked chauffeurs.</p>
-              <p>• Free cancellation up to 4 hours before pickup.</p>
-              <p>• Clean, sanitized vehicles with 24/7 roadside assist.</p>
-            </div>
-          </div>
-        </div>
+            </form>
+          </MotionDiv>
+        )}
+
       </div>
     </div>
   );

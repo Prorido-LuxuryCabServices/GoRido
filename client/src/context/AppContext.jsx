@@ -86,7 +86,18 @@ export const AppProvider = ({ children }) => {
             const { data } = await axios.post('/api/pricing/calculate', fareParams);
             return data;
         } catch (error) {
-            console.error("calculateFare error:", error.message);
+            console.error("calculateFare error:", error);
+            return { success: false, message: error.message };
+        }
+    };
+
+    // Airport Specific Dynamic Fare Calculator
+    const calculateAirportFare = async (params) => {
+        try {
+            const { data } = await axios.post('/api/pricing/calculate-airport', params);
+            return data;
+        } catch (error) {
+            console.error("calculateAirportFare error:", error);
             return { success: false, message: error.message };
         }
     };
@@ -117,17 +128,15 @@ export const AppProvider = ({ children }) => {
         const storedToken = localStorage.getItem('token');
         if (storedToken) {
             setToken(storedToken);
-            axios.defaults.headers.common['Authorization'] = `${storedToken}`;
-            fetchUser();
+            axios.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`;
         }
         fetchCars();
         fetchServices();
     }, []);
 
-    // useEffect to update header authorization
+    // Fetch user profile whenever token changes
     useEffect(() => {
         if (token) {
-            axios.defaults.headers.common['Authorization'] = `${token}`;
             fetchUser();
         }
     }, [token]);
@@ -141,15 +150,13 @@ export const AppProvider = ({ children }) => {
         token,
         setToken,
         isOwner,
-        setIsOwner,
-        fetchUser,
         showLogin,
         setShowLogin,
-        logout,
-        fetchCars,
         cars,
         setCars,
         services,
+        fetchCars,
+        fetchUser,
         fetchServices,
         pickupDate,
         setPickupDate,
@@ -158,7 +165,9 @@ export const AppProvider = ({ children }) => {
         bookingDraft,
         setBookingDraft,
         calculateFare,
-        validateCoupon
+        calculateAirportFare,
+        validateCoupon,
+        logout
     };
 
     return (

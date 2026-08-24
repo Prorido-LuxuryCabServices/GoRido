@@ -8,12 +8,22 @@ import {
     toggleCarAvailability,
     updateUserImage,
     getAllCustomers,
-    syncGoogleSheetFleet
+    syncGoogleSheetFleet,
+    requestOwnerAccess,
+    getOwnerRequests,
+    approveOwnerRequest,
+    rejectOwnerRequest
 } from "../controllers/ownerController.js";
 import { protect } from "../middleware/auth.js";
 import upload from "../middleware/multer.js";
 
 const ownerRouter = express.Router();
+
+// Access Request Routes
+ownerRouter.post('/request-access', protect, requestOwnerAccess);
+ownerRouter.get('/access-requests', protect, getOwnerRequests);
+ownerRouter.post('/approve-access', protect, approveOwnerRequest);
+ownerRouter.post('/reject-access', protect, rejectOwnerRequest);
 
 ownerRouter.post('/change-role', protect, changeRoleToOwner);
 ownerRouter.post(
@@ -39,3 +49,4 @@ ownerRouter.get('/sync-sheet', syncGoogleSheetFleet);
 ownerRouter.post('/sync-sheet', syncGoogleSheetFleet);
 
 export default ownerRouter;
+

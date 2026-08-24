@@ -17,24 +17,17 @@ const servicesList = [
 ];
 
 const Navbar = () => {
-  const { setShowLogin, user, logout, isOwner, axios, setIsOwner } = useAppContext();
+  const { setShowLogin, user, logout, isOwner } = useAppContext();
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const navigate = useNavigate();
 
-  const changeRole = async () => {
-    try {
-      const { data } = await axios.post('/api/owner/change-role');
-      if (data.success) {
-        setIsOwner(true);
-        toast.success(data.message);
-        navigate('/owner');
-      } else {
-        toast.error(data.message);
-      }
-    } catch (error) {
-      toast.error(error.message);
+  const handleOwnerClick = () => {
+    if (isOwner) {
+      navigate('/owner');
+    } else {
+      navigate('/owner-access-request');
     }
   };
 
@@ -158,10 +151,10 @@ const Navbar = () => {
             </Link>
 
             <button
-              onClick={() => (isOwner ? navigate('/owner') : changeRole())}
+              onClick={handleOwnerClick}
               className="px-4 py-2 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary transition cursor-pointer text-xs font-bold"
             >
-              {isOwner ? 'Admin Panel' : 'Owner Access'}
+              {isOwner ? 'Admin Panel' : 'Partner Access'}
             </button>
 
             <button
@@ -237,11 +230,11 @@ const Navbar = () => {
                 <button
                   onClick={() => {
                     setOpen(false);
-                    isOwner ? navigate('/owner') : changeRole();
+                    handleOwnerClick();
                   }}
                   className="w-full py-3 rounded-xl border border-primary text-primary font-bold text-sm"
                 >
-                  {isOwner ? 'Admin Panel' : 'Become Owner / List Cars'}
+                  {isOwner ? 'Admin Panel' : 'Request Owner / Partner Access'}
                 </button>
                 <button
                   onClick={() => {

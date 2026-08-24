@@ -147,34 +147,25 @@ const formatCarDocument = (item) => {
     }
     if (!model) model = fullName || brand;
 
-    // Normalizing category
-    let category = item.category || "Sedan";
-    if (category.toLowerCase().includes("electric") && category.toLowerCase().includes("bus")) {
-        category = "Bus";
-    } else if (category.toLowerCase().includes("sports") || category.toLowerCase().includes("convertible")) {
-        category = "Luxury";
-    } else if (category.toLowerCase().includes("van")) {
-        category = "Tempo";
-    } else if (category.toLowerCase().includes("electric")) {
-        category = "Electric";
-    }
+    // Keep category clean & descriptive
+    let category = item.category ? item.category.trim() : "Sedan";
 
     // Seating capacity
-    let seating = 4;
-    if (item.seating) {
-        const seatMatches = item.seating.match(/\d+/g);
+    let seatingCapacity = 4;
+    let seatingStr = item.seating ? String(item.seating).trim() : "4";
+    if (seatingStr) {
+        const seatMatches = seatingStr.match(/\d+/g);
         if (seatMatches && seatMatches.length > 0) {
-            seating = parseInt(seatMatches[seatMatches.length - 1], 10);
+            seatingCapacity = parseInt(seatMatches[seatMatches.length - 1], 10);
         }
     }
 
-    // Baggage capacity
-    let baggage = 2;
-    if (item.luggage) {
-        const luggageMatch = item.luggage.match(/\d+/);
-        if (luggageMatch) {
-            baggage = parseInt(luggageMatch[0], 10);
-        }
+    // Baggage capacity & luggage text
+    let luggageStr = item.luggage ? String(item.luggage).trim() : "3 medium + 2 small";
+    let baggageCapacity = 2;
+    const luggageMatch = luggageStr.match(/\d+/);
+    if (luggageMatch) {
+        baggageCapacity = parseInt(luggageMatch[0], 10);
     }
 
     // Fuel Type & Transmission inferring
@@ -182,9 +173,10 @@ const formatCarDocument = (item) => {
     let transmission = "Automatic";
 
     const nameLower = fullName.toLowerCase();
-    if (nameLower.includes("electric") || nameLower.includes("ev") || category === "Electric") {
+    const catLower = category.toLowerCase();
+    if (nameLower.includes("electric") || nameLower.includes("ev") || catLower.includes("electric")) {
         fuel_type = "Electric";
-    } else if (nameLower.includes("diesel") || category === "Bus" || category === "Tempo" || brand.toLowerCase() === "volvo") {
+    } else if (nameLower.includes("diesel") || catLower.includes("bus") || catLower.includes("van") || brand.toLowerCase() === "volvo") {
         fuel_type = "Diesel";
     } else if (nameLower.includes("hybrid")) {
         fuel_type = "Hybrid";
@@ -192,18 +184,48 @@ const formatCarDocument = (item) => {
         fuel_type = "CNG / Petrol";
     }
 
-    if (category === "Bus" || category === "Tempo") {
+    if (catLower.includes("bus") || catLower.includes("tempo")) {
         transmission = "Manual";
     }
 
-    // Pricing
-    const startingFrom = parseInt(item['starting from'] || item.city_base_price_1 || '4999', 10);
-    const pricePerDay = isNaN(startingFrom) ? 4999 : startingFrom;
-    const pricePerKm = parseInt(item.extra_km_rate || '14', 10) || 14;
-    const baseFare = parseInt(item.outstation_base_price || item.airport_base_price || '500', 10) || 500;
+    // Number parser helper
+    const parseNum = (val, defaultVal = 0) => {
+        if (!val || val === "#REF!" || isNaN(val)) return defaultVal;
+        const cleaned = String(val).replace(/[^0-9.]/g, '');
+        const parsed = parseFloat(cleaned);
+        return isNaN(parsed) ? defaultVal : parsed;
+    };
 
-    // Features
-    const includes = item.includes ? item.includes.split(",").map(f => f.replace(/"/g, '').trim()) : [];
+    const airportBasePrice = parseNum(item.airport_base_price, 3870);
+    const cityBasePrice1 = parseNum(item.city_base_price_1, 3800);
+    const cityBasePrice2 = parseNum(item.city_base_price_2, 4720);
+    const cityBasePrice3 = parseNum(item.city_base_price_3, 5640);
+    const cityFullDayPrice = parseNum(item.city_full_day_price, 6900);
+    const outstationBasePrice = parseNum(item.outstation_base_price, 6900);
+    const startingFrom = parseNum(item['starting from'] || item.airport_base_price, 3799);
+
+    const extraKmRate = parseNum(item.extra_km_rate, 23);
+    const extraHourRate = parseNum(item.extra_hour_rate, 230);
+    const waitingPerHour = parseNum(item.waiting_per_hour, 230);
+    const driverAllowanceDay = parseNum(item.driver_allowance_day, 600);
+    const driverAllowanceNight = parseNum(item.driver_allowance_night, 600);
+
+    const airportIncludedKm = parseNum(item.airport_included_km, 50);
+    const airportIncludedHours = parseNum(item.airport_included_hours, 2);
+    const cityIncludedKm1 = parseNum(item.city_included_km_1, 80);
+    const cityIncludedHours1 = parseNum(item.city_included_hours_1, 8);
+    const cityIncludedKm2 = parseNum(item.city_included_km_2, 100);
+    const cityIncludedHours2 = parseNum(item.city_included_hours_2, 10);
+    const cityIncludedKm3 = parseNum(item.city_included_km_3, 120);
+    const cityIncludedHours3 = parseNum(item.city_included_hours_3, 12);
+    const cityFullDayKm = parseNum(item.city_full_day_km, 300);
+    const outstationIncludedKm = parseNum(item.outstation_included_km, 300);
+    const outstationIncludedHours = parseNum(item.outstation_included_hours, 24);
+
+    // Includes & Excludes
+    const includes = item.includes ? item.includes.split(",").map(f => f.replace(/"/g, '').trim()).filter(Boolean) : ["Driver Charges", "Fuel"];
+    const excludes = item.excludes ? item.excludes.split(",").map(f => f.replace(/"/g, '').trim()).filter(Boolean) : ["Toll", "Parking Charges", "State Permit", "Taxes"];
+
     const features = Array.from(new Set([
         ...includes,
         "Air Conditioning",
@@ -212,24 +234,58 @@ const formatCarDocument = (item) => {
         "Clean & Sanitized Interiors"
     ])).filter(Boolean);
 
-    const locations = ["New York", "Los Angeles", "Chicago", "Houston", "San Francisco", "Miami", "Boston", "Dallas"];
+    const locations = ["Delhi", "Mumbai", "Bengaluru", "Hyderabad", "Chennai", "Kolkata", "Ahmedabad", "Pune"];
     const location = locations[parseInt(item.id || "0", 10) % locations.length];
 
     return {
         brand: brand,
         model: model,
+        name: fullName,
         image: item.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
         year: 2024,
         category: category,
-        seating_capacity: seating,
-        baggage_capacity: baggage,
+        seating: seatingStr,
+        seating_capacity: seatingCapacity,
+        luggage: luggageStr,
+        baggage_capacity: baggageCapacity,
         fuel_type: fuel_type,
         transmission: transmission,
-        pricePerDay: pricePerDay,
-        pricePerKm: pricePerKm,
-        baseFare: baseFare,
+        
+        pricePerDay: startingFrom,
+        pricePerKm: extraKmRate,
+        baseFare: airportBasePrice,
+        starting_from: startingFrom,
+        product_url: item.product_url || "",
+
+        airport_base_price: airportBasePrice,
+        city_base_price_1: cityBasePrice1,
+        city_base_price_2: cityBasePrice2,
+        city_base_price_3: cityBasePrice3,
+        city_full_day_price: cityFullDayPrice,
+        outstation_base_price: outstationBasePrice,
+
+        extra_km_rate: extraKmRate,
+        extra_hour_rate: extraHourRate,
+        waiting_per_hour: waitingPerHour,
+        driver_allowance_day: driverAllowanceDay,
+        driver_allowance_night: driverAllowanceNight,
+
+        airport_included_km: airportIncludedKm,
+        airport_included_hours: airportIncludedHours,
+        city_included_km_1: cityIncludedKm1,
+        city_included_hours_1: cityIncludedHours1,
+        city_included_km_2: cityIncludedKm2,
+        city_included_hours_2: cityIncludedHours2,
+        city_included_km_3: cityIncludedKm3,
+        city_included_hours_3: cityIncludedHours3,
+        city_full_day_km: cityFullDayKm,
+        outstation_included_km: outstationIncludedKm,
+        outstation_included_hours: outstationIncludedHours,
+
+        includes: includes,
+        excludes: excludes,
         location: location,
-        description: `Premium ${fullName} available for city rentals, airport transfers, corporate mobility, and long-distance outstation journeys. Includes ${includes.join(', ') || 'verified driver and fuel'}.`,
+        description: `Choose a chauffeur driven ${fullName} (Seating: ${seatingStr}) in India for airport transfers, corporate travel, and city rides. Enjoy spacious seating, smooth performance, and professional chauffeur service across major locations.`,
         features: features,
         isAvaliable: true
     };
@@ -263,3 +319,4 @@ export const seedAllFleet = async () => {
 };
 
 seedAllFleet();
+

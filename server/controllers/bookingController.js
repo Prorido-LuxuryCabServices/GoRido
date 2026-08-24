@@ -1,6 +1,6 @@
 import Booking from "../models/Booking.js";
 import Car from "../models/Car.js";
-import { computeFareBreakdown } from "./pricingController.js";
+import { computeFareBreakdown, computeAirportFareBreakdown } from "./pricingController.js";
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (carId, pickupDate, returnDate) => {
@@ -50,9 +50,15 @@ export const createBooking = async (req, res) => {
         const { _id: userId } = req.user;
         const {
             car: carId,
-            serviceType = "daily_rental",
+            serviceType = "airport_transfer",
+            tripSubtype = "airport_pickup",
+            airportName = "",
+            flightNumber = "",
             pickupLocation,
             dropLocation = "",
+            addressState = "",
+            addressCity = "",
+            addressPinCode = "",
             pickupDate,
             returnDate,
             pickupTime = "10:00 AM",
@@ -60,14 +66,18 @@ export const createBooking = async (req, res) => {
             customerName = "",
             customerPhone = "",
             customerEmail = "",
+            isTraveller = true,
+            passengerDetails = {},
+            addons = {},
+            extraKm = 0,
             additionalRequirements = "",
-            distanceKm = 0,
-            packageHours = 8,
+            distanceKm = 50,
+            packageHours = 2,
             couponCode = "",
             paymentMethod = "pay_on_pickup"
         } = req.body;
 
-        if (!carId || !pickupDate || !returnDate || !pickupLocation) {
+        if (!carId || !pickupDate || (!pickupLocation && !dropLocation)) {
             return res.json({ success: false, message: "Please fill all required booking details" });
         }
 
@@ -76,22 +86,54 @@ export const createBooking = async (req, res) => {
             return res.json({ success: false, message: "Selected car not found" });
         }
 
-        const isAvailable = await checkAvailability(carId, pickupDate, returnDate);
+        const effectiveReturnDate = returnDate || pickupDate;
+        const isAvailable = await checkAvailability(carId, pickupDate, effectiveReturnDate);
         if (!isAvailable) {
             return res.json({ success: false, message: "Selected vehicle is already booked for these dates" });
         }
 
-        // Calculate authoritative fare breakdown via Pricing Engine
-        const fare = await computeFareBreakdown({
-            serviceType,
-            carId,
-            distanceKm,
-            packageHours,
-            pickupDate,
-            returnDate,
-            pickupTime,
-            couponCode
-        });
+        let calculatedPrice = 0;
+        let fareBreakdownData = {};
+        let baseFare = 0;
+        let extraKmRateVal = 0;
+        let discountAmountVal = 0;
+
+        if (serviceType === "airport_transfer") {
+            const airportFare = await computeAirportFareBreakdown({
+                carId,
+                tripSubtype,
+                airportName,
+                extraKm,
+                addons,
+                couponCode
+            });
+            calculatedPrice = airportFare.fareBreakdown.totalPayable;
+            fareBreakdownData = airportFare.fareBreakdown;
+            baseFare = airportFare.fareBreakdown.baseFare;
+            extraKmRateVal = airportFare.fareBreakdown.extraKmRate;
+            discountAmountVal = airportFare.fareBreakdown.discount;
+        } else {
+            const generalFare = await computeFareBreakdown({
+                serviceType,
+                carId,
+                distanceKm,
+                packageHours,
+                pickupDate,
+                returnDate: effectiveReturnDate,
+                pickupTime,
+                couponCode
+            });
+            calculatedPrice = generalFare.totalPrice;
+            baseFare = generalFare.basePrice;
+            extraKmRateVal = generalFare.perKmRate;
+            discountAmountVal = generalFare.discountAmount;
+            fareBreakdownData = {
+                baseFare: generalFare.basePrice,
+                subtotal: generalFare.subtotal,
+                discount: generalFare.discountAmount,
+                totalPayable: generalFare.totalPrice
+            };
+        }
 
         const ownerId = carData.owner || userId;
 
@@ -100,25 +142,37 @@ export const createBooking = async (req, res) => {
             owner: ownerId,
             user: userId,
             serviceType,
-            pickupLocation,
-            dropLocation,
+            tripSubtype,
+            airportName,
+            flightNumber,
+            pickupLocation: pickupLocation || airportName,
+            dropLocation: dropLocation || airportName,
+            addressState,
+            addressCity,
+            addressPinCode,
             pickupDate: new Date(pickupDate),
-            returnDate: new Date(returnDate),
+            returnDate: new Date(effectiveReturnDate),
             pickupTime,
             passengerCount: Number(passengerCount) || 1,
             customerName: customerName || req.user.name,
             customerPhone: customerPhone || req.user.phone || "",
             customerEmail: customerEmail || req.user.email,
+            isTraveller: isTraveller !== false,
+            passengerDetails: passengerDetails || {},
+            addons: addons || {},
+            extraKm: Number(extraKm) || 0,
             additionalRequirements,
-            distanceKm: Number(distanceKm) || 0,
-            packageHours: Number(packageHours) || 0,
-            basePrice: fare.basePrice,
-            extraKmRate: fare.perKmRate,
-            driverAllowance: fare.driverAllowance,
-            taxAmount: fare.taxAmount,
-            discountAmount: fare.discountAmount,
-            couponCode: fare.appliedCoupon ? fare.appliedCoupon.code : "",
-            price: fare.totalPrice,
+            distanceKm: Number(distanceKm) || 50,
+            packageHours: Number(packageHours) || 2,
+            basePrice: baseFare,
+            airportEntryFee: fareBreakdownData.airportEntryFee || 0,
+            airportToll: fareBreakdownData.airportToll || 0,
+            extraKmRate: extraKmRateVal,
+            extraKmCharges: fareBreakdownData.extraKmAmount || 0,
+            discountAmount: discountAmountVal,
+            couponCode: couponCode ? couponCode.toUpperCase() : "",
+            price: calculatedPrice,
+            fareBreakdown: fareBreakdownData,
             paymentMethod,
             paymentStatus: paymentMethod === "razorpay" ? "pending" : "pending",
             status: "pending"
@@ -135,6 +189,7 @@ export const createBooking = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+
 
 // API to List User Bookings
 export const getUserBookings = async (req, res) => {

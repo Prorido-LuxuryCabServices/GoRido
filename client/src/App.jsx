@@ -12,6 +12,7 @@ import Contact from './pages/Contact';
 import About from './pages/About';
 import Faq from './pages/Faq';
 import Blog from './pages/Blog';
+import OwnerAccessRequest from './pages/OwnerAccessRequest';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import CancellationRefund from './pages/CancellationRefund';
@@ -58,6 +59,8 @@ const App = () => {
         <Route path="/about" element={<About />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
+        <Route path="/partner" element={<OwnerAccessRequest />} />
 
         {/* Legal Pages */}
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

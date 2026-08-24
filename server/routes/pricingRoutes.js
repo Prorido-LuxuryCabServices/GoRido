@@ -1,6 +1,7 @@
 import express from "express";
 import {
     calculateFare,
+    calculateAirportFare,
     validateCoupon,
     getPricingRules,
     savePricingRule,
@@ -15,8 +16,10 @@ const pricingRouter = express.Router();
 
 // Public Routes
 pricingRouter.post("/calculate", calculateFare);
+pricingRouter.post("/calculate-airport", calculateAirportFare);
 pricingRouter.post("/validate-coupon", validateCoupon);
 pricingRouter.get("/rules", getPricingRules);
+
 
 // Admin Routes
 pricingRouter.post("/rules/save", protect, savePricingRule);

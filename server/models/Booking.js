@@ -8,27 +8,79 @@ const bookingSchema = new mongoose.Schema({
     serviceType: {
         type: String,
         enum: ["outstation_oneway", "outstation_roundtrip", "local_hourly", "airport_transfer", "daily_rental", "corporate", "wedding"],
-        default: "daily_rental"
+        default: "airport_transfer"
     },
+    tripSubtype: {
+        type: String,
+        enum: ["airport_pickup", "airport_drop", "city_local", "outstation_oneway", "outstation_roundtrip", ""],
+        default: "airport_pickup"
+    },
+    airportName: { type: String, default: "" },
+    flightNumber: { type: String, default: "" },
+    
+    // Address Details
     pickupLocation: { type: String, required: true },
     dropLocation: { type: String, default: "" },
+    addressState: { type: String, default: "" },
+    addressCity: { type: String, default: "" },
+    addressPinCode: { type: String, default: "" },
+
     pickupDate: { type: Date, required: true },
     returnDate: { type: Date, required: true },
     pickupTime: { type: String, default: "10:00 AM" },
     passengerCount: { type: Number, default: 1 },
+
+    // Primary Booker
     customerName: { type: String, default: "" },
     customerPhone: { type: String, default: "" },
     customerEmail: { type: String, default: "" },
+    
+    // Traveller Mode
+    isTraveller: { type: Boolean, default: true },
+    passengerDetails: {
+        name: { type: String, default: "" },
+        phone: { type: String, default: "" },
+        email: { type: String, default: "" }
+    },
+
+    // Add-ons & Extra Requests
+    addons: {
+        carDecorated: { type: Boolean, default: false },
+        petAccompanied: { type: Boolean, default: false }
+    },
+    extraKm: { type: Number, default: 0 },
     additionalRequirements: { type: String, default: "" },
-    distanceKm: { type: Number, default: 0 },
-    packageHours: { type: Number, default: 0 },
+    
+    // Limits and distance
+    distanceKm: { type: Number, default: 50 },
+    packageHours: { type: Number, default: 2 },
+    
+    // Itemized Pricing & Calculations
     basePrice: { type: Number, default: 0 },
+    airportEntryFee: { type: Number, default: 0 },
+    airportToll: { type: Number, default: 0 },
     extraKmRate: { type: Number, default: 0 },
+    extraKmCharges: { type: Number, default: 0 },
     driverAllowance: { type: Number, default: 0 },
+    addonCharges: { type: Number, default: 0 },
     taxAmount: { type: Number, default: 0 },
     discountAmount: { type: Number, default: 0 },
     couponCode: { type: String, default: "" },
+    
     price: { type: Number, required: true },
+    fareBreakdown: {
+        baseFare: { type: Number, default: 0 },
+        airportEntryFee: { type: Number, default: 0 },
+        airportToll: { type: Number, default: 0 },
+        extraKmRate: { type: Number, default: 0 },
+        extraKm: { type: Number, default: 0 },
+        extraKmAmount: { type: Number, default: 0 },
+        addonAmount: { type: Number, default: 0 },
+        subtotal: { type: Number, default: 0 },
+        discount: { type: Number, default: 0 },
+        totalPayable: { type: Number, default: 0 }
+    },
+
     status: {
         type: String,
         enum: ["pending", "confirmed", "completed", "cancelled"],

@@ -152,6 +152,115 @@ export const computeFareBreakdown = async ({
     };
 };
 
+// Helper for exact airport transfer fare calculation
+export const computeAirportFareBreakdown = async ({
+    carId,
+    tripSubtype = "airport_pickup",
+    airportName = "",
+    extraKm = 0,
+    addons = {},
+    couponCode = ""
+}) => {
+    let car = null;
+    if (carId) {
+        car = await Car.findById(carId);
+    }
+
+    if (!car) {
+        throw new Error("Vehicle not found for fare calculation");
+    }
+
+    const baseFare = Number(car.airport_base_price) || Number(car.pricePerDay) || 3870;
+    const airportEntryFee = 150;
+    const airportToll = 170;
+    const extraKmRate = Number(car.extra_km_rate) || 23;
+    const extraHourRate = Number(car.extra_hour_rate) || 230;
+    const waitingPerHour = Number(car.waiting_per_hour) || 230;
+
+    const includedKm = Number(car.airport_included_km) || 50;
+    const includedHours = Number(car.airport_included_hours) || 2;
+
+    const requestedExtraKm = Math.max(0, parseInt(extraKm, 10) || 0);
+    const extraKmAmount = requestedExtraKm * extraKmRate;
+
+    let addonAmount = 0;
+    if (addons?.carDecorated) addonAmount += 500;
+    if (addons?.petAccompanied) addonAmount += 300;
+
+    const subtotal = baseFare + airportEntryFee + airportToll + extraKmAmount + addonAmount;
+
+    let discountAmount = 0;
+    let appliedCoupon = null;
+
+    if (couponCode) {
+        const coupon = await Coupon.findOne({
+            code: couponCode.trim().toUpperCase(),
+            isActive: true,
+            $or: [{ expiresAt: null }, { expiresAt: { $gte: new Date() } }]
+        });
+
+        if (coupon && subtotal >= coupon.minBookingAmount) {
+            discountAmount = Math.min((subtotal * coupon.discountPercentage) / 100, coupon.maxDiscount);
+            appliedCoupon = {
+                code: coupon.code,
+                discountPercentage: coupon.discountPercentage,
+                discount: Math.round(discountAmount)
+            };
+        }
+    }
+
+    const totalPayable = Math.max(0, Math.round(subtotal - discountAmount));
+
+    return {
+        car: {
+            _id: car._id,
+            brand: car.brand,
+            model: car.model,
+            name: car.name || `${car.brand} ${car.model}`,
+            category: car.category,
+            seating: car.seating || car.seating_capacity,
+            luggage: car.luggage || `${car.baggage_capacity} bags`,
+            image: car.image,
+            images: car.images
+        },
+        packageLimits: {
+            includedKm,
+            includedHours
+        },
+        extraRates: {
+            extraKmRate,
+            extraHourRate,
+            waitingPerHour
+        },
+        fareBreakdown: {
+            baseFare,
+            airportEntryFee,
+            airportToll,
+            extraKm: requestedExtraKm,
+            extraKmRate,
+            extraKmAmount,
+            addonAmount,
+            subtotal,
+            discount: Math.round(discountAmount),
+            totalPayable
+        },
+        appliedCoupon,
+        inclusions: car.includes?.length ? car.includes : ["30 mins waiting", "Driver Charges", "Fuel"],
+        exclusions: car.excludes?.length ? car.excludes : ["Toll", "Parking Charges", "State Permit", "Taxes"]
+    };
+};
+
+// API: Airport Fare Calculation
+export const calculateAirportFare = async (req, res) => {
+    try {
+        const result = await computeAirportFareBreakdown(req.body);
+        res.json({ success: true, ...result });
+    } catch (error) {
+        console.error("Airport fare calculation error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 // API: Dynamic Price Calculation
 export const calculateFare = async (req, res) => {
     try {
@@ -204,6 +313,7 @@ export const validateCoupon = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+
 
 // API: Get All Pricing Rules
 export const getPricingRules = async (req, res) => {

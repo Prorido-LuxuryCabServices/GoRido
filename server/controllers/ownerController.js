@@ -3,8 +3,10 @@ import Booking from "../models/Booking.js";
 import Car from "../models/Car.js";
 import User from "../models/User.js";
 import Enquiry from "../models/Enquiry.js";
+import OwnerRequest from "../models/OwnerRequest.js";
 import fs from "fs";
 import { syncFleetFromGoogleSheet } from "../utils/sheetSync.js";
+import { sendOwnerAccessRequestEmail } from "../utils/emailService.js";
 
 // API to Sync Fleet Directly from Google Sheet
 export const syncGoogleSheetFleet = async (req, res) => {
@@ -16,12 +18,113 @@ export const syncGoogleSheetFleet = async (req, res) => {
     }
 };
 
-// API to Change Role of User to Owner / Admin
+// API to Request Owner / Partner Access (Dispatches email to hussainasghar017@gmail.com)
+export const requestOwnerAccess = async (req, res) => {
+    try {
+        const { _id, email: userEmail, name: userName } = req.user;
+        const { name, email, phone, city, fleetSize, message } = req.body;
+
+        const reqName = name || userName || "Partner Requester";
+        const reqEmail = email || userEmail;
+        const reqPhone = phone || req.user.phone || "";
+
+        // If user is already the primary admin or owner
+        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'hussainasghar017@gmail.com') {
+            return res.json({
+                success: true,
+                isAlreadyOwner: true,
+                message: "You already have owner/admin privileges."
+            });
+        }
+
+        // Create or update OwnerRequest record
+        const newRequest = await OwnerRequest.create({
+            user: _id,
+            name: reqName,
+            email: reqEmail,
+            phone: reqPhone,
+            city: city || "",
+            fleetSize: fleetSize || "1-5 Vehicles",
+            message: message || "",
+            status: "pending"
+        });
+
+        // Dispatch email notification to hussainasghar017@gmail.com
+        const emailResult = await sendOwnerAccessRequestEmail({
+            name: reqName,
+            email: reqEmail,
+            phone: reqPhone,
+            city: city || "",
+            fleetSize: fleetSize || "1-5 Vehicles",
+            message: message || ""
+        });
+
+        if (emailResult.sent) {
+            await OwnerRequest.findByIdAndUpdate(newRequest._id, { emailSent: true });
+        }
+
+        res.json({
+            success: true,
+            message: "Access request submitted! An email has been sent to hussainasghar017@gmail.com for review."
+        });
+    } catch (error) {
+        console.error("Owner access request error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API to View all Owner Access Requests (For Hussain in Admin Panel)
+export const getOwnerRequests = async (req, res) => {
+    try {
+        const requests = await OwnerRequest.find({}).populate('user', 'name email role').sort({ createdAt: -1 });
+        res.json({ success: true, requests });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API to Approve an Owner Access Request
+export const approveOwnerRequest = async (req, res) => {
+    try {
+        const { requestId } = req.body;
+        const request = await OwnerRequest.findById(requestId);
+        if (!request) {
+            return res.json({ success: false, message: "Request not found" });
+        }
+
+        await User.findByIdAndUpdate(request.user, { role: "owner" });
+        await OwnerRequest.findByIdAndUpdate(requestId, { status: "approved" });
+
+        res.json({ success: true, message: `Access granted! ${request.name} is now an owner.` });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API to Reject an Owner Access Request
+export const rejectOwnerRequest = async (req, res) => {
+    try {
+        const { requestId } = req.body;
+        await OwnerRequest.findByIdAndUpdate(requestId, { status: "rejected" });
+        res.json({ success: true, message: "Request rejected." });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Protected Role Switch (Only allows hussainasghar017@gmail.com or already verified owners)
 export const changeRoleToOwner = async (req, res) => {
     try {
-        const { _id } = req.user;
-        await User.findByIdAndUpdate(_id, { role: "owner" });
-        res.json({ success: true, message: "Role changed to owner. You can now access the admin panel." });
+        const { _id, email, role } = req.user;
+        if (email?.toLowerCase() === 'hussainasghar017@gmail.com' || role === 'owner' || role === 'admin') {
+            await User.findByIdAndUpdate(_id, { role: "owner" });
+            return res.json({ success: true, message: "Welcome to GoRido Admin Panel." });
+        }
+        res.json({
+            success: false,
+            requiresRequest: true,
+            message: "Owner access requires administrator approval. Please submit an access request."
+        });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
