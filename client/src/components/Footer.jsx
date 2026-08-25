@@ -34,17 +34,23 @@ const Footer = () => {
 
             {/* Social Links */}
             <div className="flex items-center gap-3 mt-6">
-              {[assets.facebook_logo, assets.instagram_logo, assets.twitter_logo, assets.gmail_logo].map(
-                (logo, i) => (
-                  <a
-                    key={i}
-                    href="#"
-                    className="w-9 h-9 rounded-full bg-light border border-borderColor flex items-center justify-center hover:border-primary hover:bg-primary/10 transition"
-                  >
-                    <img src={logo} className="w-4 h-4 opacity-70 hover:opacity-100 transition" alt="social" />
-                  </a>
-                )
-              )}
+              {[
+                { name: "Facebook", logo: assets.facebook_logo, url: "https://www.facebook.com/rajshekharsocial/" },
+                { name: "Instagram", logo: assets.instagram_logo, url: "https://www.instagram.com/gorido_car_rental/" },
+                { name: "X (Twitter)", logo: assets.twitter_logo, url: "https://x.com/GoRidoCarRental" },
+                { name: "Email", logo: assets.gmail_logo, url: "mailto:rshekhar418@gmail.com" },
+              ].map((item, i) => (
+                <a
+                  key={i}
+                  href={item.url}
+                  target={item.url.startsWith("http") ? "_blank" : undefined}
+                  rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                  aria-label={item.name}
+                  className="w-9 h-9 rounded-full bg-light border border-borderColor flex items-center justify-center hover:border-primary hover:bg-primary/10 transition"
+                >
+                  <img src={item.logo} className="w-4 h-4 opacity-70 hover:opacity-100 transition" alt={item.name} />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -85,7 +91,7 @@ const Footer = () => {
               <li>📍 #9, B7, Local Shopping Complex, D6</li>
               <li>🏙️ Sector D, Vasant Kunj, New Delhi 110070</li>
               <li>📞 +91 9108670001</li>
-              <li>✉️ cs@gorido.in</li>
+              <li>✉️ <a href="mailto:rshekhar418@gmail.com" className="hover:text-primary transition">rshekhar418@gmail.com</a></li>
               <li className="pt-2">
                 <Link
                   to="/booking"

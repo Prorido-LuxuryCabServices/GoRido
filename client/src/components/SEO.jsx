@@ -97,9 +97,9 @@ const SEO = ({
         addressCountry: 'IN',
       },
       sameAs: [
-        'https://facebook.com/gorido',
-        'https://instagram.com/gorido',
-        'https://twitter.com/gorido',
+        'https://www.facebook.com/rajshekharsocial/',
+        'https://www.instagram.com/gorido_car_rental/',
+        'https://x.com/GoRidoCarRental',
       ],
     };
     schemasToInject.push(orgSchema);

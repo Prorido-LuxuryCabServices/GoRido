@@ -11,7 +11,7 @@ const MotionArticle = motion.article;
 
 const contactCards = [
   { icon: '⌖', title: 'Headquarters', lines: ['#9, B7, Local Shopping Complex, D6', 'Sector D, Vasant Kunj, New Delhi 110070'] },
-  { icon: '✉', title: 'Email Support', lines: ['cs@gorido.in', 'support@gorido.in'] },
+  { icon: '✉', title: 'Email Support', lines: ['rshekhar418@gmail.com', 'support@gorido.in'] },
   { icon: '☎', title: '24/7 Helpline', lines: ['+91 9108670001'] },
   { icon: '◷', title: 'Operational Hours', lines: ['Cabs: 24 Hours / 7 Days', 'Support Desk: Mon – Sun (24/7)'] },
 ];
