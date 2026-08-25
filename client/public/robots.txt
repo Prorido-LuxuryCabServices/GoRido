@@ -1,0 +1,14 @@
+# robots.txt for GoRido Car Rental & Mobility
+User-agent: *
+Allow: /
+Disallow: /owner/
+Disallow: /owner/*
+Disallow: /booking-confirmation/
+Disallow: /my-bookings
+Disallow: /thank-you
+
+# Crawl-delay recommendation
+Crawl-delay: 1
+
+# Sitemap Location
+Sitemap: https://gorido.com/sitemap.xml

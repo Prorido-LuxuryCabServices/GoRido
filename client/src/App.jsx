@@ -16,6 +16,9 @@ import OwnerAccessRequest from './pages/OwnerAccessRequest';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import CancellationRefund from './pages/CancellationRefund';
+import ThankYou from './pages/ThankYou';
+import RouteLandingPage from './pages/RouteLandingPage';
+import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
 
 // Admin / Owner Pages
@@ -61,6 +64,8 @@ const App = () => {
         <Route path="/blog" element={<Blog />} />
         <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
         <Route path="/partner" element={<OwnerAccessRequest />} />
+        <Route path="/thank-you" element={<ThankYou />} />
+        <Route path="/route/:slug" element={<RouteLandingPage />} />
 
         {/* Legal Pages */}
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
@@ -79,6 +84,9 @@ const App = () => {
           <Route path="manage-enquiries" element={<ManageEnquiries />} />
           <Route path="manage-payments" element={<ManagePayments />} />
         </Route>
+
+        {/* 404 Catch-All */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       {!isOwnerPath && <Footer />}

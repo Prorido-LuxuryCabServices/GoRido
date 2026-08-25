@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { assets } from '../assets/assets';
 import Loader from '../components/Loader';
 import SEO from '../components/SEO';
+import CarCard from '../components/CarCard';
 import { useAppContext } from '../context/AppContext';
 import { getCarViewImages } from '../carViewImages';
 
@@ -42,9 +43,9 @@ const CarDetails = () => {
       ...prev,
       selectedCarId: car._id,
       serviceType: selectedService,
-      pickupLocation: car.location || 'New York'
+      pickupLocation: car.location || 'Delhi'
     }));
-    navigate(`/booking?carId=${car._id}&serviceType=${selectedService}&pickupLocation=${car.location || ''}`);
+    navigate(`/booking?carId=${car._id}&serviceType=${selectedService}&pickupLocation=${car.location || 'Delhi'}`);
     window.scrollTo(0, 0);
   };
 
@@ -257,6 +258,37 @@ const CarDetails = () => {
             </p>
           </div>
         </div>
+
+        {/* Similar Vehicles Cross-Sell Section */}
+        {cars.filter((c) => c._id !== car._id && c.category === car.category).length > 0 && (
+          <div className="mt-16 pt-12 border-t border-borderColor/70">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <span className="text-primary text-xs font-bold uppercase tracking-wider">
+                  Recommendations
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
+                  Similar {car.category} Vehicles
+                </h2>
+              </div>
+              <Link
+                to="/cars"
+                className="text-primary text-xs sm:text-sm font-semibold hover:underline"
+              >
+                View Full Fleet ➔
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {cars
+                .filter((c) => c._id !== car._id && c.category === car.category)
+                .slice(0, 3)
+                .map((similarCar) => (
+                  <CarCard key={similarCar._id} car={similarCar} />
+                ))}
+            </div>
+          </div>
+        )}
       </div>
     </main>
   );

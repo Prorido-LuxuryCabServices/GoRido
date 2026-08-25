@@ -105,7 +105,7 @@ const Navbar = () => {
         <Link
           to="/cars"
           className={`transition hover:text-primary ${
-            location.pathname === '/cars' ? 'text-primary font-bold' : ''
+            location.pathname === '/cars' || location.pathname === '/fleet' ? 'text-primary font-bold' : ''
           }`}
         >
           Our Fleet

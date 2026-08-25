@@ -6,7 +6,7 @@ import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import FeaturedSection from '../components/FeaturedSection';
 import Banner from '../components/Banner';
 import Testimonial from '../components/Testimonial';
-import Newsletter from '../components/Newsletter';
+import HomeBlogSection from '../components/HomeBlogSection';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 
@@ -219,8 +219,8 @@ const Home = () => {
       {/* Customer Testimonials */}
       <Testimonial />
 
-      {/* Newsletter */}
-      <Newsletter />
+      {/* Featured Travel Guides & Blog Section */}
+      <HomeBlogSection />
     </main>
   );
 };

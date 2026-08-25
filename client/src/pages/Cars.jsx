@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import Title from '../components/Title';
@@ -26,8 +26,15 @@ const Cars = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedFuel, setSelectedFuel] = useState('All');
   const [selectedTransmission, setSelectedTransmission] = useState('All');
+  const [maxPrice, setMaxPrice] = useState(50000);
   const [sortBy, setSortBy] = useState('featured');
   const [filteredCars, setFilteredCars] = useState([]);
+
+  // Calculate dynamic highest price in fleet
+  const highestFleetPrice = useMemo(() => {
+    if (!cars || cars.length === 0) return 50000;
+    return Math.max(...cars.map((c) => c.pricePerDay || 0), 10000);
+  }, [cars]);
 
   useEffect(() => {
     let result = [...cars];
@@ -59,6 +66,11 @@ const Cars = () => {
       result = result.filter((c) => c.transmission.toLowerCase() === selectedTransmission.toLowerCase());
     }
 
+    // Max Price filter
+    if (maxPrice < highestFleetPrice) {
+      result = result.filter((c) => (c.pricePerDay || 0) <= maxPrice);
+    }
+
     // Sort
     if (sortBy === 'price-low') {
       result.sort((a, b) => a.pricePerDay - b.pricePerDay);
@@ -69,15 +81,15 @@ const Cars = () => {
     }
 
     setFilteredCars(result);
-  }, [input, selectedCategory, selectedFuel, selectedTransmission, sortBy, cars]);
+  }, [input, selectedCategory, selectedFuel, selectedTransmission, maxPrice, sortBy, cars, highestFleetPrice]);
 
   const handleBookNow = (car) => {
     setBookingDraft((prev) => ({
       ...prev,
       selectedCarId: car._id,
-      pickupLocation: car.location || 'New York'
+      pickupLocation: car.location || 'Delhi'
     }));
-    navigate(`/booking?carId=${car._id}&pickupLocation=${car.location || ''}`);
+    navigate(`/booking?carId=${car._id}&pickupLocation=${car.location || 'Delhi'}`);
     window.scrollTo(0, 0);
   };
 
@@ -154,8 +166,8 @@ const Cars = () => {
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${selectedCategory === cat
-                    ? 'bg-primary text-white shadow-xs'
-                    : 'bg-light text-gray-600 hover:bg-gray-200'
+                  ? 'bg-primary text-white shadow-xs'
+                  : 'bg-light text-gray-600 hover:bg-gray-200'
                   }`}
               >
                 {cat}
@@ -163,8 +175,23 @@ const Cars = () => {
             ))}
           </div>
 
-          {/* Dropdown Filters */}
+          {/* Dropdown & Price Filters */}
           <div className="flex flex-wrap items-center gap-3">
+            {/* Price Slider Filter */}
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-borderColor bg-white">
+              <span className="text-xs font-semibold text-gray-500">Max:</span>
+              <span className="text-xs font-bold text-primary">{currency}{maxPrice}</span>
+              <input
+                type="range"
+                min="1000"
+                max={highestFleetPrice}
+                step="500"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(Number(e.target.value))}
+                className="w-20 sm:w-24 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary"
+              />
+            </div>
+
             <select
               value={selectedFuel}
               onChange={(e) => setSelectedFuel(e.target.value)}
@@ -205,12 +232,13 @@ const Cars = () => {
           <p>
             Showing <strong>{filteredCars.length}</strong> vehicle{filteredCars.length !== 1 ? 's' : ''}
           </p>
-          {(selectedCategory !== 'All' || selectedFuel !== 'All' || selectedTransmission !== 'All' || input) && (
+          {(selectedCategory !== 'All' || selectedFuel !== 'All' || selectedTransmission !== 'All' || maxPrice < highestFleetPrice || input) && (
             <button
               onClick={() => {
                 setSelectedCategory('All');
                 setSelectedFuel('All');
                 setSelectedTransmission('All');
+                setMaxPrice(highestFleetPrice);
                 setInput('');
               }}
               className="text-primary text-xs font-semibold hover:underline cursor-pointer"
@@ -220,118 +248,138 @@ const Cars = () => {
           )}
         </div>
 
-        {/* Cars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-          {filteredCars.map((car, index) => (
-            <MotionDiv
-              key={car._id || index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 * index, duration: 0.4 }}
-              className="group bg-white rounded-3xl overflow-hidden border border-borderColor/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                {/* Image Box */}
-                <div
-                  onClick={() => {
-                    navigate(`/car-details/${car._id}`);
-                    window.scrollTo(0, 0);
-                  }}
-                  className="relative aspect-[16/10] overflow-hidden bg-light cursor-pointer"
-                >
-                  <img
-                    src={getCarViewImages(car)?.f3qv || getCarViewImages(car)?.front || car.image}
-                    alt={`${car.brand} ${car.model}`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-primary font-bold text-xs px-2.5 py-1 rounded-full shadow-xs">
-                    {car.category}
+        {/* Loading Skeleton */}
+        {cars.length === 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            {[1, 2, 3, 4, 5, 6].map((sk) => (
+              <div key={sk} className="bg-white rounded-3xl overflow-hidden border border-borderColor/60 shadow-xs animate-pulse">
+                <div className="aspect-[16/10] bg-gray-200" />
+                <div className="p-5 space-y-3">
+                  <div className="h-5 bg-gray-200 rounded-md w-2/3" />
+                  <div className="h-3 bg-gray-200 rounded-md w-1/3" />
+                  <div className="grid grid-cols-2 gap-2 pt-3">
+                    <div className="h-4 bg-gray-100 rounded" />
+                    <div className="h-4 bg-gray-100 rounded" />
                   </div>
-                  {car.isAvaliable ? (
-                    <div className="absolute top-3 right-3 bg-emerald-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
-                      Available
+                  <div className="h-9 bg-gray-200 rounded-xl mt-4" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          /* Cars Grid */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            {filteredCars.map((car, index) => (
+              <MotionDiv
+                key={car._id || index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: Math.min(0.04 * index, 0.25), duration: 0.35 }}
+                className="group bg-white rounded-3xl overflow-hidden border border-borderColor/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  {/* Image Box */}
+                  <div
+                    onClick={() => {
+                      navigate(`/car-details/${car._id}`);
+                      window.scrollTo(0, 0);
+                    }}
+                    className="relative aspect-[16/10] overflow-hidden bg-light cursor-pointer"
+                  >
+                    <img
+                      src={getCarViewImages(car)?.f3qv || getCarViewImages(car)?.front || car.image}
+                      alt={`${car.brand} ${car.model}`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-primary font-bold text-xs px-2.5 py-1 rounded-full shadow-xs">
+                      {car.category}
                     </div>
-                  ) : (
-                    <div className="absolute top-3 right-3 bg-red-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
-                      Booked
+                    {car.isAvaliable ? (
+                      <div className="absolute top-3 right-3 bg-emerald-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
+                        Available
+                      </div>
+                    ) : (
+                      <div className="absolute top-3 right-3 bg-red-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
+                        Booked
+                      </div>
+                    )}
+                    <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right">
+                      <span className="font-bold text-base">{currency}{car.pricePerDay}</span>
+                      <span className="text-[10px] text-gray-300"> / day</span>
                     </div>
-                  )}
-                  <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right">
-                    <span className="font-bold text-base">{currency}{car.pricePerDay}</span>
-                    <span className="text-[10px] text-gray-300"> / day</span>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-5">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <h3
+                          onClick={() => {
+                            navigate(`/car-details/${car._id}`);
+                            window.scrollTo(0, 0);
+                          }}
+                          className="text-lg font-bold text-gray-900 group-hover:text-primary transition cursor-pointer"
+                        >
+                          {car.brand} {car.model}
+                        </h3>
+                        <p className="text-xs text-gray-400 mt-0.5">
+                          {car.year} • {car.location}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-xs font-bold text-gray-700">
+                          {currency}{car.pricePerKm || 13}/km
+                        </span>
+                        <span className="block text-[10px] text-gray-400">Outstation rate</span>
+                      </div>
+                    </div>
+
+                    {/* Specs Grid */}
+                    <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-borderColor/60 text-xs text-gray-600">
+                      <div className="flex items-center gap-1.5">
+                        <img src={assets.users_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                        <span>{car.seating_capacity} Seats</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <img src={assets.fuel_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                        <span>{car.fuel_type}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <img src={assets.car_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                        <span>{car.transmission}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <img src={assets.location_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                        <span>{car.location}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Content */}
-                <div className="p-5">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h3
-                        onClick={() => {
-                          navigate(`/car-details/${car._id}`);
-                          window.scrollTo(0, 0);
-                        }}
-                        className="text-lg font-bold text-gray-900 group-hover:text-primary transition cursor-pointer"
-                      >
-                        {car.brand} {car.model}
-                      </h3>
-                      <p className="text-xs text-gray-400 mt-0.5">
-                        {car.year} • {car.location}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xs font-bold text-gray-700">
-                        {currency}{car.pricePerKm || 13}/km
-                      </span>
-                      <span className="block text-[10px] text-gray-400">Outstation rate</span>
-                    </div>
-                  </div>
-
-                  {/* Specs Grid */}
-                  <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-borderColor/60 text-xs text-gray-600">
-                    <div className="flex items-center gap-1.5">
-                      <img src={assets.users_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-                      <span>{car.seating_capacity} Seats</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <img src={assets.fuel_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-                      <span>{car.fuel_type}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <img src={assets.car_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-                      <span>{car.transmission}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <img src={assets.location_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-                      <span>{car.location}</span>
-                    </div>
-                  </div>
+                {/* Action Buttons */}
+                <div className="p-5 pt-0 flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      navigate(`/car-details/${car._id}`);
+                      window.scrollTo(0, 0);
+                    }}
+                    className="flex-1 py-2.5 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                  <button
+                    onClick={() => handleBookNow(car)}
+                    className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer"
+                  >
+                    Book Trip ➔
+                  </button>
                 </div>
-              </div>
+              </MotionDiv>
+            ))}
+          </div>
+        )}
 
-              {/* Action Buttons */}
-              <div className="p-5 pt-0 flex items-center gap-2">
-                <button
-                  onClick={() => {
-                    navigate(`/car-details/${car._id}`);
-                    window.scrollTo(0, 0);
-                  }}
-                  className="flex-1 py-2.5 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer"
-                >
-                  View Details
-                </button>
-                <button
-                  onClick={() => handleBookNow(car)}
-                  className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer"
-                >
-                  Book Trip ➔
-                </button>
-              </div>
-            </MotionDiv>
-          ))}
-        </div>
-
-        {filteredCars.length === 0 && (
+        {cars.length > 0 && filteredCars.length === 0 && (
           <div className="text-center py-20 bg-white rounded-3xl border border-borderColor mt-6 p-8">
             <span className="text-4xl">🚗</span>
             <h3 className="text-lg font-bold text-gray-800 mt-3">No vehicles found</h3>

@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import { motion } from 'motion/react';
 
 const MyBookings = () => {
-  const { axios, user, currency } = useAppContext();
+  const { axios, user, currency, setShowLogin, cars } = useAppContext();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cancelModalBooking, setCancelModalBooking] = useState(null);
@@ -58,6 +58,8 @@ const MyBookings = () => {
   useEffect(() => {
     if (user) {
       fetchMyBookings();
+    } else {
+      setLoading(false);
     }
   }, [user]);
 
@@ -75,21 +77,45 @@ const MyBookings = () => {
           align="left"
         />
 
-        {loading ? (
+        {!user ? (
+          <div className="mt-12 bg-white rounded-3xl p-10 sm:p-14 text-center border border-borderColor shadow-sm max-w-lg mx-auto">
+            <span className="text-5xl">🔐</span>
+            <h3 className="text-xl font-bold text-gray-900 mt-4">Sign In to View Bookings</h3>
+            <p className="text-gray-500 text-sm mt-2 leading-relaxed">
+              Please login with your account to access your upcoming rides, travel receipts, and trip history.
+            </p>
+            <button
+              onClick={() => setShowLogin(true)}
+              className="mt-6 px-8 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer"
+            >
+              Sign In / Register ➔
+            </button>
+          </div>
+        ) : loading ? (
           <div className="text-center py-20 text-gray-500">Loading your reservations...</div>
         ) : bookings.length === 0 ? (
-          <div className="mt-12 bg-white rounded-3xl p-12 text-center border border-borderColor shadow-sm">
-            <span className="text-4xl">🚘</span>
-            <h3 className="text-xl font-bold text-gray-900 mt-4">No Bookings Found</h3>
-            <p className="text-gray-500 text-sm mt-1 max-w-md mx-auto">
-              You haven’t booked any journeys yet. Explore our fleet and outstation services today!
-            </p>
-            <Link
-              to="/booking"
-              className="mt-6 inline-flex px-7 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md"
-            >
-              Book a Journey Now ➔
-            </Link>
+          <div className="mt-10 space-y-10">
+            <div className="bg-white rounded-3xl p-10 sm:p-12 text-center border border-borderColor shadow-sm">
+              <span className="text-5xl">🚘</span>
+              <h3 className="text-xl font-bold text-gray-900 mt-4">No Bookings Found</h3>
+              <p className="text-gray-500 text-sm mt-2 max-w-md mx-auto leading-relaxed">
+                You haven’t booked any journeys yet. Book verified cabs for airport transfers, city rides, and outstation trips!
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+                <Link
+                  to="/booking"
+                  className="px-6 py-2.5 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md"
+                >
+                  Book Airport Transfer ➔
+                </Link>
+                <Link
+                  to="/cars"
+                  className="px-6 py-2.5 border border-borderColor hover:bg-light text-gray-700 text-xs font-bold rounded-xl transition"
+                >
+                  Explore Fleet Catalog
+                </Link>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="space-y-6 mt-8">

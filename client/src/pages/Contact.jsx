@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import SEO from '../components/SEO';
@@ -27,6 +28,7 @@ const initialForm = {
 
 const Contact = () => {
   const { axios } = useAppContext();
+  const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
   const [loading, setLoading] = useState(false);
 
@@ -50,6 +52,7 @@ const Contact = () => {
       if (data.success) {
         toast.success(data.message || 'Thanks for reaching out! Our team will get back to you shortly.');
         setForm(initialForm);
+        navigate(`/thank-you?type=contact&ref=ENQ-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
       } else {
         toast.error(data.message || 'Failed to submit enquiry');
       }

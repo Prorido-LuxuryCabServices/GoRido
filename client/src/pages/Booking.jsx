@@ -56,12 +56,10 @@ const Booking = () => {
   const [selectedAirport, setSelectedAirport] = useState(
     searchParams.get('airport') || 'Delhi IGI T1 – Delhi (T1)'
   );
-  const [streetAddress, setStreetAddress] = useState(
-    'J-3/51 J-extension laxmi nagar near murti wali gali'
-  );
+  const [streetAddress, setStreetAddress] = useState('');
   const [addressState, setAddressState] = useState('Delhi');
   const [addressCity, setAddressCity] = useState('New Delhi');
-  const [addressPinCode, setAddressPinCode] = useState('110092');
+  const [addressPinCode, setAddressPinCode] = useState('');
 
   // Date and Time
   const todayStr = new Date().toISOString().split('T')[0];
@@ -92,13 +90,22 @@ const Booking = () => {
   const [petAccompanied, setPetAccompanied] = useState('No');
   const [isTraveller, setIsTraveller] = useState(true);
 
-  const [customerName, setCustomerName] = useState(user?.name || 'Hussain Asghar');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || 'hussainasghar017@gmail.com');
-  const [customerPhone, setCustomerPhone] = useState(user?.phone || '09953340793');
-  const [flightNumber, setFlightNumber] = useState('AI 302');
+  const [customerName, setCustomerName] = useState(user?.name || '');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || '');
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
+  const [flightNumber, setFlightNumber] = useState('');
 
   const [passengerName, setPassengerName] = useState('');
   const [passengerPhone, setPassengerPhone] = useState('');
+
+  // Synchronize profile data when user logs in
+  useEffect(() => {
+    if (user) {
+      setCustomerName((prev) => prev || user.name || '');
+      setCustomerEmail((prev) => prev || user.email || '');
+      setCustomerPhone((prev) => prev || user.phone || '');
+    }
+  }, [user]);
 
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(null);
@@ -309,6 +316,50 @@ const Booking = () => {
       />
 
       <div className="max-w-5xl mx-auto space-y-6">
+
+        {/* Visual Booking Stepper */}
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-borderColor/80 shadow-xs flex items-center justify-between">
+          <div
+            onClick={() => setViewStep(1)}
+            className={`flex items-center gap-3 cursor-pointer transition ${
+              viewStep === 1 ? 'text-primary font-bold' : 'text-gray-500 hover:text-gray-800'
+            }`}
+          >
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+              viewStep === 1 ? 'bg-primary text-white shadow-xs' : 'bg-green-100 text-green-700'
+            }`}>
+              {viewStep === 2 ? '✓' : '1'}
+            </div>
+            <div>
+              <span className="text-xs font-bold block sm:inline">Step 1:</span>{' '}
+              <span className="text-xs sm:text-sm font-semibold">Select Fleet & Trip</span>
+            </div>
+          </div>
+
+          <div className="flex-1 mx-4 sm:mx-8 h-0.5 bg-borderColor/60 relative">
+            <div
+              className={`h-full bg-primary transition-all duration-300 ${
+                viewStep === 2 ? 'w-full' : 'w-0'
+              }`}
+            />
+          </div>
+
+          <div
+            className={`flex items-center gap-3 transition ${
+              viewStep === 2 ? 'text-primary font-bold' : 'text-gray-400'
+            }`}
+          >
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+              viewStep === 2 ? 'bg-primary text-white shadow-xs' : 'bg-gray-100 text-gray-400'
+            }`}>
+              2
+            </div>
+            <div>
+              <span className="text-xs font-bold block sm:inline">Step 2:</span>{' '}
+              <span className="text-xs sm:text-sm font-semibold">Passenger & Checkout</span>
+            </div>
+          </div>
+        </div>
 
         {/* ================================================= */}
         {/* STEP 1 — Vehicle Showcase + Form + Cars List       */}

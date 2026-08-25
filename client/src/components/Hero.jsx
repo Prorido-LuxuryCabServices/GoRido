@@ -62,7 +62,7 @@ const Hero = () => {
           transition={{ duration: 0.6 }}
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider shadow-2xs">
-            ✨ India  Premier Intercity Mobility
+            ✨ India's Premier Intercity Mobility
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight mt-4 leading-tight">
             Seamless Rides, <span className="text-primary">Transparent Pricing.</span>
