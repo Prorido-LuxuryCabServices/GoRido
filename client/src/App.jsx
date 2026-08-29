@@ -34,6 +34,7 @@ import ManageEnquiries from './pages/owner/ManageEnquiries';
 import ManagePayments from './pages/owner/ManagePayments';
 
 import Login from './components/Login';
+import AIChatBooking from './components/AIChatBooking';
 import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
 
@@ -89,6 +90,7 @@ const App = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
+      {!isOwnerPath && <AIChatBooking />}
       {!isOwnerPath && <Footer />}
     </>
   );

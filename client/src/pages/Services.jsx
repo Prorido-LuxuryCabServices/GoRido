@@ -13,71 +13,30 @@ const fallbackServices = [
   {
     id: "premium-airport-transfer",
     serviceType: "airport_transfer",
-    name: "Premium Airport Transfer",
+    name: "Airport Cab Transfer",
     tagline: "Guaranteed on-time airport pickup and drop-off with live flight tracking",
-    description: "Never miss a flight or wait at the arrivals terminal. Our drivers track your flight status in real time and provide complimentary 45 minutes of wait time with meet & greet at arrival gates.",
+    description: "Never miss a flight or wait at the arrivals terminal. Our polite drivers track your flight status in real time and provide complimentary 45 minutes of wait time with meet & greet at arrival gates.",
     startingPrice: 799,
     pricingUnit: "flat package",
     features: [
       "Live flight delay & arrival tracking",
       "45 mins complimentary waiting time",
       "Meet & Greet service with personalized nameboard",
-      "Spacious boot space for luggage & international transit"
+      "Spacious boot space for luggage & travel bags"
     ],
     vehicleTiers: [
-      { name: "Airport Sedan (Dzire / Etios)", price: "₹799 flat (upto 25 km)", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Airport SUV (Ertiga / Crysta)", price: "₹1,199 flat (upto 25 km)", seats: "6-7 Seats", luggage: "5 Bags" },
-      { name: "Executive Mercedes / BMW", price: "₹2,499 flat", seats: "4 Seats", luggage: "3 Bags" }
+      { name: "Airport Sedan (Dzire / Etios / Aura)", price: "₹799 flat (upto 25 km)", seats: "4 Seats", luggage: "3 Bags" },
+      { name: "Airport SUV (Ertiga / Triber)", price: "₹1,199 flat (upto 25 km)", seats: "6-7 Seats", luggage: "4 Bags" },
+      { name: "Premium SUV (Innova Crysta)", price: "₹1,799 flat (upto 25 km)", seats: "7 Seats", luggage: "5 Bags" }
     ],
     image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800"
-  },
-  {
-    id: "chauffeur-luxury-rental",
-    serviceType: "luxury",
-    name: "Chauffeur-Driven Luxury Car Rental",
-    tagline: "Ultra-premium chauffeur-driven luxury sedans and flagship SUVs",
-    description: "Experience royal luxury with our ultra-premium fleet including Rolls Royce, Mercedes Maybach, BMW 7-Series, Mercedes S-Class, and Audi A8 with trained elite suit-clad chauffeurs.",
-    startingPrice: 18999,
-    pricingUnit: "per package",
-    features: [
-      "Elite suit-clad trained professional chauffeurs",
-      "Rolls Royce, Maybach, BMW 7-Series & Mercedes S-Class",
-      "Complimentary premium refreshments & high-speed Wi-Fi",
-      "VIP protocol & executive security transit available"
-    ],
-    vehicleTiers: [
-      { name: "BMW 7 Series / Audi A8", price: "Starting ₹18,999", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Mercedes Maybach S-Class", price: "Starting ₹39,999", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Rolls Royce Ghost", price: "Starting ₹64,999", seats: "4 Seats", luggage: "3 Bags" }
-    ],
-    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800"
-  },
-  {
-    id: "wedding-car-rental",
-    serviceType: "wedding",
-    name: "Wedding Car Rental",
-    tagline: "Exquisite luxury bridal cars and coordinated guest convoys",
-    description: "Make your grand entrance in high style on your special day. Decorated luxury cars, vintage Rolls Royce, BMWs, Mercedes, and coordinated fleet management for guests and VIPs.",
-    startingPrice: 7999,
-    pricingUnit: "per event",
-    features: [
-      "Custom floral car decorations available",
-      "Uniformed professional chauffeurs",
-      "Vintage Rolls Royce & convertible options",
-      "Guest transit coordination with luxury tempo travelers & buses"
-    ],
-    vehicleTiers: [
-      { name: "Luxury Bridal Car (Mercedes S-Class / E-Class)", price: "From ₹9,999 / event", seats: "4 Seats", luggage: "Ample" },
-      { name: "VIP Guest Convoys (Innova Crysta Fleet)", price: "Custom package", seats: "7 Seats each", luggage: "Ample" }
-    ],
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800"
   },
   {
     id: "intercity-outstation-cabs",
     serviceType: "outstation_oneway",
     name: "Intercity Outstation Cabs",
-    tagline: "Comfortable intercity one-way and round-trip journeys across India",
-    description: "Enjoy verified, polite chauffeurs for your outstation travel. Pay only for one-way distance with zero dead-mileage charges or plan multi-day scenic road trips across 100+ cities.",
+    tagline: "Affordable intercity one-way and round-trip journeys across 100+ cities",
+    description: "Enjoy verified, polite chauffeurs for your outstation travel. Pay only for one-way distance with zero return fare charges or plan multi-day scenic road trips across 100+ cities.",
     startingPrice: 12,
     pricingUnit: "per km",
     features: [
@@ -87,37 +46,17 @@ const fallbackServices = [
       "Included driver allowance & toll transparency"
     ],
     vehicleTiers: [
-      { name: "Sedan (Dzire / Etios)", price: "₹12 - ₹14 / km", seats: "4 Seats", luggage: "2 Bags" },
-      { name: "SUV (Ertiga / Creta)", price: "₹16 - ₹18 / km", seats: "6 Seats", luggage: "4 Bags" },
+      { name: "Sedan (Dzire / Etios / Aura)", price: "₹12 - ₹14 / km", seats: "4 Seats", luggage: "2 Bags" },
+      { name: "SUV (Ertiga / Carens)", price: "₹16 - ₹18 / km", seats: "6 Seats", luggage: "4 Bags" },
       { name: "Premium SUV (Innova Crysta)", price: "₹20 - ₹24 / km", seats: "7 Seats", luggage: "5 Bags" }
     ],
     image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"
   },
   {
-    id: "corporate-cab-service",
-    serviceType: "corporate",
-    name: "Corporate Cab Service",
-    tagline: "Seamless executive transportation and employee commute solutions",
-    description: "Empower your business travel with centralized corporate invoicing, priority vehicle dispatch, executive sedans, and dedicated account support for seamless operations.",
-    startingPrice: 2499,
-    pricingUnit: "per day",
-    features: [
-      "Monthly consolidated tax billing & GST invoices",
-      "Executive sedans (Camry, Mercedes, BMW)",
-      "Dedicated corporate SLA and 24/7 concierge",
-      "Custom employee shuttle fleets available"
-    ],
-    vehicleTiers: [
-      { name: "Executive Sedan", price: "Custom Monthly Billing", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Luxury Fleet (Audi / BMW)", price: "On-demand dispatch", seats: "4 Seats", luggage: "3 Bags" }
-    ],
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800"
-  },
-  {
     id: "hourly-cabs",
     serviceType: "local_hourly",
-    name: "Hourly Cabs",
-    tagline: "Dedicated cab and chauffeur at your disposal for city travel",
+    name: "Hourly City Cabs",
+    tagline: "Dedicated cab and chauffeur at your disposal for city travel & errands",
     description: "Need a car for client meetings, shopping sprees, or family visits? Book flexible hourly packages with unlimited stops and complete convenience within city limits.",
     startingPrice: 1199,
     pricingUnit: "per 4 hrs",
@@ -135,38 +74,98 @@ const fallbackServices = [
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800"
   },
   {
+    id: "corporate-cab-service",
+    serviceType: "corporate",
+    name: "Corporate Cab Service",
+    tagline: "Seamless executive transportation and employee commute solutions",
+    description: "Empower your business travel with centralized corporate invoicing, priority vehicle dispatch, executive sedans, and dedicated account support for seamless operations.",
+    startingPrice: 2499,
+    pricingUnit: "per day",
+    features: [
+      "Monthly consolidated tax billing & GST invoices",
+      "Dedicated corporate SLA and 24/7 operations",
+      "Sedans and SUVs on instant dispatch",
+      "Custom employee shuttle fleets available"
+    ],
+    vehicleTiers: [
+      { name: "Executive Sedan (Dzire / Ciaz / City)", price: "Custom Monthly Billing", seats: "4 Seats", luggage: "3 Bags" },
+      { name: "Corporate SUV (Ertiga / Innova)", price: "On-demand dispatch", seats: "6-7 Seats", luggage: "4 Bags" }
+    ],
+    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800"
+  },
+  {
     id: "private-group-van-rental",
     serviceType: "van_rental",
     name: "Private Group Van Rental",
-    tagline: "Spacious luxury vans & tempo travelers for family and group tours",
-    description: "Travel together in ultimate comfort. Premium Force Urbania, Tempo Travelers (12 to 26 seats), and Toyota VIP Commuters with reclining pushback seats, dual AC, and ample luggage space.",
+    tagline: "Spacious vans & tempo travelers for family trips and group tours",
+    description: "Travel together in comfort. Force Urbania, Tempo Travelers (12 to 26 seats), and Toyota VIP Commuters with reclining pushback seats, dual AC, and ample luggage space.",
     startingPrice: 3499,
     pricingUnit: "per day",
     features: [
-      "Luxury pushback reclining seats with individual AC vents",
+      "Pushback reclining seats with individual AC vents",
       "Force Urbania, Tempo Traveler (12, 17, 20 & 26 Seaters)",
       "Massive luggage capacity for group bags & equipment",
       "Experienced highway chauffeurs for outstation tours"
     ],
     vehicleTiers: [
       { name: "Toyota VIP Commuter (9-10 Pax)", price: "From ₹3,499 / day", seats: "9-10 Seats", luggage: "6 Bags" },
-      { name: "Force Urbania Luxury (12-17 Pax)", price: "From ₹4,999 / day", seats: "12-17 Seats", luggage: "10+ Bags" },
+      { name: "Force Urbania (12-17 Pax)", price: "From ₹4,999 / day", seats: "12-17 Seats", luggage: "10+ Bags" },
       { name: "Executive Tempo Traveler (20-26 Pax)", price: "From ₹6,499 / day", seats: "20-26 Seats", luggage: "15+ Bags" }
     ],
     image: "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800"
   },
   {
+    id: "wedding-car-rental",
+    serviceType: "wedding",
+    name: "Wedding Car Rental",
+    tagline: "Exquisite bridal cars and coordinated guest convoys",
+    description: "Make your special day seamless. Decorated bridal cars, sedans, and coordinated fleet management for family guests and VIPs.",
+    startingPrice: 7999,
+    pricingUnit: "per event",
+    features: [
+      "Custom floral car decorations available",
+      "Uniformed professional chauffeurs",
+      "Premium Sedan & Luxury options",
+      "Guest transit coordination with tempo travelers & buses"
+    ],
+    vehicleTiers: [
+      { name: "Bridal Sedan (Ciaz / City / Mercedes)", price: "From ₹7,999 / event", seats: "4 Seats", luggage: "Ample" },
+      { name: "VIP Guest Convoys (Innova Crysta Fleet)", price: "Custom package", seats: "7 Seats each", luggage: "Ample" }
+    ],
+    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800"
+  },
+  {
+    id: "chauffeur-luxury-rental",
+    serviceType: "luxury",
+    name: "Chauffeur-Driven Luxury Car Rental",
+    tagline: "Premium chauffeur-driven luxury sedans and flagship SUVs",
+    description: "Experience premium comfort with our luxury fleet including Mercedes E-Class, BMW 5-Series, Audi A6, and Fortuner with trained professional chauffeurs.",
+    startingPrice: 9999,
+    pricingUnit: "per package",
+    features: [
+      "Trained professional chauffeurs",
+      "Mercedes, BMW, Audi & Fortuner options",
+      "Complimentary refreshments & clean sanitized interiors",
+      "Executive security transit available"
+    ],
+    vehicleTiers: [
+      { name: "Executive Luxury (Audi A4 / BMW 3)", price: "Starting ₹9,999", seats: "4 Seats", luggage: "3 Bags" },
+      { name: "Flagship Luxury (Mercedes E-Class / BMW 5)", price: "Starting ₹14,999", seats: "4 Seats", luggage: "3 Bags" }
+    ],
+    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800"
+  },
+  {
     id: "luxury-group-charter-coach",
     serviceType: "charter_coach",
-    name: "Luxury Group Charter Coach",
-    tagline: "Deluxe multi-axle Volvo & BharatBenz charter buses for large groups",
-    description: "Premium large-scale group transit for weddings, corporate offsites, school/college tours, and pilgrimages. Fleet includes 35 to 55-seater Volvo, Scania, and BharatBenz coaches.",
+    name: "Group Charter Coach",
+    tagline: "Deluxe Volvo & BharatBenz charter buses for large group travel",
+    description: "Large-scale group transit for weddings, corporate offsites, school/college tours, and pilgrimages. Fleet includes 35 to 55-seater Volvo and BharatBenz coaches.",
     startingPrice: 18500,
     pricingUnit: "per day",
     features: [
-      "Volvo 9600 / BharatBenz multi-axle luxury air suspension coaches",
-      "Seating capacity from 35, 40, 45, 50 to 55 passengers",
-      "On-board charging ports, LED screens, and panoramic windows",
+      "Volvo / BharatBenz luxury air suspension coaches",
+      "Seating capacity from 35 to 55 passengers",
+      "On-board charging ports and panoramic windows",
       "Professional 2-driver crew for long-distance highway routes"
     ],
     vehicleTiers: [
@@ -216,7 +215,7 @@ const Services = () => {
 
       {/* Hero Header */}
       <section className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-light to-transparent py-16 md:py-24">
-        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
           <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
               GoRido Mobility Solutions
@@ -232,7 +231,7 @@ const Services = () => {
       </section>
 
       {/* Services List Section */}
-      <section className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16">
+      <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16">
         <div className="space-y-16">
           {displayServices.map((service, index) => {
             const isReversed = index % 2 === 1;

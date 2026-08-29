@@ -21,14 +21,14 @@ const Home = () => {
     "name": "GoRido Car Rental & Mobility",
     "image": "https://gorido.com/assets/logo.svg",
     "url": "https://gorido.com",
-    "telephone": "+919108670001",
-    "priceRange": "₹₹",
+    "telephone": "+919873041678",
+    "priceRange": "₹",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "#9, B7, Local Shopping Complex, D6, Sector D, Vasant Kunj",
-      "addressLocality": "New Delhi",
-      "addressRegion": "Delhi",
-      "postalCode": "110070",
+      "streetAddress": "A202 Maxvel Residency, Sahastradhara Road",
+      "addressLocality": "Dehradun",
+      "addressRegion": "Uttarakhand",
+      "postalCode": "248001",
       "addressCountry": "IN"
     },
     "description": "GoRido offers outstation one-way cabs, local hourly rentals, and airport transfer services with transparent dynamic pricing."
@@ -54,7 +54,7 @@ const Home = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
-        className="py-16 md:py-24 px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto"
+        className="py-16 md:py-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
@@ -76,18 +76,18 @@ const Home = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
-              title: "Outstation Cabs",
-              desc: "One-way and round-trip intercity cabs with zero dead-mileage charges.",
-              tag: "From ₹12/km",
-              link: "/booking?serviceType=outstation_oneway",
-              icon: "🛣️"
-            },
-            {
               title: "Airport Transfers",
               desc: "Flight delay tracking & complimentary 45 min wait time at arrivals.",
               tag: "From ₹799 fixed",
               link: "/booking?serviceType=airport_transfer",
               icon: "✈️"
+            },
+            {
+              title: "Outstation Cabs",
+              desc: "One-way and round-trip intercity cabs with zero dead-mileage charges.",
+              tag: "From ₹12/km",
+              link: "/booking?serviceType=outstation_oneway",
+              icon: "🛣️"
             },
             {
               title: "Hourly City Rental",
@@ -97,11 +97,11 @@ const Home = () => {
               icon: "⏱️"
             },
             {
-              title: "Daily Self-Drive",
-              desc: "Sanitized sedans and SUVs with comprehensive insurance coverage.",
-              tag: "From ₹1,499 / day",
-              link: "/cars",
-              icon: "🔑"
+              title: "Wedding Car Rental",
+              desc: "Decorated cars and coordinated guest convoys for your special day.",
+              tag: "From ₹7,999 / event",
+              link: "/services#wedding-car-rental",
+              icon: "💍"
             }
           ].map((srv, idx) => (
             <Link
@@ -134,7 +134,7 @@ const Home = () => {
 
       {/* Dynamic Pricing Highlights */}
       <section className="bg-light/60 py-16 md:py-24 border-y border-borderColor/60">
-        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
               <span className="text-primary text-xs font-bold uppercase tracking-wider">

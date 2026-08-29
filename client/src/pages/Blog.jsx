@@ -160,7 +160,7 @@ const Blog = () => {
       </section>
 
       {/* Blog Feed Section */}
-      <section className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12">
+      <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12">
         {/* Filter Navigation */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-borderColor/60 pb-6">
           <div>

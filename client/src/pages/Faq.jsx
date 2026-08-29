@@ -97,7 +97,7 @@ const Faq = () => {
 
       {/* Header Banner */}
       <section className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-light to-transparent py-16 md:py-20">
-        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
           <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <span className="text-primary text-xs uppercase tracking-widest font-bold px-3 py-1 bg-primary/10 rounded-full">
               GoRido Help Center
@@ -135,7 +135,7 @@ const Faq = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.5 }}
-        className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16"
+        className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
           {filteredGroups.map((group, groupIndex) => (

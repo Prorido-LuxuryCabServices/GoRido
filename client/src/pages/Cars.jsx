@@ -27,7 +27,7 @@ const Cars = () => {
   const [selectedFuel, setSelectedFuel] = useState('All');
   const [selectedTransmission, setSelectedTransmission] = useState('All');
   const [maxPrice, setMaxPrice] = useState(50000);
-  const [sortBy, setSortBy] = useState('featured');
+  const [sortBy, setSortBy] = useState('price-low');
   const [filteredCars, setFilteredCars] = useState([]);
 
   // Calculate dynamic highest price in fleet
@@ -71,13 +71,13 @@ const Cars = () => {
       result = result.filter((c) => (c.pricePerDay || 0) <= maxPrice);
     }
 
-    // Sort
-    if (sortBy === 'price-low') {
-      result.sort((a, b) => a.pricePerDay - b.pricePerDay);
+    // Sort (default: price-low / economy first)
+    if (sortBy === 'price-low' || sortBy === 'featured') {
+      result.sort((a, b) => (a.pricePerDay || a.starting_from || 0) - (b.pricePerDay || b.starting_from || 0));
     } else if (sortBy === 'price-high') {
-      result.sort((a, b) => b.pricePerDay - a.pricePerDay);
+      result.sort((a, b) => (b.pricePerDay || b.starting_from || 0) - (a.pricePerDay || a.starting_from || 0));
     } else if (sortBy === 'seats') {
-      result.sort((a, b) => b.seating_capacity - a.seating_capacity);
+      result.sort((a, b) => (b.seating_capacity || 0) - (a.seating_capacity || 0));
     }
 
     setFilteredCars(result);
@@ -115,7 +115,7 @@ const Cars = () => {
       />
 
       {/* Header Banner */}
-      <div className="bg-light py-14 px-6 md:px-16 lg:px-24 xl:px-32 text-center border-b border-borderColor/60">
+      <div className="bg-light py-14 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 text-center border-b border-borderColor/60">
         <MotionDiv
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -155,7 +155,7 @@ const Cars = () => {
       </div>
 
       {/* Filter Bar */}
-      <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
+      <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
         <div className="bg-white rounded-2xl p-5 border border-borderColor/70 shadow-xs flex flex-wrap items-center justify-between gap-4">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">

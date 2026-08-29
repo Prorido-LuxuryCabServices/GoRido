@@ -8,16 +8,16 @@ import {
     getUserBookings,
     cancelUserBooking
 } from "../controllers/bookingController.js";
-import { protect } from "../middleware/auth.js";
+import { protect, protectOptional } from "../middleware/auth.js";
 
 const bookingRouter = express.Router();
 
 bookingRouter.post('/check-availability', checkAvailabilityOfCar);
-bookingRouter.post('/create', protect, createBooking);
+bookingRouter.post('/create', protectOptional, createBooking);
 bookingRouter.get('/user', protect, getUserBookings);
 bookingRouter.get('/owner', protect, getOwnerBookings);
 bookingRouter.post('/change-status', protect, changeBookingStatus);
 bookingRouter.post('/cancel', protect, cancelUserBooking);
-bookingRouter.get('/:bookingId', protect, getBookingById);
+bookingRouter.get('/:bookingId', protectOptional, getBookingById);
 
 export default bookingRouter;

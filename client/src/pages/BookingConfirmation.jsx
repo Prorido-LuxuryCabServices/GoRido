@@ -17,70 +17,74 @@ const formatDate = (date) =>
 const BookingConfirmation = () => {
   const { bookingId } = useParams();
   const navigate = useNavigate();
-  const { axios, currency, token, setShowLogin } = useAppContext();
+  const { axios, currency, token, user, setShowLogin } = useAppContext();
   const [booking, setBooking] = useState(null);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     const fetchBooking = async () => {
-      if (!token) return;
-
       try {
         const { data } = await axios.get(`/api/bookings/${bookingId}`);
         if (data.success) {
           setBooking(data.booking);
         } else {
           setNotFound(true);
-          toast.error(data.message);
+          toast.error(data.message || 'Booking not found');
         }
       } catch (error) {
         setNotFound(true);
-        toast.error(error.message);
+        toast.error(error.message || 'Failed to fetch booking details');
       }
     };
 
     fetchBooking();
-  }, [axios, bookingId, token]);
-
-  useEffect(() => {
-    if (!token) {
-      setShowLogin(true);
-      navigate('/');
-    }
-  }, [navigate, setShowLogin, token]);
+  }, [axios, bookingId]);
 
   const handlePrintInvoice = () => {
     window.print();
   };
 
-  if (!token || (!booking && !notFound)) return <Loader />;
+  if (!booking && !notFound) return <Loader />;
 
-  if (notFound) {
+  if (notFound || !booking) {
     return (
       <main className="flex min-h-[60vh] items-center justify-center px-6">
         <div className="max-w-md rounded-3xl border border-borderColor bg-white p-8 text-center shadow-lg">
           <span className="text-4xl">🔍</span>
           <h1 className="text-2xl font-bold text-gray-900 mt-3">Booking Not Found</h1>
           <p className="mt-2 text-sm text-gray-500">
-            This confirmation is unavailable or belongs to a different account.
+            This confirmation is unavailable or belongs to a different session.
           </p>
           <Link
-            to="/my-bookings"
+            to="/booking"
             className="mt-6 inline-flex rounded-xl bg-primary px-6 py-2.5 font-semibold text-white text-sm"
           >
-            View My Bookings
+            Book a Ride
           </Link>
         </div>
       </main>
     );
   }
 
-  const { car } = booking;
+  const car = (booking.car && typeof booking.car === 'object') ? booking.car : {
+    brand: 'GoRido Verified',
+    model: 'Economy Cab',
+    category: booking.serviceType?.includes('suv') ? 'SUV' : 'Sedan',
+    year: 2024,
+    description: 'Clean, sanitized air-conditioned vehicle with verified polite chauffeur.',
+    seating_capacity: booking.passengerCount || 4,
+    fuel_type: 'CNG / Petrol',
+    transmission: 'Manual',
+    location: booking.pickupLocation || 'India',
+    pricePerDay: booking.price || 1499,
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=600&auto=format&fit=crop'
+  };
+
   const rentalDays = Math.max(
     1,
-    Math.ceil((new Date(booking.returnDate) - new Date(booking.pickupDate)) / (1000 * 60 * 60 * 24))
+    Math.ceil((new Date(booking.returnDate || booking.pickupDate) - new Date(booking.pickupDate)) / (1000 * 60 * 60 * 24))
   );
-  const confirmationCode = booking._id.slice(-8).toUpperCase();
+  const confirmationCode = (booking._id || 'GORIDO').slice(-8).toUpperCase();
   const isPaid = booking.paymentStatus === 'paid';
 
   return (
@@ -282,22 +286,44 @@ const BookingConfirmation = () => {
                 </div>
               </div>
             </section>
+
+            {/* Optional Post-Booking Account Setup for Guests (Job Portal Style) */}
+            {!user && (
+              <div className="mt-8 p-5 bg-blue-50/60 border border-blue-200/80 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
+                <div>
+                  <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
+                    <span>🔐</span> Want faster 1-click bookings next time?
+                  </h4>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Your trip is already confirmed. Create a password to save your ride history and invoice receipts.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowLogin(true)}
+                  className="px-4 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-semibold rounded-xl shadow-xs transition shrink-0 cursor-pointer"
+                >
+                  Create Account (Optional)
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Bottom Footer Actions */}
           <div className="mt-8 flex flex-col-reverse gap-3 border-t border-borderColor pt-6 sm:flex-row sm:justify-end print:hidden">
             <Link
-              to="/cars"
+              to="/booking"
               className="rounded-xl border border-borderColor px-6 py-3 text-center text-xs font-semibold text-gray-700 transition hover:bg-light"
             >
               Book Another Journey
             </Link>
-            <Link
-              to="/my-bookings"
-              className="rounded-xl bg-primary hover:bg-primary-dull px-6 py-3 text-center text-xs font-bold text-white transition shadow-md"
+            <button
+              type="button"
+              onClick={handlePrintInvoice}
+              className="rounded-xl bg-slate-900 hover:bg-slate-800 px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs cursor-pointer"
             >
-              Go to My Bookings
-            </Link>
+              Print / Save PDF Receipt
+            </button>
           </div>
         </div>
       </div>

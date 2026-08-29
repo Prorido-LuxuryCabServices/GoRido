@@ -4,32 +4,29 @@ import { Link } from 'react-router-dom';
 
 const BrandLogos = [
   {
-    name: 'Land Rover',
+    name: 'Maruti Suzuki',
     svg: (
-      <svg className="h-7 w-auto" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="60" cy="20" rx="56" ry="17" stroke="currentColor" strokeWidth="2.5" fill="none" />
-        <text x="60" y="24" textAnchor="middle" fill="currentColor" fontSize="10" fontWeight="900" letterSpacing="1" fontFamily="sans-serif">LAND ROVER</text>
+      <div className="flex items-center gap-1.5 font-bold tracking-tight text-xs font-sans">
+        <span className="text-red-600 font-black text-sm">S</span>
+        <span>MARUTI SUZUKI</span>
+      </div>
+    )
+  },
+  {
+    name: 'Hyundai',
+    svg: (
+      <svg className="h-6 w-auto" viewBox="0 0 50 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="25" cy="15" rx="22" ry="12" stroke="currentColor" strokeWidth="2" />
+        <path d="M16 8 L22 22 M28 8 L34 22 M18 15 L32 15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
     )
   },
   {
-    name: 'Audi',
+    name: 'Tata Motors',
     svg: (
-      <svg className="h-6 w-auto" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="25" cy="15" r="12" stroke="currentColor" strokeWidth="2.5" />
-        <circle cx="48" cy="15" r="12" stroke="currentColor" strokeWidth="2.5" />
-        <circle cx="71" cy="15" r="12" stroke="currentColor" strokeWidth="2.5" />
-        <circle cx="94" cy="15" r="12" stroke="currentColor" strokeWidth="2.5" />
-      </svg>
-    )
-  },
-  {
-    name: 'Mercedes-Benz',
-    svg: (
-      <svg className="h-8 w-auto" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="20" r="17" stroke="currentColor" strokeWidth="2" />
-        <path d="M20 3 L20 20 M20 20 L6 29 M20 20 L34 29" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
+      <div className="flex items-center gap-1.5 font-extrabold tracking-widest text-xs uppercase font-sans text-blue-800">
+        <span>TATA</span>
+      </div>
     )
   },
   {
@@ -43,63 +40,35 @@ const BrandLogos = [
     )
   },
   {
-    name: 'Range Rover',
+    name: 'Honda',
     svg: (
-      <div className="flex flex-col items-center justify-center font-black tracking-widest text-xs uppercase leading-tight font-sans">
-        <span>RANGE</span>
-        <span>ROVER</span>
+      <div className="flex items-center justify-center font-black text-base uppercase font-sans border-2 border-current px-2 py-0.5 rounded">
+        H
       </div>
     )
   },
   {
-    name: 'Rolls Royce',
+    name: 'Kia',
     svg: (
-      <svg className="h-8 w-auto" viewBox="0 0 35 45" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="2" y="2" width="31" height="41" rx="2" stroke="currentColor" strokeWidth="2" />
-        <text x="17.5" y="20" textAnchor="middle" fill="currentColor" fontSize="16" fontWeight="900" fontFamily="serif">R</text>
-        <text x="17.5" y="36" textAnchor="middle" fill="currentColor" fontSize="16" fontWeight="900" fontFamily="serif">R</text>
-      </svg>
-    )
-  },
-  {
-    name: 'BMW',
-    svg: (
-      <svg className="h-8 w-auto" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="2" />
-        <circle cx="20" cy="20" r="13" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M20 7 A13 13 0 0 1 33 20 L20 20 Z" fill="#2563EB" opacity="0.8" />
-        <path d="M7 20 A13 13 0 0 1 20 7 L20 20 Z" fill="white" />
-        <path d="M20 33 A13 13 0 0 1 7 20 L20 20 Z" fill="#2563EB" opacity="0.8" />
-        <path d="M33 20 A13 13 0 0 1 20 33 L20 20 Z" fill="white" />
-        <text x="20" y="5.5" textAnchor="middle" fill="currentColor" fontSize="4.5" fontWeight="900" fontFamily="sans-serif">BMW</text>
-      </svg>
-    )
-  },
-  {
-    name: 'Hyundai',
-    svg: (
-      <svg className="h-6 w-auto" viewBox="0 0 50 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="25" cy="15" rx="22" ry="12" stroke="currentColor" strokeWidth="2" />
-        <path d="M16 8 L22 22 M28 8 L34 22 M18 15 L32 15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-      </svg>
-    )
-  },
-  {
-    name: 'Jaguar',
-    svg: (
-      <div className="font-extrabold tracking-widest text-xs uppercase font-sans">
-        JAGUAR
+      <div className="font-extrabold tracking-widest text-sm uppercase font-sans text-red-600">
+        KIA
       </div>
     )
   },
   {
-    name: 'Volvo',
+    name: 'Mahindra',
     svg: (
-      <svg className="h-7 w-auto" viewBox="0 0 45 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="22" r="15" stroke="currentColor" strokeWidth="2" />
-        <path d="M30 11 L39 2 M32 2 L39 2 L39 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="20" y="25" textAnchor="middle" fill="currentColor" fontSize="6" fontWeight="900" letterSpacing="0.5">VOLVO</text>
-      </svg>
+      <div className="font-extrabold tracking-wide text-xs uppercase font-sans text-red-700">
+        MAHINDRA
+      </div>
+    )
+  },
+  {
+    name: 'MG Motor',
+    svg: (
+      <div className="flex items-center justify-center w-8 h-8 rounded-full border-2 border-current font-black text-xs">
+        MG
+      </div>
     )
   }
 ];
@@ -109,7 +78,7 @@ const HomeTrustFeatures = () => {
     <div className="w-full bg-white border-b border-borderColor/60 overflow-hidden">
       {/* 1. TOP MOVING BRANDS MARQUEE (Moves automatically with time gap / continuous loop) */}
       <div className="border-b border-borderColor/60 py-4 bg-white">
-        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
           <div className="shrink-0 text-xs font-bold text-gray-800 uppercase tracking-wider md:border-r border-borderColor/80 md:pr-6">
             Brands we love to serve
           </div>
@@ -146,7 +115,7 @@ const HomeTrustFeatures = () => {
       </div>
 
       {/* 2. 4-COLUMN TRUST, FLEET, SERVICE EXCELLENCE & LOYALTY SECTION */}
-      <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16">
+      <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
           {/* Column 1: Trust & Security */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
@@ -199,15 +168,15 @@ const HomeTrustFeatures = () => {
             <ul className="space-y-3 text-xs text-gray-700">
               <li className="flex items-center gap-2 justify-center md:justify-start">
                 <span className="w-4 h-4 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold">✓</span>
-                <span className="font-semibold">Safe Rides for Women & Seniors</span>
+                <span className="font-semibold">Wider Fleet & Coverage</span>
               </li>
               <li className="flex items-center gap-2 justify-center md:justify-start">
                 <span className="w-4 h-4 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold">✓</span>
-                <span className="font-semibold">Pet & Patient-Friendly</span>
+                <span className="font-semibold">Dedicated Account Manager</span>
               </li>
               <li className="flex items-center gap-2 justify-center md:justify-start">
                 <span className="w-4 h-4 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold">✓</span>
-                <span className="font-semibold">Zero Cancellations, No Surprises</span>
+                <span className="font-semibold">24/7 Operations & On-Time Arrival</span>
               </li>
             </ul>
           </div>
@@ -237,39 +206,21 @@ const HomeTrustFeatures = () => {
 
       {/* 3. HOW IT WORKS? SECTION */}
       <div className="bg-light/40 py-16 border-y border-borderColor/60">
-        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 text-center tracking-tight mb-12">
             How it Works?
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-            {/* Step 1: Select Vehicle */}
-            <div className="bg-white rounded-3xl p-6 border border-borderColor/80 shadow-xs flex flex-col justify-between relative group hover:border-primary transition">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  🚗
-                </div>
-                <h4 className="font-bold text-gray-900 text-base text-center">Select Vehicle</h4>
-                <p className="text-xs text-gray-500 text-center mt-2 leading-relaxed">
-                  Choose from a wide range of fleets that will suit your travel needs from Sedan, SUV, Premium Car, Luxury Car, VAN, Commuter or Bus.
-                </p>
-              </div>
-              <div className="mt-6 flex justify-center">
-                <div className="w-8 h-8 rounded-full border border-borderColor group-hover:border-primary group-hover:bg-primary group-hover:text-white text-gray-400 flex items-center justify-center text-xs font-bold transition">
-                  →
-                </div>
-              </div>
-            </div>
-
-            {/* Step 2: Choose Trip Type */}
+            {/* Step 1: Choose Service */}
             <div className="bg-white rounded-3xl p-6 border border-borderColor/80 shadow-xs flex flex-col justify-between relative group hover:border-primary transition">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
                   📍
                 </div>
-                <h4 className="font-bold text-gray-900 text-base text-center">Choose Trip Type</h4>
+                <h4 className="font-bold text-gray-900 text-base text-center">1. Choose Service</h4>
                 <p className="text-xs text-gray-500 text-center mt-2 leading-relaxed">
-                  Local Travel (Hourly), Inter City Travel, Airport Transfer (Pickup or Drop) or for Wedding as your trip type.
+                  Select your service: Airport Transfer, Outstation One-Way/Round-Trip, Hourly City Cabs, or Wedding.
                 </p>
               </div>
               <div className="mt-6 flex justify-center">
@@ -279,15 +230,15 @@ const HomeTrustFeatures = () => {
               </div>
             </div>
 
-            {/* Step 3: Pay & Book */}
+            {/* Step 2: Fill Quick Details */}
             <div className="bg-white rounded-3xl p-6 border border-borderColor/80 shadow-xs flex flex-col justify-between relative group hover:border-primary transition">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  💳
+                  📝
                 </div>
-                <h4 className="font-bold text-gray-900 text-base text-center">Pay & Book</h4>
+                <h4 className="font-bold text-gray-900 text-base text-center">2. Enter Details</h4>
                 <p className="text-xs text-gray-500 text-center mt-2 leading-relaxed">
-                  Confirm your booking by securely paying with flexible payment options to choose from UPI, NEFT, Domestic and International Card.
+                  Put your pickup point, drop location, travel date, and pickup time. No account needed to get pricing.
                 </p>
               </div>
               <div className="mt-6 flex justify-center">
@@ -297,15 +248,33 @@ const HomeTrustFeatures = () => {
               </div>
             </div>
 
-            {/* Step 4: Enjoy Your Ride */}
+            {/* Step 3: Select Economy Fleet */}
             <div className="bg-white rounded-3xl p-6 border border-borderColor/80 shadow-xs flex flex-col justify-between relative group hover:border-primary transition">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  🌟
+                  🚗
                 </div>
-                <h4 className="font-bold text-gray-900 text-base text-center">Enjoy Your Ride</h4>
+                <h4 className="font-bold text-gray-900 text-base text-center">3. Pick Your Cab</h4>
                 <p className="text-xs text-gray-500 text-center mt-2 leading-relaxed">
-                  Don't forget to share feedback to win cashbacks & free upgrade.
+                  See live fixed prices for Dzire, Etios, Ertiga, Innova with full inclusions and transparent package limits.
+                </p>
+              </div>
+              <div className="mt-6 flex justify-center">
+                <div className="w-8 h-8 rounded-full border border-borderColor group-hover:border-primary group-hover:bg-primary group-hover:text-white text-gray-400 flex items-center justify-center text-xs font-bold transition">
+                  →
+                </div>
+              </div>
+            </div>
+
+            {/* Step 4: Book in 30 Seconds */}
+            <div className="bg-white rounded-3xl p-6 border border-borderColor/80 shadow-xs flex flex-col justify-between relative group hover:border-primary transition">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  ⚡
+                </div>
+                <h4 className="font-bold text-gray-900 text-base text-center">4. Instant Booking</h4>
+                <p className="text-xs text-gray-500 text-center mt-2 leading-relaxed">
+                  Enter your name & phone to confirm instantly as guest. Pay online or cash directly to the chauffeur.
                 </p>
               </div>
               <div className="mt-6 text-center">
@@ -313,7 +282,7 @@ const HomeTrustFeatures = () => {
                   to="/booking"
                   className="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1"
                 >
-                  Click Here ↗
+                  Book Now ➔
                 </Link>
               </div>
             </div>
@@ -322,7 +291,7 @@ const HomeTrustFeatures = () => {
       </div>
 
       {/* 4. WHY GORIDO (8-PILLAR VALUES GRID) */}
-      <div className="py-16 md:py-20 px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
+      <div className="py-16 md:py-20 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 text-center tracking-tight mb-14">
           Why GoRido
         </h2>

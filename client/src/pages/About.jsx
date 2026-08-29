@@ -59,7 +59,7 @@ const About = () => {
 
       {/* Hero Header */}
       <section className="overflow-hidden bg-gradient-to-b from-primary/10 via-light to-transparent py-16 md:py-24">
-        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-10">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-10">
           <MotionDiv initial={{ opacity: 0, x: -28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55 }} className="md:w-1/2">
             <span className="text-primary text-xs uppercase tracking-widest font-bold px-3 py-1 bg-primary/10 rounded-full">
               About GoRido Mobility
@@ -93,7 +93,7 @@ const About = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.55 }}
-        className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-20"
+        className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-20"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-20">
           <div className="bg-white border border-borderColor rounded-3xl p-4 shadow-sm">
@@ -116,7 +116,7 @@ const About = () => {
 
       {/* Core Values */}
       <section className="bg-white py-20 border-y border-borderColor/60">
-        <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-primary text-xs uppercase tracking-widest font-bold">What Drives Us</span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">The Pillars of GoRido</h2>
@@ -146,7 +146,7 @@ const About = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.55 }}
-        className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-20"
+        className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-20"
       >
         <div className="bg-primary rounded-3xl p-8 md:p-14 text-white grid grid-cols-1 lg:grid-cols-2 gap-12 items-center overflow-hidden relative shadow-2xl">
           <div className="relative">

@@ -10,9 +10,9 @@ const MotionSection = motion.section;
 const MotionArticle = motion.article;
 
 const contactCards = [
-  { icon: '⌖', title: 'Headquarters', lines: ['#9, B7, Local Shopping Complex, D6', 'Sector D, Vasant Kunj, New Delhi 110070'] },
-  { icon: '✉', title: 'Email Support', lines: ['rshekhar418@gmail.com', 'support@gorido.in'] },
-  { icon: '☎', title: '24/7 Helpline', lines: ['+91 9108670001'] },
+  { icon: '⌖', title: 'Headquarters', lines: ['A202 Maxvel Residency, Sahastradhara Road', 'Dehradun, Uttarakhand 248001'] },
+  { icon: '✉', title: 'Email Support', lines: ['cs@gorido.in'] },
+  { icon: '☎', title: '24/7 Helpline', lines: ['+91 9873041678'] },
   { icon: '◷', title: 'Operational Hours', lines: ['Cabs: 24 Hours / 7 Days', 'Support Desk: Mon – Sun (24/7)'] },
 ];
 
@@ -83,7 +83,7 @@ const Contact = () => {
         schema={schema}
       />
 
-      <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
+      <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
         <MotionSection
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

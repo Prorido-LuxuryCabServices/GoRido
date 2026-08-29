@@ -13,7 +13,7 @@ const fadeUp = (delay = 0) => ({
 const Footer = () => {
   return (
     <footer className="bg-white border-t border-borderColor/70 pt-16 pb-8 text-sm text-gray-500">
-      <div className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
+      <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
         <motion.div
           {...fadeUp(0)}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-borderColor/60"
@@ -38,7 +38,7 @@ const Footer = () => {
                 { name: "Facebook", logo: assets.facebook_logo, url: "https://www.facebook.com/rajshekharsocial/" },
                 { name: "Instagram", logo: assets.instagram_logo, url: "https://www.instagram.com/gorido_car_rental/" },
                 { name: "X (Twitter)", logo: assets.twitter_logo, url: "https://x.com/GoRidoCarRental" },
-                { name: "Email", logo: assets.gmail_logo, url: "mailto:rshekhar418@gmail.com" },
+                { name: "Email", logo: assets.gmail_logo, url: "mailto:cs@gorido.in" },
               ].map((item, i) => (
                 <a
                   key={i}
@@ -88,10 +88,10 @@ const Footer = () => {
               24/7 Helpline
             </h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-gray-600">
-              <li>📍 #9, B7, Local Shopping Complex, D6</li>
-              <li>🏙️ Sector D, Vasant Kunj, New Delhi 110070</li>
-              <li>📞 +91 9108670001</li>
-              <li>✉️ <a href="mailto:rshekhar418@gmail.com" className="hover:text-primary transition">rshekhar418@gmail.com</a></li>
+              <li>📍 A202 Maxvel Residency, Sahastradhara Road</li>
+              <li>🏙️ Dehradun, Uttarakhand 248001</li>
+              <li>📞 +91 9873041678</li>
+              <li>✉️ <a href="mailto:cs@gorido.in" className="hover:text-primary transition">cs@gorido.in</a></li>
               <li className="pt-2">
                 <Link
                   to="/booking"

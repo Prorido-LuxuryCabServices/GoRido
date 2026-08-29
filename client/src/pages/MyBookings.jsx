@@ -64,7 +64,7 @@ const MyBookings = () => {
   }, [user]);
 
   return (
-    <div className="bg-light/30 min-h-screen py-12 px-6 md:px-16 lg:px-24 xl:px-32">
+    <div className="bg-light/30 min-h-screen py-8 sm:py-12 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32">
       <SEO
         title="My Bookings & Travel History"
         description="View your active and past GoRido car rental bookings, download receipts, track driver dispatch, or manage cancellations."

@@ -42,7 +42,7 @@ const HomeBlogSection = () => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5 }}
-      className="py-16 md:py-24 px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto border-t border-borderColor/60"
+      className="py-16 md:py-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto border-t border-borderColor/60"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
         <div>

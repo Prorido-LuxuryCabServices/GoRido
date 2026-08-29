@@ -3,7 +3,7 @@ const { ObjectId } = mongoose.Schema.Types;
 
 const bookingSchema = new mongoose.Schema({
     car: { type: ObjectId, ref: "Car", required: true },
-    user: { type: ObjectId, ref: "User", required: true },
+    user: { type: ObjectId, ref: "User", default: null, required: false },
     owner: { type: ObjectId, ref: "User", required: true },
     serviceType: {
         type: String,

@@ -64,7 +64,7 @@ const CarDetails = () => {
   };
 
   return (
-    <main className="px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
+    <main className="px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
       <SEO
         title={`${car.brand} ${car.model} (${car.year}) - Rent from ${currency}${car.pricePerDay}/day`}
         description={`Rent ${car.brand} ${car.model} (${car.year}) in ${car.location}. ${car.seating_capacity} seats, ${car.transmission}, ${car.fuel_type}. Available for outstation and city hire.`}

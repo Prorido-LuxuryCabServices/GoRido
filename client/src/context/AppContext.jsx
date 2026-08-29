@@ -21,8 +21,8 @@ export const AppProvider = ({ children }) => {
     const [returnDate, setReturnDate] = useState('');
     const [bookingDraft, setBookingDraft] = useState({
         serviceType: 'airport_transfer',
-        pickupLocation: 'Mumbai',
-        dropLocation: 'Mumbai CSMIA T1',
+        pickupLocation: 'Dehradun',
+        dropLocation: 'Dehradun DED',
         pickupDate: '',
         returnDate: '',
         pickupTime: '10:00 AM',

@@ -131,8 +131,8 @@ const ThankYou = () => {
         <div className="mt-10 pt-6 border-t border-borderColor/70 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-gray-500 text-center sm:text-left">
             <span>Need urgent help? Call our 24/7 line: </span>
-            <a href="tel:+919108670001" className="font-bold text-primary hover:underline">
-              +91 9108670001
+            <a href="tel:+919873041678" className="font-bold text-primary hover:underline">
+              +91 9873041678
             </a>
           </div>
 
