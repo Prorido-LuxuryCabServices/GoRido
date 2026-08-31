@@ -188,9 +188,9 @@ const RouteLandingPage = () => {
                   {t.perKm}
                 </span>
                 <h3 className="text-lg font-bold text-gray-900 mt-3">{t.category}</h3>
-                <p className="text-xs text-gray-500 mt-1">👥 {t.capacity}</p>
+                <p className="text-xs text-gray-500 mt-1">{t.capacity}</p>
                 <div className="my-5 border-y border-borderColor/50 py-3 text-xs text-gray-600">
-                  ✨ {t.features}
+                  {t.features}
                 </div>
                 <div className="text-2xl font-extrabold text-primary">
                   {currency}{t.fare}

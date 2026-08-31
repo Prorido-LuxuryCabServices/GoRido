@@ -9,32 +9,20 @@ import { getCarViewImages } from '../carViewImages';
 
 const MotionDiv = motion.div;
 
-const categories = ['All', 'Sedan', 'SUV', 'Luxury', 'Hatchback', 'Tempo'];
-const fuelTypes = ['All', 'Petrol', 'Diesel', 'Hybrid', 'Electric', 'CNG'];
-const transmissions = ['All', 'Automatic', 'Manual'];
+const categories = ['All', 'Sedan', 'SUV', 'Innova', 'Luxury'];
+const serviceBadges = ['Airport Transfer', 'Outstation Cabs', 'Hourly Rental'];
 
 const Cars = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const pickupLocationParam = searchParams.get('pickupLocation');
-  const pickupDateParam = searchParams.get('pickupDate');
-  const returnDateParam = searchParams.get('returnDate');
 
   const { cars, currency, setBookingDraft } = useAppContext();
 
   const [input, setInput] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedFuel, setSelectedFuel] = useState('All');
-  const [selectedTransmission, setSelectedTransmission] = useState('All');
-  const [maxPrice, setMaxPrice] = useState(50000);
   const [sortBy, setSortBy] = useState('price-low');
   const [filteredCars, setFilteredCars] = useState([]);
-
-  // Calculate dynamic highest price in fleet
-  const highestFleetPrice = useMemo(() => {
-    if (!cars || cars.length === 0) return 50000;
-    return Math.max(...cars.map((c) => c.pricePerDay || 0), 10000);
-  }, [cars]);
 
   useEffect(() => {
     let result = [...cars];
@@ -53,35 +41,24 @@ const Cars = () => {
 
     // Category filter
     if (selectedCategory !== 'All') {
-      result = result.filter((c) => c.category.toLowerCase() === selectedCategory.toLowerCase());
-    }
-
-    // Fuel filter
-    if (selectedFuel !== 'All') {
-      result = result.filter((c) => c.fuel_type.toLowerCase().includes(selectedFuel.toLowerCase()));
-    }
-
-    // Transmission filter
-    if (selectedTransmission !== 'All') {
-      result = result.filter((c) => c.transmission.toLowerCase() === selectedTransmission.toLowerCase());
-    }
-
-    // Max Price filter
-    if (maxPrice < highestFleetPrice) {
-      result = result.filter((c) => (c.pricePerDay || 0) <= maxPrice);
+      if (selectedCategory === 'Innova') {
+        result = result.filter((c) => (c.model || '').toLowerCase().includes('innova') || (c.name || '').toLowerCase().includes('innova'));
+      } else {
+        result = result.filter((c) => c.category.toLowerCase() === selectedCategory.toLowerCase());
+      }
     }
 
     // Sort (default: price-low / economy first)
     if (sortBy === 'price-low' || sortBy === 'featured') {
-      result.sort((a, b) => (a.pricePerDay || a.starting_from || 0) - (b.pricePerDay || b.starting_from || 0));
+      result.sort((a, b) => (a.airport_base_price || a.starting_from || a.pricePerDay || 0) - (b.airport_base_price || b.starting_from || b.pricePerDay || 0));
     } else if (sortBy === 'price-high') {
-      result.sort((a, b) => (b.pricePerDay || b.starting_from || 0) - (a.pricePerDay || a.starting_from || 0));
+      result.sort((a, b) => (b.airport_base_price || b.starting_from || b.pricePerDay || 0) - (a.airport_base_price || a.starting_from || a.pricePerDay || 0));
     } else if (sortBy === 'seats') {
       result.sort((a, b) => (b.seating_capacity || 0) - (a.seating_capacity || 0));
     }
 
     setFilteredCars(result);
-  }, [input, selectedCategory, selectedFuel, selectedTransmission, maxPrice, sortBy, cars, highestFleetPrice]);
+  }, [input, selectedCategory, sortBy, cars]);
 
   const handleBookNow = (car) => {
     setBookingDraft((prev) => ({
@@ -175,49 +152,12 @@ const Cars = () => {
             ))}
           </div>
 
-          {/* Dropdown & Price Filters */}
+          {/* Dropdown & Sort Filters */}
           <div className="flex flex-wrap items-center gap-3">
-            {/* Price Slider Filter */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-borderColor bg-white">
-              <span className="text-xs font-semibold text-gray-500">Max:</span>
-              <span className="text-xs font-bold text-primary">{currency}{maxPrice}</span>
-              <input
-                type="range"
-                min="1000"
-                max={highestFleetPrice}
-                step="500"
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="w-20 sm:w-24 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary"
-              />
-            </div>
-
-            <select
-              value={selectedFuel}
-              onChange={(e) => setSelectedFuel(e.target.value)}
-              className="px-3 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer"
-            >
-              <option value="All">All Fuel Types</option>
-              {fuelTypes.filter(f => f !== 'All').map(f => (
-                <option key={f} value={f}>{f}</option>
-              ))}
-            </select>
-
-            <select
-              value={selectedTransmission}
-              onChange={(e) => setSelectedTransmission(e.target.value)}
-              className="px-3 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer"
-            >
-              <option value="All">All Transmissions</option>
-              {transmissions.filter(t => t !== 'All').map(t => (
-                <option key={t} value={t}>{t}</option>
-              ))}
-            </select>
-
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer font-medium"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-low">Price: Low to High</option>
@@ -230,15 +170,12 @@ const Cars = () => {
         {/* Cars Counter */}
         <div className="flex items-center justify-between mt-6 text-sm text-gray-500">
           <p>
-            Showing <strong>{filteredCars.length}</strong> vehicle{filteredCars.length !== 1 ? 's' : ''}
+            Showing <strong>{filteredCars.length}</strong> cab{filteredCars.length !== 1 ? 's' : ''} available with verified chauffeurs
           </p>
-          {(selectedCategory !== 'All' || selectedFuel !== 'All' || selectedTransmission !== 'All' || maxPrice < highestFleetPrice || input) && (
+          {(selectedCategory !== 'All' || input) && (
             <button
               onClick={() => {
                 setSelectedCategory('All');
-                setSelectedFuel('All');
-                setSelectedTransmission('All');
-                setMaxPrice(highestFleetPrice);
                 setInput('');
               }}
               className="text-primary text-xs font-semibold hover:underline cursor-pointer"

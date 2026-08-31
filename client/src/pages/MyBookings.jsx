@@ -229,7 +229,7 @@ const MyBookings = () => {
             <h3 className="text-xl font-bold text-gray-900">Cancel Reservation?</h3>
             <p className="text-sm text-gray-500 mt-2">
               Are you sure you want to cancel booking #{cancelModalBooking._id.slice(-6).toUpperCase()}?
-              According to GoRido policy, cancellations up to 4 hours before pickup receive a full refund.
+              According to GoRido policy, cancellations up to 2 hours before pickup receive a full refund.
             </p>
 
             <div className="mt-4">

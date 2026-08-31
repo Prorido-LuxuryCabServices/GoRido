@@ -299,8 +299,10 @@ const HomeTrustFeatures = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 text-center">
           {/* 1. Safety First */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              🔒
+            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">Safety First</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">
@@ -310,8 +312,10 @@ const HomeTrustFeatures = () => {
 
           {/* 2. Complete Care */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              ☂️
+            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">Complete Care</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">
@@ -321,19 +325,23 @@ const HomeTrustFeatures = () => {
 
           {/* 3. Well Maintained */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              ✨
+            <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">Well Maintained</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">
-              Look for ways to improve. Encourage curiosity. Wide variety of cars and bus, clean vehicle and trained drivers.
+              Look for ways to improve. Wide variety of sanitized cabs and tempo travellers with trained polite drivers.
             </p>
           </div>
 
           {/* 4. Go the extra mile */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              ⚡
+            <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">Go the extra mile</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">
@@ -343,8 +351,10 @@ const HomeTrustFeatures = () => {
 
           {/* 5. 24x7x365 Reliability */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              ⏱️
+            <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">24x7x365 Reliability</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">
@@ -354,8 +364,10 @@ const HomeTrustFeatures = () => {
 
           {/* 6. Act with integrity */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              ⚖️
+            <div className="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">Act with integrity</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">
@@ -365,8 +377,10 @@ const HomeTrustFeatures = () => {
 
           {/* 7. Private travel solutions */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              🔑
+            <div className="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">Private travel solutions</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">
@@ -376,8 +390,10 @@ const HomeTrustFeatures = () => {
 
           {/* 8. Break new ground */}
           <div className="flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xl mb-3">
-              🎖️
+            <div className="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center mb-3 shadow-2xs">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
             </div>
             <h4 className="font-bold text-gray-900 text-sm">Break new ground</h4>
             <p className="text-xs text-gray-500 mt-2 leading-relaxed max-w-xs">

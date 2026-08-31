@@ -135,7 +135,7 @@ const BookingConfirmation = () => {
                 Thank you for choosing GoRido!
               </h1>
               <p className="mt-2 max-w-xl text-sm text-gray-600 leading-relaxed">
-                Your reservation has been recorded in our dispatch system. We have sent confirmation details to your registered email and mobile.
+                Your reservation has been recorded in our dispatch system. We will send confirmation details to your registered mobile.
               </p>
             </div>
 
@@ -160,6 +160,48 @@ const BookingConfirmation = () => {
                 </p>
                 <p className="text-gray-500">{formatDate(booking.returnDate)}</p>
               </div>
+            </div>
+          </div>
+
+          {/* Save Your Booking ID — guest-friendly prominent callout */}
+          <div className="mt-6 bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
+            <div>
+              <p className="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">📋 Save Your Booking ID</p>
+              <p className="font-mono text-2xl font-extrabold text-amber-900 tracking-widest">#{booking._id.slice(-8).toUpperCase()}</p>
+              <p className="text-xs text-amber-700 mt-1 font-normal">Screenshot this or write it down — you'll need it to track your ride or contact support.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => { navigator.clipboard?.writeText(booking._id.slice(-8).toUpperCase()); toast.success('Booking ID copied!'); }}
+              className="shrink-0 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl transition cursor-pointer"
+            >
+              Copy ID
+            </button>
+          </div>
+
+          {/* What Happens Next? */}
+          <div className="mt-6 bg-white border border-borderColor/70 rounded-2xl p-5 sm:p-6 print:hidden">
+            <h3 className="font-bold text-gray-900 text-base mb-4 flex items-center gap-2">
+              <span className="text-lg">🗺️</span> What Happens Next?
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[
+                { step: '1', icon: '📱', title: 'Booking SMS Sent', desc: 'You will receive an SMS with your booking ID and trip summary within a few minutes.' },
+                { step: '2', icon: '🚗', title: 'Driver Assigned', desc: 'A verified GoRido driver will be assigned to your trip 2 hours before your pickup time.' },
+                { step: '3', icon: '📞', title: 'Driver Calls You', desc: 'Your driver will call you 30 minutes before arrival and share their live location.' },
+              ].map((item) => (
+                <div key={item.step} className="flex items-start gap-3 p-3 rounded-xl bg-light/60 border border-borderColor/60">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shrink-0">{item.step}</div>
+                  <div>
+                    <div className="text-sm font-bold text-gray-900">{item.icon} {item.title}</div>
+                    <p className="text-xs text-gray-500 mt-1 leading-relaxed font-normal">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 flex items-center gap-2 text-xs text-slate-500 font-normal bg-slate-50 rounded-xl px-4 py-2.5 border border-slate-100">
+              <span className="text-base">📞</span>
+              <span>Need help? Call us anytime at <a href="tel:+919873041678" className="font-bold text-primary hover:underline">+91 9873041678</a> or WhatsApp us.</span>
             </div>
           </div>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
@@ -8,7 +8,7 @@ import SEO from '../components/SEO';
 const MotionDiv = motion.div;
 
 // ==========================================
-// 🎨 Sleek Lightweight SVG Icons for Light Theme
+// 🎨 SVG Icons
 // ==========================================
 const Icons = {
   Plane: ({ className = "w-5 h-5 text-primary" }) => (
@@ -86,7 +86,20 @@ const Icons = {
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
     </svg>
-  )
+  ),
+  Location: ({ className = "w-3.5 h-3.5 text-slate-400" }) => (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  ),
+};
+
+const SERVICE_TOOLTIPS = {
+  airport_transfer: 'We pick you up from home and drop you at the airport, or pick you up at arrivals and take you home. Fixed flat rates, no meter surprises.',
+  outstation_oneway: 'Travel from one city to another, one way. You only pay for the distance you travel — no return-trip charges.',
+  outstation_roundtrip: 'Go and come back to the same city. The driver stays with you for the entire trip duration.',
+  local_hourly: 'Book a car + driver by the hour for shopping, meetings, or errands within your city. Driver stays on standby.',
 };
 
 const commonAirports = [
@@ -105,18 +118,8 @@ const commonAirports = [
 ];
 
 const popularCities = [
-  "Delhi NCR",
-  "Dehradun",
-  "Haridwar",
-  "Rishikesh",
-  "Mussoorie",
-  "Chandigarh",
-  "Jaipur",
-  "Agra",
-  "Mumbai",
-  "Pune",
-  "Bengaluru",
-  "Hyderabad"
+  "Delhi NCR", "Dehradun", "Haridwar", "Rishikesh", "Mussoorie",
+  "Chandigarh", "Jaipur", "Agra", "Mumbai", "Pune", "Bengaluru", "Hyderabad"
 ];
 
 const hourlyPackages = [
@@ -125,61 +128,72 @@ const hourlyPackages = [
   { id: '12hr120km', label: '12 Hours / 120 KM', hours: 12, km: 120, desc: 'Extended city & nearby suburbs travel' }
 ];
 
+const TIME_SLOTS = ['06:00 AM', '07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM', '06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 PM'];
+
+// Load Razorpay SDK dynamically
+const loadRazorpayScript = () => {
+  return new Promise((resolve) => {
+    if (window.Razorpay) { resolve(true); return; }
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
+
 const Booking = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const {
-    cars,
-    currency,
-    user,
-    validateCoupon,
-    axios
-  } = useAppContext();
+  const { cars, currency, user, validateCoupon, axios } = useAppContext();
 
-  // Active Service Tab: airport_transfer | outstation_oneway | outstation_roundtrip | local_hourly
-  const [serviceType, setServiceType] = useState(
-    searchParams.get('serviceType') || 'airport_transfer'
-  );
+  const incomingService = searchParams.get('serviceType');
+  const [serviceType, setServiceType] = useState(incomingService || 'airport_transfer');
+  const [activeTooltip, setActiveTooltip] = useState(null);
 
-  // Airport transfer direction: airport_pickup | airport_drop
+  const incomingAirport = searchParams.get('airport') || (incomingService === 'airport_transfer' ? (searchParams.get('dropLocation') || searchParams.get('pickupLocation')) : null);
   const [airportTripType, setAirportTripType] = useState('airport_pickup');
-  const [selectedAirport, setSelectedAirport] = useState(
-    searchParams.get('airport') || commonAirports[0]
-  );
-  const [cityAddress, setCityAddress] = useState(
-    searchParams.get('pickupLocation') || 'Dehradun City'
-  );
+  const [selectedAirport, setSelectedAirport] = useState(incomingAirport || commonAirports[0]);
+  const [cityAddress, setCityAddress] = useState(searchParams.get('pickupLocation') || searchParams.get('dropLocation') || 'Dehradun City');
 
-  // Outstation fields
-  const [fromCity, setFromCity] = useState(searchParams.get('pickupLocation') || 'Delhi NCR');
-  const [toCity, setToCity] = useState(searchParams.get('dropLocation') || 'Dehradun');
+  const [fromCity, setFromCity] = useState(searchParams.get('pickupLocation') || searchParams.get('from') || 'Delhi NCR');
+  const [toCity, setToCity] = useState(searchParams.get('dropLocation') || searchParams.get('to') || 'Dehradun');
+  const [pickupAddress, setPickupAddress] = useState(''); // exact address for outstation
 
-  // Hourly fields
   const [hourlyCity, setHourlyCity] = useState(searchParams.get('pickupLocation') || 'Dehradun');
-  const [selectedPackage, setSelectedPackage] = useState(hourlyPackages[0]);
+  const [hourlyAddress, setHourlyAddress] = useState(''); // exact address for hourly
+  const matchedPkg = hourlyPackages.find(p => p.id === searchParams.get('packageId')) || hourlyPackages[0];
+  const [selectedPackage, setSelectedPackage] = useState(matchedPkg);
 
-  // Date and Time
   const todayStr = new Date().toISOString().split('T')[0];
-  const [pickupDate, setPickupDate] = useState(searchParams.get('date') || todayStr);
+  const [pickupDate, setPickupDate] = useState(searchParams.get('pickupDate') || searchParams.get('date') || todayStr);
   const [returnDate, setReturnDate] = useState(searchParams.get('returnDate') || todayStr);
-  const [pickupTime, setPickupTime] = useState('10:00 AM');
+  const [pickupTime, setPickupTime] = useState(searchParams.get('pickupTime') || searchParams.get('time') || '10:00 AM');
 
-  // Active Step: 1 = Choose Trip & Pick Cab, 2 = 30-Second Fast Checkout
+  // Passenger count
+  const [passengerCount, setPassengerCount] = useState(parseInt(searchParams.get('passengers') || '1', 10));
+
+  const hasIncomingSearchParams = Boolean(
+    searchParams.get('pickupLocation') || searchParams.get('dropLocation') ||
+    searchParams.get('airport') || searchParams.get('packageId') ||
+    searchParams.get('pickupDate') || searchParams.get('date')
+  );
+
+  const [isEditingRoute, setIsEditingRoute] = useState(!hasIncomingSearchParams);
   const [step, setStep] = useState(1);
   const [selectedCar, setSelectedCar] = useState(null);
   const [calculatedFare, setCalculatedFare] = useState(null);
 
-  // Guest Billing Details
   const [customerName, setCustomerName] = useState(user?.name || '');
   const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
   const [customerEmail, setCustomerEmail] = useState(user?.email || '');
   const [flightNumber, setFlightNumber] = useState('');
+  const [driverNotes, setDriverNotes] = useState('');
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState('pay_on_pickup');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Sync user profile when available
   useEffect(() => {
     if (user) {
       setCustomerName((prev) => prev || user.name || '');
@@ -188,213 +202,180 @@ const Booking = () => {
     }
   }, [user]);
 
-  // Update default selected car when cars load
-  useEffect(() => {
-    if (cars.length > 0 && !selectedCar) {
-      const defaultEconomy =
-        cars.find((c) => c.model?.toLowerCase().includes('dzire') || c.name?.toLowerCase().includes('dzire')) ||
-        cars.find((c) => c.model?.toLowerCase().includes('etios') || c.name?.toLowerCase().includes('etios')) ||
-        cars.find((c) => c.model?.toLowerCase().includes('aura') || c.name?.toLowerCase().includes('aura')) ||
-        cars[0];
-      setSelectedCar(defaultEconomy);
-    }
-  }, [cars, selectedCar]);
+  const incomingTierParam = searchParams.get('tier');
+  const incomingCarId = searchParams.get('carId');
 
-  // Categorize fleet into 4 clear economy-first tiers
   const vehicleTiers = useMemo(() => {
     const sorted = [...cars].sort(
       (a, b) => (a.airport_base_price || a.starting_from || a.pricePerDay || 0) - (b.airport_base_price || b.starting_from || b.pricePerDay || 0)
     );
-
     const sedan = sorted.find((c) => c.category?.toLowerCase() === 'sedan') || sorted[0];
     const suv = sorted.find((c) => c.category?.toLowerCase() === 'suv' || (c.seating_capacity || 4) === 6) || sorted[1] || sorted[0];
     const innova = sorted.find((c) => c.model?.toLowerCase().includes('innova') || c.name?.toLowerCase().includes('innova')) || sorted[2] || suv;
     const luxury = sorted.find((c) => c.category?.toLowerCase() === 'luxury' || (c.pricePerDay || 0) > 8000) || sorted[sorted.length - 1];
-
     return [
-      {
-        tierId: 'sedan',
-        name: 'Prime Sedan',
-        models: 'Dzire, Etios, Aura or equivalent',
-        seats: '4 Seats',
-        luggage: '2-3 Bags',
-        ac: 'All-Weather AC',
-        badge: 'Most Popular',
-        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        car: sedan,
-        getPrice: () => {
-          if (serviceType === 'airport_transfer') return 1299;
-          if (serviceType === 'outstation_oneway') return 3499;
-          if (serviceType === 'outstation_roundtrip') return 4999;
-          if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 1199 : selectedPackage.hours === 8 ? 2199 : 2999;
-          return 7999;
-        },
-        inclusions: 'Tolls, Fuel & Driver Allowance Included'
-      },
-      {
-        tierId: 'suv',
-        name: 'Spacious SUV',
-        models: 'Ertiga, Carens, Triber',
-        seats: '6 Seats',
-        luggage: '4 Bags',
-        ac: 'Dual AC Vents',
-        badge: 'Family Favorite',
-        badgeColor: 'bg-blue-50 text-blue-700 border-blue-200',
-        car: suv,
-        getPrice: () => {
-          if (serviceType === 'airport_transfer') return 1799;
-          if (serviceType === 'outstation_oneway') return 4499;
-          if (serviceType === 'outstation_roundtrip') return 6499;
-          if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 1699 : selectedPackage.hours === 8 ? 2899 : 3799;
-          return 9999;
-        },
-        inclusions: 'Tolls, Fuel & Extra Luggage Boot'
-      },
-      {
-        tierId: 'innova',
-        name: 'Premium Innova Crysta',
-        models: 'Toyota Innova Crysta / Hycross',
-        seats: '7 Seats',
-        luggage: '5 Bags',
-        ac: 'Climate AC',
-        badge: 'Highway Comfort',
-        badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
-        car: innova,
-        getPrice: () => {
-          if (serviceType === 'airport_transfer') return 2399;
-          if (serviceType === 'outstation_oneway') return 5999;
-          if (serviceType === 'outstation_roundtrip') return 8499;
-          if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 2299 : selectedPackage.hours === 8 ? 3999 : 5199;
-          return 14999;
-        },
-        inclusions: 'Highway shock absorption & pushback seats'
-      },
-      {
-        tierId: 'luxury',
-        name: 'Executive Luxury',
-        models: 'BMW, Mercedes, Audi, Fortuner',
-        seats: '4 Seats',
-        luggage: '3 Bags',
-        ac: 'Multi-zone AC',
-        badge: 'VIP Experience',
-        badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
-        car: luxury,
-        getPrice: () => {
-          if (serviceType === 'airport_transfer') return 4999;
-          if (serviceType === 'outstation_oneway') return 11999;
-          if (serviceType === 'outstation_roundtrip') return 16999;
-          if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 4999 : selectedPackage.hours === 8 ? 8999 : 11999;
-          return 21999;
-        },
-        inclusions: 'Suit-clad chauffeur & premium interior'
-      }
+      { tierId: 'sedan', name: 'Prime Sedan', models: 'Dzire, Etios, Aura or equivalent', seats: '4 Seats', luggage: '2-3 Bags', ac: 'All-Weather AC', badge: 'Most Popular', badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200', car: sedan, getPrice: () => { if (serviceType === 'airport_transfer') return 1299; if (serviceType === 'outstation_oneway') return 3499; if (serviceType === 'outstation_roundtrip') return 4999; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 1199 : selectedPackage.hours === 8 ? 2199 : 2999; return 7999; }, inclusions: 'Tolls, Fuel & Driver Allowance Included' },
+      { tierId: 'suv', name: 'Spacious SUV', models: 'Ertiga, Carens, Triber', seats: '6 Seats', luggage: '4 Bags', ac: 'Dual AC Vents', badge: 'Family Favorite', badgeColor: 'bg-blue-50 text-blue-700 border-blue-200', car: suv, getPrice: () => { if (serviceType === 'airport_transfer') return 1799; if (serviceType === 'outstation_oneway') return 4499; if (serviceType === 'outstation_roundtrip') return 6499; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 1699 : selectedPackage.hours === 8 ? 2899 : 3799; return 9999; }, inclusions: 'Tolls, Fuel & Extra Luggage Boot' },
+      { tierId: 'innova', name: 'Premium Innova Crysta', models: 'Toyota Innova Crysta / Hycross', seats: '7 Seats', luggage: '5 Bags', ac: 'Climate AC', badge: 'Highway Comfort', badgeColor: 'bg-amber-50 text-amber-700 border-amber-200', car: innova, getPrice: () => { if (serviceType === 'airport_transfer') return 2399; if (serviceType === 'outstation_oneway') return 5999; if (serviceType === 'outstation_roundtrip') return 8499; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 2299 : selectedPackage.hours === 8 ? 3999 : 5199; return 14999; }, inclusions: 'Highway shock absorption & pushback seats' },
+      { tierId: 'luxury', name: 'Executive Luxury', models: 'BMW, Mercedes, Audi, Fortuner', seats: '4 Seats', luggage: '3 Bags', ac: 'Multi-zone AC', badge: 'VIP Experience', badgeColor: 'bg-purple-50 text-purple-700 border-purple-200', car: luxury, getPrice: () => { if (serviceType === 'airport_transfer') return 4999; if (serviceType === 'outstation_oneway') return 11999; if (serviceType === 'outstation_roundtrip') return 16999; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 4999 : selectedPackage.hours === 8 ? 8999 : 11999; return 21999; }, inclusions: 'Suit-clad chauffeur & premium interior' },
     ];
   }, [cars, serviceType, selectedPackage]);
 
-  // Handle vehicle tier selection
+  useEffect(() => {
+    if (cars.length > 0 && vehicleTiers.length > 0) {
+      if (incomingTierParam) {
+        const matchedTier = vehicleTiers.find((t) => t.tierId === incomingTierParam);
+        if (matchedTier) { setSelectedCar(matchedTier.car || cars[0]); setCalculatedFare(matchedTier.getPrice()); setStep(2); return; }
+      }
+      if (incomingCarId) {
+        const found = cars.find((c) => c._id === incomingCarId);
+        if (found) { setSelectedCar(found); const matched = vehicleTiers.find((t) => t.car?._id === found._id); if (matched) setCalculatedFare(matched.getPrice()); return; }
+      }
+      if (!selectedCar) {
+        const defaultEconomy = cars.find((c) => c.model?.toLowerCase().includes('dzire') || c.name?.toLowerCase().includes('dzire')) || cars.find((c) => c.model?.toLowerCase().includes('etios')) || cars[0];
+        setSelectedCar(defaultEconomy);
+      }
+    }
+  }, [cars, incomingTierParam, incomingCarId, vehicleTiers]);
+
   const handleSelectTier = (tier) => {
-    const chosenCar = tier.car || cars[0];
-    const price = tier.getPrice();
-    setSelectedCar(chosenCar);
-    setCalculatedFare(price);
+    setSelectedCar(tier.car || cars[0]);
+    setCalculatedFare(tier.getPrice());
     setStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Apply discount coupon
   const handleApplyCoupon = async () => {
     if (!couponCode.trim()) return;
     try {
       const res = await validateCoupon(couponCode, calculatedFare || 1500);
-      if (res && res.success) {
-        setAppliedCoupon(res.coupon);
-        toast.success(`Coupon applied! Saved ${currency}${res.coupon.discount}`);
-      } else {
-        toast.error(res?.message || 'Invalid or expired coupon');
-      }
-    } catch {
-      toast.error('Could not apply coupon');
-    }
+      if (res && res.success) { setAppliedCoupon(res.coupon); toast.success(`Coupon applied! Saved ${currency}${res.coupon.discount}`); }
+      else { toast.error(res?.message || 'Invalid or expired coupon'); }
+    } catch { toast.error('Could not apply coupon'); }
   };
 
-  // WhatsApp quick booking link generator
   const getWhatsAppBookingLink = () => {
     let tripDetails = '';
-    if (serviceType === 'airport_transfer') {
-      tripDetails = `Airport Transfer (${airportTripType === 'airport_pickup' ? 'Pickup from ' + selectedAirport : 'Drop to ' + selectedAirport}) to/from ${cityAddress} on ${pickupDate} at ${pickupTime}`;
-    } else if (serviceType === 'outstation_oneway') {
-      tripDetails = `Outstation One-Way from ${fromCity} to ${toCity} on ${pickupDate} at ${pickupTime}`;
-    } else if (serviceType === 'outstation_roundtrip') {
-      tripDetails = `Outstation Round-Trip ${fromCity} to ${toCity} (${pickupDate} to ${returnDate})`;
-    } else {
-      tripDetails = `Hourly City Cab in ${hourlyCity} (${selectedPackage.label}) on ${pickupDate}`;
-    }
-
-    const text = encodeURIComponent(
-      `Hello GoRido!\nI want to book a cab:\n\nTrip: ${tripDetails}\n\nPlease share available drivers and confirm my booking.`
-    );
+    if (serviceType === 'airport_transfer') tripDetails = `Airport Transfer (${airportTripType === 'airport_pickup' ? 'Pickup from ' + selectedAirport : 'Drop to ' + selectedAirport}) on ${pickupDate} at ${pickupTime}`;
+    else if (serviceType === 'outstation_oneway') tripDetails = `Outstation One-Way from ${fromCity} to ${toCity} on ${pickupDate} at ${pickupTime}`;
+    else if (serviceType === 'outstation_roundtrip') tripDetails = `Outstation Round-Trip ${fromCity} to ${toCity} (${pickupDate} to ${returnDate})`;
+    else tripDetails = `Hourly City Cab in ${hourlyCity} (${selectedPackage.label}) on ${pickupDate}`;
+    const text = encodeURIComponent(`Hello GoRido!\nI want to book a cab:\n\nTrip: ${tripDetails}\n\nPlease share available drivers and confirm my booking.`);
     return `https://wa.me/919873041678?text=${text}`;
   };
 
-  // Submit Fast Guest Booking
+  const getFinalPrice = () => {
+    const base = calculatedFare || 1499;
+    return appliedCoupon ? Math.max(0, base - appliedCoupon.discount) : base;
+  };
+
+  // Handle Razorpay online payment flow
+  const handleRazorpayPayment = async (bookingId, amount) => {
+    const loaded = await loadRazorpayScript();
+    if (!loaded) {
+      toast.error('Payment gateway failed to load. Please try again or choose Pay on Pickup.');
+      return false;
+    }
+
+    try {
+      const { data: orderData } = await axios.post('/api/payment/create-order', { bookingId, amount });
+      if (!orderData.success) {
+        toast.error(orderData.message || 'Could not create payment order');
+        return false;
+      }
+
+      return new Promise((resolve) => {
+        const options = {
+          key: orderData.key,
+          amount: orderData.amount,
+          currency: orderData.currency || 'INR',
+          name: 'GoRido Cab Booking',
+          description: `Booking #${bookingId.slice(-6).toUpperCase()}`,
+          order_id: orderData.orderId,
+          handler: async (response) => {
+            try {
+              const { data: verifyData } = await axios.post('/api/payment/verify', {
+                bookingId,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature
+              });
+              if (verifyData.success) {
+                toast.success('Payment successful! Booking confirmed 🎉');
+                resolve(true);
+              } else {
+                toast.error('Payment verification failed. Contact support.');
+                resolve(false);
+              }
+            } catch {
+              toast.error('Verification error. Please contact support.');
+              resolve(false);
+            }
+          },
+          prefill: { name: customerName, email: customerEmail || 'guest@gorido.in', contact: customerPhone },
+          theme: { color: '#2563eb' },
+          modal: {
+            ondismiss: () => {
+              toast('Payment cancelled. Your booking is saved. You can pay later.', { icon: 'ℹ️' });
+              resolve(false);
+            }
+          }
+        };
+        const rzp = new window.Razorpay(options);
+        rzp.open();
+      });
+    } catch (err) {
+      toast.error('Payment setup failed: ' + (err.message || 'Unknown error'));
+      return false;
+    }
+  };
+
   const handleConfirmBooking = async (e) => {
     e.preventDefault();
-
-    if (!customerName.trim() || !customerPhone.trim()) {
-      toast.error('Please enter your Name and Mobile number');
-      return;
-    }
-
-    if (customerPhone.replace(/\D/g, '').length < 10) {
-      toast.error('Please enter a valid 10-digit mobile number');
-      return;
-    }
+    if (!customerName.trim() || !customerPhone.trim()) { toast.error('Please enter your Name and Mobile number'); return; }
+    if (customerPhone.replace(/\D/g, '').length < 10) { toast.error('Please enter a valid 10-digit mobile number'); return; }
 
     setIsSubmitting(true);
     try {
-      let pickupLoc = '';
-      let dropLoc = '';
-
+      let pickupLoc = '', dropLoc = '';
       if (serviceType === 'airport_transfer') {
         pickupLoc = airportTripType === 'airport_pickup' ? selectedAirport : cityAddress;
         dropLoc = airportTripType === 'airport_pickup' ? cityAddress : selectedAirport;
       } else if (serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') {
-        pickupLoc = fromCity;
+        pickupLoc = pickupAddress ? `${fromCity} — ${pickupAddress}` : fromCity;
         dropLoc = toCity;
       } else {
-        pickupLoc = hourlyCity;
+        pickupLoc = hourlyAddress ? `${hourlyCity} — ${hourlyAddress}` : hourlyCity;
         dropLoc = `${hourlyCity} City Limits (${selectedPackage.label})`;
       }
 
-      const finalPrice = calculatedFare ? (appliedCoupon ? Math.max(0, calculatedFare - appliedCoupon.discount) : calculatedFare) : 1499;
-
+      const finalPrice = getFinalPrice();
       const payload = {
         car: selectedCar?._id || cars[0]?._id,
-        serviceType,
-        tripSubtype: airportTripType,
-        airportName: selectedAirport,
+        serviceType, tripSubtype: airportTripType, airportName: selectedAirport,
         flightNumber: flightNumber || 'N/A',
-        pickupLocation: pickupLoc,
-        dropLocation: dropLoc,
-        pickupDate,
-        returnDate: serviceType === 'outstation_roundtrip' ? returnDate : pickupDate,
-        pickupTime,
-        customerName,
-        customerPhone,
-        customerEmail: customerEmail || 'guest@gorido.in',
+        pickupLocation: pickupLoc, dropLocation: dropLoc,
+        pickupDate, returnDate: serviceType === 'outstation_roundtrip' ? returnDate : pickupDate,
+        pickupTime, passengerCount,
+        customerName, customerPhone, customerEmail: customerEmail || 'guest@gorido.in',
         isTraveller: true,
         passengerDetails: { name: customerName, phone: customerPhone, email: customerEmail },
-        paymentMethod,
-        price: finalPrice,
-        couponCode: appliedCoupon?.code || ''
+        additionalRequirements: driverNotes,
+        paymentMethod, price: finalPrice, couponCode: appliedCoupon?.code || ''
       };
 
       const { data } = await axios.post('/api/bookings/create', payload);
-      if (data.success) {
-        toast.success('Cab booked successfully!');
-        navigate(`/booking-confirmation/${data.bookingId}`);
+      if (!data.success) { toast.error(data.message || 'Failed to confirm booking'); setIsSubmitting(false); return; }
+
+      const bookingId = data.bookingId;
+
+      if (paymentMethod === 'razorpay') {
+        const paid = await handleRazorpayPayment(bookingId, finalPrice);
+        // Navigate regardless — booking is saved; payment status updated by verify
+        navigate(`/booking-confirmation/${bookingId}`);
       } else {
-        toast.error(data.message || 'Failed to confirm booking');
+        toast.success('Cab booked successfully!');
+        navigate(`/booking-confirmation/${bookingId}`);
       }
     } catch (err) {
       console.error('Booking submission error:', err);
@@ -402,6 +383,12 @@ const Booking = () => {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const confirmBtnText = () => {
+    if (isSubmitting) return paymentMethod === 'razorpay' ? 'Opening Payment...' : 'Securing Your Driver...';
+    if (paymentMethod === 'razorpay') return `Pay Online • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
+    return `Confirm Ride • ${currency}${getFinalPrice().toLocaleString('en-IN')} (Pay on Pickup)`;
   };
 
   return (
@@ -422,19 +409,11 @@ const Booking = () => {
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={getWhatsAppBookingLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-xl shadow-xs transition"
-            >
+            <a href={getWhatsAppBookingLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-xl shadow-xs transition">
               <Icons.WhatsApp className="w-3.5 h-3.5 text-white" />
               <span>Book via WhatsApp</span>
             </a>
-            <a
-              href="tel:+919873041678"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-medium text-xs rounded-xl transition"
-            >
+            <a href="tel:+919873041678" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-medium text-xs rounded-xl transition">
               <Icons.Phone className="w-3.5 h-3.5 text-slate-600" />
               <span>9873041678</span>
             </a>
@@ -443,327 +422,283 @@ const Booking = () => {
 
         {/* Stepper Indicator */}
         <div className="flex items-center justify-center gap-2 sm:gap-4 text-xs font-medium">
-          <div
-            onClick={() => setStep(1)}
-            className={`flex items-center gap-2 cursor-pointer transition px-3.5 py-1.5 rounded-full ${
-              step === 1 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-700'
-            }`}
-          >
+          <div onClick={() => setStep(1)} className={`flex items-center gap-2 cursor-pointer transition px-3.5 py-1.5 rounded-full ${step === 1 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-700'}`}>
             <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">1</span>
             <span>Select Route & Cab</span>
           </div>
-          <span className="text-slate-300">
-            <Icons.ArrowRight className="w-3 h-3 text-slate-300" />
-          </span>
-          <div
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full ${
-              step === 2 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-400'
-            }`}
-          >
+          <span className="text-slate-300"><Icons.ArrowRight className="w-3 h-3 text-slate-300" /></span>
+          <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full ${step === 2 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-400'}`}>
             <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">2</span>
             <span>Fast Confirmation</span>
           </div>
         </div>
 
-        {/* ========================================================= */}
-        {/* STEP 1: SERVICE SELECTOR + ROUTE INPUTS + PRICING CARDS  */}
-        {/* ========================================================= */}
+        {/* ======================== STEP 1 ======================== */}
         {step === 1 && (
-          <MotionDiv
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-5"
-          >
-            {/* 1. SERVICE TABS */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80">
-              <h1 className="text-lg sm:text-xl font-semibold text-slate-800 mb-3.5 text-center sm:text-left tracking-tight">
-                Select Your Service
-              </h1>
+          <MotionDiv initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {[
-                  { id: 'airport_transfer', label: 'Airport Transfer', Icon: Icons.Plane, badge: 'Flat Fares' },
-                  { id: 'outstation_oneway', label: 'Outstation 1-Way', Icon: Icons.Road, badge: 'Zero Return Fare' },
-                  { id: 'outstation_roundtrip', label: 'Round Trip', Icon: Icons.Refresh, badge: 'Multi-City' },
-                  { id: 'local_hourly', label: 'Hourly City Cab', Icon: Icons.Clock, badge: 'Flexible Stops' }
-                ].map((tab) => {
-                  const isSelected = serviceType === tab.id;
-                  const IconComp = tab.Icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setServiceType(tab.id)}
-                      className={`relative p-3.5 rounded-xl text-left border transition flex flex-col justify-between cursor-pointer ${
-                        isSelected
-                          ? 'border-primary bg-primary/5 shadow-xs ring-1 ring-primary/40'
-                          : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className={`p-2 rounded-lg ${isSelected ? 'bg-primary/10' : 'bg-slate-100'}`}>
-                          <IconComp className="w-4 h-4 text-primary" />
-                        </div>
-                        <span className="text-[10px] font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                          {tab.badge}
-                        </span>
-                      </div>
-                      <div className="font-semibold text-xs sm:text-sm text-slate-800 leading-tight">
-                        {tab.label}
-                      </div>
-                    </button>
-                  );
-                })}
+            {/* Trip Summary or Route Modifier */}
+            {!isEditingRoute ? (
+              <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="text-[11px] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full capitalize">
+                      {serviceType === 'airport_transfer' ? 'Airport Transfer' : serviceType === 'outstation_oneway' ? 'Outstation One-Way' : serviceType === 'outstation_roundtrip' ? 'Outstation Round-Trip' : 'Hourly City Rental'}
+                    </span>
+                    <span className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+                      <Icons.Check className="w-3 h-3 text-emerald-600" /> Zero Hidden Charges
+                    </span>
+                  </div>
+                  <div className="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2 flex-wrap">
+                    {serviceType === 'airport_transfer' ? <span>{airportTripType === 'airport_pickup' ? `${selectedAirport} ➔ ${cityAddress}` : `${cityAddress} ➔ ${selectedAirport}`}</span>
+                      : serviceType === 'local_hourly' ? <span>{hourlyCity} City Limits ({selectedPackage.label})</span>
+                      : <span>{fromCity} ➔ {toCity}</span>}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 mt-1.5 font-normal">
+                    <span className="flex items-center gap-1"><Icons.Clock className="w-3.5 h-3.5 text-slate-400" />{pickupDate} at {pickupTime}</span>
+                    {serviceType === 'outstation_roundtrip' && (<><span className="text-slate-300">•</span><span>Return: {returnDate}</span></>)}
+                    <span className="text-slate-300">•</span>
+                    <span className="flex items-center gap-1"><Icons.Users className="w-3 h-3" />{passengerCount} passenger{passengerCount > 1 ? 's' : ''}</span>
+                  </div>
+                </div>
+                <button type="button" onClick={() => setIsEditingRoute(true)} className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 self-start md:self-center cursor-pointer shrink-0">
+                  <svg className="w-3.5 h-3.5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                  <span>Modify Trip</span>
+                </button>
               </div>
+            ) : (
+              <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80">
+                <div className="flex items-center justify-between mb-3.5">
+                  <h1 className="text-base sm:text-lg font-semibold text-slate-800 tracking-tight">Configure Trip Details</h1>
+                  {hasIncomingSearchParams && (
+                    <button type="button" onClick={() => setIsEditingRoute(false)} className="text-xs font-semibold text-primary hover:underline cursor-pointer">
+                      Hide & Keep Current Fares ➔
+                    </button>
+                  )}
+                </div>
 
-              {/* 2. DYNAMIC TRIP INPUT FORM */}
-              <div className="mt-5 pt-4 border-t border-slate-100 space-y-3.5">
-
-                {/* AIRPORT FORM */}
-                {serviceType === 'airport_transfer' && (
-                  <div className="space-y-3.5">
-                    {/* Airport Pickup / Drop Toggle */}
-                    <div className="flex items-center justify-center p-1 bg-slate-100 rounded-xl max-w-xs mx-auto">
-                      <button
-                        type="button"
-                        onClick={() => setAirportTripType('airport_pickup')}
-                        className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                          airportTripType === 'airport_pickup' ? 'bg-white shadow-xs text-primary font-semibold' : 'text-slate-600'
-                        }`}
-                      >
-                        <Icons.PlaneTakeoff className="w-3.5 h-3.5 text-primary rotate-180" />
-                        <span>Pickup from Airport</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setAirportTripType('airport_drop')}
-                        className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                          airportTripType === 'airport_drop' ? 'bg-white shadow-xs text-primary font-semibold' : 'text-slate-600'
-                        }`}
-                      >
-                        <Icons.PlaneTakeoff className="w-3.5 h-3.5 text-primary" />
-                        <span>Drop to Airport</span>
-                      </button>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          {airportTripType === 'airport_pickup' ? 'Pickup Airport' : 'Drop Airport'}
-                        </label>
-                        <select
-                          value={selectedAirport}
-                          onChange={(e) => setSelectedAirport(e.target.value)}
-                          className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary cursor-pointer transition font-normal"
+                {/* Service Type Tabs */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {[
+                    { id: 'airport_transfer', label: 'Airport Transfer', Icon: Icons.Plane, badge: 'Flat Fares' },
+                    { id: 'outstation_oneway', label: 'Outstation 1-Way', Icon: Icons.Road, badge: 'Zero Return Fare' },
+                    { id: 'outstation_roundtrip', label: 'Round Trip', Icon: Icons.Refresh, badge: 'Multi-City' },
+                    { id: 'local_hourly', label: 'Hourly City Cab', Icon: Icons.Clock, badge: 'Flexible Stops' }
+                  ].map((tab) => {
+                    const isSelected = serviceType === tab.id;
+                    const IconComp = tab.Icon;
+                    return (
+                      <div key={tab.id} className="relative">
+                        <button
+                          type="button"
+                          onClick={() => setServiceType(tab.id)}
+                          className={`relative w-full p-3.5 rounded-xl text-left border transition flex flex-col justify-between cursor-pointer ${isSelected ? 'border-primary bg-primary/5 shadow-xs ring-1 ring-primary/40' : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50'}`}
                         >
-                          {commonAirports.map((a) => (
-                            <option key={a} value={a}>{a}</option>
-                          ))}
-                        </select>
+                          <div className="flex items-center justify-between mb-2">
+                            <div className={`p-2 rounded-lg ${isSelected ? 'bg-primary/10' : 'bg-slate-100'}`}>
+                              <IconComp className="w-4 h-4 text-primary" />
+                            </div>
+                            <span className="text-[10px] font-medium text-primary bg-primary/10 px-2 py-0.5 rounded-full">{tab.badge}</span>
+                          </div>
+                          <div className="font-semibold text-xs sm:text-sm text-slate-800 leading-tight">{tab.label}</div>
+                        </button>
+                        {/* Info tooltip trigger */}
+                        <button
+                          type="button"
+                          onClick={() => setActiveTooltip(activeTooltip === tab.id ? null : tab.id)}
+                          className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-500 text-[9px] font-bold flex items-center justify-center cursor-pointer z-10"
+                        >?</button>
+                        {activeTooltip === tab.id && (
+                          <div className="absolute top-full mt-1.5 left-0 right-0 z-20 bg-slate-800 text-white text-[11px] leading-relaxed rounded-xl p-3 shadow-lg">
+                            {SERVICE_TOOLTIPS[tab.id]}
+                          </div>
+                        )}
                       </div>
+                    );
+                  })}
+                </div>
 
-                      <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">
-                          {airportTripType === 'airport_pickup' ? 'Drop Location / City' : 'Pickup Location / City'}
-                        </label>
-                        <input
-                          type="text"
-                          value={cityAddress}
-                          onChange={(e) => setCityAddress(e.target.value)}
-                          placeholder="e.g. Rajpur Road, Dehradun or Sector 18"
-                          className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary placeholder:text-slate-400 transition font-normal"
-                        />
+                {/* Dynamic Trip Input Form */}
+                <div className="mt-5 pt-4 border-t border-slate-100 space-y-3.5">
+
+                  {/* AIRPORT FORM */}
+                  {serviceType === 'airport_transfer' && (
+                    <div className="space-y-3.5">
+                      <div className="flex items-center justify-center p-1 bg-slate-100 rounded-xl max-w-xs mx-auto">
+                        <button type="button" onClick={() => setAirportTripType('airport_pickup')} className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${airportTripType === 'airport_pickup' ? 'bg-white shadow-xs text-primary font-semibold' : 'text-slate-600'}`}>
+                          <Icons.PlaneTakeoff className="w-3.5 h-3.5 text-primary rotate-180" /><span>Pickup from Airport</span>
+                        </button>
+                        <button type="button" onClick={() => setAirportTripType('airport_drop')} className={`flex-1 py-1.5 text-xs font-medium rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${airportTripType === 'airport_drop' ? 'bg-white shadow-xs text-primary font-semibold' : 'text-slate-600'}`}>
+                          <Icons.PlaneTakeoff className="w-3.5 h-3.5 text-primary" /><span>Drop to Airport</span>
+                        </button>
                       </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* OUTSTATION FORM */}
-                {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">From City (Pickup)</label>
-                      <input
-                        type="text"
-                        value={fromCity}
-                        onChange={(e) => setFromCity(e.target.value)}
-                        placeholder="e.g. Delhi NCR or Dehradun"
-                        className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">To Destination (Drop)</label>
-                      <input
-                        type="text"
-                        value={toCity}
-                        onChange={(e) => setToCity(e.target.value)}
-                        placeholder="e.g. Mussoorie, Haridwar, Jaipur"
-                        className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* HOURLY FORM */}
-                {serviceType === 'local_hourly' && (
-                  <div className="space-y-3">
-                    <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">City for Rental</label>
-                      <select
-                        value={hourlyCity}
-                        onChange={(e) => setHourlyCity(e.target.value)}
-                        className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary cursor-pointer font-normal"
-                      >
-                        {popularCities.map((c) => (
-                          <option key={c} value={c}>{c}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1.5">Select Duration Package</label>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        {hourlyPackages.map((pkg) => {
-                          const isPkg = selectedPackage.id === pkg.id;
-                          return (
-                            <button
-                              key={pkg.id}
-                              type="button"
-                              onClick={() => setSelectedPackage(pkg)}
-                              className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                                isPkg
-                                  ? 'border-primary bg-primary/5 ring-1 ring-primary/40'
-                                  : 'border-slate-200 bg-white hover:bg-slate-50'
-                              }`}
-                            >
-                              <div className="font-semibold text-xs sm:text-sm text-slate-800">{pkg.label}</div>
-                              <div className="text-[11px] text-slate-500 mt-0.5 font-normal">{pkg.desc}</div>
-                            </button>
-                          );
-                        })}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-medium text-slate-700 mb-1">{airportTripType === 'airport_pickup' ? 'Pickup Airport' : 'Drop Airport'}</label>
+                          <select value={selectedAirport} onChange={(e) => setSelectedAirport(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary cursor-pointer transition font-normal">
+                            {commonAirports.map((a) => <option key={a} value={a}>{a}</option>)}
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-slate-700 mb-1">{airportTripType === 'airport_pickup' ? 'Drop Location / City' : 'Pickup Location / City'}</label>
+                          <input type="text" value={cityAddress} onChange={(e) => setCityAddress(e.target.value)} placeholder="e.g. Rajpur Road, Dehradun or Sector 18" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary placeholder:text-slate-400 transition font-normal" />
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* DATE & TIME ROW */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Date</label>
-                    <input
-                      type="date"
-                      min={todayStr}
-                      value={pickupDate}
-                      onChange={(e) => setPickupDate(e.target.value)}
-                      className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                    />
-                  </div>
-
-                  {serviceType === 'outstation_roundtrip' && (
-                    <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">Return Date</label>
-                      <input
-                        type="date"
-                        min={pickupDate || todayStr}
-                        value={returnDate}
-                        onChange={(e) => setReturnDate(e.target.value)}
-                        className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                      />
                     </div>
                   )}
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Time</label>
-                    <input
-                      type="time"
-                      value={pickupTime}
-                      onChange={(e) => setPickupTime(e.target.value)}
-                      className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                    />
+                  {/* OUTSTATION FORM */}
+                  {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
+                    <div className="space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-medium text-slate-700 mb-1">From City (Pickup)</label>
+                          <input type="text" value={fromCity} onChange={(e) => setFromCity(e.target.value)} placeholder="e.g. Delhi NCR or Dehradun" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-slate-700 mb-1">To Destination (Drop)</label>
+                          <input type="text" value={toCity} onChange={(e) => setToCity(e.target.value)} placeholder="e.g. Mussoorie, Haridwar, Jaipur" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+                        </div>
+                      </div>
+                      {/* Pickup address for outstation */}
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1.5">
+                          <Icons.Location className="w-3 h-3 text-slate-400" />
+                          Exact Pickup Address / Landmark <span className="text-slate-400 font-normal">(optional but helpful for driver)</span>
+                        </label>
+                        <input type="text" value={pickupAddress} onChange={(e) => setPickupAddress(e.target.value)} placeholder="e.g. Hotel Sunrise, Sector 14 or Near AIIMS Gate 2" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary placeholder:text-slate-400 font-normal" />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* HOURLY FORM */}
+                  {serviceType === 'local_hourly' && (
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1">City for Rental</label>
+                        <select value={hourlyCity} onChange={(e) => setHourlyCity(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary cursor-pointer font-normal">
+                          {popularCities.map((c) => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                      </div>
+                      {/* Hourly pickup address */}
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1.5">
+                          <Icons.Location className="w-3 h-3 text-slate-400" />
+                          Pickup Address / Landmark <span className="text-red-400 font-normal">*</span>
+                        </label>
+                        <input type="text" value={hourlyAddress} onChange={(e) => setHourlyAddress(e.target.value)} placeholder="e.g. Paltan Bazar, Clock Tower or Home address" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary placeholder:text-slate-400 font-normal" required />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1.5">Select Duration Package</label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          {hourlyPackages.map((pkg) => {
+                            const isPkg = selectedPackage.id === pkg.id;
+                            return (
+                              <button key={pkg.id} type="button" onClick={() => setSelectedPackage(pkg)} className={`p-3 rounded-xl border text-left transition cursor-pointer ${isPkg ? 'border-primary bg-primary/5 ring-1 ring-primary/40' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
+                                <div className="font-semibold text-xs sm:text-sm text-slate-800">{pkg.label}</div>
+                                <div className="text-[11px] text-slate-500 mt-0.5 font-normal">{pkg.desc}</div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* DATE, TIME, PASSENGERS ROW */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Date</label>
+                      <input type="date" min={todayStr} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+                    </div>
+                    {serviceType === 'outstation_roundtrip' && (
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1">Return Date</label>
+                        <input type="date" min={pickupDate || todayStr} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+                      </div>
+                    )}
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Time</label>
+                      <select value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal">
+                        {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Passenger Count */}
+                  <div className="pt-1">
+                    <label className="block text-xs font-medium text-slate-700 mb-2 flex items-center gap-1.5">
+                      <Icons.Users className="w-3.5 h-3.5 text-slate-400" /> How many passengers?
+                    </label>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                        <button key={n} type="button" onClick={() => setPassengerCount(n)} className={`w-9 h-9 rounded-xl text-sm font-semibold transition cursor-pointer border ${passengerCount === n ? 'bg-primary text-white border-primary shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:border-primary/50'}`}>
+                          {n}
+                        </button>
+                      ))}
+                      {passengerCount >= 5 && (
+                        <span className="text-[11px] text-amber-700 font-medium bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+                          💡 For {passengerCount}+ passengers: choose SUV or Innova Crysta below
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex justify-end">
+                    <button type="button" onClick={() => setIsEditingRoute(false)} className="px-5 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer">
+                      Apply & See Updated Cabs ➔
+                    </button>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
 
-            {/* 3. TRANSPARENT CAB PRICE COMPARISON LIST */}
+            {/* CAB PRICE COMPARISON LIST */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-1">
                 <div>
-                  <h2 className="text-base sm:text-lg font-semibold text-slate-800">
-                    Available Cabs & Fixed Fares
-                  </h2>
-                  <p className="text-xs text-slate-500 font-normal">
-                    Select a cab to confirm your ride. Zero advance deposit needed.
-                  </p>
+                  <h2 className="text-base sm:text-lg font-semibold text-slate-800">Available Cabs & Fixed Fares</h2>
+                  <p className="text-xs text-slate-500 font-normal">Select a cab to confirm your ride. Zero advance deposit needed.</p>
                 </div>
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                  <Icons.Check className="w-3 h-3 text-emerald-600" />
-                  <span>100% On-Time Guarantee</span>
+                  <Icons.Check className="w-3 h-3 text-emerald-600" /><span>100% On-Time Guarantee</span>
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-3">
                 {vehicleTiers.map((tier) => {
                   const price = tier.getPrice();
+                  const isRecommended = passengerCount >= 5 && (tier.tierId === 'suv' || tier.tierId === 'innova');
                   return (
-                    <div
-                      key={tier.tierId}
-                      className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs hover:border-primary/60 hover:shadow-sm transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
-                    >
-                      {/* Left: Car Image & Info */}
+                    <div key={tier.tierId} className={`bg-white rounded-2xl p-4 sm:p-5 border shadow-xs hover:shadow-sm transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${isRecommended ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200/80 hover:border-primary/60'}`}>
                       <div className="flex items-center gap-4">
                         <div className="w-20 h-16 sm:w-24 sm:h-18 bg-slate-50 rounded-xl p-1.5 border border-slate-100 flex items-center justify-center shrink-0">
-                          <img
-                            src={tier.car?.image || 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800'}
-                            alt={tier.name}
-                            className="max-h-full max-w-full object-contain"
-                          />
+                          <img src={tier.car?.image || 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800'} alt={tier.name} className="max-h-full max-w-full object-contain" />
                         </div>
                         <div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 flex-wrap">
                             <h3 className="text-sm sm:text-base font-semibold text-slate-800">{tier.name}</h3>
-                            <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${tier.badgeColor}`}>
-                              {tier.badge}
-                            </span>
+                            <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${tier.badgeColor}`}>{tier.badge}</span>
+                            {isRecommended && <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">★ Recommended for you</span>}
                           </div>
                           <p className="text-xs text-slate-500 mt-0.5 font-normal">{tier.models}</p>
                           <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 mt-1.5">
-                            <span className="flex items-center gap-1">
-                              <Icons.Users className="w-3 h-3 text-slate-400" />
-                              {tier.seats}
-                            </span>
+                            <span className="flex items-center gap-1"><Icons.Users className="w-3 h-3 text-slate-400" />{tier.seats}</span>
                             <span>•</span>
-                            <span className="flex items-center gap-1">
-                              <Icons.Luggage className="w-3 h-3 text-slate-400" />
-                              {tier.luggage}
-                            </span>
+                            <span className="flex items-center gap-1"><Icons.Luggage className="w-3 h-3 text-slate-400" />{tier.luggage}</span>
                             <span>•</span>
-                            <span className="flex items-center gap-1">
-                              <Icons.AC className="w-3 h-3 text-slate-400" />
-                              {tier.ac}
-                            </span>
+                            <span className="flex items-center gap-1"><Icons.AC className="w-3 h-3 text-slate-400" />{tier.ac}</span>
                           </div>
+                          <p className="text-[10px] text-emerald-600 mt-1 font-medium">{tier.inclusions}</p>
                         </div>
                       </div>
-
-                      {/* Right: Price & Direct Book Button */}
                       <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 gap-2 shrink-0">
                         <div className="text-left sm:text-right">
-                          <div className="text-lg sm:text-xl font-bold text-slate-900">
-                            {currency}{price.toLocaleString('en-IN')}
-                          </div>
-                          <span className="text-[10px] text-emerald-600 font-medium block">
-                            All Inclusive Fixed Fare
-                          </span>
+                          <div className="text-lg sm:text-xl font-bold text-slate-900">{currency}{price.toLocaleString('en-IN')}</div>
+                          <span className="text-[10px] text-emerald-600 font-medium block">All Inclusive Fixed Fare</span>
                         </div>
-
-                        <button
-                          type="button"
-                          onClick={() => handleSelectTier(tier)}
-                          className="px-5 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-medium rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5"
-                        >
-                          <span>Book Cab</span>
-                          <Icons.ArrowRight className="w-3.5 h-3.5 text-white" />
+                        <button type="button" onClick={() => handleSelectTier(tier)} className="px-5 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-medium rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
+                          <span>Book Cab</span><Icons.ArrowRight className="w-3.5 h-3.5 text-white" />
                         </button>
                       </div>
                     </div>
@@ -774,22 +709,11 @@ const Booking = () => {
           </MotionDiv>
         )}
 
-        {/* ========================================================= */}
-        {/* STEP 2: FAST 30-SECOND GUEST CONFIRMATION SHEET          */}
-        {/* ========================================================= */}
+        {/* ======================== STEP 2 ======================== */}
         {step === 2 && selectedCar && (
-          <MotionDiv
-            initial={{ opacity: 0, scale: 0.99 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="space-y-5"
-          >
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-primary transition cursor-pointer"
-            >
-              <span>←</span>
-              <span>Change Service or Cab</span>
+          <MotionDiv initial={{ opacity: 0, scale: 0.99 }} animate={{ opacity: 1, scale: 1 }} className="space-y-5">
+            <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-primary transition cursor-pointer">
+              <span>←</span><span>Change Service or Cab</span>
             </button>
 
             {/* Ride Summary Card */}
@@ -797,38 +721,23 @@ const Booking = () => {
               <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
                 <div className="flex items-center gap-3">
                   <div className="w-16 h-12 bg-slate-50 rounded-lg p-1 border border-slate-100 flex items-center justify-center">
-                    <img
-                      src={selectedCar.image}
-                      alt={selectedCar.name}
-                      className="max-h-full max-w-full object-contain"
-                    />
+                    <img src={selectedCar.image} alt={selectedCar.name} className="max-h-full max-w-full object-contain" />
                   </div>
                   <div>
-                    <h2 className="text-sm sm:text-base font-semibold text-slate-800">
-                      {selectedCar.name || `${selectedCar.brand} ${selectedCar.model}`}
-                    </h2>
-                    <span className="text-xs text-emerald-600 font-medium">
-                      Chauffeur-Driven AC Cab
-                    </span>
+                    <h2 className="text-sm sm:text-base font-semibold text-slate-800">{selectedCar.name || `${selectedCar.brand} ${selectedCar.model}`}</h2>
+                    <span className="text-xs text-emerald-600 font-medium">Chauffeur-Driven AC Cab</span>
                   </div>
                 </div>
-
                 <div className="text-right">
-                  <div className="text-xl font-bold text-primary">
-                    {currency}
-                    {appliedCoupon
-                      ? Math.max(0, (calculatedFare || 1499) - appliedCoupon.discount).toLocaleString('en-IN')
-                      : (calculatedFare || 1499).toLocaleString('en-IN')}
-                  </div>
+                  <div className="text-xl font-bold text-primary">{currency}{getFinalPrice().toLocaleString('en-IN')}</div>
                   <span className="text-[10px] text-slate-400">Total Payable</span>
                 </div>
               </div>
 
-              {/* Trip Inclusions Recap */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                 <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100">
                   <span className="text-slate-400 block text-[10px]">Trip Type</span>
-                  <span className="text-slate-700 capitalize font-medium">{serviceType.replace('_', ' ')}</span>
+                  <span className="text-slate-700 capitalize font-medium">{serviceType.replace(/_/g, ' ')}</span>
                 </div>
                 <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100">
                   <span className="text-slate-400 block text-[10px]">Pickup Date</span>
@@ -839,105 +748,58 @@ const Booking = () => {
                   <span className="text-slate-700 font-medium">{pickupTime}</span>
                 </div>
                 <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100">
-                  <span className="text-slate-400 block text-[10px]">Inclusions</span>
-                  <span className="text-emerald-700 font-medium">Tolls & Fuel Paid</span>
+                  <span className="text-slate-400 block text-[10px]">Passengers</span>
+                  <span className="text-slate-700 font-medium">{passengerCount} person{passengerCount > 1 ? 's' : ''}</span>
                 </div>
               </div>
             </div>
 
-            {/* Fast 3-Field Guest Form */}
-            <form
-              onSubmit={handleConfirmBooking}
-              className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 space-y-4"
-            >
+            {/* Fast Guest Form */}
+            <form onSubmit={handleConfirmBooking} className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 space-y-4">
               <div>
-                <h3 className="text-sm sm:text-base font-semibold text-slate-800">
-                  Passenger Contact Details
-                </h3>
-                <p className="text-xs text-slate-500 mt-0.5 font-normal">
-                  Driver details and live trip updates will be sent via SMS & WhatsApp to this number.
-                </p>
+                <h3 className="text-sm sm:text-base font-semibold text-slate-800">Passenger Contact Details</h3>
+                <p className="text-xs text-slate-500 mt-0.5 font-normal">Driver details and live trip updates will be sent via SMS & WhatsApp to this number.</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Your Full Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g. Rahul Sharma"
-                    className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                  />
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Your Full Name <span className="text-red-500">*</span></label>
+                  <input type="text" required value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="e.g. Rahul Sharma" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
                 </div>
-
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Mobile Number (for SMS & Driver Call) <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="e.g. 9876543210"
-                    className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                  />
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Mobile Number (for SMS & Driver Call) <span className="text-red-500">*</span></label>
+                  <input type="tel" required value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="e.g. 9876543210" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
                 </div>
-
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Email Address (for GST Receipt)
-                  </label>
-                  <input
-                    type="email"
-                    value={customerEmail}
-                    onChange={(e) => setCustomerEmail(e.target.value)}
-                    placeholder="e.g. rahul@gmail.com"
-                    className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                  />
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Email Address (for GST Receipt)</label>
+                  <input type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} placeholder="e.g. rahul@gmail.com" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
                 </div>
-
                 {serviceType === 'airport_transfer' && (
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Flight Number (for Free Delay Tracking)
-                    </label>
-                    <input
-                      type="text"
-                      value={flightNumber}
-                      onChange={(e) => setFlightNumber(e.target.value)}
-                      placeholder="e.g. 6E 2134 / AI 302"
-                      className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
-                    />
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Flight Number (for Free Delay Tracking)</label>
+                    <input type="text" value={flightNumber} onChange={(e) => setFlightNumber(e.target.value)} placeholder="e.g. 6E 2134 / AI 302" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
                   </div>
                 )}
+              </div>
+
+              {/* Notes for Driver */}
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1.5">
+                  Notes for Driver <span className="text-slate-400 font-normal">(optional)</span>
+                </label>
+                <textarea value={driverNotes} onChange={(e) => setDriverNotes(e.target.value)} rows={2} placeholder="e.g. Please call 10 min before arrival • Travelling with infant • Wheelchair required • Wait at departure gate" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary placeholder:text-slate-400 font-normal resize-none" />
               </div>
 
               {/* Promo Coupon */}
               <div className="pt-2 border-t border-slate-100">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Have a Coupon Code?</label>
                 <div className="flex gap-2 max-w-sm">
-                  <div className="relative flex-1">
-                    <input
-                      type="text"
-                      value={couponCode}
-                      onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                      placeholder="WELCOME100 / GORIDO"
-                      className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase font-medium text-slate-800 outline-none focus:border-primary"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleApplyCoupon}
-                    className="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-medium cursor-pointer transition"
-                  >
-                    Apply
-                  </button>
+                  <input type="text" value={couponCode} onChange={(e) => setCouponCode(e.target.value.toUpperCase())} placeholder="WELCOME100 / GORIDO" className="flex-1 bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase font-medium text-slate-800 outline-none focus:border-primary" />
+                  <button type="button" onClick={handleApplyCoupon} className="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-medium cursor-pointer transition">Apply</button>
                 </div>
+                {appliedCoupon && (
+                  <p className="text-xs text-emerald-600 font-medium mt-1.5">✓ Coupon applied — saved {currency}{appliedCoupon.discount}</p>
+                )}
               </div>
 
               {/* Payment Method */}
@@ -946,18 +808,9 @@ const Booking = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {[
                     { key: 'pay_on_pickup', label: 'Pay Cash/UPI to Driver on Pickup', desc: 'No advance deposit needed' },
-                    { key: 'razorpay', label: 'Pay Online (UPI / Cards / NetBanking)', desc: 'Instant digital invoice' }
+                    { key: 'razorpay', label: '💳 Pay Online Now (UPI / Cards / NetBanking)', desc: 'Instant digital invoice + Razorpay secured' }
                   ].map((pm) => (
-                    <button
-                      key={pm.key}
-                      type="button"
-                      onClick={() => setPaymentMethod(pm.key)}
-                      className={`p-3 rounded-xl border text-left flex flex-col cursor-pointer transition ${
-                        paymentMethod === pm.key
-                          ? 'border-primary bg-primary/5 ring-1 ring-primary/40'
-                          : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/60'
-                      }`}
-                    >
+                    <button key={pm.key} type="button" onClick={() => setPaymentMethod(pm.key)} className={`p-3 rounded-xl border text-left flex flex-col cursor-pointer transition ${paymentMethod === pm.key ? 'border-primary bg-primary/5 ring-1 ring-primary/40' : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/60'}`}>
                       <span className="text-xs font-medium text-slate-800">{pm.label}</span>
                       <span className="text-[11px] text-slate-500 mt-0.5 font-normal">{pm.desc}</span>
                     </button>
@@ -965,22 +818,10 @@ const Booking = () => {
                 </div>
               </div>
 
-              {/* Big Confirm CTA */}
+              {/* Confirm CTA */}
               <div className="pt-3">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <span>
-                    {isSubmitting
-                      ? 'Securing Your Driver...'
-                      : `Confirm Ride • ${currency}${
-                          appliedCoupon
-                            ? Math.max(0, (calculatedFare || 1499) - appliedCoupon.discount).toLocaleString('en-IN')
-                            : (calculatedFare || 1499).toLocaleString('en-IN')
-                        } (Pay on Pickup)`}
-                  </span>
+                <button type="submit" disabled={isSubmitting} className={`w-full py-3.5 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 ${paymentMethod === 'razorpay' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-emerald-600 hover:bg-emerald-700'}`}>
+                  <span>{confirmBtnText()}</span>
                   <Icons.ArrowRight className="w-4 h-4 text-white" />
                 </button>
                 <p className="text-center text-[11px] text-slate-400 mt-2 flex items-center justify-center gap-1 font-normal">

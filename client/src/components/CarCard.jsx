@@ -10,16 +10,35 @@ const CarCard = ({ car }) => {
   const viewImages = getCarViewImages(car);
   const cardImage = viewImages?.f3qv || viewImages?.front || car?.image;
 
+  const getTierDetails = () => {
+    const name = (car?.model || car?.brand || '').toLowerCase();
+    const cat = (car?.category || '').toLowerCase();
+    
+    if (name.includes('innova') || name.includes('hycross')) {
+      return { tier: 'innova', startingAirport: 2399, perKm: car?.pricePerKm || 19, label: 'Premium Innova' };
+    }
+    if (cat.includes('suv') || (car?.seating_capacity || 4) >= 6) {
+      return { tier: 'suv', startingAirport: 1799, perKm: car?.pricePerKm || 15, label: 'Spacious SUV' };
+    }
+    if (cat.includes('luxury') || (car?.pricePerDay || 0) > 8000) {
+      return { tier: 'luxury', startingAirport: 4999, perKm: car?.pricePerKm || 28, label: 'Executive Luxury' };
+    }
+    return { tier: 'sedan', startingAirport: 1299, perKm: car?.pricePerKm || 13, label: 'Prime Sedan' };
+  };
+
+  const tierInfo = getTierDetails();
+
   const handleBookNow = (e) => {
     e.stopPropagation();
     if (setBookingDraft) {
       setBookingDraft((prev) => ({
         ...prev,
         selectedCarId: car._id,
+        selectedTierId: tierInfo.tier,
         pickupLocation: car.location || 'Delhi'
       }));
     }
-    navigate(`/booking?carId=${car._id}&pickupLocation=${car.location || 'Delhi'}`);
+    navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&pickupLocation=${car.location || 'Delhi'}`);
     window.scrollTo(0, 0);
   };
 
@@ -29,7 +48,7 @@ const CarCard = ({ car }) => {
         navigate(`/car-details/${car._id}`);
         window.scrollTo(0, 0);
       }}
-      className="group bg-white rounded-3xl overflow-hidden border border-borderColor/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer"
+      className="group bg-white rounded-3xl overflow-hidden border border-borderColor/70 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer"
     >
       <div>
         {/* Card Header / Image */}
@@ -41,22 +60,23 @@ const CarCard = ({ car }) => {
           />
 
           <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-primary font-bold text-xs px-2.5 py-1 rounded-full shadow-xs">
-            {car.category}
+            {tierInfo.label}
           </div>
 
           {car.isAvaliable ? (
             <div className="absolute top-3 right-3 bg-emerald-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
-              Available
+              Instant Confirm
             </div>
           ) : (
-            <div className="absolute top-3 right-3 bg-red-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
-              Booked
+            <div className="absolute top-3 right-3 bg-slate-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
+              On Request
             </div>
           )}
 
-          <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right">
-            <span className="font-bold text-base">{currency}{car.pricePerDay}</span>
-            <span className="text-[10px] text-gray-300"> / day</span>
+          {/* Pricing Banner */}
+          <div className="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right">
+            <span className="text-[10px] text-slate-300 block">Airport starting</span>
+            <span className="font-bold text-sm sm:text-base text-white">{currency}{tierInfo.startingAirport.toLocaleString('en-IN')}</span>
           </div>
         </div>
 
@@ -64,19 +84,26 @@ const CarCard = ({ car }) => {
         <div className="p-5">
           <div className="flex items-start justify-between">
             <div>
-              <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition">
+              <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-primary transition">
                 {car.brand} {car.model}
               </h3>
               <p className="text-xs text-gray-400 mt-0.5">
-                {car.year} • {car.location}
+                Chauffeur Driven • {car.location || 'Delhi NCR'}
               </p>
             </div>
             <div className="text-right">
-              <span className="text-xs font-bold text-gray-700">
-                {currency}{car.pricePerKm || 13}/km
+              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                {currency}{tierInfo.perKm}/km
               </span>
-              <span className="block text-[10px] text-gray-400">Outstation rate</span>
+              <span className="block text-[10px] text-gray-400 mt-0.5">Outstation rate</span>
             </div>
+          </div>
+
+          {/* Service Availability Badges */}
+          <div className="flex items-center gap-1.5 mt-3 text-[11px] font-medium text-slate-600">
+            <span className="px-2 py-0.5 rounded bg-slate-100">✈️ Airport</span>
+            <span className="px-2 py-0.5 rounded bg-slate-100">🛣️ Outstation</span>
+            <span className="px-2 py-0.5 rounded bg-slate-100">⏱️ Hourly</span>
           </div>
 
           {/* Specs Grid */}
@@ -87,15 +114,7 @@ const CarCard = ({ car }) => {
             </div>
             <div className="flex items-center gap-1.5">
               <img src={assets.fuel_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-              <span>{car.fuel_type}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <img src={assets.car_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-              <span>{car.transmission}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <img src={assets.location_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-              <span>{car.location}</span>
+              <span>AC Vehicle</span>
             </div>
           </div>
         </div>
@@ -116,9 +135,9 @@ const CarCard = ({ car }) => {
         <button
           type="button"
           onClick={handleBookNow}
-          className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer text-center"
+          className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-xs hover:shadow cursor-pointer text-center"
         >
-          Book Trip ➔
+          Book Cab ➔
         </button>
       </div>
     </div>

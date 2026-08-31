@@ -202,47 +202,51 @@ const CarDetails = () => {
           {/* Right Column: Pricing Card & Direct Booking */}
           <div className="rounded-3xl border border-borderColor bg-white p-6 shadow-xl lg:sticky lg:top-24">
             <div className="border-b border-borderColor pb-5">
-              <span className="text-xs font-bold text-gray-400 uppercase">Tariff Overview</span>
-              <div className="flex items-baseline justify-between mt-1">
-                <p className="text-3xl font-extrabold text-gray-900">
-                  {currency}{car.pricePerDay}
-                </p>
-                <span className="text-sm font-semibold text-gray-500">per day</span>
+              <span className="text-xs font-bold text-gray-400 uppercase">Fixed & Transparent Cab Tariff</span>
+              <div className="flex items-baseline justify-between mt-2">
+                <div>
+                  <span className="text-[11px] text-gray-400 block">Airport starting fare</span>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                    {currency}{car.airport_base_price || (car.category === 'Sedan' ? 1299 : car.category === 'SUV' ? 1799 : 2399)}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">All-Inclusive</span>
               </div>
-              <div className="mt-2 text-xs text-primary font-bold">
-                Outstation Rate: {currency}{car.pricePerKm || 13} / km
+              <div className="mt-2.5 text-xs text-primary font-semibold flex items-center justify-between">
+                <span>Outstation Rate:</span>
+                <span className="font-bold">{currency}{car.pricePerKm || 13} / km</span>
               </div>
             </div>
 
             <div className="space-y-4 pt-5">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">
-                  Select Booking Type
+                  Select Your Trip Service
                 </label>
                 <select
                   value={selectedService}
                   onChange={(e) => setSelectedService(e.target.value)}
-                  className="w-full rounded-xl border border-borderColor bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary"
+                  className="w-full rounded-xl border border-borderColor bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary font-medium"
                 >
-                  <option value="airport_transfer">Airport Transfer</option>
-                  <option value="outstation_oneway">Outstation One-Way</option>
-                  <option value="outstation_roundtrip">Outstation Round-Trip</option>
-                  <option value="local_hourly">Local Hourly Package</option>
+                  <option value="airport_transfer">✈️ Airport Transfer (Flat Fixed Fare)</option>
+                  <option value="outstation_oneway">🛣️ Outstation One-Way (Zero Dead-Mileage)</option>
+                  <option value="outstation_roundtrip">🔄 Outstation Round-Trip</option>
+                  <option value="local_hourly">⏱️ Hourly City Rental (4h/8h/12h)</option>
                 </select>
               </div>
 
               <div className="p-3.5 rounded-xl bg-light/60 text-xs text-gray-600 space-y-1.5 border border-borderColor/60">
                 <div className="flex justify-between">
-                  <span>Base Booking Deposit:</span>
-                  <span className="font-semibold text-gray-900">{currency}{car.baseFare || 450}</span>
+                  <span>Chauffeur & Fuel:</span>
+                  <span className="font-semibold text-emerald-700">100% Included</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Included Kilometers:</span>
-                  <span className="font-semibold text-gray-900">250 KM / Day</span>
+                  <span>Toll & Taxes:</span>
+                  <span className="font-semibold text-gray-900">Zero Hidden Charges</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Toll & Tax Breakdown:</span>
-                  <span className="font-semibold text-gray-900">Transparent GST</span>
+                  <span>Confirmation:</span>
+                  <span className="font-semibold text-gray-900">Instant SMS & WhatsApp</span>
                 </div>
               </div>
             </div>
@@ -251,10 +255,10 @@ const CarDetails = () => {
               onClick={handleProceedToBooking}
               className="mt-6 w-full rounded-xl bg-primary hover:bg-primary-dull py-3.5 text-sm font-bold text-white transition shadow-md hover:shadow-lg cursor-pointer"
             >
-              Proceed to Dynamic Booking ➔
+              Book This Cab Now ➔
             </button>
             <p className="mt-3 text-center text-xs text-gray-400">
-              Instant confirmation • Free cancellation up to 4 hrs
+              No advance credit card required • Pay on pickup
             </p>
           </div>
         </div>
