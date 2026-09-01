@@ -210,8 +210,8 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-6 sm:mt-8 max-w-4xl mx-auto bg-white rounded-2xl p-4 sm:p-6 shadow-xl border border-slate-200/80 text-left"
         >
-          {/* Service Tabs */}
-          <div className="flex items-center gap-1.5 pb-3 border-b border-slate-100 overflow-x-auto">
+          {/* Service Tabs - Responsive 2x2 Grid on Mobile, 4-col on Tablet & Desktop */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pb-3.5 border-b border-slate-100">
             {tabOptions.map((tab) => {
               const isSelected = activeTab === tab.id;
               const IconComp = tab.Icon;
@@ -220,14 +220,14 @@ const Hero = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer shrink-0 ${
+                  className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-center ${
                     isSelected
-                      ? 'bg-primary text-white font-semibold shadow-xs'
-                      : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                      ? 'bg-primary text-white shadow-xs ring-2 ring-primary/25'
+                      : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/60'
                   }`}
                 >
-                  <IconComp className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-slate-500'}`} />
-                  <span>{tab.label}</span>
+                  <IconComp className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-slate-500'}`} />
+                  <span className="truncate">{tab.label}</span>
                 </button>
               );
             })}

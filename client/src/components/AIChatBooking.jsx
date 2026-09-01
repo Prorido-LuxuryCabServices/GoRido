@@ -123,15 +123,18 @@ const AIChatBooking = () => {
   return (
     <>
       {/* Floating Trigger Button */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+      <div className="fixed bottom-16 md:bottom-5 right-3 md:right-5 z-30 flex flex-col items-end gap-2">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="group flex items-center gap-2.5 px-4 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-full shadow-lg border border-slate-700/50 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-full shadow-lg border border-slate-700/50 transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-semibold tracking-wide">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+          <span className="text-xs font-semibold tracking-wide hidden sm:inline">
             {isOpen ? 'Close Assistant ✕' : '💬 Quick AI & WhatsApp Booking'}
+          </span>
+          <span className="text-xs font-semibold tracking-wide sm:hidden">
+            {isOpen ? 'Close ✕' : '💬 AI Booking'}
           </span>
         </button>
       </div>
@@ -144,7 +147,7 @@ const AIChatBooking = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-20 right-4 sm:right-6 w-[92vw] sm:w-96 max-h-[520px] bg-white rounded-3xl shadow-2xl border border-slate-200/90 z-50 flex flex-col overflow-hidden text-slate-800"
+            className="fixed bottom-[74px] md:bottom-20 right-3 sm:right-6 w-[calc(100vw-24px)] sm:w-96 max-h-[72vh] sm:max-h-[520px] bg-white rounded-3xl shadow-2xl border border-slate-200/90 z-40 flex flex-col overflow-hidden text-slate-800"
           >
             {/* Header */}
             <div className="bg-slate-900 text-white p-4 flex items-center justify-between">

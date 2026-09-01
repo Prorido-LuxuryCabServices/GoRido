@@ -6,7 +6,7 @@ import Enquiry from "../models/Enquiry.js";
 import OwnerRequest from "../models/OwnerRequest.js";
 import fs from "fs";
 import { syncFleetFromGoogleSheet } from "../utils/sheetSync.js";
-import { sendOwnerAccessRequestEmail } from "../utils/emailService.js";
+import { sendOwnerAccessRequestEmail, sendDriverAssignedEmail } from "../utils/emailService.js";
 
 // API to Sync Fleet Directly from Google Sheet
 export const syncGoogleSheetFleet = async (req, res) => {
@@ -29,7 +29,7 @@ export const requestOwnerAccess = async (req, res) => {
         const reqPhone = phone || req.user.phone || "";
 
         // If user is already the primary admin or owner
-        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'hussainasghar017@gmail.com') {
+        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'rshekhar418@gmail.com' || reqEmail.toLowerCase() === 'hussainasghar017@gmail.com') {
             return res.json({
                 success: true,
                 isAlreadyOwner: true,
@@ -334,6 +334,50 @@ export const updateUserImage = async (req, res) => {
         await User.findByIdAndUpdate(_id, { image: optimizedImageUrl });
         res.json({ success: true, message: "Profile image updated successfully", image: optimizedImageUrl });
     } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API to Assign Driver to Booking & Dispatch Customer Notification
+export const assignDriver = async (req, res) => {
+    try {
+        const { bookingId, driverName, driverPhone, vehicleNumber, driverETA } = req.body;
+
+        if (!bookingId || !driverName || !driverPhone) {
+            return res.json({ success: false, message: "Booking ID, Driver Name, and Driver Phone are required." });
+        }
+
+        const booking = await Booking.findById(bookingId).populate("car user");
+        if (!booking) {
+            return res.json({ success: false, message: "Booking not found" });
+        }
+
+        booking.driverName = driverName.trim();
+        booking.driverPhone = driverPhone.trim();
+        booking.vehicleNumber = (vehicleNumber || "").trim().toUpperCase();
+        booking.driverETA = (driverETA || "").trim();
+        booking.driverAssignedAt = new Date();
+        if (booking.status === "pending") {
+            booking.status = "confirmed";
+        }
+        await booking.save();
+
+        // Dispatch Email Notification to Customer
+        const targetEmail = booking.customerEmail || (booking.user ? booking.user.email : "");
+        if (targetEmail) {
+            sendDriverAssignedEmail({
+                booking,
+                customerEmail: targetEmail
+            }).catch(err => console.error("Async driver assign email error:", err.message));
+        }
+
+        res.json({
+            success: true,
+            message: `Driver ${driverName} assigned to Booking #${booking._id.toString().slice(-6).toUpperCase()} and customer notified!`,
+            booking
+        });
+    } catch (error) {
+        console.error("Assign driver error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };

@@ -1,6 +1,7 @@
 import Booking from "../models/Booking.js";
 import Car from "../models/Car.js";
 import { computeFareBreakdown, computeAirportFareBreakdown } from "./pricingController.js";
+import { sendBookingConfirmationEmail } from "../utils/emailService.js";
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (carId, pickupDate, returnDate) => {
@@ -177,6 +178,16 @@ export const createBooking = async (req, res) => {
             paymentStatus: paymentMethod === "razorpay" ? "pending" : "pending",
             status: "pending"
         });
+
+        // Populate car data for the email notification
+        const populatedBooking = await Booking.findById(booking._id).populate("car");
+        const recipientEmail = customerEmail || (req.user ? req.user.email : "");
+        if (recipientEmail) {
+            sendBookingConfirmationEmail({
+                booking: populatedBooking || booking,
+                customerEmail: recipientEmail
+            }).catch(err => console.error("Async confirmation email error:", err.message));
+        }
 
         res.json({
             success: true,

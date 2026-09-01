@@ -12,7 +12,7 @@ const fadeUp = (delay = 0) => ({
 
 const Footer = () => {
   return (
-    <footer className="bg-white border-t border-borderColor/70 pt-16 pb-8 text-sm text-gray-500">
+    <footer className="bg-white border-t border-borderColor/70 pt-16 pb-24 md:pb-8 text-sm text-gray-500">
       <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
         <motion.div
           {...fadeUp(0)}

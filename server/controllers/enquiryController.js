@@ -1,4 +1,5 @@
 import Enquiry from "../models/Enquiry.js";
+import { sendCustomerEnquiryNotificationEmail } from "../utils/emailService.js";
 
 // Public: Create enquiry from Contact page
 export const createEnquiry = async (req, res) => {
@@ -18,6 +19,17 @@ export const createEnquiry = async (req, res) => {
             message,
             serviceType: serviceType || "general"
         });
+
+        // Dispatch email notification to admin (rshekhar418@gmail.com)
+        sendCustomerEnquiryNotificationEmail({
+            firstName,
+            lastName,
+            email,
+            phone,
+            subject,
+            message,
+            serviceType
+        }).catch(err => console.error("Async enquiry notification error:", err.message));
 
         res.json({
             success: true,

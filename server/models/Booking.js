@@ -99,7 +99,19 @@ const bookingSchema = new mongoose.Schema({
     razorpayOrderId: { type: String, default: "" },
     razorpayPaymentId: { type: String, default: "" },
     razorpaySignature: { type: String, default: "" },
-    cancellationReason: { type: String, default: "" }
+    cancellationReason: { type: String, default: "" },
+
+    // Driver Assignment & Dispatch
+    driverName: { type: String, default: "" },
+    driverPhone: { type: String, default: "" },
+    vehicleNumber: { type: String, default: "" },
+    driverETA: { type: String, default: "" },
+    driverAssignedAt: { type: Date, default: null },
+
+    // Post-trip Review & Rating
+    rating: { type: Number, min: 1, max: 5, default: null },
+    review: { type: String, default: "" },
+    reviewedAt: { type: Date, default: null }
 }, { timestamps: true });
 
 const Booking = mongoose.model('Booking', bookingSchema);

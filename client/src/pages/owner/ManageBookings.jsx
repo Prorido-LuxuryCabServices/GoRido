@@ -13,6 +13,14 @@ const ManageBookings = () => {
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Driver Assignment Modal State
+  const [assignModalBooking, setAssignModalBooking] = useState(null);
+  const [driverName, setDriverName] = useState('');
+  const [driverPhone, setDriverPhone] = useState('');
+  const [vehicleNumber, setVehicleNumber] = useState('');
+  const [driverETA, setDriverETA] = useState('');
+  const [isAssigning, setIsAssigning] = useState(false);
+
   const fetchOwnerBookings = async () => {
     try {
       setLoading(true);
@@ -26,6 +34,55 @@ const ManageBookings = () => {
       toast.error(error.message);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleOpenAssignModal = (booking) => {
+    setAssignModalBooking(booking);
+    setDriverName(booking.driverName || '');
+    setDriverPhone(booking.driverPhone || '');
+    setVehicleNumber(booking.vehicleNumber || '');
+    setDriverETA(booking.driverETA || '15 mins before pickup');
+  };
+
+  const handleAssignDriverSubmit = async (e) => {
+    e.preventDefault();
+    if (!driverName.trim() || !driverPhone.trim()) {
+      toast.error('Driver name and phone number are required');
+      return;
+    }
+
+    try {
+      setIsAssigning(true);
+      const { data } = await axios.post('/api/bookings/assign-driver', {
+        bookingId: assignModalBooking._id,
+        driverName,
+        driverPhone,
+        vehicleNumber,
+        driverETA
+      });
+
+      if (data.success) {
+        toast.success(data.message);
+        setAssignModalBooking(null);
+        fetchOwnerBookings();
+        if (selectedBooking && selectedBooking._id === assignModalBooking._id) {
+          setSelectedBooking((prev) => ({
+            ...prev,
+            driverName,
+            driverPhone,
+            vehicleNumber,
+            driverETA,
+            status: 'confirmed'
+          }));
+        }
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setIsAssigning(false);
     }
   };
 
@@ -67,6 +124,8 @@ const ManageBookings = () => {
         (b) =>
           (b.customerName && b.customerName.toLowerCase().includes(q)) ||
           (b.customerPhone && b.customerPhone.includes(q)) ||
+          (b.driverName && b.driverName.toLowerCase().includes(q)) ||
+          (b.vehicleNumber && b.vehicleNumber.toLowerCase().includes(q)) ||
           (b.car && `${b.car.brand} ${b.car.model}`.toLowerCase().includes(q)) ||
           (b.pickupLocation && b.pickupLocation.toLowerCase().includes(q))
       );
@@ -212,13 +271,26 @@ const ManageBookings = () => {
 
                   {/* Actions */}
                   <td className="p-4 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedBooking(booking)}
-                      className="px-3 py-1.5 rounded-lg bg-light hover:bg-primary hover:text-white text-xs font-bold transition cursor-pointer"
-                    >
-                      Details
-                    </button>
+                    <div className="flex items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenAssignModal(booking)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
+                          booking.driverName
+                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
+                            : 'bg-primary/10 text-primary hover:bg-primary hover:text-white'
+                        }`}
+                      >
+                        <span>{booking.driverName ? '👤 Driver Assigned' : '➕ Assign Driver'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedBooking(booking)}
+                        className="px-3 py-1.5 rounded-lg bg-light hover:bg-slate-200 text-gray-700 text-xs font-bold transition cursor-pointer"
+                      >
+                        Details
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -234,6 +306,116 @@ const ManageBookings = () => {
           </table>
         </div>
       </div>
+
+      {/* Driver Assignment Modal */}
+      {assignModalBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-borderColor">
+            <div className="flex items-center justify-between border-b border-borderColor/60 pb-3">
+              <div>
+                <span className="text-xs font-bold text-emerald-600 uppercase">
+                  Booking #{assignModalBooking._id.slice(-8).toUpperCase()}
+                </span>
+                <h3 className="text-xl font-bold text-gray-900">Assign Chauffeur & Vehicle</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAssignModalBooking(null)}
+                className="w-8 h-8 rounded-full bg-light text-gray-500 font-bold flex items-center justify-center cursor-pointer hover:bg-gray-200"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleAssignDriverSubmit} className="mt-5 space-y-4 text-xs sm:text-sm">
+              <div className="p-3.5 rounded-2xl bg-light/50 border border-borderColor/60 space-y-1">
+                <p className="text-xs font-semibold text-gray-800">
+                  📍 {assignModalBooking.pickupLocation} {assignModalBooking.dropLocation && `➔ ${assignModalBooking.dropLocation}`}
+                </p>
+                <p className="text-[11px] text-gray-500">
+                  Customer: <strong>{assignModalBooking.customerName}</strong> ({assignModalBooking.customerPhone})
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  Chauffeur / Driver Name <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={driverName}
+                  onChange={(e) => setDriverName(e.target.value)}
+                  placeholder="e.g. Rajesh Kumar"
+                  className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary bg-slate-50/50"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  Chauffeur Mobile Number <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={driverPhone}
+                  onChange={(e) => setDriverPhone(e.target.value)}
+                  placeholder="e.g. +91 9876543210"
+                  className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary bg-slate-50/50"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Vehicle Number Plate
+                  </label>
+                  <input
+                    type="text"
+                    value={vehicleNumber}
+                    onChange={(e) => setVehicleNumber(e.target.value.toUpperCase())}
+                    placeholder="e.g. UK07-TB-4819"
+                    className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary bg-slate-50/50 uppercase"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    ETA / Reporting Time
+                  </label>
+                  <input
+                    type="text"
+                    value={driverETA}
+                    onChange={(e) => setDriverETA(e.target.value)}
+                    placeholder="e.g. 15 mins before"
+                    className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary bg-slate-50/50"
+                  />
+                </div>
+              </div>
+
+              <p className="text-[11px] text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
+                ✉️ An automated email notification with driver details & contact info will be dispatched to <strong>{assignModalBooking.customerEmail || 'the customer'}</strong> upon saving.
+              </p>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-borderColor">
+                <button
+                  type="button"
+                  onClick={() => setAssignModalBooking(null)}
+                  className="px-4 py-2.5 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:bg-light cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isAssigning}
+                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm cursor-pointer"
+                >
+                  {isAssigning ? 'Assigning & Notifying...' : 'Save & Notify Customer →'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Booking Details Modal */}
       {selectedBooking && (
@@ -266,6 +448,35 @@ const ManageBookings = () => {
                   <p className="font-bold text-gray-900">{selectedBooking.car?.brand} {selectedBooking.car?.model}</p>
                   <p className="text-gray-500">{selectedBooking.car?.category} • {selectedBooking.car?.location}</p>
                 </div>
+              </div>
+
+              {/* Driver Card in Details */}
+              <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-bold uppercase text-emerald-800">
+                    Chauffeur & Dispatch Details
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedBooking(null);
+                      handleOpenAssignModal(selectedBooking);
+                    }}
+                    className="text-xs font-bold text-emerald-700 hover:underline cursor-pointer"
+                  >
+                    {selectedBooking.driverName ? 'Edit Driver ➔' : '+ Assign Driver ➔'}
+                  </button>
+                </div>
+                {selectedBooking.driverName ? (
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <p><strong>Name:</strong> {selectedBooking.driverName}</p>
+                    <p><strong>Phone:</strong> {selectedBooking.driverPhone}</p>
+                    <p><strong>Vehicle:</strong> {selectedBooking.vehicleNumber || 'N/A'}</p>
+                    <p><strong>ETA:</strong> {selectedBooking.driverETA || 'On Schedule'}</p>
+                  </div>
+                ) : (
+                  <p className="text-xs text-emerald-700">No driver assigned yet. Click "+ Assign Driver" to dispatch.</p>
+                )}
               </div>
 
               <div>

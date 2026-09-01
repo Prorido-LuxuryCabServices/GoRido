@@ -154,8 +154,8 @@ const MyBookings = () => {
                   </div>
 
                   {/* Trip Details (Col 5) */}
-                  <div className="md:col-span-5 text-xs text-gray-600 space-y-2 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
-                    <div className="flex items-center gap-2">
+                  <div className="md:col-span-5 text-xs text-gray-600 space-y-2.5 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold capitalize ${
                         booking.status === 'confirmed'
                           ? 'bg-green-100 text-green-700'
@@ -174,7 +174,7 @@ const MyBookings = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-start gap-2 text-gray-700 font-medium">
+                    <div className="flex items-start gap-2 text-gray-800 font-medium">
                       <span>📍</span>
                       <span>{booking.pickupLocation} {booking.dropLocation && `➔ ${booking.dropLocation}`}</span>
                     </div>
@@ -185,6 +185,32 @@ const MyBookings = () => {
                         {booking.pickupDate.split('T')[0]} ({booking.pickupTime || '10:00 AM'}) to {booking.returnDate.split('T')[0]}
                       </span>
                     </div>
+
+                    {/* Driver Card / Dispatch Notice */}
+                    {booking.driverName ? (
+                      <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-900 space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-xs flex items-center gap-1.5 text-emerald-800">
+                            <span>👤</span>
+                            <span>{booking.driverName}</span>
+                            {booking.vehicleNumber && <span className="px-1.5 py-0.2 bg-white text-emerald-700 rounded border border-emerald-300 text-[10px] uppercase font-mono">{booking.vehicleNumber}</span>}
+                          </span>
+                          <a
+                            href={`tel:${booking.driverPhone}`}
+                            className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"
+                          >
+                            <span>📞 Call</span>
+                          </a>
+                        </div>
+                        {booking.driverETA && (
+                          <p className="text-[11px] text-emerald-700">⏱️ ETA: {booking.driverETA}</p>
+                        )}
+                      </div>
+                    ) : booking.status !== 'cancelled' ? (
+                      <p className="text-[11px] text-gray-400 italic">
+                        🚗 Chauffeur details will be assigned & sent via SMS/Email before pickup.
+                      </p>
+                    ) : null}
                   </div>
 
                   {/* Price & Actions (Col 3) */}
@@ -203,6 +229,16 @@ const MyBookings = () => {
                       >
                         Receipt / Invoice ➔
                       </Link>
+
+                      {/* 1-Tap Rebook for Past/Completed Bookings */}
+                      {(booking.status === 'completed' || booking.status === 'confirmed') && (
+                        <Link
+                          to={`/booking?serviceType=${booking.serviceType || 'airport_transfer'}&pickupLocation=${encodeURIComponent(booking.pickupLocation || '')}&dropLocation=${encodeURIComponent(booking.dropLocation || '')}&passengers=${booking.passengerCount || 1}`}
+                          className="px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition cursor-pointer"
+                        >
+                          Rebook Trip ➔
+                        </Link>
+                      )}
 
                       {canCancel && (
                         <button
