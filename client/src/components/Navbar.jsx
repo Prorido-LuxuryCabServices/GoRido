@@ -3,12 +3,32 @@ import { assets, menuLinks } from '../assets/assets';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { motion, AnimatePresence } from 'motion/react';
+import {
+  ChevronDown,
+  User,
+  Home,
+  Zap,
+  CalendarCheck,
+  Menu,
+  X,
+  PlaneTakeoff,
+  Route,
+  Clock,
+  Gem,
+  Car,
+  Building2,
+  Phone,
+  HelpCircle,
+  BookOpen,
+  Briefcase,
+  ArrowRight,
+} from 'lucide-react';
 
 const servicesList = [
-  { name: '✈️ Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/booking?serviceType=airport_transfer' },
-  { name: '🛣️ Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/booking?serviceType=outstation_oneway' },
-  { name: '⏱️ Hourly City Rental', desc: 'Chauffeur on standby for 4h, 8h, or 12h', path: '/booking?serviceType=local_hourly' },
-  { name: '💐 Wedding & Luxury Rental', desc: 'Premium chauffeur-driven vehicles', path: '/booking?serviceType=wedding' },
+  { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/booking?serviceType=airport_transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
+  { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/booking?serviceType=outstation_oneway', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
+  { name: 'Hourly City Rental', desc: 'Chauffeur on standby for 4h, 8h, or 12h', path: '/booking?serviceType=local_hourly', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
+  { name: 'Wedding & Luxury Rental', desc: 'Premium chauffeur-driven vehicles', path: '/booking?serviceType=wedding', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
 ];
 
 const Navbar = () => {
@@ -37,6 +57,14 @@ const Navbar = () => {
     };
   }, [moreOpen]);
 
+  const handleNavClick = (path) => {
+    setMoreOpen(false);
+    setServicesDropdown(false);
+    if (location.pathname === path || (path === '/' && location.pathname === '')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const handleOwnerClick = () => {
     setMoreOpen(false);
     if (isOwner) {
@@ -49,9 +77,9 @@ const Navbar = () => {
   return (
     <>
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 py-3 sm:py-3.5 text-gray-700 border-b border-borderColor/70 bg-white/95 backdrop-blur-md transition-all shadow-2xs">
+      <header className="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 py-3 sm:py-3.5 text-slate-700 border-b border-blue-200/60 bg-gradient-to-r from-[#EEF4FF]/95 via-[#F8FAFC]/95 to-[#EEF4FF]/95 backdrop-blur-md transition-all shadow-[0_2px_15px_-3px_rgba(37,99,235,0.07)]">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2" onClick={() => setMoreOpen(false)}>
+        <Link to="/" className="flex items-center gap-2" onClick={() => handleNavClick('/')}>
           <img
             src={assets.logo}
             alt="GoRido Car Rental"
@@ -60,9 +88,10 @@ const Navbar = () => {
         </Link>
 
         {/* Tablet & Desktop Navigation Links (md and above) */}
-        <nav className="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-8 text-xs lg:text-sm font-semibold text-gray-600">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-8 text-xs lg:text-sm font-semibold text-slate-600">
           <Link
             to="/"
+            onClick={() => handleNavClick('/')}
             className={`transition hover:text-primary ${
               location.pathname === '/' ? 'text-primary font-bold' : ''
             }`}
@@ -78,40 +107,56 @@ const Navbar = () => {
           >
             <button
               type="button"
-              onClick={() => navigate('/services')}
+              onClick={() => {
+                setServicesDropdown(false);
+                if (location.pathname === '/services') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                  navigate('/services');
+                }
+              }}
               className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
                 location.pathname.startsWith('/services') ? 'text-primary font-bold' : ''
               }`}
             >
               <span>Services & Fares</span>
-              <span className="text-[10px] lg:text-xs transition-transform duration-200 group-hover:rotate-180">▾</span>
+              <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
             </button>
 
             {/* Dropdown Menu */}
             {servicesDropdown && (
-              <div className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-xl border border-borderColor/80 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                {servicesList.map((srv, idx) => (
-                  <Link
-                    key={idx}
-                    to={srv.path}
-                    onClick={() => setServicesDropdown(false)}
-                    className="block px-3.5 py-2.5 rounded-xl hover:bg-primary/5 transition group/item"
-                  >
-                    <span className="block text-xs font-bold text-gray-800 group-hover/item:text-primary transition">
-                      {srv.name}
-                    </span>
-                    <span className="block text-[11px] text-gray-400 mt-0.5">
-                      {srv.desc}
-                    </span>
-                  </Link>
-                ))}
+              <div className="absolute top-full left-0 w-80 bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                {servicesList.map((srv, idx) => {
+                  const SrvIcon = srv.icon;
+                  return (
+                    <Link
+                      key={idx}
+                      to={srv.path}
+                      onClick={() => setServicesDropdown(false)}
+                      className="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition group/item"
+                    >
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${srv.iconColor}`}>
+                        <SrvIcon size={16} strokeWidth={2} />
+                      </div>
+                      <div>
+                        <span className="block text-xs font-bold text-gray-800 group-hover/item:text-primary transition">
+                          {srv.name}
+                        </span>
+                        <span className="block text-[11px] text-gray-400 mt-0.5">
+                          {srv.desc}
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
                 <div className="border-t border-borderColor/60 mt-2 pt-2 px-2">
                   <Link
                     to="/services"
-                    onClick={() => setServicesDropdown(false)}
-                    className="block py-1 text-center text-xs font-bold text-primary hover:underline"
+                    onClick={() => handleNavClick('/services')}
+                    className="flex items-center justify-center gap-1 py-1 text-center text-xs font-bold text-primary hover:underline"
                   >
-                    Explore All Pricing & Routes →
+                    <span>Explore All Pricing & Routes</span>
+                    <ArrowRight size={13} />
                   </Link>
                 </div>
               </div>
@@ -120,6 +165,7 @@ const Navbar = () => {
 
           <Link
             to="/cars"
+            onClick={() => handleNavClick('/cars')}
             className={`transition hover:text-primary ${
               location.pathname === '/cars' || location.pathname === '/fleet' ? 'text-primary font-bold' : ''
             }`}
@@ -129,6 +175,7 @@ const Navbar = () => {
 
           <Link
             to="/booking"
+            onClick={() => handleNavClick('/booking')}
             className={`transition hover:text-primary ${
               location.pathname === '/booking' ? 'text-primary font-bold' : ''
             }`}
@@ -138,6 +185,7 @@ const Navbar = () => {
 
           <Link
             to="/about"
+            onClick={() => handleNavClick('/about')}
             className={`transition hover:text-primary ${
               location.pathname === '/about' ? 'text-primary font-bold' : ''
             }`}
@@ -147,6 +195,7 @@ const Navbar = () => {
 
           <Link
             to="/contact"
+            onClick={() => handleNavClick('/contact')}
             className={`transition hover:text-primary ${
               location.pathname === '/contact' ? 'text-primary font-bold' : ''
             }`}
@@ -161,6 +210,7 @@ const Navbar = () => {
             <>
               <Link
                 to="/my-bookings"
+                onClick={() => handleNavClick('/my-bookings')}
                 className="text-gray-700 hover:text-primary transition text-xs lg:text-sm"
               >
                 My Bookings
@@ -183,9 +233,10 @@ const Navbar = () => {
           ) : (
             <button
               onClick={() => setShowLogin(true)}
-              className="px-5 py-2.5 bg-primary hover:bg-primary-dull transition text-white rounded-xl text-xs font-bold shadow-sm hover:shadow cursor-pointer"
+              className="px-5 py-2.5 bg-primary hover:bg-primary-dull transition text-white rounded-xl text-xs font-bold shadow-sm hover:shadow cursor-pointer flex items-center gap-1.5"
             >
-              Sign In / Register
+              <User size={14} />
+              <span>Sign In / Register</span>
             </button>
           )}
         </div>
@@ -197,9 +248,7 @@ const Navbar = () => {
               onClick={() => setShowLogin(true)}
               className="px-3.5 py-1.5 bg-primary hover:bg-primary-dull text-white rounded-xl text-xs font-bold transition shadow-2xs active:scale-95 cursor-pointer flex items-center gap-1.5"
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
+              <User size={13} />
               <span>Sign In</span>
             </button>
           ) : (
@@ -215,31 +264,27 @@ const Navbar = () => {
       </header>
 
       {/* Sticky Mobile Bottom Navigation Bar (< md) */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-3 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F0F6FF]/95 backdrop-blur-md border-t border-blue-200/70 px-3 py-1.5 shadow-[0_-4px_20px_rgba(37,99,235,0.08)]">
         <div className="flex items-center justify-around max-w-md mx-auto">
           {/* Tab 1: Home */}
           <Link
             to="/"
-            onClick={() => setMoreOpen(false)}
+            onClick={() => handleNavClick('/')}
             className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition ${
               location.pathname === '/' ? 'text-primary font-bold' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <svg className="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={location.pathname === '/' ? 2.2 : 1.75}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg>
+            <Home size={19} className="mb-0.5" strokeWidth={location.pathname === '/' ? 2.3 : 1.75} />
             <span className="text-[10px]">Home</span>
           </Link>
 
           {/* Tab 2: Book Cab (Primary Action CTA) */}
           <Link
             to="/booking"
-            onClick={() => setMoreOpen(false)}
+            onClick={() => handleNavClick('/booking')}
             className="flex items-center gap-1.5 py-2 px-4 bg-primary hover:bg-primary-dull text-white rounded-xl text-xs font-bold shadow-sm transition active:scale-95"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+            <Zap size={14} strokeWidth={2.4} />
             <span>Book Cab</span>
           </Link>
 
@@ -249,7 +294,11 @@ const Navbar = () => {
             onClick={() => {
               setMoreOpen(false);
               if (user) {
-                navigate('/my-bookings');
+                if (location.pathname === '/my-bookings') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                  navigate('/my-bookings');
+                }
               } else {
                 setShowLogin(true);
               }
@@ -258,9 +307,7 @@ const Navbar = () => {
               location.pathname === '/my-bookings' ? 'text-primary font-bold' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <svg className="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={location.pathname === '/my-bookings' ? 2.2 : 1.75}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-            </svg>
+            <CalendarCheck size={19} className="mb-0.5" strokeWidth={location.pathname === '/my-bookings' ? 2.3 : 1.75} />
             <span className="text-[10px]">Bookings</span>
           </button>
 
@@ -272,9 +319,7 @@ const Navbar = () => {
               moreOpen ? 'text-primary font-bold' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <svg className="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={moreOpen ? 2.2 : 1.75}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <Menu size={19} className="mb-0.5" strokeWidth={moreOpen ? 2.3 : 1.75} />
             <span className="text-[10px]">More</span>
           </button>
         </div>
@@ -316,9 +361,9 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => setMoreOpen(false)}
-                  className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs flex items-center justify-center cursor-pointer"
+                  className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer transition"
                 >
-                  ✕
+                  <X size={14} />
                 </button>
               </div>
 
@@ -328,29 +373,36 @@ const Navbar = () => {
                 <div className="bg-slate-50/80 rounded-2xl p-3 border border-slate-100">
                   <div className="flex items-center justify-between mb-2 px-1">
                     <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                      <span>✨</span>
+                      <Zap size={14} className="text-primary" />
                       <span>Our Cab Services</span>
                     </span>
                     <Link
                       to="/services"
-                      onClick={() => setMoreOpen(false)}
-                      className="text-[11px] font-bold text-primary hover:underline"
+                      onClick={() => handleNavClick('/services')}
+                      className="text-[11px] font-bold text-primary hover:underline inline-flex items-center gap-0.5"
                     >
-                      View All Fares →
+                      <span>View All Fares</span>
+                      <ArrowRight size={11} />
                     </Link>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    {servicesList.map((srv, idx) => (
-                      <Link
-                        key={idx}
-                        to={srv.path}
-                        onClick={() => setMoreOpen(false)}
-                        className="p-2.5 bg-white rounded-xl border border-slate-200/80 hover:border-primary/50 transition flex flex-col justify-between"
-                      >
-                        <span className="text-xs font-bold text-slate-900 leading-snug">{srv.name}</span>
-                        <span className="text-[10px] text-slate-400 mt-1 line-clamp-1">{srv.desc}</span>
-                      </Link>
-                    ))}
+                    {servicesList.map((srv, idx) => {
+                      const SrvIcon = srv.icon;
+                      return (
+                        <Link
+                          key={idx}
+                          to={srv.path}
+                          onClick={() => setMoreOpen(false)}
+                          className="p-2.5 bg-white rounded-xl border border-slate-200/80 hover:border-primary/50 transition flex flex-col justify-between"
+                        >
+                          <div className="flex items-center gap-1.5">
+                            <SrvIcon size={14} className="text-primary shrink-0" />
+                            <span className="text-xs font-bold text-slate-900 leading-snug">{srv.name}</span>
+                          </div>
+                          <span className="text-[10px] text-slate-400 mt-1 line-clamp-1">{srv.desc}</span>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -362,11 +414,11 @@ const Navbar = () => {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       to="/cars"
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => handleNavClick('/cars')}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm shrink-0">
-                        🚗
+                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <Car size={16} />
                       </div>
                       <div>
                         <span className="block text-xs font-bold text-slate-800">Our Fleet</span>
@@ -376,11 +428,11 @@ const Navbar = () => {
 
                     <Link
                       to="/about"
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => handleNavClick('/about')}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">
-                        🏢
+                      <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                        <Building2 size={16} />
                       </div>
                       <div>
                         <span className="block text-xs font-bold text-slate-800">About Us</span>
@@ -390,11 +442,11 @@ const Navbar = () => {
 
                     <Link
                       to="/contact"
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => handleNavClick('/contact')}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm shrink-0">
-                        📞
+                      <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                        <Phone size={16} />
                       </div>
                       <div>
                         <span className="block text-xs font-bold text-slate-800">Contact</span>
@@ -404,11 +456,11 @@ const Navbar = () => {
 
                     <Link
                       to="/faq"
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => handleNavClick('/faq')}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm shrink-0">
-                        ❓
+                      <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                        <HelpCircle size={16} />
                       </div>
                       <div>
                         <span className="block text-xs font-bold text-slate-800">FAQ & Help</span>
@@ -418,11 +470,11 @@ const Navbar = () => {
 
                     <Link
                       to="/blog"
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => handleNavClick('/blog')}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition col-span-2"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center text-sm shrink-0">
-                        📖
+                      <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                        <BookOpen size={16} />
                       </div>
                       <div>
                         <span className="block text-xs font-bold text-slate-800">Blog & Travel Guides</span>
@@ -439,10 +491,10 @@ const Navbar = () => {
                     className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 hover:border-primary text-slate-700 font-semibold text-xs cursor-pointer flex items-center justify-between bg-slate-50/60 transition"
                   >
                     <span className="flex items-center gap-2">
-                      <span>💼</span>
+                      <Briefcase size={16} className="text-primary" />
                       <span>{isOwner ? 'Go to Admin / Owner Panel' : 'Become a Partner / Car Owner'}</span>
                     </span>
-                    <span className="text-xs text-slate-400">➔</span>
+                    <ArrowRight size={13} className="text-slate-400" />
                   </button>
                 </div>
 

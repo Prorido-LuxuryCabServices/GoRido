@@ -10,6 +10,7 @@ import serviceRouter from "./routes/serviceRoutes.js";
 import enquiryRouter from "./routes/enquiryRoutes.js";
 import paymentRouter from "./routes/paymentRoutes.js";
 import { seedInitialData } from "./configs/seeder.js";
+import { startMonthlyPromotionScheduler } from "./services/promoService.js";
 
 // Initialize Express App
 const app = express();
@@ -17,6 +18,7 @@ const app = express();
 // Connect Database & Seed Data
 await connectDB();
 await seedInitialData();
+startMonthlyPromotionScheduler();
 
 // Middleware
 app.use(cors());

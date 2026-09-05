@@ -309,9 +309,12 @@ const BookingConfirmation = () => {
                   className="aspect-video w-full rounded-2xl object-cover bg-light border border-borderColor"
                 />
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-primary/10 text-primary">
                       {car.category}
+                    </span>
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
+                      🎨 {booking.selectedColor || 'White'} Finish
                     </span>
                     <span className="text-xs text-gray-500">• Model Year {car.year}</span>
                   </div>

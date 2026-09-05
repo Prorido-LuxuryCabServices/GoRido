@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { Search, X, Users, Fuel, Gauge, MapPin, ArrowRight, Car as CarIcon, Briefcase, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 import Title from '../components/Title';
 import SEO from '../components/SEO';
 import { assets } from '../assets/assets';
@@ -23,6 +24,7 @@ const Cars = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('price-low');
   const [filteredCars, setFilteredCars] = useState([]);
+  const [carColors, setCarColors] = useState({});
 
   useEffect(() => {
     let result = [...cars];
@@ -61,12 +63,14 @@ const Cars = () => {
   }, [input, selectedCategory, sortBy, cars]);
 
   const handleBookNow = (car) => {
+    const chosenColor = carColors[car._id] || 'White';
     setBookingDraft((prev) => ({
       ...prev,
       selectedCarId: car._id,
-      pickupLocation: car.location || 'Delhi'
+      pickupLocation: car.location || 'Delhi',
+      selectedColor: chosenColor
     }));
-    navigate(`/booking?carId=${car._id}&pickupLocation=${car.location || 'Delhi'}`);
+    navigate(`/booking?carId=${car._id}&pickupLocation=${car.location || 'Delhi'}&color=${chosenColor}`);
     window.scrollTo(0, 0);
   };
 
@@ -91,48 +95,53 @@ const Cars = () => {
         schema={schema}
       />
 
-      {/* Header Banner */}
-      <div className="bg-light py-14 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 text-center border-b border-borderColor/60">
+      {/* Header Banner - Clean Light Edition */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-20 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 text-center border-b border-borderColor/60">
+        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[280px] bg-blue-500/5 blur-3xl rounded-full pointer-events-none" />
+
         <MotionDiv
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-4xl mx-auto"
+          className="relative max-w-4xl mx-auto"
         >
-          <span className="text-primary text-xs font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
+            <CarIcon size={14} className="text-[#1D61F2]" />
             GoRido Fleet Catalog
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">
-            Explore Our Premium Fleet
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
+            Explore Our <span className="text-[#1D61F2]">Premium Fleet</span>
           </h1>
-          <p className="text-gray-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="text-slate-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             Choose from a wide variety of verified, air-conditioned, and sanitized vehicles for city errands, airport transfers, or multi-day outstation road trips.
           </p>
 
           {/* Search Input */}
-          <div className="flex items-center bg-white px-4 mt-6 max-w-xl mx-auto h-13 rounded-2xl shadow-sm border border-borderColor/80">
-            <img src={assets.search_icon} alt="" className="w-4 h-4 mr-3 opacity-60" />
+          <div className="flex items-center bg-white px-4 mt-7 max-w-xl mx-auto h-13 rounded-2xl border border-slate-200/90 focus-within:border-primary focus-within:ring-2 focus-within:ring-blue-500/20 shadow-md transition">
+            <Search size={18} className="mr-3 text-slate-400 shrink-0" />
             <input
               onChange={(e) => setInput(e.target.value)}
               value={input}
               type="text"
-              placeholder="Search by brand (e.g. BMW, Toyota, Honda), model, or city..."
-              className="w-full h-full outline-none text-gray-700 text-sm"
+              placeholder="Search by brand (e.g. BMW, Toyota, Innova), model, or city..."
+              className="w-full h-full outline-none text-slate-900 placeholder-slate-400 text-sm bg-transparent"
             />
             {input && (
               <button
                 onClick={() => setInput('')}
-                className="text-xs text-gray-400 hover:text-gray-600 font-semibold cursor-pointer"
+                className="text-xs text-slate-400 hover:text-white font-semibold cursor-pointer p-1 bg-white/10 rounded-full"
               >
-                Clear
+                <X size={15} />
               </button>
             )}
           </div>
         </MotionDiv>
       </div>
 
-      {/* Filter Bar */}
-      <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
+      {/* Search & Filter Bar */}
+      <div id="fleet-list" className="relative scroll-mt-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
+        <span id="fleet" className="absolute -top-24 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
         <div className="bg-white rounded-2xl p-5 border border-borderColor/70 shadow-xs flex flex-wrap items-center justify-between gap-4">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">
@@ -231,6 +240,12 @@ const Cars = () => {
                     <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-primary font-bold text-xs px-2.5 py-1 rounded-full shadow-xs">
                       {car.category}
                     </div>
+                    {car.monthlyPromo?.active && (
+                      <div className="absolute top-10 left-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                        <Sparkles size={11} />
+                        <span>{car.monthlyPromo.badge || 'Monthly Special'}</span>
+                      </div>
+                    )}
                     {car.isAvaliable ? (
                       <div className="absolute top-3 right-3 bg-emerald-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
                         Available
@@ -274,20 +289,53 @@ const Cars = () => {
                     {/* Specs Grid */}
                     <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-borderColor/60 text-xs text-gray-600">
                       <div className="flex items-center gap-1.5">
-                        <img src={assets.users_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                        <Users size={14} className="text-slate-500" />
                         <span>{car.seating_capacity} Seats</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <img src={assets.fuel_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                        <Fuel size={14} className="text-slate-500" />
                         <span>{car.fuel_type}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <img src={assets.car_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
+                        <Gauge size={14} className="text-slate-500" />
                         <span>{car.transmission}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <img src={assets.location_icon} alt="" className="h-3.5 w-3.5 opacity-60" />
-                        <span>{car.location}</span>
+                        <MapPin size={14} className="text-slate-500" />
+                        <span className="truncate">{car.location || 'Delhi NCR'}</span>
+                      </div>
+                    </div>
+
+                    {/* 3-Color Swatch Selector (Black, White, Silver) */}
+                    <div className="mt-3 pt-3 border-t border-borderColor/60 flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-slate-500">Color choice:</span>
+                      <div className="flex items-center gap-1.5">
+                        {[
+                          { id: 'White', name: 'White', bg: 'bg-white', border: 'border-slate-300' },
+                          { id: 'Silver', name: 'Silver', bg: 'bg-slate-300', border: 'border-slate-400' },
+                          { id: 'Black', name: 'Black', bg: 'bg-slate-900', border: 'border-slate-700' },
+                        ].map((color) => {
+                          const isSelected = (carColors[car._id] || 'White') === color.id;
+                          return (
+                            <button
+                              key={color.id}
+                              type="button"
+                              title={`Select ${color.name} finish`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setCarColors(prev => ({ ...prev, [car._id]: color.id }));
+                              }}
+                              className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-medium transition cursor-pointer border ${
+                                isSelected 
+                                  ? 'bg-slate-100 text-slate-900 border-primary font-semibold shadow-2xs' 
+                                  : 'text-slate-500 border-transparent hover:bg-slate-50'
+                              }`}
+                            >
+                              <span className={`w-2.5 h-2.5 rounded-full ${color.bg} border ${color.border} inline-block`} />
+                              <span>{color.name}</span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -306,9 +354,10 @@ const Cars = () => {
                   </button>
                   <button
                     onClick={() => handleBookNow(car)}
-                    className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer"
+                    className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer inline-flex items-center justify-center gap-1"
                   >
-                    Book Trip ➔
+                    <span>Book Trip</span>
+                    <ArrowRight size={13} />
                   </button>
                 </div>
               </MotionDiv>
@@ -318,22 +367,169 @@ const Cars = () => {
 
         {cars.length > 0 && filteredCars.length === 0 && (
           <div className="text-center py-20 bg-white rounded-3xl border border-borderColor mt-6 p-8">
-            <span className="text-4xl">🚗</span>
+            <CarIcon size={44} className="mx-auto text-slate-300 mb-2" />
             <h3 className="text-lg font-bold text-gray-800 mt-3">No vehicles found</h3>
             <p className="text-sm text-gray-500 mt-1">Try adjusting your filters or search keywords.</p>
             <button
               onClick={() => {
                 setSelectedCategory('All');
-                setSelectedFuel('All');
-                setSelectedTransmission('All');
                 setInput('');
               }}
-              className="mt-4 px-5 py-2 bg-primary text-white text-xs font-semibold rounded-xl"
+              className="mt-4 px-5 py-2 bg-primary text-white text-xs font-semibold rounded-xl cursor-pointer"
             >
               Reset All Filters
             </button>
           </div>
         )}
+
+        {/* Fleet Capacity & Luggage Fit Guide */}
+        <section className="mt-20 pt-16 border-t border-slate-200/80">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
+              <Briefcase size={13} className="text-blue-500" />
+              Vehicle Capacity Guide
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Not Sure Which Cab <span className="text-[#1D61F2]">Fits Your Trip?</span>
+            </h2>
+            <p className="text-slate-500 text-xs sm:text-sm mt-2 leading-relaxed">
+              Compare seating capacity, luggage allowances, and ideal use cases to pick the perfect ride for your journey.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* Sedan */}
+            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mb-4">
+                  <CarIcon size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Prime Sedan</h3>
+                <p className="text-xs text-slate-400 font-medium mt-0.5">Dzire, Etios, Aura, Ciaz</p>
+                
+                <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Passengers:</span>
+                    <span className="font-bold text-slate-800">4 Passengers</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Luggage Space:</span>
+                    <span className="font-bold text-slate-800">2 Medium Bags</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Air Conditioning:</span>
+                    <span className="font-bold text-emerald-600">Guaranteed AC</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-slate-100">
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <strong className="text-slate-700">Ideal for:</strong> Couples, small families, airport pickups, and budget-friendly city rentals.
+                </p>
+              </div>
+            </div>
+
+            {/* SUV */}
+            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center mb-4">
+                  <Users size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Spacious SUV / MUV</h3>
+                <p className="text-xs text-slate-400 font-medium mt-0.5">Ertiga, Carens, XL6</p>
+                
+                <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Passengers:</span>
+                    <span className="font-bold text-slate-800">6 Passengers</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Luggage Space:</span>
+                    <span className="font-bold text-slate-800">3-4 Medium Bags</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Rear AC Vents:</span>
+                    <span className="font-bold text-emerald-600">Dual Zone AC</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-slate-100">
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <strong className="text-slate-700">Ideal for:</strong> Family outstation road trips, airport transfers with luggage, and group travel.
+                </p>
+              </div>
+            </div>
+
+            {/* Innova Crysta / Hycross */}
+            <div className="bg-white rounded-3xl p-6 border border-amber-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between">
+              <span className="absolute top-4 right-4 bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full">
+                Top Pick
+              </span>
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center mb-4">
+                  <Sparkles size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Innova Crysta / Hycross</h3>
+                <p className="text-xs text-slate-400 font-medium mt-0.5">Toyota Innova Crysta, Hycross</p>
+                
+                <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Passengers:</span>
+                    <span className="font-bold text-slate-800">7 Passengers</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Luggage Space:</span>
+                    <span className="font-bold text-slate-800">4-5 Large Bags</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Seating Style:</span>
+                    <span className="font-bold text-amber-600">Captain Reclining Seats</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-slate-100">
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <strong className="text-slate-700">Ideal for:</strong> Long-distance highway travel, hill stations, corporate VIPs, and maximum comfort.
+                </p>
+              </div>
+            </div>
+
+            {/* Luxury & Executive */}
+            <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 border border-violet-100 flex items-center justify-center mb-4">
+                  <ShieldCheck size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Luxury & Executive</h3>
+                <p className="text-xs text-slate-400 font-medium mt-0.5">Mercedes, BMW, Audi, Urbania</p>
+                
+                <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Chauffeur:</span>
+                    <span className="font-bold text-slate-800">Uniformed & Groomed</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Amenities:</span>
+                    <span className="font-bold text-slate-800">Water, WiFi, Chargers</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Status:</span>
+                    <span className="font-bold text-violet-600">White Glove VIP</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-slate-100">
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  <strong className="text-slate-700">Ideal for:</strong> Weddings, celebrity travel, diplomatic delegations, and high-profile corporate events.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

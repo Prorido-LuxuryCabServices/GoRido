@@ -12,6 +12,12 @@ const pricingRuleSchema = new mongoose.Schema({
         enum: ["Sedan", "SUV", "Luxury", "Hatchback", "Tempo", "All"],
         default: "All"
     },
+    city: {
+        type: String,
+        default: "All",
+        trim: true,
+        index: true
+    },
     title: { type: String, required: true },
     baseFare: { type: Number, required: true, default: 500 },
     includedKm: { type: Number, required: true, default: 0 },
@@ -20,6 +26,15 @@ const pricingRuleSchema = new mongoose.Schema({
     driverAllowance: { type: Number, default: 300 },
     nightCharge: { type: Number, default: 250 },
     gstPercentage: { type: Number, default: 5 },
+    peakDateRanges: [
+        {
+            name: { type: String, default: "Festive Season" },
+            startDate: { type: Date, required: true },
+            endDate: { type: Date, required: true },
+            surgeMultiplier: { type: Number, default: 1.15 },
+            surchargeAmount: { type: Number, default: 0 }
+        }
+    ],
     isActive: { type: Boolean, default: true },
     description: { type: String, default: "" }
 }, { timestamps: true });

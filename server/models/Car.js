@@ -64,7 +64,17 @@ const carSchema = new mongoose.Schema({
     location: { type: String, default: "Delhi" },
     description: { type: String, default: "" },
     features: [{ type: String }],
-    isAvaliable: { type: Boolean, default: true }
+    isAvaliable: { type: Boolean, default: true },
+    monthlyPromo: {
+        active: { type: Boolean, default: false },
+        discountPercent: { type: Number, default: 0 },
+        badge: { type: String, default: "" },
+        monthYear: { type: String, default: "" }
+    },
+    colorsAvailable: {
+        type: [String],
+        default: ["White", "Silver", "Black"]
+    }
 }, { timestamps: true });
 
 const Car = mongoose.model('Car', carSchema);

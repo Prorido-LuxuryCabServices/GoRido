@@ -212,6 +212,65 @@ export const seedInitialData = async () => {
             console.log("Seeded initial GoRido dynamic pricing rules");
         }
 
+        // Ensure city-specific and peak festive holiday rules exist
+        const cityRuleCount = await PricingRule.countDocuments({ city: { $ne: "All" } });
+        if (cityRuleCount === 0) {
+            await PricingRule.create([
+                {
+                    serviceType: "airport_transfer",
+                    vehicleCategory: "Sedan",
+                    city: "Mumbai",
+                    title: "Mumbai Airport Prime Tariff",
+                    baseFare: 899,
+                    includedKm: 30,
+                    perKmRate: 16,
+                    driverAllowance: 0,
+                    nightCharge: 200,
+                    gstPercentage: 5,
+                    peakDateRanges: [
+                        {
+                            name: "Diwali Festive Rush",
+                            startDate: new Date("2026-10-25"),
+                            endDate: new Date("2026-11-05"),
+                            surgeMultiplier: 1.15,
+                            surchargeAmount: 150
+                        },
+                        {
+                            name: "Christmas & New Year Peak",
+                            startDate: new Date("2026-12-20"),
+                            endDate: new Date("2027-01-05"),
+                            surgeMultiplier: 1.20,
+                            surchargeAmount: 200
+                        }
+                    ],
+                    description: "Mumbai airport transfer with festive date pricing"
+                },
+                {
+                    serviceType: "outstation_oneway",
+                    vehicleCategory: "Sedan",
+                    city: "Delhi",
+                    title: "Delhi NCR Outstation Prime Tariff",
+                    baseFare: 650,
+                    includedKm: 0,
+                    perKmRate: 13.5,
+                    driverAllowance: 300,
+                    nightCharge: 250,
+                    gstPercentage: 5,
+                    peakDateRanges: [
+                        {
+                            name: "Diwali Festive Rush",
+                            startDate: new Date("2026-10-25"),
+                            endDate: new Date("2026-11-05"),
+                            surgeMultiplier: 1.15,
+                            surchargeAmount: 150
+                        }
+                    ],
+                    description: "Delhi specific outstation one-way pricing rule"
+                }
+            ]);
+            console.log("Seeded city-specific and festive holiday pricing rules");
+        }
+
         // 3. Seed Promo Coupons if empty
         const couponCount = await Coupon.countDocuments();
         if (couponCount === 0) {

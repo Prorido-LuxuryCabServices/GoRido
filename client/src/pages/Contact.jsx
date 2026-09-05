@@ -2,18 +2,52 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import toast from 'react-hot-toast';
+import {
+  MapPin,
+  Mail,
+  PhoneCall,
+  Clock,
+  Send,
+  Sparkles,
+  Headphones,
+  CheckCircle2,
+  ExternalLink,
+  ShieldCheck,
+  Building
+} from 'lucide-react';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 
 const MotionMain = motion.main;
 const MotionSection = motion.section;
+const MotionDiv = motion.div;
 const MotionArticle = motion.article;
 
 const contactCards = [
-  { icon: '⌖', title: 'Headquarters', lines: ['A202 Maxvel Residency, Sahastradhara Road', 'Dehradun, Uttarakhand 248001'] },
-  { icon: '✉', title: 'Email Support', lines: ['cs@gorido.in'] },
-  { icon: '☎', title: '24/7 Helpline', lines: ['+91 9873041678'] },
-  { icon: '◷', title: 'Operational Hours', lines: ['Cabs: 24 Hours / 7 Days', 'Support Desk: Mon – Sun (24/7)'] },
+  {
+    icon: MapPin,
+    title: 'Headquarters',
+    lines: ['A202 Maxvel Residency, Sahastradhara Road', 'Dehradun, Uttarakhand 248001'],
+    accent: 'from-blue-500/10 to-indigo-500/10 text-blue-600 border-blue-200'
+  },
+  {
+    icon: Mail,
+    title: 'Email Support',
+    lines: ['cs@gorido.in', 'support@gorido.in'],
+    accent: 'from-emerald-500/10 to-teal-500/10 text-emerald-600 border-emerald-200'
+  },
+  {
+    icon: PhoneCall,
+    title: '24/7 Helpline',
+    lines: ['+91 9873041678', 'Toll-Free Available 24/7'],
+    accent: 'from-amber-500/10 to-orange-500/10 text-amber-600 border-amber-200'
+  },
+  {
+    icon: Clock,
+    title: 'Operational Hours',
+    lines: ['Cab Dispatches: 24/7/365', 'Coordination Desk: Always On'],
+    accent: 'from-purple-500/10 to-indigo-500/10 text-purple-600 border-purple-200'
+  },
 ];
 
 const initialForm = {
@@ -76,176 +110,255 @@ const Contact = () => {
   };
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-light/30 py-16 md:py-20">
+    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-slate-50/50">
       <SEO
         title="Contact Us & 24/7 Support Desk"
         description="Have questions regarding your GoRido car rental or need help booking an outstation cab? Contact our 24/7 customer support desk."
         schema={schema}
       />
 
-      <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
-        <MotionSection
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center"
-        >
-          <span className="text-primary font-bold tracking-wider uppercase text-xs">
-            24/7 Customer Assistance
-          </span>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mt-2">
-            Let Us <span className="text-primary">Help You</span>
-          </h1>
-          <p className="text-gray-600 mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Have a question about a rental, customized corporate packages, or need instant booking assistance? Our dedicated mobility team is here for you 24 hours a day.
-          </p>
-        </MotionSection>
+      {/* Hero Header - Clean Light Theme */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-24 border-b border-borderColor/60">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 blur-3xl rounded-full pointer-events-none" />
 
-        {/* Contact Cards Grid */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
-          {contactCards.map((card, index) => (
-            <MotionArticle
-              key={card.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: index * 0.1 }}
-              className="bg-white border border-borderColor/80 rounded-3xl p-6 text-center shadow-sm hover:shadow-md transition"
-            >
-              <span className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 text-primary text-2xl flex items-center justify-center" aria-hidden="true">
-                {card.icon}
+        <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
+          <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <span className="inline-flex items-center gap-2 text-primary text-xs uppercase tracking-widest font-bold px-3.5 py-1.5 bg-blue-50 border border-blue-100 rounded-full">
+              <Headphones size={14} className="text-emerald-500" />
+              24/7 Customer Assistance & Helpdesk
+            </span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
+              Let Us <span className="text-[#1D61F2]">Help You</span>
+            </h1>
+            <p className="text-slate-600 mt-3 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              Have a question about an outstation rental, customized corporate fleet, or need urgent dispatch assistance? Our mobility coordinators are on duty 24/7.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-6 text-xs text-slate-600 font-medium">
+              <span className="flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-xs">
+                <CheckCircle2 size={13} className="text-emerald-500" /> Average Response: 15 Mins
               </span>
-              <h2 className="text-base font-bold text-gray-900 mt-4">{card.title}</h2>
-              <div className="text-gray-500 text-xs sm:text-sm leading-6 mt-2">
-                {card.lines.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-            </MotionArticle>
-          ))}
+              <span className="flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-xs">
+                <CheckCircle2 size={13} className="text-emerald-500" /> Direct Phone Assistance
+              </span>
+              <span className="flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-xs">
+                <CheckCircle2 size={13} className="text-emerald-500" /> Pan-India Coverage
+              </span>
+            </div>
+          </MotionDiv>
+        </div>
+      </section>
+
+      <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-14 sm:py-20">
+        {/* Contact Cards Grid */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {contactCards.map((card, index) => {
+            const CardIcon = card.icon;
+            return (
+              <MotionArticle
+                key={card.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+                className="bg-white border border-slate-200/80 rounded-3xl p-6 text-center shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col items-center group"
+              >
+                <div className={`w-13 h-13 rounded-2xl bg-gradient-to-br flex items-center justify-center border shadow-xs group-hover:scale-110 transition-transform ${card.accent}`}>
+                  <CardIcon size={22} />
+                </div>
+                <h2 className="text-base font-extrabold text-gray-900 mt-4">{card.title}</h2>
+                <div className="text-gray-500 text-xs sm:text-sm leading-relaxed mt-2">
+                  {card.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              </MotionArticle>
+            );
+          })}
         </section>
 
-        {/* Enquiry Form */}
-        <MotionSection
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mx-auto mt-16 bg-white border border-borderColor/80 rounded-3xl p-6 sm:p-10 shadow-lg"
-        >
-          <div className="text-center">
-            <span className="text-primary font-bold uppercase text-xs tracking-wider">Send a Message</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
-              Get in <span className="text-primary">Touch</span>
-            </h2>
-            <p className="text-gray-500 text-sm mt-2">
-              Fill out the form below and an assigned support agent will respond within 15 minutes.
-            </p>
+        {/* Split Layout: Contact Form & Value Highlights */}
+        <div id="contact-form" className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 mt-16 items-stretch">
+          {/* Left Light Info Panel */}
+          <div className="lg:col-span-4 bg-gradient-to-br from-blue-50/80 via-white to-slate-50 text-slate-900 rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-md flex flex-col justify-between relative overflow-hidden">
+            <div className="relative">
+              <span className="text-primary text-xs font-bold uppercase tracking-wider px-3 py-1 bg-blue-50 rounded-full border border-blue-100">
+                Direct Contact
+              </span>
+              <h3 className="text-2xl font-extrabold mt-4 tracking-tight text-slate-900">
+                Need urgent cab booking assistance?
+              </h3>
+              <p className="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                If your trip is within the next 4 hours or you require immediate flight coordination, reach us directly via telephone.
+              </p>
+
+              <div className="mt-8 space-y-4 text-xs sm:text-sm">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-blue-100 text-primary flex items-center justify-center shrink-0">
+                    <PhoneCall size={16} />
+                  </div>
+                  <div>
+                    <p className="font-bold text-slate-900">Direct Dispatch Line</p>
+                    <a href="tel:+919873041678" className="text-primary hover:underline font-semibold">
+                      +91 9873041678
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                    <ShieldCheck size={16} />
+                  </div>
+                  <div>
+                    <p className="font-bold text-slate-900">Instant Confirmation</p>
+                    <p className="text-slate-500 text-xs">Driver details dispatched 2 hrs before pickup</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <Building size={16} />
+                  </div>
+                  <div>
+                    <p className="font-bold text-slate-900">Corporate Inquiries</p>
+                    <p className="text-slate-500 text-xs">Monthly billing & dedicated account managers</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative mt-8 pt-6 border-t border-slate-200">
+              <p className="text-[11px] text-slate-500">
+                GoRido guarantees 100% data privacy. Your contact info is never shared with third-party telemarketers.
+              </p>
+            </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Right Form Panel */}
+          <MotionSection
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-8 bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 shadow-lg"
+          >
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">First Name *</label>
-              <input
-                name="firstName"
-                value={form.firstName}
-                onChange={updateField}
-                placeholder="John"
-                className="w-full px-4 py-3 rounded-xl border border-borderColor text-sm outline-none focus:border-primary"
-                required
-              />
+              <span className="text-primary font-bold uppercase text-xs tracking-wider">
+                Send an Enquiry
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">
+                Tell Us About Your Journey
+              </h2>
+              <p className="text-gray-500 text-sm mt-1">
+                Fill out the details below and an assigned mobility specialist will respond promptly.
+              </p>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">Last Name *</label>
-              <input
-                name="lastName"
-                value={form.lastName}
-                onChange={updateField}
-                placeholder="Doe"
-                className="w-full px-4 py-3 rounded-xl border border-borderColor text-sm outline-none focus:border-primary"
-                required
-              />
-            </div>
+            <form onSubmit={handleSubmit} className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">First Name *</label>
+                <input
+                  name="firstName"
+                  value={form.firstName}
+                  onChange={updateField}
+                  placeholder="John"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                  required
+                />
+              </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
-              <input
-                name="email"
-                type="email"
-                value={form.email}
-                onChange={updateField}
-                placeholder="john@example.com"
-                className="w-full px-4 py-3 rounded-xl border border-borderColor text-sm outline-none focus:border-primary"
-                required
-              />
-            </div>
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">Last Name *</label>
+                <input
+                  name="lastName"
+                  value={form.lastName}
+                  onChange={updateField}
+                  placeholder="Doe"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                  required
+                />
+              </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile / Phone Number</label>
-              <input
-                name="phone"
-                type="tel"
-                value={form.phone}
-                onChange={updateField}
-                placeholder="+1 (555) 019-2834"
-                className="w-full px-4 py-3 rounded-xl border border-borderColor text-sm outline-none focus:border-primary"
-              />
-            </div>
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">Email Address *</label>
+                <input
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={updateField}
+                  placeholder="john@example.com"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                  required
+                />
+              </div>
 
-            <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-gray-700 mb-1">Interested Service</label>
-              <select
-                name="serviceType"
-                value={form.serviceType}
-                onChange={updateField}
-                className="w-full px-4 py-3 rounded-xl border border-borderColor text-sm outline-none focus:border-primary bg-white"
-              >
-                <option value="outstation_oneway">Outstation One-Way</option>
-                <option value="outstation_roundtrip">Outstation Round-Trip</option>
-                <option value="local_hourly">Hourly City Rental</option>
-                <option value="airport_transfer">Airport Transfer</option>
-                <option value="corporate">Corporate / Business Fleet</option>
-                <option value="wedding">Weddings & Special Events</option>
-                <option value="general">General Enquiry</option>
-              </select>
-            </div>
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">Mobile / Phone Number</label>
+                <input
+                  name="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={updateField}
+                  placeholder="+91 98765 43210"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                />
+              </div>
 
-            <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-gray-700 mb-1">Subject *</label>
-              <input
-                name="subject"
-                value={form.subject}
-                onChange={updateField}
-                placeholder="e.g. Outstation quote from New York to Boston..."
-                className="w-full px-4 py-3 rounded-xl border border-borderColor text-sm outline-none focus:border-primary"
-                required
-              />
-            </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-bold text-gray-700 mb-1">Interested Service</label>
+                <select
+                  name="serviceType"
+                  value={form.serviceType}
+                  onChange={updateField}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white transition"
+                >
+                  <option value="outstation_oneway">Outstation One-Way Cab</option>
+                  <option value="outstation_roundtrip">Outstation Round-Trip</option>
+                  <option value="local_hourly">Hourly City Rental</option>
+                  <option value="airport_transfer">Airport Transfer (Pick / Drop)</option>
+                  <option value="corporate">Corporate / Business Mobility</option>
+                  <option value="wedding">Weddings & Luxury Fleet</option>
+                  <option value="general">General Enquiry</option>
+                </select>
+              </div>
 
-            <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-gray-700 mb-1">Your Message *</label>
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={updateField}
-                placeholder="Describe your travel requirements, dates, passenger count, or questions..."
-                rows="5"
-                className="w-full px-4 py-3 rounded-xl border border-borderColor text-sm outline-none focus:border-primary resize-y"
-                required
-              />
-            </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-bold text-gray-700 mb-1">Subject *</label>
+                <input
+                  name="subject"
+                  value={form.subject}
+                  onChange={updateField}
+                  placeholder="e.g. Outstation cab quote from Delhi to Dehradun..."
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                  required
+                />
+              </div>
 
-            <div className="md:col-span-2 text-center mt-2">
-              <button
-                type="submit"
-                disabled={loading}
-                className="px-10 py-3.5 bg-primary hover:bg-primary-dull text-white rounded-xl font-bold text-sm transition shadow-md hover:shadow-lg cursor-pointer"
-              >
-                {loading ? 'Submitting Enquiry...' : 'Submit Enquiry ➔'}
-              </button>
-            </div>
-          </form>
-        </MotionSection>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-bold text-gray-700 mb-1">Your Message *</label>
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={updateField}
+                  placeholder="Describe your travel dates, passenger count, luggage requirements, or specific requests..."
+                  rows="4"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-y transition"
+                  required
+                />
+              </div>
+
+              <div className="md:col-span-2 mt-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full sm:w-auto px-10 py-3.5 bg-primary hover:bg-primary-dull text-white rounded-xl font-bold text-sm transition shadow-lg shadow-primary/30 cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <Send size={15} />
+                  <span>{loading ? 'Submitting Enquiry...' : 'Submit Enquiry ➔'}</span>
+                </button>
+              </div>
+            </form>
+          </MotionSection>
+        </div>
 
         {/* Google Maps Location Section */}
         <MotionSection
@@ -253,28 +366,29 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="mt-16 bg-white border border-borderColor/80 rounded-3xl overflow-hidden shadow-lg"
+          className="mt-16 bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-lg"
         >
-          <div className="p-6 sm:p-8 bg-light/40 border-b border-borderColor flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-6 sm:p-8 bg-slate-50/70 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-primary text-xs font-bold uppercase tracking-wider">
                 Visit Our Headquarters & Service Hubs
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 mt-1">
                 GoRido Mobility Hub
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">
-                #9, B7, Local Shopping Complex, D6, Sector D, Vasant Kunj, New Delhi 110070
+                A202 Maxvel Residency, Sahastradhara Road, Dehradun, Uttarakhand 248001
               </p>
             </div>
 
             <a
-              href="https://maps.google.com/?q=Sector+D+Vasant+Kunj+New+Delhi"
+              href="https://maps.google.com/?q=Sahastradhara+Road+Dehradun"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
+              className="px-5 py-2.5 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md inline-flex items-center gap-1.5 self-start sm:self-auto"
             >
-              <span>🗺️</span> Open in Google Maps ↗
+              <ExternalLink size={14} />
+              <span>Open in Google Maps</span>
             </a>
           </div>
 
@@ -287,7 +401,7 @@ const Contact = () => {
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=San+Francisco+Financial+District&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Sahastradhara+Road+Dehradun&t=&z=13&ie=UTF8&iwloc=&output=embed"
             />
           </div>
         </MotionSection>

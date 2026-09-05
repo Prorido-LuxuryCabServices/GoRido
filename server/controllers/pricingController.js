@@ -6,6 +6,8 @@ import Car from "../models/Car.js";
 export const computeFareBreakdown = async ({
     serviceType = "daily_rental",
     carId,
+    city = "All",
+    pickupLocation = "",
     distanceKm = 0,
     packageHours = 8,
     pickupDate,
@@ -20,8 +22,25 @@ export const computeFareBreakdown = async ({
 
     const category = car ? car.category : "Sedan";
 
-    // Find specific pricing rule or fallback to general rule
-    let rule = await PricingRule.findOne({ serviceType, vehicleCategory: category, isActive: true });
+    // City resolution (extract from city or pickupLocation)
+    let targetCity = (city || pickupLocation || "All").trim();
+    const knownCities = ["Delhi", "Mumbai", "Pune", "Bangalore", "Bengaluru", "Hyderabad", "Chennai", "Kolkata", "Jaipur", "Dehradun", "Chandigarh", "Ahmedabad", "Goa"];
+    const matchedCity = knownCities.find(c => new RegExp(c, "i").test(targetCity)) || targetCity;
+
+    // Find city-specific rule first, falling back to All cities
+    let rule = null;
+    if (matchedCity && matchedCity.toLowerCase() !== "all") {
+        rule = await PricingRule.findOne({ serviceType, vehicleCategory: category, city: new RegExp(`^${matchedCity}$`, "i"), isActive: true });
+        if (!rule) {
+            rule = await PricingRule.findOne({ serviceType, vehicleCategory: "All", city: new RegExp(`^${matchedCity}$`, "i"), isActive: true });
+        }
+    }
+    if (!rule) {
+        rule = await PricingRule.findOne({ serviceType, vehicleCategory: category, city: "All", isActive: true });
+    }
+    if (!rule) {
+        rule = await PricingRule.findOne({ serviceType, vehicleCategory: category, isActive: true });
+    }
     if (!rule) {
         rule = await PricingRule.findOne({ serviceType, vehicleCategory: "All", isActive: true });
     }
@@ -105,7 +124,27 @@ export const computeFareBreakdown = async ({
         }
     }
 
-    const subtotal = basePrice + extraKmCharges + durationCharges + allowance + nightCharges;
+    // Check Festive / Peak Date Pricing
+    let isPeakDate = false;
+    let peakSeasonName = "";
+    let peakSurgeCharges = 0;
+    if (pickupDate && rule?.peakDateRanges?.length) {
+        const tripDate = new Date(pickupDate);
+        const activePeak = rule.peakDateRanges.find(range => {
+            const start = new Date(range.startDate);
+            const end = new Date(range.endDate);
+            return tripDate >= start && tripDate <= end;
+        });
+        if (activePeak) {
+            isPeakDate = true;
+            peakSeasonName = activePeak.name || "Festive/Holiday Peak";
+            const multiplier = Number(activePeak.surgeMultiplier) || 1.15;
+            const surcharge = Number(activePeak.surchargeAmount) || 0;
+            peakSurgeCharges = Math.round((basePrice * (multiplier - 1)) + surcharge);
+        }
+    }
+
+    const subtotal = basePrice + extraKmCharges + durationCharges + allowance + nightCharges + peakSurgeCharges;
 
     // Coupon discount calculation
     let discountAmount = 0;
@@ -135,6 +174,7 @@ export const computeFareBreakdown = async ({
     return {
         serviceType,
         carCategory: category,
+        city: matchedCity || "All",
         basePrice: Math.round(basePrice),
         extraKmCharges: Math.round(extraKmCharges),
         perKmRate,
@@ -142,6 +182,9 @@ export const computeFareBreakdown = async ({
         durationCharges: Math.round(durationCharges),
         driverAllowance: Math.round(allowance),
         nightCharges: Math.round(nightCharges),
+        isPeakDate,
+        peakSeasonName,
+        peakSurgeCharges,
         subtotal: Math.round(subtotal),
         discountAmount: Math.round(discountAmount),
         taxAmount: Math.round(taxAmount),
@@ -328,7 +371,7 @@ export const getPricingRules = async (req, res) => {
 // API: Admin Create/Update Pricing Rule
 export const savePricingRule = async (req, res) => {
     try {
-        const { id, serviceType, vehicleCategory, title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, isActive, description } = req.body;
+        const { id, serviceType, vehicleCategory, city = "All", title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, peakDateRanges = [], isActive, description } = req.body;
 
         if (!serviceType || !title || baseFare === undefined || perKmRate === undefined) {
             return res.json({ success: false, message: "Please fill all required pricing fields" });
@@ -338,12 +381,12 @@ export const savePricingRule = async (req, res) => {
         if (id) {
             rule = await PricingRule.findByIdAndUpdate(
                 id,
-                { serviceType, vehicleCategory, title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, isActive, description },
+                { serviceType, vehicleCategory, city: (city || "All").trim(), title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, peakDateRanges, isActive, description },
                 { new: true }
             );
         } else {
             rule = await PricingRule.create({
-                serviceType, vehicleCategory, title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, isActive, description
+                serviceType, vehicleCategory, city: (city || "All").trim(), title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, peakDateRanges, isActive, description
             });
         }
 
@@ -408,6 +451,24 @@ export const deleteCoupon = async (req, res) => {
         const { id } = req.params;
         await Coupon.findByIdAndDelete(id);
         res.json({ success: true, message: "Coupon deleted" });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Public Get Active Monthly Promotions
+export const getMonthlyPromos = async (req, res) => {
+    try {
+        const promoCars = await Car.find({ "monthlyPromo.active": true });
+        const now = new Date();
+        const couponMonthCode = `DEAL${now.getMonth() + 1}${String(now.getFullYear()).slice(-2)}`;
+        const coupon = await Coupon.findOne({ code: couponMonthCode, isActive: true });
+        res.json({
+            success: true,
+            cars: promoCars,
+            couponCode: coupon?.code || couponMonthCode,
+            discountPercentage: coupon?.discountPercentage || 8
+        });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }

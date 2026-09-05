@@ -35,6 +35,7 @@ import ManagePayments from './pages/owner/ManagePayments';
 
 import Login from './components/Login';
 import AIChatBooking from './components/AIChatBooking';
+import ScrollToAnchor from './components/ScrollToAnchor';
 import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
 
@@ -44,6 +45,7 @@ const App = () => {
 
   return (
     <>
+      <ScrollToAnchor />
       <Toaster position="top-right" />
       {showLogin && <Login />}
 

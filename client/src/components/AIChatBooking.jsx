@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
+import { Bot, MessageSquare, Send, X, Sparkles } from 'lucide-react';
 
 const AIChatBooking = () => {
   const navigate = useNavigate();
@@ -127,14 +128,15 @@ const AIChatBooking = () => {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-full shadow-lg border border-slate-700/50 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-primary hover:bg-primary-dull text-white rounded-full shadow-xl shadow-primary/30 border border-white/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse shrink-0" />
+          <MessageSquare size={14} className="text-white" />
           <span className="text-xs font-semibold tracking-wide hidden sm:inline">
-            {isOpen ? 'Close Assistant ✕' : '💬 Quick AI & WhatsApp Booking'}
+            {isOpen ? 'Close Assistant' : 'Quick AI & WhatsApp Booking'}
           </span>
           <span className="text-xs font-semibold tracking-wide sm:hidden">
-            {isOpen ? 'Close ✕' : '💬 AI Booking'}
+            {isOpen ? 'Close' : 'AI Booking'}
           </span>
         </button>
       </div>
@@ -150,14 +152,14 @@ const AIChatBooking = () => {
             className="fixed bottom-[74px] md:bottom-20 right-3 sm:right-6 w-[calc(100vw-24px)] sm:w-96 max-h-[72vh] sm:max-h-[520px] bg-white rounded-3xl shadow-2xl border border-slate-200/90 z-40 flex flex-col overflow-hidden text-slate-800"
           >
             {/* Header */}
-            <div className="bg-slate-900 text-white p-4 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-primary to-blue-600 text-white p-4 flex items-center justify-between shadow-xs">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-sm">
-                  🤖
+                <div className="w-8 h-8 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-sm text-white">
+                  <Bot size={16} />
                 </div>
                 <div>
                   <h3 className="text-xs font-bold text-white tracking-wide">GoRido Quick Booking AI</h3>
-                  <span className="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+                  <span className="text-[10px] text-blue-100 font-medium flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online • 30s Instant Confirmation
                   </span>
                 </div>
@@ -165,9 +167,9 @@ const AIChatBooking = () => {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-slate-400 hover:text-white text-xs cursor-pointer p-1"
+                className="text-white/80 hover:text-white text-xs cursor-pointer p-1 transition"
               >
-                ✕
+                <X size={16} />
               </button>
             </div>
 
@@ -248,9 +250,10 @@ const AIChatBooking = () => {
               />
               <button
                 type="submit"
-                className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-medium cursor-pointer transition shrink-0"
+                className="px-3.5 py-2 bg-primary hover:bg-primary-dull text-white rounded-xl text-xs font-medium cursor-pointer transition shrink-0 flex items-center gap-1"
               >
-                Send
+                <span>Send</span>
+                <Send size={12} />
               </button>
             </form>
           </motion.div>

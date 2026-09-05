@@ -1,8 +1,20 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
+import {
+  Search,
+  HelpCircle,
+  Calendar,
+  CreditCard,
+  RefreshCw,
+  Plane,
+  Coins,
+  ArrowRight,
+  Sparkles,
+  ChevronDown,
+  MessageSquare
+} from 'lucide-react';
 import SEO from '../components/SEO';
-import { assets } from '../assets/assets';
 
 const MotionMain = motion.main;
 const MotionSection = motion.section;
@@ -11,6 +23,9 @@ const MotionDiv = motion.div;
 const faqGroups = [
   {
     title: 'Booking & Vehicle Reservations',
+    icon: Calendar,
+    accent: 'border-blue-500 text-blue-600 bg-blue-50',
+    tag: 'Reservations',
     questions: [
       ['How do I book an outstation cab or rental with GoRido?', 'Simply select your desired service (Outstation One-Way/Round-Trip, Hourly City Rental, or Airport Transfer), enter your pickup location and dates, choose your preferred vehicle category, and complete your reservation with instant confirmation.'],
       ['Can I book a one-way outstation cab without paying return fare?', 'Yes! GoRido specializes in dedicated one-way intercity cabs. You pay only for the one-way distance travelled with zero dead-mileage or return fare charges.'],
@@ -20,6 +35,9 @@ const faqGroups = [
   },
   {
     title: 'Dynamic Pricing Engine & Tariffs',
+    icon: Coins,
+    accent: 'border-emerald-500 text-emerald-600 bg-emerald-50',
+    tag: 'Pricing & Tariffs',
     questions: [
       ['How does the GoRido Dynamic Pricing Engine calculate fares?', 'Our dynamic pricing engine calculates your fare transparently based on base fare, per-km distance rate for your vehicle category, included package hours/kms, night driving allowances (10 PM – 6 AM), and statutory 5% GST tax.'],
       ['Are tolls, parking fees, and state taxes included?', 'Driver allowance is included in outstation fares. Toll taxes, state border entry taxes, and parking fees are either itemized transparently or payable directly at actuals.'],
@@ -29,6 +47,9 @@ const faqGroups = [
   },
   {
     title: 'Airport Transfers & Punctuality',
+    icon: Plane,
+    accent: 'border-indigo-500 text-indigo-600 bg-indigo-50',
+    tag: 'Airport Flights',
     questions: [
       ['What happens if my flight is delayed?', 'Our operations system automatically tracks your flight number in real time. Your chauffeur will adjust their arrival time accordingly, and we include 45 minutes of complimentary waiting time from the actual flight touch-down.'],
       ['Where will I meet my chauffeur at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details and live tracking links are SMSed 2 hours before pickup.'],
@@ -37,6 +58,9 @@ const faqGroups = [
   },
   {
     title: 'Payments, Razorpay & Invoices',
+    icon: CreditCard,
+    accent: 'border-purple-500 text-purple-600 bg-purple-50',
+    tag: 'Payments & GST',
     questions: [
       ['What payment methods does GoRido accept?', 'We accept all major Credit/Debit Cards, UPI (Google Pay, PhonePe, Paytm), Netbanking, and Wallets via secure Razorpay checkout. We also offer "Pay on Pickup" cash options.'],
       ['Will I receive an official GST Tax Invoice for business reimbursement?', 'Yes! Immediately after booking confirmation, you can view and download or print a compliant GST tax invoice from your confirmation page or "My Bookings" portal.'],
@@ -45,6 +69,9 @@ const faqGroups = [
   },
   {
     title: 'Cancellation & Refund Policies',
+    icon: RefreshCw,
+    accent: 'border-rose-500 text-rose-600 bg-rose-50',
+    tag: 'Refunds & Policy',
     questions: [
       ['Can I cancel or reschedule my booking?', 'Yes. You can cancel or reschedule anytime from your "My Bookings" dashboard or by calling our 24/7 helpline.'],
       ['What is the cancellation and refund policy?', 'Cancellations made up to 4 hours prior to the scheduled pickup time receive a 100% full refund with zero cancellation penalty. Refunds are credited back to your original payment method within 5-7 business days via Razorpay.'],
@@ -88,39 +115,45 @@ const Faq = () => {
   };
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-light/30">
+    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-slate-50/50">
       <SEO
         title="Frequently Asked Questions & Help Center"
         description="Find answers to common questions about GoRido outstation cab bookings, dynamic pricing, airport flight tracking, Razorpay payments, and cancellation refunds."
         schema={schema}
       />
 
-      {/* Header Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-light to-transparent py-16 md:py-20">
-        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
+      {/* Header Banner - Clean Light Theme */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-24 border-b border-borderColor/60">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 blur-3xl rounded-full pointer-events-none" />
+
+        <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
           <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <span className="text-primary text-xs uppercase tracking-widest font-bold px-3 py-1 bg-primary/10 rounded-full">
-              GoRido Help Center
+            <span className="inline-flex items-center gap-2 text-primary text-xs uppercase tracking-widest font-bold px-3.5 py-1.5 bg-blue-50 border border-blue-100 rounded-full">
+              <Sparkles size={14} className="text-amber-500" />
+              GoRido Help Center & FAQs
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mt-3">
-              Frequently Asked <span className="text-primary">Questions</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
+              Frequently Asked <span className="text-[#1D61F2]">Questions</span>
             </h1>
-            <p className="text-gray-600 mt-4 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
-              Everything you need to know about our services, pricing engine, airport pickups, and payment policies.
+            <p className="text-slate-600 mt-3 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+              Everything you need to know about our dynamic pricing engine, airport pickups, payment security, and vehicle standards.
             </p>
 
-            {/* Search Input */}
-            <div className="flex items-center bg-white px-4 mt-6 max-w-lg mx-auto h-12 rounded-2xl shadow-sm border border-borderColor">
-              <img src={assets.search_icon} alt="" className="w-4 h-4 mr-3 opacity-60" />
+            {/* Glowing Search Bar */}
+            <div className="flex items-center bg-white px-4 mt-8 max-w-lg mx-auto h-13 rounded-2xl border border-slate-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 shadow-md transition-all">
+              <Search size={18} className="text-slate-400 mr-3 shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search FAQ (e.g. outstation, refund, flight delay, GST)..."
-                className="w-full h-full outline-none text-gray-700 text-sm"
+                className="w-full h-full outline-none text-slate-900 placeholder-slate-400 text-sm bg-transparent"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="text-xs text-gray-400 font-semibold cursor-pointer">
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="text-xs text-slate-500 hover:text-slate-800 font-semibold cursor-pointer px-2 py-1 rounded bg-slate-100 ml-2"
+                >
                   Clear
                 </button>
               )}
@@ -135,59 +168,75 @@ const Faq = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.5 }}
-        className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12 md:py-16"
+        className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-14 md:py-20"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
-          {filteredGroups.map((group, groupIndex) => (
-            <section key={group.title} className="bg-white rounded-3xl p-6 sm:p-8 border border-borderColor shadow-sm">
-              <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-                {group.title}
-              </h2>
-              <div className="space-y-3">
-                {group.questions.map(([question, answer], questionIndex) => {
-                  const id = `${groupIndex}-${questionIndex}`;
-                  const isOpen = openQuestion === id;
-                  return (
-                    <div
-                      key={question}
-                      className={`border rounded-2xl transition duration-200 ${
-                        isOpen ? 'border-primary/40 bg-primary/5 shadow-2xs' : 'border-borderColor/70 bg-light/30'
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleQuestion(id)}
-                        aria-expanded={isOpen}
-                        className="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-gray-800 cursor-pointer"
-                      >
-                        <span>{question}</span>
-                        <span
-                          className={`text-primary text-xl font-bold transition-transform duration-200 ${
-                            isOpen ? 'rotate-45 text-primary' : ''
-                          }`}
-                        >
-                          +
-                        </span>
-                      </button>
-                      {isOpen && (
-                        <div className="px-4 pb-4 text-xs sm:text-sm leading-relaxed text-gray-600 border-t border-primary/10 pt-2">
-                          {answer}
-                        </div>
-                      )}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-10">
+          {filteredGroups.map((group, groupIndex) => {
+            const GroupIcon = group.icon;
+            const groupId = group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            return (
+              <section id={groupId} key={group.title} className="scroll-mt-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-2xs ${group.accent}`}>
+                      <GroupIcon size={18} />
                     </div>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
+                    <h2 className="text-base sm:text-lg font-extrabold text-gray-900">
+                      {group.title}
+                    </h2>
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                    {group.tag}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {group.questions.map(([question, answer], questionIndex) => {
+                    const id = `${groupIndex}-${questionIndex}`;
+                    const isOpen = openQuestion === id;
+                    return (
+                      <div
+                        key={question}
+                        className={`border rounded-2xl transition duration-200 ${
+                          isOpen
+                            ? 'border-primary/40 bg-gradient-to-r from-blue-50/60 to-transparent shadow-xs'
+                            : 'border-slate-200/80 bg-slate-50/50 hover:bg-slate-50 hover:border-slate-300'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleQuestion(id)}
+                          aria-expanded={isOpen}
+                          className="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-bold text-gray-800 cursor-pointer"
+                        >
+                          <span className={isOpen ? 'text-primary' : ''}>{question}</span>
+                          <span
+                            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                              isOpen ? 'rotate-180 bg-primary text-white' : 'bg-slate-200/80 text-gray-600'
+                            }`}
+                          >
+                            <ChevronDown size={14} strokeWidth={2.5} />
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <div className="px-4 pb-4 text-xs sm:text-sm leading-relaxed text-gray-600 border-t border-primary/10 pt-2.5">
+                            {answer}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
         </div>
 
         {filteredGroups.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-3xl border border-borderColor p-8">
-            <span className="text-3xl">❓</span>
-            <p className="text-gray-600 font-bold mt-2">No matching questions found</p>
-            <p className="text-xs text-gray-400 mt-1">Please try searching with different keywords or contact our support team.</p>
+          <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 max-w-lg mx-auto shadow-xs">
+            <span className="text-4xl">❓</span>
+            <p className="text-gray-800 font-extrabold text-base mt-3">No matching questions found</p>
+            <p className="text-xs text-gray-500 mt-1">Please try searching with different keywords or reach out to our 24/7 help desk.</p>
           </div>
         )}
       </MotionSection>
@@ -198,19 +247,23 @@ const Faq = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
-        className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pb-16"
+        className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pb-20"
       >
-        <div className="relative overflow-hidden rounded-3xl bg-primary px-8 py-10 md:px-12 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-white shadow-xl">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50/80 via-white to-slate-50 px-8 py-10 md:px-12 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-900 shadow-xl border border-slate-200/80">
           <div className="relative">
-            <span className="text-white/80 text-xs font-bold uppercase tracking-wider">Still Need Assistance?</span>
-            <h2 className="text-2xl sm:text-3xl font-bold mt-1">Our 24/7 support desk is here for you.</h2>
-            <p className="text-white/80 text-sm mt-2">Get direct answers from our mobility coordinators in minutes.</p>
+            <span className="text-primary text-xs font-bold uppercase tracking-wider px-3 py-1 bg-blue-50 rounded-full border border-blue-100">
+              Still Need Assistance?
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight text-slate-900">Our 24/7 support desk is here for you.</h2>
+            <p className="text-slate-600 text-sm mt-2">Get direct answers from our mobility coordinators in minutes.</p>
           </div>
           <Link
             to="/contact"
-            className="relative shrink-0 px-8 py-3.5 rounded-xl bg-white text-primary hover:bg-gray-100 transition font-bold text-sm shadow"
+            className="relative shrink-0 px-8 py-3.5 rounded-xl bg-primary hover:bg-primary-dull transition font-bold text-sm text-white shadow-lg shadow-primary/20 inline-flex items-center gap-2 group"
           >
-            Contact 24/7 Desk ➔
+            <MessageSquare size={16} />
+            <span>Contact 24/7 Desk</span>
+            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </MotionSection>

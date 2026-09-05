@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Users,
+  Fuel,
+  Gauge,
+  MapPin,
+  Check,
+  ShieldCheck,
+} from 'lucide-react';
 import { assets } from '../assets/assets';
 import Loader from '../components/Loader';
 import SEO from '../components/SEO';
@@ -23,10 +33,10 @@ const CarDetails = () => {
   if (!car) return <Loader />;
 
   const specifications = [
-    { icon: assets.users_icon, label: `${car.seating_capacity} Passenger Seats` },
-    { icon: assets.fuel_icon, label: car.fuel_type },
-    { icon: assets.car_icon, label: car.transmission },
-    { icon: assets.location_icon, label: car.location },
+    { icon: Users, label: `${car.seating_capacity} Passenger Seats` },
+    { icon: Fuel, label: car.fuel_type },
+    { icon: Gauge, label: car.transmission },
+    { icon: MapPin, label: car.location },
   ];
 
   const viewImages = getCarViewImages(car);
@@ -76,8 +86,8 @@ const CarDetails = () => {
           to="/cars"
           className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-primary cursor-pointer"
         >
-          <img src={assets.arrow_icon} alt="" className="h-3.5 rotate-180 opacity-70" />
-          Back to all fleet vehicles
+          <ArrowLeft size={16} />
+          <span>Back to all fleet vehicles</span>
         </Link>
 
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
@@ -164,9 +174,11 @@ const CarDetails = () => {
 
             {/* Specifications Grid */}
             <div className="grid grid-cols-2 gap-y-6 border-b border-borderColor py-6 sm:grid-cols-4">
-              {specifications.map(({ icon, label }) => (
+              {specifications.map(({ icon: Icon, label }) => (
                 <div key={label} className="flex flex-col items-center gap-2 px-2 text-center text-sm text-gray-700">
-                  <img src={icon} alt="" className="h-5 w-5" />
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <Icon size={20} />
+                  </div>
                   <span className="font-semibold">{label}</span>
                 </div>
               ))}
@@ -189,8 +201,8 @@ const CarDetails = () => {
                   : ['Air Conditioning & Heater', 'Bluetooth Audio & Handsfree', 'GPS Navigation System', 'Dual Front Airbags', 'Spacious Boot Space']
                 ).map((feature) => (
                   <li key={feature} className="flex items-center gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-bold text-xs">
-                      ✓
+                    <span className="w-5 h-5 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-bold text-xs shrink-0">
+                      <Check size={12} strokeWidth={2.5} />
                     </span>
                     <span>{feature}</span>
                   </li>
@@ -253,9 +265,10 @@ const CarDetails = () => {
 
             <button
               onClick={handleProceedToBooking}
-              className="mt-6 w-full rounded-xl bg-primary hover:bg-primary-dull py-3.5 text-sm font-bold text-white transition shadow-md hover:shadow-lg cursor-pointer"
+              className="mt-6 w-full rounded-xl bg-primary hover:bg-primary-dull py-3.5 text-sm font-bold text-white transition shadow-md hover:shadow-lg cursor-pointer inline-flex items-center justify-center gap-1.5"
             >
-              Book This Cab Now ➔
+              <span>Book This Cab Now</span>
+              <ArrowRight size={14} />
             </button>
             <p className="mt-3 text-center text-xs text-gray-400">
               No advance credit card required • Pay on pickup
@@ -277,9 +290,10 @@ const CarDetails = () => {
               </div>
               <Link
                 to="/cars"
-                className="text-primary text-xs sm:text-sm font-semibold hover:underline"
+                className="text-primary text-xs sm:text-sm font-semibold hover:underline inline-flex items-center gap-1"
               >
-                View Full Fleet ➔
+                <span>View Full Fleet</span>
+                <ArrowRight size={13} />
               </Link>
             </div>
 

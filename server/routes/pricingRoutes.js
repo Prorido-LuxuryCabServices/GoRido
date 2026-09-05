@@ -8,7 +8,8 @@ import {
     deletePricingRule,
     getCoupons,
     saveCoupon,
-    deleteCoupon
+    deleteCoupon,
+    getMonthlyPromos
 } from "../controllers/pricingController.js";
 import { protect } from "../middleware/auth.js";
 
@@ -19,6 +20,7 @@ pricingRouter.post("/calculate", calculateFare);
 pricingRouter.post("/calculate-airport", calculateAirportFare);
 pricingRouter.post("/validate-coupon", validateCoupon);
 pricingRouter.get("/rules", getPricingRules);
+pricingRouter.get("/monthly-promos", getMonthlyPromos);
 
 
 // Admin Routes

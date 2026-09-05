@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
+import { BookOpen, Sparkles, Car, Route, Lightbulb, ArrowRight, Calendar, Clock } from 'lucide-react';
 import SEO from '../components/SEO';
 import { assets } from '../assets/assets';
 
@@ -7,16 +9,22 @@ const MotionMain = motion.main;
 const MotionDiv = motion.div;
 const MotionArticle = motion.article;
 
+const categoryIconMap = {
+  'Road Trips': Car,
+  'Travel Tips': Lightbulb,
+  'Booking Guide': BookOpen,
+};
+
 const articles = [
   {
     id: 'outstation-road-trip-guide',
     title: 'How to Choose the Perfect Outstation Cab for Family Road Trips',
     category: 'Road Trips',
-    date: 'August 18, 2026',
+    date: 'Aug 18, 2024',
     author: 'GoRido Travel Desk',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800',
-    summary: 'From boot capacity and child seats to AC efficiency, discover how to select the ideal SUV or sedan for long-distance highway travel.',
+    summary: 'From budget tips to vehicle types, discover how to select the ideal SUV or sedan for a safe, comfortable, and memorable highway journey.',
     content: `Planning a family road trip requires careful consideration of vehicle capacity, passenger comfort, and highway performance. When travelling with 4 or more family members, luggage space quickly becomes a priority.
     
     1. **Sedan vs. SUV vs. MPV:** For couples or families of 3, a compact sedan like the Swift Dzire or Honda City provides excellent fuel economy and comfort. However, for 4 or more passengers with multiple large suitcases, an SUV like the Toyota Innova Crysta or Hyundai Creta ensures everyone has ample legroom and dedicated AC vents.
@@ -29,11 +37,11 @@ const articles = [
     id: 'save-money-oneway-cabs',
     title: 'Why One-Way Outstation Cabs Are Saving Travelers Up to 50%',
     category: 'Booking Guide',
-    date: 'August 12, 2026',
+    date: 'Aug 12, 2024',
     author: 'Mobility Insights',
-    readTime: '4 min read',
+    readTime: '6 min read',
     image: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800',
-    summary: 'Understand the math behind zero-dead-mileage one-way cabs and how you can eliminate return fare penalties on intercity trips.',
+    summary: 'Learn how one-way cab rentals work, their key benefits, and why they are the smartest choice for flexible and affordable travel across India.',
     content: `Traditionally, if you needed a taxi to travel from New York to Boston or city to city, operators charged two-way fares to cover the car's return trip without a passenger.
     
     GoRido’s algorithmic route-matching system connects one-way travelers on high-density intercity corridors. By eliminating dead-mileage charges, passengers save 40% to 50% compared to traditional rentals.
@@ -47,11 +55,11 @@ const articles = [
     id: 'airport-transfer-tips',
     title: 'Never Miss a Flight: The Ultimate Guide to Airport Cab Transfers',
     category: 'Travel Tips',
-    date: 'August 06, 2026',
-    author: 'Aviation Logistics Team',
+    date: 'Aug 06, 2024',
+    author: 'Aviation Logistics',
     readTime: '6 min read',
     image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800',
-    summary: 'Everything you need to know about flight delay tracking, meet-and-greet terminals, and calculating pickup buffers during peak hours.',
+    summary: 'Everything you need to know about flight scheduling, pickup timing, luggage assistance, and choosing the right cab for a stress-free airport transfer.',
     content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido guarantees on-time chauffeur dispatch.
     
     **How Flight Tracking Works:**
@@ -65,7 +73,7 @@ const articles = [
     id: 'city-hourly-rental-secrets',
     title: 'Maximizing Efficiency with Hourly City Chauffeur Rentals',
     category: 'Travel Tips',
-    date: 'July 29, 2026',
+    date: 'Jul 29, 2024',
     author: 'City Mobility Desk',
     readTime: '4 min read',
     image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800',
@@ -78,7 +86,7 @@ const articles = [
     id: 'dynamic-pricing-explained',
     title: 'Demystifying Dynamic Pricing: How GoRido Keeps Fares Transparent',
     category: 'Booking Guide',
-    date: 'July 21, 2026',
+    date: 'Jul 21, 2024',
     author: 'GoRido Tech Team',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800',
@@ -91,7 +99,7 @@ const articles = [
     id: 'top-weekend-getaways',
     title: 'Top Scenic Weekend Road Trips You Can Take by Car This Season',
     category: 'Road Trips',
-    date: 'July 14, 2026',
+    date: 'Jul 14, 2024',
     author: 'Travel & Explore',
     readTime: '7 min read',
     image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800',
@@ -137,23 +145,26 @@ const Blog = () => {
   };
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-light/30 pb-20">
+    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-[#F3F6FF] pb-20">
       <SEO
         title="Travel Guides, Road Trip Tips & Mobility Insights"
         description="Read the latest articles on outstation travel, saving on one-way cabs, airport transfer flight delay tips, and dynamic pricing transparency."
         schema={schema}
       />
 
-      {/* Header Banner */}
-      <section className="bg-gradient-to-b from-primary/10 via-light to-transparent py-16 md:py-20 text-center">
-        <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="px-6 max-w-4xl mx-auto">
-          <span className="text-primary text-xs uppercase tracking-widest font-bold px-3 py-1 bg-primary/10 rounded-full">
+      {/* Header Banner - Clean Light Theme */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-24 text-center border-b border-borderColor/60">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 blur-3xl rounded-full pointer-events-none" />
+
+        <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="relative px-6 max-w-4xl mx-auto">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-primary text-xs font-bold uppercase tracking-wider">
+            <BookOpen size={14} className="text-amber-500" />
             GoRido Travel Insights
           </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mt-3">
-            Guides, Tips & <span className="text-primary">Road Trip Insights</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
+            Guides, Tips & <span className="text-[#1D61F2]">Road Trip Insights</span>
           </h1>
-          <p className="text-gray-600 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+          <p className="text-slate-600 max-w-xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
             Discover practical advice, route ideas, and insider tips to make every journey effortless.
           </p>
         </MotionDiv>
@@ -186,46 +197,76 @@ const Blog = () => {
         </div>
 
         {/* Articles Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-          {paginatedArticles.map((article, index) => (
-            <MotionArticle
-              key={article.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.06 }}
-              onClick={() => setSelectedArticle(article)}
-              className="group overflow-hidden rounded-3xl border border-borderColor/80 bg-white shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer"
-            >
-              <div>
-                <div className="aspect-[16/10] overflow-hidden bg-light">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8">
+          {paginatedArticles.map((article, index) => {
+            const CategoryIcon = categoryIconMap[article.category] || BookOpen;
+            return (
+              <MotionArticle
+                key={article.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                onClick={() => setSelectedArticle(article)}
+                className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-[0_4px_24px_-4px_rgba(29,97,242,0.08)] hover:shadow-[0_12px_40px_-6px_rgba(29,97,242,0.15)] border border-slate-100 hover:border-[#1D61F2]/20 transition-all duration-300 cursor-pointer h-full"
+              >
+                {/* Image */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
                   <img
                     src={article.image}
                     alt={article.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
                   />
+                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-[#1D61F2] text-[11px] font-bold px-3 py-1.5 rounded-full shadow-sm">
+                    <CategoryIcon size={11} className="shrink-0" />
+                    {article.category}
+                  </span>
                 </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between">
-                    <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold">
-                      {article.category}
+
+                {/* Body */}
+                <div className="flex flex-col flex-1 p-5 sm:p-6">
+                  {/* Date & Read time */}
+                  <div className="flex items-center gap-3 text-[11px] text-slate-400 font-medium mb-3">
+                    <span className="flex items-center gap-1.5">
+                      <Calendar size={11} className="shrink-0" />
+                      {article.date}
                     </span>
-                    <span className="text-[11px] text-gray-400 font-medium">{article.readTime}</span>
+                    <span className="text-slate-300">|</span>
+                    <span className="flex items-center gap-1.5">
+                      <Clock size={11} className="shrink-0" />
+                      {article.readTime}
+                    </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 mt-3 group-hover:text-primary transition leading-snug">
+
+                  {/* Title */}
+                  <h3 className="text-[15px] sm:text-base font-bold text-slate-900 group-hover:text-[#1D61F2] transition-colors duration-200 leading-snug line-clamp-2">
                     {article.title}
                   </h3>
-                  <p className="text-xs text-gray-500 mt-2.5 leading-relaxed line-clamp-2">
+
+                  {/* Summary */}
+                  <p className="text-xs sm:text-[13px] text-slate-500 mt-2.5 leading-relaxed line-clamp-3 flex-1">
                     {article.summary}
                   </p>
-                </div>
-              </div>
 
-              <div className="p-6 pt-0 border-t border-borderColor/50 flex items-center justify-between text-xs text-gray-400">
-                <span>{article.date}</span>
-                <span className="font-bold text-primary group-hover:underline">Read Guide ➔</span>
-              </div>
-            </MotionArticle>
-          ))}
+                  {/* Footer */}
+                  <div className="flex items-center justify-between mt-5 pt-4 border-t border-slate-100">
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 rounded-full bg-[#1D61F2] flex items-center justify-center shrink-0">
+                        <span className="text-white text-[11px] font-black leading-none">G</span>
+                      </div>
+                      <span className="text-[11px] sm:text-xs text-slate-500 font-medium">
+                        By {article.author}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[#1D61F2] text-[11px] sm:text-xs font-bold group-hover:gap-2 transition-all duration-200">
+                      <span>Read Guide</span>
+                      <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
+                </div>
+              </MotionArticle>
+            );
+          })}
         </div>
 
         {/* Pagination */}
@@ -263,6 +304,40 @@ const Blog = () => {
             </button>
           </nav>
         )}
+
+        {/* Road Trip & Intercity Cab Pre-Footer CTA */}
+        <div className="mt-16 sm:mt-20">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50/90 via-white to-slate-50 p-8 sm:p-12 border border-blue-200/80 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 blur-3xl rounded-full pointer-events-none" />
+            <div className="relative max-w-xl text-center md:text-left">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100">
+                <Sparkles size={12} className="text-blue-500" />
+                Turn Travel Inspiration Into Reality
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Planning Your Next <span className="text-[#1D61F2]">Road Trip?</span>
+              </h3>
+              <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                Book a verified chauffeur-driven cab with zero hidden surcharges, flexible pickup timings, and upfront transparent fares.
+              </p>
+            </div>
+            <div className="relative flex flex-col sm:flex-row items-center gap-3 shrink-0">
+              <Link
+                to="/booking?serviceType=outstation_oneway"
+                className="w-full sm:w-auto px-7 py-3.5 bg-primary hover:bg-primary-dull text-white text-xs sm:text-sm font-bold rounded-xl transition shadow-lg shadow-primary/25 inline-flex items-center justify-center gap-2"
+              >
+                <span>Book Outstation Cab</span>
+                <ArrowRight size={15} />
+              </Link>
+              <Link
+                to="/cars"
+                className="w-full sm:w-auto px-6 py-3.5 bg-white border border-slate-200 hover:border-primary text-slate-700 hover:text-primary text-xs sm:text-sm font-bold rounded-xl transition shadow-xs inline-flex items-center justify-center"
+              >
+                Explore Fleet
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Full Article Reading Modal */}
@@ -308,11 +383,26 @@ const Blog = () => {
                 {selectedArticle.content}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-borderColor flex justify-end">
+              {/* Contextual Trip Booking Prompt inside Modal */}
+              <div className="mt-6 p-4 rounded-xl bg-blue-50/80 border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="text-center sm:text-left">
+                  <p className="font-bold text-xs sm:text-sm text-slate-800">Heading on a road trip?</p>
+                  <p className="text-[11px] text-slate-500">Book a comfortable sanitized cab with an experienced highway chauffeur.</p>
+                </div>
+                <Link
+                  to="/booking?serviceType=outstation_oneway"
+                  className="shrink-0 px-5 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-lg transition inline-flex items-center gap-1.5"
+                >
+                  <span>Check Fares</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+
+              <div className="mt-6 pt-6 border-t border-borderColor flex justify-end">
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
-                  className="px-6 py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-dull transition"
+                  className="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition cursor-pointer"
                 >
                   Close Article
                 </button>

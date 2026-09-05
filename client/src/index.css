@@ -21,5 +21,16 @@ html {
   .contact-input {
     @apply w-full border border-borderColor rounded-lg px-4 py-3 text-gray-700 outline-none placeholder:text-gray-400 transition focus:border-primary focus:ring-2 focus:ring-primary/15;
   }
+
+  /* Decorative dot matrix pattern */
+  .bg-dot-matrix {
+    background-image: radial-gradient(rgba(37, 99, 235, 0.13) 1.2px, transparent 1.2px);
+    background-size: 20px 20px;
+  }
+
+  .bg-dot-matrix-subtle {
+    background-image: radial-gradient(rgba(100, 116, 139, 0.12) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
 }
 

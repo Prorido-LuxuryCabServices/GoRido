@@ -2,6 +2,7 @@ import React from "react";
 import { assets } from "../assets/assets";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
+import { MapPin, Building2, Phone, Mail, ArrowRight } from "lucide-react";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -20,7 +21,15 @@ const Footer = () => {
         >
           {/* Brand Col (Col 4) */}
           <div className="lg:col-span-4">
-            <Link to="/" className="inline-block mb-4">
+            <Link
+              to="/"
+              onClick={() => {
+                if (window.location.pathname === '/' || window.location.pathname === '') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className="inline-block mb-4"
+            >
               <img
                 src={assets.logo}
                 alt="GoRido"
@@ -88,16 +97,29 @@ const Footer = () => {
               24/7 Helpline
             </h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-gray-600">
-              <li>📍 A202 Maxvel Residency, Sahastradhara Road</li>
-              <li>🏙️ Dehradun, Uttarakhand 248001</li>
-              <li>📞 +91 9873041678</li>
-              <li>✉️ <a href="mailto:cs@gorido.in" className="hover:text-primary transition">cs@gorido.in</a></li>
+              <li className="flex items-start gap-2">
+                <MapPin size={15} className="text-primary shrink-0 mt-0.5" />
+                <span>A202 Maxvel Residency, Sahastradhara Road</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Building2 size={15} className="text-primary shrink-0 mt-0.5" />
+                <span>Dehradun, Uttarakhand 248001</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone size={15} className="text-primary shrink-0" />
+                <a href="tel:+919873041678" className="hover:text-primary transition">+91 9873041678</a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail size={15} className="text-primary shrink-0" />
+                <a href="mailto:cs@gorido.in" className="hover:text-primary transition">cs@gorido.in</a>
+              </li>
               <li className="pt-2">
                 <Link
                   to="/booking"
-                  className="inline-block text-xs font-bold text-primary hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
                 >
-                  Book Instant Ride ➔
+                  <span>Book Instant Ride</span>
+                  <ArrowRight size={12} />
                 </Link>
               </li>
             </ul>

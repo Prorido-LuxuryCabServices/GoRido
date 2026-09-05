@@ -1,11 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import {
+  Lock,
+  Car,
+  MapPin,
+  Calendar,
+  User,
+  Phone,
+  Clock,
+  ArrowRight,
+} from 'lucide-react';
 import { assets } from '../assets/assets';
 import Title from '../components/Title';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
-import { motion } from 'motion/react';
 
 const MyBookings = () => {
   const { axios, user, currency, setShowLogin, cars } = useAppContext();
@@ -79,16 +89,17 @@ const MyBookings = () => {
 
         {!user ? (
           <div className="mt-12 bg-white rounded-3xl p-10 sm:p-14 text-center border border-borderColor shadow-sm max-w-lg mx-auto">
-            <span className="text-5xl">🔐</span>
+            <Lock size={44} className="mx-auto text-primary mb-2" />
             <h3 className="text-xl font-bold text-gray-900 mt-4">Sign In to View Bookings</h3>
             <p className="text-gray-500 text-sm mt-2 leading-relaxed">
               Please login with your account to access your upcoming rides, travel receipts, and trip history.
             </p>
             <button
               onClick={() => setShowLogin(true)}
-              className="mt-6 px-8 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer"
+              className="mt-6 px-8 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer inline-flex items-center gap-1.5"
             >
-              Sign In / Register ➔
+              <span>Sign In / Register</span>
+              <ArrowRight size={13} />
             </button>
           </div>
         ) : loading ? (
@@ -96,7 +107,7 @@ const MyBookings = () => {
         ) : bookings.length === 0 ? (
           <div className="mt-10 space-y-10">
             <div className="bg-white rounded-3xl p-10 sm:p-12 text-center border border-borderColor shadow-sm">
-              <span className="text-5xl">🚘</span>
+              <Car size={44} className="mx-auto text-slate-300 mb-2" />
               <h3 className="text-xl font-bold text-gray-900 mt-4">No Bookings Found</h3>
               <p className="text-gray-500 text-sm mt-2 max-w-md mx-auto leading-relaxed">
                 You haven’t booked any journeys yet. Book verified cabs for airport transfers, city rides, and outstation trips!
@@ -104,9 +115,10 @@ const MyBookings = () => {
               <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
                 <Link
                   to="/booking"
-                  className="px-6 py-2.5 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md"
+                  className="px-6 py-2.5 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md inline-flex items-center gap-1"
                 >
-                  Book Airport Transfer ➔
+                  <span>Book Airport Transfer</span>
+                  <ArrowRight size={13} />
                 </Link>
                 <Link
                   to="/cars"
@@ -175,12 +187,12 @@ const MyBookings = () => {
                     </div>
 
                     <div className="flex items-start gap-2 text-gray-800 font-medium">
-                      <span>📍</span>
+                      <MapPin size={14} className="text-primary shrink-0 mt-0.5" />
                       <span>{booking.pickupLocation} {booking.dropLocation && `➔ ${booking.dropLocation}`}</span>
                     </div>
 
                     <div className="flex items-center gap-2 text-gray-500">
-                      <span>📅</span>
+                      <Calendar size={14} className="text-slate-400 shrink-0" />
                       <span>
                         {booking.pickupDate.split('T')[0]} ({booking.pickupTime || '10:00 AM'}) to {booking.returnDate.split('T')[0]}
                       </span>
@@ -191,7 +203,7 @@ const MyBookings = () => {
                       <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-900 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-xs flex items-center gap-1.5 text-emerald-800">
-                            <span>👤</span>
+                            <User size={13} className="text-emerald-700" />
                             <span>{booking.driverName}</span>
                             {booking.vehicleNumber && <span className="px-1.5 py-0.2 bg-white text-emerald-700 rounded border border-emerald-300 text-[10px] uppercase font-mono">{booking.vehicleNumber}</span>}
                           </span>
@@ -199,16 +211,20 @@ const MyBookings = () => {
                             href={`tel:${booking.driverPhone}`}
                             className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"
                           >
-                            <span>📞 Call</span>
+                            <Phone size={11} />
+                            <span>Call</span>
                           </a>
                         </div>
                         {booking.driverETA && (
-                          <p className="text-[11px] text-emerald-700">⏱️ ETA: {booking.driverETA}</p>
+                          <p className="text-[11px] text-emerald-700 flex items-center gap-1">
+                            <Clock size={11} /> ETA: {booking.driverETA}
+                          </p>
                         )}
                       </div>
                     ) : booking.status !== 'cancelled' ? (
-                      <p className="text-[11px] text-gray-400 italic">
-                        🚗 Chauffeur details will be assigned & sent via SMS/Email before pickup.
+                      <p className="text-[11px] text-gray-400 italic flex items-center gap-1">
+                        <Car size={13} className="text-slate-400 shrink-0" />
+                        <span>Chauffeur details will be assigned & sent via SMS/Email before pickup.</span>
                       </p>
                     ) : null}
                   </div>
@@ -225,18 +241,20 @@ const MyBookings = () => {
                     <div className="flex flex-wrap items-center justify-end gap-2">
                       <Link
                         to={`/booking-confirmation/${booking._id}`}
-                        className="px-3.5 py-2 rounded-xl bg-light hover:bg-gray-200 text-gray-800 text-xs font-semibold transition cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-light hover:bg-gray-200 text-gray-800 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1"
                       >
-                        Receipt / Invoice ➔
+                        <span>Receipt / Invoice</span>
+                        <ArrowRight size={12} />
                       </Link>
 
                       {/* 1-Tap Rebook for Past/Completed Bookings */}
                       {(booking.status === 'completed' || booking.status === 'confirmed') && (
                         <Link
                           to={`/booking?serviceType=${booking.serviceType || 'airport_transfer'}&pickupLocation=${encodeURIComponent(booking.pickupLocation || '')}&dropLocation=${encodeURIComponent(booking.dropLocation || '')}&passengers=${booking.passengerCount || 1}`}
-                          className="px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition cursor-pointer"
+                          className="px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
                         >
-                          Rebook Trip ➔
+                          <span>Rebook Trip</span>
+                          <ArrowRight size={12} />
                         </Link>
                       )}
 

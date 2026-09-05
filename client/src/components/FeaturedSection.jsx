@@ -5,6 +5,7 @@ import CarCard from './CarCard'
 import { useNavigate } from 'react-router-dom'
 import { useAppContext } from '../context/AppContext'
 import { motion } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
 
 const FeaturedSection = () => {
 
@@ -13,10 +14,11 @@ const FeaturedSection = () => {
 
   return (
     <motion.div 
+    id="featured-fleet"
     initial={{ opacity: 0, y: 40 }}
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 1, ease: "easeOut" }}
-    className='flex flex-col items-center py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32'>
+    className='scroll-mt-24 flex flex-col items-center py-16 sm:py-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32'>
 
         <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -34,7 +36,7 @@ const FeaturedSection = () => {
         {
             [...cars]
               .sort((a, b) => (a.starting_from || a.pricePerDay || a.airport_base_price || 0) - (b.starting_from || b.pricePerDay || b.airport_base_price || 0))
-              .slice(0,6)
+              .slice(0, 6)
               .map((car)=> (
                 <motion.div key={car._id}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -52,10 +54,11 @@ const FeaturedSection = () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.4 }}
         onClick={()=> {
-            navigate('/cars'); scrollTo(0,0)
+            navigate('/cars');
         }}
-         className='flex items-center justify-center gap-2 px-6 py-2.5 border border-borderColor hover:bg-gray-50 rounded-xl mt-10 sm:mt-16 text-xs sm:text-sm font-semibold cursor-pointer'>
-            Explore all cars <img src={assets.arrow_icon} alt="arrow" />
+         className='flex items-center justify-center gap-2 px-6 py-2.5 border border-borderColor hover:border-primary/50 hover:bg-gray-50 rounded-xl mt-10 sm:mt-16 text-xs sm:text-sm font-semibold cursor-pointer transition'>
+            <span>Explore all cars</span>
+            <ArrowRight size={15} className="text-primary" />
         </motion.button>
       
     </motion.div>

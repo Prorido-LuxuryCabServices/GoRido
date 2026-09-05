@@ -34,12 +34,20 @@ import testimonial_image_1 from "./testimonial_image_1.png"
 import testimonial_image_2 from "./testimonial_image_2.png"
 import main_car from "./main_car.png"
 import banner_car_image from "./banner_car_image.png"
+import banner_promo from "./banner_promo.png"
+import banner_promo_card from "./banner_promo_card_clean.png"
+import hero_car_banner from "./hero_car_banner.png"
 import user_profile from "./user_profile.png"
 import upload_icon from "./upload_icon.svg"
 import car_image1 from "./car_image1.png"
 import car_image2 from "./car_image2.png"
 import car_image3 from "./car_image3.png"
 import car_image4 from "./car_image4.png"
+import hero_luxury_sedan from "./hero_luxury_sedan.jpg"
+import fleet_uniform_sedan from "./fleet_uniform_sedan.png"
+import fleet_uniform_suv from "./fleet_uniform_suv.png"
+import fleet_uniform_hycross from "./fleet_uniform_hycross.png"
+import fleet_uniform_luxury from "./fleet_uniform_luxury.png"
 
 export const airportList = [
     "Delhi IGI T1",
@@ -152,12 +160,20 @@ export const assets = {
     testimonial_image_2,
     main_car,
     banner_car_image,
+    banner_promo,
+    banner_promo_card,
+    hero_car_banner,
     car_image1,
     upload_icon,
     user_profile,
     car_image2,
     car_image3,
-    car_image4
+    car_image4,
+    hero_luxury_sedan,
+    fleet_uniform_sedan,
+    fleet_uniform_suv,
+    fleet_uniform_hycross,
+    fleet_uniform_luxury
 }
 
 export const menuLinks = [

@@ -48,6 +48,7 @@ const bookingSchema = new mongoose.Schema({
         carDecorated: { type: Boolean, default: false },
         petAccompanied: { type: Boolean, default: false }
     },
+    selectedColor: { type: String, enum: ["White", "Silver", "Black", "Any"], default: "White" },
     extraKm: { type: Number, default: 0 },
     additionalRequirements: { type: String, default: "" },
     
