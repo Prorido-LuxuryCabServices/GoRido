@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import AnimatedCounter from './AnimatedCounter';
 import {
   ShieldCheck,
   Lock,
@@ -204,7 +205,7 @@ const HomeTrustFeatures = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                99.4%
+                <AnimatedCounter end={99.4} decimals={1} suffix="%" duration={1800} />
               </div>
               <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
                 On-time pickup rate
@@ -212,7 +213,7 @@ const HomeTrustFeatures = () => {
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                4.9/5
+                <AnimatedCounter end={4.9} decimals={1} suffix="/5" duration={1800} />
               </div>
               <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
                 Customer satisfaction
@@ -220,7 +221,7 @@ const HomeTrustFeatures = () => {
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                50,000+
+                <AnimatedCounter end={50000} suffix="+" duration={2000} />
               </div>
               <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
                 Successful trips
@@ -228,7 +229,7 @@ const HomeTrustFeatures = () => {
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                120+
+                <AnimatedCounter end={120} suffix="+" duration={1800} />
               </div>
               <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
                 Cities covered

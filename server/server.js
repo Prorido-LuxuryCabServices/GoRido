@@ -9,6 +9,7 @@ import pricingRouter from "./routes/pricingRoutes.js";
 import serviceRouter from "./routes/serviceRoutes.js";
 import enquiryRouter from "./routes/enquiryRoutes.js";
 import paymentRouter from "./routes/paymentRoutes.js";
+import aiRouter from "./routes/aiRoutes.js";
 import { seedInitialData } from "./configs/seeder.js";
 import { startMonthlyPromotionScheduler } from "./services/promoService.js";
 
@@ -33,6 +34,8 @@ app.use('/api/pricing', pricingRouter);
 app.use('/api/services', serviceRouter);
 app.use('/api/enquiry', enquiryRouter);
 app.use('/api/payment', paymentRouter);
+app.use('/api/ai', aiRouter);
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`GoRido Server running on port ${PORT}`));
