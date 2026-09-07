@@ -1,0 +1,50 @@
+jQuery(document).ready(function($) {
+    // Filter change event
+    $('#brand_filter, #category_filter').on('change', function() {
+        var brand = $('#brand_filter').val();
+        var category = $('#category_filter').val();
+        var $loader = $('<div class="fleetloading"></div>'); // Create loader element
+        
+        $('.pagination_fleet').addClass('d_none'); // Add class to hide pagination
+
+
+        
+        // Add CSS to fleet_grid before AJAX request
+        $('#fleet_grid').css('height', '700px');
+
+        $.ajax({
+            url: FleetAjax.ajaxurl,
+            type: 'post',
+            data: {
+                action: 'filter_fleet',
+                brand: brand,
+                category: category
+            },
+            beforeSend: function() {
+                // Show loading spinner or animation
+                $('#fleet_grid').html($loader); // Display loader
+            },
+            success: function(response) {
+                // Delay displaying the result for 1 second
+                setTimeout(function() {
+                    // Update fleet grid with AJAX response after 1 second
+                    $('#fleet_grid').html(response);
+
+                
+                    // Remove CSS from fleet_grid after result
+                    $('#fleet_grid').css('height', '');
+                }, 1000); // 1 second delay
+            },
+            error: function(xhr, ajaxOptions, thrownError) {
+                // Handle AJAX error
+                console.error(xhr.responseText);
+            }
+        });
+    });
+
+    // Reset button click event
+    $('#reset_filters').on('click', function() {
+        // Reload the page to reset filters
+        location.reload();
+    });
+});

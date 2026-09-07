@@ -267,7 +267,7 @@ const HomeTrustFeatures = () => {
         </div>
         
         {/* Framing Background Motifs (Bound to Max Content Width so they frame the header gracefully across all screens) */}
-        <div className="absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 h-full pointer-events-none z-0">
+        <div className="hidden sm:block absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 h-full pointer-events-none z-0">
           {/* Left Side: Airplane & Curved Flight Trail */}
           <div className="absolute -left-6 sm:left-2 lg:left-4 top-4 sm:top-8 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
             {/* Subtle concentric ripple circles on left */}
@@ -452,7 +452,7 @@ const HomeTrustFeatures = () => {
         <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[550px] h-[350px] bg-indigo-500/[0.04] blur-[90px] rounded-full pointer-events-none" />
 
         {/* Framing Background Motifs (Bound to Max Content Width so they frame the header gracefully across all screens) */}
-        <div className="absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 h-full pointer-events-none z-0">
+        <div className="hidden sm:block absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 h-full pointer-events-none z-0">
           {/* Left Side: Scenic Highway Ribbon & Cruising Cab Pattern (Distinct from top section) */}
           <div className="absolute -left-6 sm:left-2 lg:left-4 top-4 sm:top-8 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
             {/* Subtle concentric journey arcs */}

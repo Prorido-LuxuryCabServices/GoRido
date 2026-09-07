@@ -172,7 +172,7 @@ const AIChatBooking = () => {
   return (
     <>
       {/* Floating Trigger Button */}
-      <div className="fixed bottom-16 md:bottom-5 right-3 md:right-5 z-40 flex flex-col items-end gap-2">
+      <div className="fixed bottom-20 md:bottom-6 right-3 md:right-6 z-40 flex flex-col items-end gap-2">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
@@ -198,7 +198,7 @@ const AIChatBooking = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.94 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="fixed bottom-[72px] md:bottom-20 right-3 sm:right-6 w-[calc(100vw-24px)] sm:w-[420px] max-h-[78vh] sm:max-h-[580px] bg-white rounded-3xl shadow-2xl border border-slate-200/90 z-50 flex flex-col overflow-hidden text-slate-800"
+            className="fixed bottom-[84px] md:bottom-20 right-3 sm:right-6 w-[calc(100vw-24px)] sm:w-[420px] max-h-[78vh] sm:max-h-[580px] bg-white rounded-3xl shadow-2xl border border-slate-200/90 z-50 flex flex-col overflow-hidden text-slate-800"
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-primary via-blue-600 to-indigo-600 text-white px-4 py-3.5 flex items-center justify-between shadow-xs">

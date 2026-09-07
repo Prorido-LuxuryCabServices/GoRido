@@ -23,7 +23,7 @@ const Newsletter = () => {
 
       <motion.p
         {...fadeUp(0.3)}
-        className="md:text-lg text-gray-500/70 pb-8 max-w-xl"
+        className="md:text-lg text-slate-600 pb-8 max-w-xl"
       >
         Subscribe to get the latest offers, new arrivals, and exclusive discounts
       </motion.p>

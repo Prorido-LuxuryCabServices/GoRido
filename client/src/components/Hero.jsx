@@ -164,12 +164,12 @@ const Hero = () => {
         <img
           src={assets.hero_luxury_sedan}
           alt="GoRido Luxury Rides"
-          className="w-full h-full object-cover object-center lg:object-right-center"
+          className="w-full h-full object-cover object-center lg:object-right-center opacity-40 sm:opacity-75 lg:opacity-100 transition-opacity duration-300"
         />
         {/* Horizontal Gradient Mask on Desktop: Blends into solid white on the left for maximum headline contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 via-25% to-transparent hidden lg:block" />
-        {/* Soft vertical gradient for smaller viewports */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/40 to-white lg:hidden" />
+        {/* Strong high-contrast protective gradient on mobile/tablet so text remains 100% crisp and readable */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/95 via-45% to-white lg:hidden" />
         {/* Bottom fade blending seamlessly into the booking card area */}
         <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent" />
       </div>
@@ -182,7 +182,7 @@ const Hero = () => {
       <div className="relative z-10 px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-[1540px] mx-auto w-full">
         
         {/* ================= TOP SECTION: Headline (Left) & Full Background Car Viewport (Right) ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2 sm:pt-4 min-h-[260px] sm:min-h-[300px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2 sm:pt-4 min-h-[220px] sm:min-h-[300px]">
           
           {/* Left Column: Eyebrow + Headline + Subtitle + 3 Feature Pills */}
           <div className="lg:col-span-7 xl:col-span-6 text-center lg:text-left">
@@ -212,7 +212,7 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <p className="mt-3.5 sm:mt-4 text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+              <p className="mt-3.5 sm:mt-4 text-slate-700 sm:text-slate-600 font-medium sm:font-normal text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
                 Book one-way outstation cabs, hourly city rentals, and airport transfers with verified polite chauffeurs and zero hidden charges.
               </p>
             </MotionDiv>
@@ -224,15 +224,15 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 mt-5"
             >
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50/90 text-blue-700 text-xs font-semibold border border-blue-200/70 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50/95 text-blue-700 text-xs font-semibold border border-blue-200/80 shadow-2xs">
                 <span className="w-4 h-4 rounded-full bg-[#1D61F2] text-white flex items-center justify-center text-[10px] font-bold">✓</span>
                 <span>Verified Chauffeurs</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50/90 text-emerald-800 text-xs font-semibold border border-emerald-200/70 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50/95 text-emerald-800 text-xs font-semibold border border-emerald-200/80 shadow-2xs">
                 <Tag className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Zero Hidden Charges</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-50/90 text-purple-800 text-xs font-semibold border border-purple-200/70 shadow-2xs">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-50/95 text-purple-800 text-xs font-semibold border border-purple-200/80 shadow-2xs">
                 <Zap className="w-3.5 h-3.5 text-purple-600" />
                 <span>Instant Confirmation</span>
               </div>
@@ -240,7 +240,7 @@ const Hero = () => {
           </div>
 
           {/* Right Column: Floating Safe & Reliable Badge over the background car view */}
-          <div className="lg:col-span-5 xl:col-span-6 relative h-full min-h-[80px] lg:min-h-[260px] flex items-start justify-end pointer-events-none">
+          <div className="hidden sm:flex lg:col-span-5 xl:col-span-6 relative h-full min-h-[80px] lg:min-h-[260px] items-start justify-end pointer-events-none">
             <div className="absolute top-0 right-0 sm:top-2 sm:right-2 z-20 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100/90 shadow-xl text-xs font-bold text-slate-800 pointer-events-auto">
               <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-[#1D61F2]" />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
@@ -18,6 +18,9 @@ import TermsOfService from './pages/TermsOfService';
 import CancellationRefund from './pages/CancellationRefund';
 import ThankYou from './pages/ThankYou';
 import RouteLandingPage from './pages/RouteLandingPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import AirportTransferPage from './pages/AirportTransferPage';
+import OurPresence from './pages/OurPresence';
 import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
 
@@ -43,6 +46,51 @@ const App = () => {
   const { showLogin } = useAppContext();
   const isOwnerPath = useLocation().pathname.startsWith('/owner');
 
+  // Global link handler: Ensure every link opens in a new page/tab
+  useEffect(() => {
+    const handleGlobalLinkClick = (e) => {
+      // Ignore non-primary clicks or modifier keys (they already handle tabs)
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const anchor = e.target.closest('a');
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href');
+      // Do not intercept on-page hash anchors (#pricing), javascript:, tel:, mailto:
+      if (
+        !href ||
+        href.startsWith('#') ||
+        href.startsWith('javascript:') ||
+        href.startsWith('tel:') ||
+        href.startsWith('mailto:')
+      ) {
+        return;
+      }
+
+      // Preserve internal owner admin panel sub-tabs navigation
+      if (
+        window.location.pathname.startsWith('/owner') &&
+        (href.startsWith('/owner') || href.startsWith('owner'))
+      ) {
+        return;
+      }
+
+      // Intercept click and open in new window/tab
+      e.preventDefault();
+      e.stopPropagation();
+
+      const targetUrl = anchor.href;
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    };
+
+    document.addEventListener('click', handleGlobalLinkClick, true);
+    return () => {
+      document.removeEventListener('click', handleGlobalLinkClick, true);
+    };
+  }, []);
+
   return (
     <>
       <ScrollToAnchor />
@@ -55,6 +103,12 @@ const App = () => {
         {/* Core Public Pages */}
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+        <Route path="/airports" element={<AirportTransferPage />} />
+        <Route path="/airport-cabs" element={<AirportTransferPage />} />
+        <Route path="/our-presence" element={<OurPresence />} />
+        <Route path="/presence" element={<OurPresence />} />
+        <Route path="/cities" element={<OurPresence />} />
         <Route path="/cars" element={<Cars />} />
         <Route path="/fleet" element={<Cars />} />
         <Route path="/booking" element={<Booking />} />

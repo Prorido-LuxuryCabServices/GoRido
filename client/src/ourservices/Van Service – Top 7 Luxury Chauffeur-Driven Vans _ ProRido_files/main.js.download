@@ -1,0 +1,75 @@
+(function($) {
+    "use strict";
+    $(document).ready(function() {
+        var form = $('form[name="post-search"]'), // Changed form name
+            searchCache = {},
+            debounceTimeout = null;
+
+        function debounce(func, wait) {
+            return function(...args) {
+                clearTimeout(debounceTimeout);
+                debounceTimeout = setTimeout(() => func.apply(this, args), wait);
+            };
+        }
+
+        form.each(function() {
+            var currentForm = $(this);
+            var search = currentForm.find('.search');
+            var resultsContainer = currentForm.next('.luxride_search-results');
+            var currentQuery = '';
+
+            search.on('input', debounce(function() {
+                var query = $(this).val();
+                searchPostsPages(currentForm, resultsContainer, query, currentQuery); // Pass specific form and results container
+            }, 300));
+        });
+
+        function searchPostsPages(form, resultsContainer, query, currentQuery) {
+            resultsContainer.html('').removeClass('active');
+            query = query.trim();
+            if (query.length >= 3) {
+                resultsContainer.removeClass('empty');
+                form.find('.search').addClass('loading');
+                if (query != currentQuery) {
+                    if (searchCache[query]) {
+                        displayResults(searchCache[query], resultsContainer);
+                    } else {
+                        $.ajax({
+                            url: opt.ajaxUrl,
+                            type: 'post',
+                            data: {
+                                action: 'search_all_posts_pages', // Adjusted action for searching all posts and pages
+                                keyword: query
+                            },
+                            success: function(data) {
+                                currentQuery = query;
+                                searchCache[query] = data;
+                                displayResults(data, resultsContainer);
+                            }
+                        });
+                    }
+                }
+            } else {
+                form.find('.search').removeClass('loading');
+                resultsContainer.empty().removeClass('active').addClass('empty');
+            }
+        }
+
+        function displayResults(data, resultsContainer) {
+            resultsContainer.prev('.search').removeClass('loading');
+            if (!resultsContainer.hasClass('empty')) {
+                if (data.length) {
+                    resultsContainer.html('<div class="search_inner_box">' + data + '</div>').addClass('active success');
+                } else {
+                    resultsContainer.html(opt.noResults).addClass('active');
+                }
+            }
+        }
+
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.box-header-search').length) {
+                $('.luxride_search-results').removeClass('active');
+            }
+        });
+    });
+})(jQuery);

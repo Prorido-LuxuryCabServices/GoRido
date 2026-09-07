@@ -19,8 +19,16 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import RouteHubs from '../components/RouteHubs';
+import PageFaqSection from '../components/PageFaqSection';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
+
+import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
+import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.jpg';
+import luxuryCarImg from '../ourservices/chaeuffer  driven luxury car/ozghtg5pfz.webp';
+import vanRentalImg from '../ourservices/sd_6976b246170e6.jpg';
+import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.jpg';
+import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.jpg';
 
 const MotionMain = motion.main;
 const MotionSection = motion.section;
@@ -49,7 +57,7 @@ const fallbackServices = [
       { name: "Airport SUV (Ertiga / Triber)", price: "₹1,199 flat (upto 25 km)", seats: "6-7 Seats", luggage: "4 Bags" },
       { name: "Premium SUV (Innova Crysta)", price: "₹1,799 flat (upto 25 km)", seats: "7 Seats", luggage: "5 Bags" }
     ],
-    image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800"
+    image: airportCabImg
   },
   {
     id: "intercity-outstation-cabs",
@@ -73,7 +81,7 @@ const fallbackServices = [
       { name: "SUV (Ertiga / Carens)", price: "₹16 - ₹18 / km", seats: "6 Seats", luggage: "4 Bags" },
       { name: "Premium SUV (Innova Crysta)", price: "₹20 - ₹24 / km", seats: "7 Seats", luggage: "5 Bags" }
     ],
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"
+    image: "https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg"
   },
   {
     id: "hourly-cabs",
@@ -97,7 +105,7 @@ const fallbackServices = [
       { name: "8 Hours / 80 KM Package", price: "Starting ₹2,199", seats: "4-6 Seats", luggage: "Flexible" },
       { name: "12 Hours / 120 KM Package", price: "Starting ₹2,999", seats: "4-6 Seats", luggage: "Flexible" }
     ],
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800"
+    image: hourlyCabImg
   },
   {
     id: "corporate-cab-service",
@@ -120,7 +128,7 @@ const fallbackServices = [
       { name: "Executive Sedan (Dzire / Ciaz / City)", price: "Custom Monthly Billing", seats: "4 Seats", luggage: "3 Bags" },
       { name: "Corporate SUV (Ertiga / Innova)", price: "On-demand dispatch", seats: "6-7 Seats", luggage: "4 Bags" }
     ],
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800"
+    image: "https://i.pinimg.com/originals/50/dc/41/50dc41445c4c29fff46084b4a1c00cf3.jpg"
   },
   {
     id: "private-group-van-rental",
@@ -144,7 +152,7 @@ const fallbackServices = [
       { name: "Force Urbania (12-17 Pax)", price: "From ₹4,999 / day", seats: "12-17 Seats", luggage: "10+ Bags" },
       { name: "Executive Tempo Traveler (20-26 Pax)", price: "From ₹6,499 / day", seats: "20-26 Seats", luggage: "15+ Bags" }
     ],
-    image: "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800"
+    image: vanRentalImg
   },
   {
     id: "wedding-car-rental",
@@ -167,7 +175,7 @@ const fallbackServices = [
       { name: "Bridal Sedan (Ciaz / City / Mercedes)", price: "From ₹7,999 / event", seats: "4 Seats", luggage: "Ample" },
       { name: "VIP Guest Convoys (Innova Crysta Fleet)", price: "Custom package", seats: "7 Seats each", luggage: "Ample" }
     ],
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800"
+    image: weddingCarImg
   },
   {
     id: "chauffeur-luxury-rental",
@@ -190,7 +198,7 @@ const fallbackServices = [
       { name: "Executive Luxury (Audi A4 / BMW 3)", price: "Starting ₹9,999", seats: "4 Seats", luggage: "3 Bags" },
       { name: "Flagship Luxury (Mercedes E-Class / BMW 5)", price: "Starting ₹14,999", seats: "4 Seats", luggage: "3 Bags" }
     ],
-    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800"
+    image: luxuryCarImg
   },
   {
     id: "luxury-group-charter-coach",
@@ -214,7 +222,7 @@ const fallbackServices = [
       { name: "Luxury Coach (40-45 Seater)", price: "From ₹23,500 / day", seats: "45 Seats", luggage: "20+ Large" },
       { name: "Volvo Multi-Axle (52-55 Seater)", price: "From ₹28,500 / day", seats: "55 Seats", luggage: "30+ Large" }
     ],
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=800"
+    image: charterCoachImg
   }
 ];
 
@@ -374,8 +382,7 @@ const Services = () => {
   const handleBookService = (service) => {
     const serviceType = service.serviceType || "outstation_oneway";
     setBookingDraft(prev => ({ ...prev, serviceType }));
-    navigate(`/booking?serviceType=${serviceType}`);
-    window.scrollTo(0, 0);
+    window.open(`/booking?serviceType=${serviceType}`, '_blank', 'noopener,noreferrer');
   };
 
   const schema = {
@@ -528,7 +535,9 @@ const Services = () => {
                   </div>
 
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3 tracking-tight">
-                    {service.name}
+                    <Link to={`/services/${service.id}`} className="hover:text-primary transition">
+                      {service.name}
+                    </Link>
                   </h2>
                   <p className="text-primary font-medium text-sm sm:text-base mt-1">
                     {service.tagline || "Dependable, transparent, and built around your schedule."}
@@ -549,19 +558,19 @@ const Services = () => {
 
                   {/* Action Buttons */}
                   <div className="flex flex-wrap items-center gap-4 mt-8 pt-4">
+                    <Link
+                      to={`/services/${service.id}`}
+                      className="px-6 py-3 bg-primary hover:bg-primary-dull text-white text-sm font-bold rounded-xl transition shadow-md shadow-primary/20 hover:shadow-lg inline-flex items-center gap-2 group"
+                    >
+                      <span>Explore {service.name}</span>
+                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
                     <button
                       onClick={() => handleBookService(service)}
-                      className="px-7 py-3 bg-primary hover:bg-primary-dull text-white text-sm font-bold rounded-xl transition shadow-md shadow-primary/20 hover:shadow-lg cursor-pointer inline-flex items-center gap-2 group"
+                      className="px-6 py-3 border border-slate-300 hover:border-primary text-gray-700 hover:text-primary text-sm font-semibold rounded-xl transition cursor-pointer"
                     >
-                      <span>Book {service.name}</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                      Instant Book
                     </button>
-                    <Link
-                      to="/cars"
-                      className="px-6 py-3 border border-slate-200 hover:border-primary text-gray-700 hover:text-primary text-sm font-semibold rounded-xl transition cursor-pointer"
-                    >
-                      View Eligible Fleet
-                    </Link>
                   </div>
                 </div>
               </MotionSection>
@@ -701,6 +710,35 @@ const Services = () => {
           </div>
         </div>
       </section>
+
+      {/* Services & Fares FAQs Section */}
+      <PageFaqSection
+        badge="Services & Fares FAQs"
+        title="Frequently Asked Questions on Services & Tariffs"
+        subtitle="Clear answers on one-way distance billing, hourly city packages, airport flight wait times, and corporate invoicing."
+        faqs={[
+          {
+            q: "How does One-Way Outstation cab pricing work without return fare?",
+            a: "With GoRido, you only pay for the exact distance travelled between your pickup city and destination city. We eliminate dead-kilometer return charges, saving you up to 45% compared to conventional two-way taxi operators."
+          },
+          {
+            q: "What is included in the Hourly City Rental packages (4h/40km, 8h/80km, 12h/120km)?",
+            a: "You get a dedicated car and polite chauffeur at your disposal for the full package duration, with unlimited stops anywhere within municipal city limits. Extra kilometers or hours beyond the package are billed at transparent, pre-disclosed rates."
+          },
+          {
+            q: "Do you provide GST tax invoices for corporate input credit?",
+            a: "Yes, 100% of our bookings generate digital, GST-compliant invoices containing your enterprise name, GSTIN number, route details, and categorized expense items for effortless accounting audit."
+          },
+          {
+            q: "What benefits are included with the Airport Cab Transfer service?",
+            a: "Every airport transfer includes live flight delay tracking, complimentary 45 minutes of terminal wait time from touchdown, Meet & Greet with personalized nameboards, and spacious luggage boot space."
+          },
+          {
+            q: "Can I book multiple vehicles for weddings, conferences, or group events?",
+            a: "Yes, our events dispatch team manages synchronized convoys, Baraat luxury bridal cars (Mercedes/BMW), and guest shuttles using Innova Crysta fleets, Force Urbanias, and Volvo charter coaches with on-ground marshals."
+          }
+        ]}
+      />
     </MotionMain>
   );
 };

@@ -209,7 +209,7 @@ const ServiceCards = () => {
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[500px] h-[350px] bg-amber-500/[0.03] blur-[100px] rounded-full pointer-events-none" />
 
       {/* Left Side: Intercity Transit Network Hub Motif (Unique) */}
-      <div className="absolute -left-8 sm:left-4 top-4 sm:top-8 pointer-events-none select-none z-0">
+      <div className="hidden sm:block absolute -left-8 sm:left-4 top-4 sm:top-8 pointer-events-none select-none z-0">
         {/* Subtle circular radio waves */}
         <div className="absolute -left-12 -top-12 w-64 h-64 rounded-full border border-blue-200/40 pointer-events-none" />
         <div className="absolute -left-4 -top-4 w-48 h-48 rounded-full border border-blue-200/25 pointer-events-none" />
@@ -242,7 +242,7 @@ const ServiceCards = () => {
       </div>
 
       {/* Right Side: Directional Speed Chevron & Mobility Runway Motif (Unique) */}
-      <div className="absolute right-0 top-0 pointer-events-none select-none z-0">
+      <div className="hidden sm:block absolute right-0 top-0 pointer-events-none select-none z-0">
         {/* Subtle angled radar arcs */}
         <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full border border-slate-200/50 pointer-events-none" />
         <div className="absolute -right-12 -top-12 w-60 h-60 rounded-full border border-slate-200/35 pointer-events-none" />

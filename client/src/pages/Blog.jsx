@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { BookOpen, Sparkles, Car, Route, Lightbulb, ArrowRight, Calendar, Clock } from 'lucide-react';
 import SEO from '../components/SEO';
+import PageFaqSection from '../components/PageFaqSection';
 import { assets } from '../assets/assets';
 
 const MotionMain = motion.main;
@@ -339,6 +340,35 @@ const Blog = () => {
           </div>
         </div>
       </section>
+
+      {/* Travel & Blog FAQs Section */}
+      <PageFaqSection
+        badge="Travel & Mobility FAQs"
+        title="Frequently Asked Questions for Travelers"
+        subtitle="Insights on planning scenic highway itineraries, understanding interstate border taxes, and traveling safely."
+        faqs={[
+          {
+            q: "How can I plan scenic road trip itineraries with a GoRido chauffeur?",
+            a: "You can book an Outstation cab and request intermediate sightseeing detours, photography viewpoints, and clean highway restaurant halts. Our experienced highway chauffeurs know optimal scenic routes, expressway bypasses, and hill road conditions."
+          },
+          {
+            q: "Are interstate state border taxes and green taxes included during road trips?",
+            a: "State border entry permits, national expressway FastTag tolls, and local green taxes (applicable in regions like Himachal Pradesh or Uttarakhand) are either displayed transparently upfront or billed at actual receipts with zero surcharge."
+          },
+          {
+            q: "What safety protocols are followed for late-night highway road trips?",
+            a: "All highway vehicles are speed-governed at 80 km/h in accordance with national safety norms, equipped with real-time GPS telemetry, and piloted by vetted drivers with at least 5+ years of interstate commercial driving experience."
+          },
+          {
+            q: "How can one-way cabs save up to 50% compared to traditional taxis?",
+            a: "Conventional taxi operators charge return kilometer fares to cover dead mileage. GoRido algorithmic dispatch pairs passengers on high-density corridors, so you only pay for the exact distance from pickup to drop address."
+          },
+          {
+            q: "Can I suggest travel topics or submit guest travel stories to GoRido Blog?",
+            a: "Yes! If you have explored an offbeat road trip route or have helpful chauffeur travel tips, feel free to share your travelogue with our editorial team at cs@gorido.in."
+          }
+        ]}
+      />
 
       {/* Full Article Reading Modal */}
       <AnimatePresence>

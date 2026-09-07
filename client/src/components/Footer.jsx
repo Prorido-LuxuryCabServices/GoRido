@@ -69,11 +69,15 @@ const Footer = () => {
               Mobility Services
             </h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-gray-600">
-              <li><Link className="hover:text-primary transition" to="/services">All Services</Link></li>
-              <li><Link className="hover:text-primary transition" to="/booking?serviceType=outstation_oneway">Outstation Cabs</Link></li>
-              <li><Link className="hover:text-primary transition" to="/booking?serviceType=airport_transfer">Airport Transfers</Link></li>
-              <li><Link className="hover:text-primary transition" to="/booking?serviceType=local_hourly">Hourly Rentals</Link></li>
-              <li><Link className="hover:text-primary transition" to="/cars">Browse Fleet</Link></li>
+              <li><Link className="hover:text-primary transition" to="/services">All Services & Tariffs</Link></li>
+              <li><Link className="hover:text-primary transition" to="/our-presence">Our Presence (32 Cities)</Link></li>
+              <li><Link className="hover:text-primary transition" to="/services/airport-cab-transfer">Airport Transfers</Link></li>
+              <li><Link className="hover:text-primary transition" to="/airports">Pan-India Airports (33 Hubs)</Link></li>
+              <li><Link className="hover:text-primary transition" to="/services/intercity-outstation-cabs">Outstation Cabs</Link></li>
+              <li><Link className="hover:text-primary transition" to="/services/hourly-city-cabs">Hourly City Rentals</Link></li>
+              <li><Link className="hover:text-primary transition" to="/services/wedding-car-rental">Wedding Car Rental</Link></li>
+              <li><Link className="hover:text-primary transition" to="/services/private-group-van-rental">Group Van Rental</Link></li>
+              <li><Link className="hover:text-primary transition" to="/services/luxury-group-charter-coach">Charter Coaches</Link></li>
             </ul>
           </div>
 

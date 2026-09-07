@@ -1,0 +1,1100 @@
+(function($) {
+    "use strict";
+
+    // Cache commonly used selectors
+    var $window = $(window);
+    var $body = $('body');
+    var $document = $(document);
+
+     // Consolidated window load event
+     $(window).on("load", function () {
+        // Preloader and loader wrap fade out with a delay
+        var fadeOutTime = 1000; // time in milliseconds
+        var maxLoadTime = 5000; // maximum time to wait before forcefully hiding the elements
+    
+        // Handle #preloader-active
+        $("#preloader-active").delay(fadeOutTime).fadeOut("slow");
+    
+        // Handle .loader-wrap
+        $('.loader-wrap').delay(fadeOutTime).fadeOut("slow");
+    
+        // Force hide #preloader-active after maxLoadTime
+        setTimeout(function() {
+            if ($("#preloader-active").is(":visible")) {
+                $("#preloader-active").fadeOut("slow");
+            }
+        }, maxLoadTime);
+    
+        // Force hide .loader-wrap after maxLoadTime
+        setTimeout(function() {
+            if ($('.loader-wrap').is(":visible")) {
+                $('.loader-wrap').fadeOut("slow");
+            }
+        }, maxLoadTime);
+    });
+     
+
+
+    function luxrideinitializeAll() {
+        luxrideinitServiceCardHeight();
+        luxrideinitNavbarDropdown();
+        luxrideinitMobileMenu();
+        luxrideinitSkeletonLoading();
+        luxrideinitYearUpdate();
+        luxrideinitFaqs(); 
+        luxrideinitSwiperCarousels_two();
+        luxride_theme_swiper_sliderbtwo();
+        luxrideinitCounter();
+        luxrideinitMenuOverlay();
+		luxrideinitTabs();
+        luxrideinitLightbox();
+        luxrideinitBackToTop();
+        luxrideinitStickyHeader();
+        luxrideinitModals();
+		luxrideinitBookingModal();
+        luxrideinitAjaxLoaders();
+        luxride_search();
+    }
+    // Consolidated document ready event
+    $document.ready(function() {
+        luxrideinitializeAll();
+    });
+    function luxrideinitServiceCardHeight() {
+        $document.on('mouseenter mouseleave', '.cardService.one', function(e) {
+            var $this = $(this);
+            var $boxInfo = $this.find('.box-inner-info');
+            if (e.type === 'mouseenter') {
+                $boxInfo.css('height', $boxInfo[0].scrollHeight + 'px');
+            } else {
+                $boxInfo.css('height', '0');
+            }
+        });
+    }
+    function luxride_search(){
+        if ($('.luxsearch').length) {
+            //Menu Toggle Btn
+            $('.enableluxsearch').on('click', function() {
+                $('.search_sidebar').addClass('search_sidebar-visible');
+            });
+            //Menu Toggle Btn
+            $('.search_sidebar .close-btn , .search_sidebar .menu-backdrop').on('click', function() {
+                $('.search_sidebar').removeClass('search_sidebar-visible');
+            });
+        }
+    }
+    function luxrideinitNavbarDropdown() {
+        $('.navbar_nav li.dropdown > a, .navbar_nav li.mega_menu > a').append('<div class="dropdown-btn"><span class="fi-rr-angle-down"></span></div>');
+    }
+
+    function luxrideinitMobileMenu() {
+        $document.on('click', '.navbar_togglers', function() {
+            $body.toggleClass('mobile_menu_box-visible');
+        });
+
+        $document.on('click', '.mobile_menu_box .menu-backdrop, .mobile_menu_box .close-btn', function() {
+            $body.removeClass('mobile_menu_box-visible');
+        });
+
+        if ($('.mobile_menu_box').length) {
+            var mobileMenuContent = $('.navbar_nav').html();
+            $('.mobile_menu_box .navbar_nav').append(mobileMenuContent);
+        }
+
+        var $offCanvasNav = $(".mobile_menu_box");
+        var $offCanvasNavSubMenu = $offCanvasNav.find(".sub-menu");
+
+        $offCanvasNavSubMenu.parent().prepend('<span class="dropdown-btn"><i class="fi-rr-angle-down"></i></span>');
+        $offCanvasNavSubMenu.slideUp();
+
+        $offCanvasNav.on("click", "li a, li .dropdown-btn", function(e) {
+            var $this = $(this);
+            if ($this.parent().attr("class").match(/\b(menu-item-has-children|has-children|has-sub-menu|sub-menu|mega_menu)\b/) && ($this.attr("href") === "#" || $this.hasClass("dropdown-btn"))) {
+                e.preventDefault();
+                if ($this.siblings("ul:visible").length) {
+                    $this.parent("li").removeClass("drop-active");
+                    $this.siblings("ul").slideUp();
+                } else {
+                    $this.parent("li").addClass("drop-active");
+                    $this.closest("li").siblings("li").removeClass("drop-active").find("li").removeClass("drop-active");
+                    $this.closest("li").siblings("li").find("ul:visible").slideUp();
+                    $this.siblings("ul").slideDown();
+                }
+            }
+        });
+    }
+ 
+    function luxrideinitSkeletonLoading() {
+        var duration = 1000;
+        var timer;
+
+        function toggleSkeletonLoading(show) {
+            $(".sketch-loading")[show ? 'show' : 'hide']();
+        }
+
+        function resetTimer() {
+            clearTimeout(timer);
+            timer = setTimeout(() => toggleSkeletonLoading(false), duration);
+        }
+
+        $document.on('click', ".load_more_jobs, .job_types li label, .woo_pagination.loadmoreproduct .woocommerce-pagination a", function() {
+            toggleSkeletonLoading(true);
+            resetTimer();
+        });
+    }
+
+    function luxrideinitYearUpdate() {
+        function updateYear() {
+            $('.currentYear').text(new Date().getFullYear());
+        }
+        updateYear();
+        setInterval(updateYear, 1000);
+    }
+
+    function luxrideinitFaqs() { 
+        if ($('.accordion-box').length) {
+			$(".accordion-box").off('click').on('click', '.question', function () {
+				console.log('Accordion question clicked');
+				var outerBox = $(this).closest('.accordion-box');
+				var target = $(this).closest('.accordion');
+	
+				// Toggle the active class on the clicked question
+				$(this).toggleClass('active');
+	
+				// Close other open accordions
+				outerBox.find('.accordion .question, .accordion .icon_fq').not(this).removeClass('active');
+				outerBox.find('.accordion').not(target).removeClass('active-block');
+				outerBox.find('.accordion').not(target).children('.accordion-content').slideUp(300);
+	
+				// Toggle the accordion content
+				var accordionContent = $(this).next('.accordion-content');
+				if (accordionContent.is(':visible')) {
+					accordionContent.slideUp(300);
+				} else {
+					outerBox.find('.accordion-content').slideUp(300);
+					target.addClass('active-block');
+					accordionContent.slideDown(300);
+				}
+			});
+		}
+    }
+  
+	function luxrideinitSwiperCarousels_two() { 
+	function initSwiperTestimonials(id_class, button_next_class, button_prev_class, pagination, type = "bullets") {
+		var swiper_1_items = new Swiper(id_class, {
+			slidesPerView: 1,
+			loop: true,
+			navigation: {
+				nextEl: button_next_class,
+				prevEl: button_prev_class
+			},
+			pagination: {
+				el: pagination,
+				clickable: true,
+				type: type
+			},
+			mousewheel: true,
+			spaceBetween: 30,
+			grabCursor: true,  
+			autoplay: {
+				delay: 10000
+			},
+			on: {
+				beforeInit: function (swiper) {
+					var slides_count = $(id_class).find(".swiper-slide");
+					var lastNumber = slides_count.length;
+					if (lastNumber > 0) {
+						$(".firstNumber").html("01");
+					}
+					if (lastNumber > 0) {
+						if (lastNumber < 10) {
+							lastNumber = "0" + lastNumber;
+						}
+						$(".lastNumber").html(lastNumber);
+					}
+				}
+			},
+			onAny(eventName, ...args) {
+				if (eventName == "slidePrevTransitionEnd" || eventName == "slideNextTransitionEnd") {
+					var activeNum = args[0].realIndex + 1;
+					if (activeNum > 0) {
+						if (activeNum < 10) {
+							activeNum = "0" + activeNum;
+						}
+						$(id_class).find(".firstNumber").html(activeNum);
+						}
+					}
+				}
+			});
+		}
+		function initSwiper1Iem(id_class, button_next_class, button_prev_class, pagination, type = "bullets") {
+			console.log(type);
+			var swiper_1_items = new Swiper(id_class, {
+				slidesPerView: 1,
+				loop: true,
+				navigation: {
+					nextEl: button_next_class,
+					prevEl: button_prev_class
+				},
+				pagination: {
+					el: pagination,
+					clickable: true,
+					type: type
+				},
+					mousewheel: true,
+				spaceBetween: 30,
+				grabCursor: true,  
+				autoplay: {
+					delay: 10000
+				}
+			});
+		}
+		if ($(".swiper-group-testimonials").length > 0) {
+			initSwiperTestimonials(".swiper-group-testimonials", ".swiper-button-next-testimonials", ".swiper-button-prev-testimonials", ".swiper-pagination-testimonials");
+		}
+		if ($(".swiper-group-testimonials-2").length > 0) {
+			initSwiper1Iem(".swiper-group-testimonials-2", ".swiper-button-next-testimonials-2", ".swiper-button-prev-testimonials-2", ".swiper-pagination-testimonials-2", "fraction");
+		}
+		if ($(".swiper-group-testimonials-fraction").length > 0) {
+			initSwiper1Iem(".swiper-group-testimonials-fraction", ".swiper-button-next-testimonials-fraction", ".swiper-button-prev-testimonials-fraction", ".swiper-pagination-testimonials-fraction", "fraction");
+		}
+	}
+    /*---====================---luxride Swiper Active---======================---*/ 
+	function luxride_theme_swiper_sliderbtwo() { 
+	$(".swiper-group-1-number").each(function () {
+        var swiper_1_items = new Swiper(this, {
+            slidesPerView: 1,
+            loop: false, 
+            speed: 1000,
+            mousewheelControl: true,
+            watchSlidesProgress: true,
+            mousewheel: {
+                releaseOnEdges: true
+            },
+            // onAny(eventName, ...args) {
+            //     console.log("Event: ", eventName);
+            //     console.log("Event data: ", args);
+            // },
+            autoHeight: 1, 
+            preventInteractionOnTransition: 1,
+            navigation: {
+                nextEl: ".swiper-button-next-group-1-number",
+                prevEl: ".swiper-button-prev-group-1-number"
+            },
+            pagination: {
+                el: ".swiper-pagination-number",
+                clickable: true,
+                renderBullet: function (index, className) {
+                    return '<span class="' + className + '">' + (index + 1) + "</span>";
+                }
+            },
+            autoplay: {
+                delay: 10000
+            }
+        });
+    });
+	}
+
+    function luxrideinitCounter() {
+        $window.on('scroll', function() {
+            $('.count-text').each(function() {
+                if (isElementInViewport($(this)) && !$(this).data('counted')) {
+                    $(this).data('counted', true).prop('Counter', 0).animate({
+                        Counter: $(this).text()
+                    }, {
+                        duration: 2000,
+                        easing: 'swing',
+                        step: function(now) {
+                            $(this).text(Number(Math.ceil(now)).toLocaleString('en'));
+                        }
+                    });
+                }
+            });
+        });
+    }
+
+    function isElementInViewport(el) {
+        var rect = el[0].getBoundingClientRect();
+        return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        );
+    }
+
+    function luxrideinitMenuOverlay() {
+        const menuItems = document.querySelectorAll('.header_area .navbar_nav > li.dropdown');
+        const menuOverlay = document.querySelector('.menu_overlay');
+    
+        function positionMenuOverlay() {
+            menuItems.forEach(item => {
+                const subMenu = item.querySelector('.sub-menu');
+                if (subMenu) {
+                    const subMenuRect = subMenu.getBoundingClientRect();
+                    menuOverlay.style.top = subMenuRect.top + window.scrollY + 'px';
+                }
+            });
+        }
+    
+        // Position the menu overlay when the page loads
+        positionMenuOverlay();
+    
+        if (menuOverlay) {
+            menuItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    menuOverlay.classList.add('active');
+                    positionMenuOverlay();
+                });
+    
+                item.addEventListener('mouseleave', () => {
+                    menuOverlay.classList.remove('active');
+                });
+            });
+        }
+    }
+    function luxrideinitTabs() {
+        $document.on('click', '.luxride_tab .showcase_tabs_btns .s_tab_btn', function(e) {
+            e.preventDefault();
+            var $this = $(this);
+            var target = $($this.attr('data-tab'));
+            var $tabContainer = $this.closest('.luxride_tab');
+
+            if (!target.hasClass('active-tab show')) {
+                $tabContainer.find('.showcase_tabs_btns .s_tab_btn').removeClass('active');
+                $this.addClass('active');
+                $tabContainer.find('.s_tabs_content .s_tab').removeClass('active-tab show');
+                target.addClass('active-tab show');
+            }
+        });
+
+        // Team tab initialization
+        $document.on('click', '.luxride_team_tab .team_tabs_btns .team_tab_btn', function(e) {
+            e.preventDefault();
+            var $this = $(this);
+            var target = $($this.attr('data-tab'));
+            var $tabContainer = $this.closest('.luxride_team_tab');
+
+            if (!target.hasClass('active-tab show')) {
+                $tabContainer.find('.team_tabs_btns .team_tab_btn').removeClass('active');
+                $this.addClass('active');
+                $tabContainer.find('.team_tabs_content .team_tab').removeClass('active-tab show');
+                target.addClass('active-tab show');
+            }
+        });
+    }
+
+    function luxrideinitLightbox() {
+        if ($('.lightbox-image').length) {
+            $('.lightbox-image').fancybox({
+                openEffect: 'fade',
+                closeEffect: 'fade',
+                helpers: {
+                    media: {}
+                }
+            });
+        }
+    }
+
+    function luxrideinitBackToTop() {
+        if ($('.prgoress_indicator path').length) {
+            var progressPath = document.querySelector('.prgoress_indicator path');
+            var pathLength = progressPath.getTotalLength();
+            progressPath.style.transition = progressPath.style.WebkitTransition = 'none';
+            progressPath.style.strokeDasharray = pathLength + ' ' + pathLength;
+            progressPath.style.strokeDashoffset = pathLength;
+            progressPath.getBoundingClientRect();
+            progressPath.style.transition = progressPath.style.WebkitTransition = 'stroke-dashoffset 10ms linear';
+            
+            function updateProgress() {
+                var scroll = $window.scrollTop();
+                var height = $document.height() - $window.height();
+                var progress = pathLength - (scroll * pathLength / height);
+                progressPath.style.strokeDashoffset = progress;
+            }
+            
+            updateProgress();
+            $window.on('scroll', updateProgress);
+
+            var offset = 250;
+            var duration = 550;
+            
+            $window.on('scroll', function() {
+                if ($(this).scrollTop() > offset) {
+                    $('.prgoress_indicator').addClass('active-progress');
+                } else {
+                    $('.prgoress_indicator').removeClass('active-progress');
+                }
+            });
+
+            $('.prgoress_indicator').on('click', function(event) {
+                event.preventDefault();
+                $('html, body').animate({scrollTop: 0}, duration);
+                return false;
+            });
+        }
+    }
+
+    function luxrideinitStickyHeader() {
+        var header = $('.sticky_header_area');
+        $window.on('scroll', function() {
+            var scroll = $window.scrollTop();
+            if (scroll < 200) {
+                header.removeClass('fixed-header');
+            } else {
+                header.addClass('fixed-header');
+            }
+        });
+
+        $('.sticky_header_area').css({
+            'transition': 'all 0.43s ease-in-out',
+        });
+    }
+
+    function luxrideinitModals() {
+        var $modal = $(".modal");
+
+        function toggleModal(show) {
+            $modal[show ? 'addClass' : 'removeClass']("show-modal");
+        }
+
+        $document.on('click', '.trigger', function() {
+            toggleModal(true);
+        });
+
+        $document.on('click', '.close-button, .modal', function(event) {
+            if (event.target === this) {
+                toggleModal(false);
+            }
+        });
+    }
+
+    function luxrideinitBookingModal() {
+        var $modal = $(".booking_modal");
+        function toggleModal(show) {
+            $modal[show ? 'addClass' : 'removeClass']("booking_show-modal");
+        } 
+        $document.on('click', '.booking_press_bth', function() {
+            toggleModal(true);
+        });
+        $document.on('click', '.booking_close-button, .booking_modal', function(event) {
+            if (event.target === this) {
+                toggleModal(false);
+            }
+        });
+    }
+
+    function luxrideinitAjaxLoaders() {
+		function initAjaxLoader(containerClass, wrapperClass, enabledClass) {
+			$(document).on('click', '.' + enabledClass + ' .pagination-area a', function(e) {
+				e.preventDefault();
+				var $this = $(this);
+				var $container = $('.' + containerClass);
+				var $pagination = $this.closest('.pagination-area');
+	
+				if ($container.data('requestRunning')) {
+					return;
+				}
+				$container.data('requestRunning', true);
+	
+				// Add the loader
+				$container.append('<div class="loader"><span class="loader-inner"></span></div>');
+	
+				$.ajax({
+					url: $this.attr('href'),
+					type: 'GET',
+					dataType: 'html',
+					success: function(response) {
+						var $response = $(response);
+						var $newContent = $response.find('.' + containerClass).children('.' + wrapperClass);
+						var $newPagination = $response.find('.pagination-area');
+	
+						if ($newContent.length && $newPagination.length) {
+							// Append new content
+							$newContent.hide().appendTo($container).fadeIn(500);
+							// Update pagination
+							$pagination.html($newPagination.html());
+						} else {
+							console.error('Could not find content or pagination in the response');
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Ajax request failed:', error);
+					},
+					complete: function() {
+						$container.data('requestRunning', false);
+						$('.loader').remove();
+					}
+				});
+			});
+		}
+	
+		// Initialize for each type
+		initAjaxLoader('ajax_container', 'ajax-wrapper', 'ajax_posts_enabled');
+		initAjaxLoader('fleet_container', 'fleet-wrapper', 'ajax_fleets_enabled');
+		initAjaxLoader('service_container', 'service-wrapper', 'ajax_services_enabled');
+		initAjaxLoader('team_container', 'team-wrapper', 'ajax_teams_enabled');
+	}
+	
+    // function tab fleet
+    function tabfleet() {
+        var fleettabslider = new Swiper(".fleettabslider", {
+            spaceBetween: 30,
+            slidesPerView: 4,
+            freeMode: true, 
+            loop: false,
+            watchSlidesProgress: true,
+            navigation: { // Add arrow navigation for thumb slider
+                nextEl: ".fleettabslider-button-next",
+                prevEl: ".fleettabslider-button-prev"
+            },
+            breakpoints: {
+                // When window width is >= 640px
+                0: {
+                    slidesPerView: 1,
+                },
+                // When window width is >= 640px
+                640: {
+                    slidesPerView: 2,
+                },
+                // When window width is >= 768px
+                768: {
+                    slidesPerView: 3,
+                },
+                // When window width is >= 1024px
+                1024: {
+                    slidesPerView: 4,
+                }
+            }
+        });
+    
+        var swiper2 = new Swiper(".fleettabslider2", {
+            spaceBetween: 30,
+            navigation: { // Arrow navigation for main slider
+                nextEl: ".fleettabslider2-button-next",
+                prevEl: ".fleettabslider2-button-prev"
+            },
+            pagination: { // Dot pagination for main slider
+                el: ".fleettabslider2-pagination",
+                clickable: true
+            },
+            thumbs: {
+                swiper: fleettabslider
+            },
+            loop: false
+        });
+    } 
+    tabfleet();
+    // function tab fleet
+    // function tab testi
+    function testisliderfunction() {
+        var testtabslider = new Swiper(".testtabslider", {
+            spaceBetween: 0,
+            freeMode: false,
+            loop: true,   centeredSlides: true, // Center the active slide
+            navigation: {
+                nextEl: ".testtabslider-button-next",
+                prevEl: ".testtabslider-button-prev"
+            },
+            breakpoints: {
+                // When window width is >= 640px
+                0: {
+                    slidesPerView: 1,
+                },
+                // When window width is >= 640px
+                640: {
+                    slidesPerView: 2,
+                },
+                // When window width is >= 768px
+                768: {
+                    slidesPerView: 3,
+                },
+                // When window width is >= 1024px
+                1024: {
+                    slidesPerView:5, 
+                } 
+            }
+        });
+    
+        var swiper2 = new Swiper(".testtabslider2", {
+            spaceBetween: 30,
+            navigation: {
+                nextEl: ".testtabslider2-button-next",
+                prevEl: ".testtabslider2-button-prev"
+            },
+            pagination: {
+                el: ".testtabslider2-pagination",
+                clickable: true
+            },
+            thumbs: {
+                swiper: testtabslider
+            },
+            loop: false,
+        });
+    }
+    
+    testisliderfunction();
+
+ // function tab testi
+function testisliderfunction_four() {
+    var sliderEl = document.querySelector(".testtabslider_four");
+    if (!sliderEl) return;
+
+    var autoplay = sliderEl.dataset.autoplay === 'true';
+    var autoplaySpeed = parseInt(sliderEl.dataset.autoplaySpeed) || 3000;
+    var speed = parseInt(sliderEl.dataset.speed) || 300;
+    var slidesLaptop = parseInt(sliderEl.dataset.slidesLaptop) || 2;
+    var slidesDesktop = parseInt(sliderEl.dataset.slidesDesktop) || 2;
+
+    var testtabslider = new Swiper(".testtabslider_four", {
+        spaceBetween: 0,
+        freeMode: false,
+        loop: true,
+        centeredSlides: false, // Center the active slide
+        speed: speed,
+        navigation: {
+            nextEl: ".testtabslider_four-button-next",
+            prevEl: ".testtabslider_four-button-prev"
+        },
+        pagination: {
+            el: ".testtabslider_four-pagination",
+            clickable: true,
+            dynamicBullets: true // Optional: for dynamic bullet count on smaller screens
+        },
+        ...(autoplay && {
+            autoplay: {
+                delay: autoplaySpeed,
+                disableOnInteraction: false
+            }
+        }),
+        breakpoints: {
+            // When window width is >= 640px
+            0: {
+                slidesPerView: 1,
+            },
+            // When window width is >= 640px
+            640: {
+                slidesPerView: 1,
+            },
+            // When window width is >= 768px
+            1024: {
+                slidesPerView: slidesLaptop,
+            },
+            // When window width is >= 1024px
+            1200: {
+                slidesPerView: slidesDesktop, 
+            } 
+        }
+    });
+
+    // Check swiper wrapper width and add class if less than 1200px
+    var wrapper = sliderEl.querySelector('.swiper-wrapper');
+    if (wrapper && wrapper.offsetWidth < 1200) {
+        wrapper.classList.add('added_width');
+    }
+}
+    // function tab fleet
+// Initialize Fleet Accordion functionality
+function initFleetAccordion() {
+    // Find all fleet accordion containers
+    const fleetContainers = document.querySelectorAll('.fleet-accordion');
+    
+    // Generate unique ID for each fleet container if not already present
+    fleetContainers.forEach((container, containerIndex) => {
+        const containerId = container.id || `fleet-container-${containerIndex}`;
+        container.id = containerId;
+        
+        // Get all accordion headers within this specific container
+        const accordionHeaders = container.querySelectorAll('.accordion-header');
+        
+        // Update data-target attributes to be unique per container
+        accordionHeaders.forEach((header, headerIndex) => {
+            const originalTarget = header.getAttribute('data-target');
+            const newTarget = `${containerId}-content-${headerIndex}`;
+            const contentSection = document.querySelector(originalTarget);
+            
+            if(contentSection) {
+                contentSection.id = newTarget;
+                header.setAttribute('data-target', `#${newTarget}`);
+            }
+        });
+        
+        // Set first item active by default in this container
+        const firstHeader = accordionHeaders[0];
+        if(firstHeader) {
+            const firstContent = document.querySelector(firstHeader.getAttribute('data-target'));
+            if(firstHeader && firstContent) {
+                firstHeader.classList.add('active');
+                firstHeader.setAttribute('aria-expanded', 'true');
+                firstContent.classList.add('show');
+            }
+        }
+
+        // Add click event listeners to all headers in this container
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get target content element
+                const targetId = this.getAttribute('data-target');
+                const targetContent = container.querySelector(targetId);
+                
+                // If clicking the already active header, do nothing
+                if (this.classList.contains('active')) {
+                    return;
+                }
+                
+                // Close all accordion items in THIS container only
+                accordionHeaders.forEach(header => {
+                    if (header !== this) {
+                        header.classList.remove('active');
+                        header.setAttribute('aria-expanded', 'false');
+                        const content = container.querySelector(header.getAttribute('data-target'));
+                        if(content) {
+                            content.classList.remove('show');
+                            content.classList.add('closing');
+                            setTimeout(() => {
+                                content.classList.remove('closing');
+                            }, 300);
+                        }
+                    }
+                });
+                
+                // Open the clicked accordion
+                this.classList.add('active');
+                this.setAttribute('aria-expanded', 'true');
+                if(targetContent) {
+                    targetContent.classList.add('show');
+                }
+            });
+        });
+
+        // Keyboard navigation within this container
+        accordionHeaders.forEach(header => {
+            header.addEventListener('keydown', function(e) {
+                const currentContainer = this.closest('.fleet-accordion');
+                
+                switch(e.key) {
+                    case 'Enter':
+                    case 'Space':
+                        e.preventDefault();
+                        this.click();
+                        break;
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        const nextHeader = this.parentElement.nextElementSibling?.querySelector('.accordion-header');
+                        if(nextHeader && nextHeader.closest('.fleet-accordion') === currentContainer) {
+                            nextHeader.focus();
+                        }
+                        break;
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        const prevHeader = this.parentElement.previousElementSibling?.querySelector('.accordion-header');
+                        if(prevHeader && prevHeader.closest('.fleet-accordion') === currentContainer) {
+                            prevHeader.focus();
+                        }
+                        break;
+                }
+            });
+        });
+    });
+}
+
+// Run on page load
+document.addEventListener('DOMContentLoaded', initFleetAccordion);
+
+// Handle dynamically added fleet accordions
+function initDynamicFleetAccordions() {
+    // Find all uninitialized fleet accordions
+    const uninitializedAccordions = document.querySelectorAll('.fleet-accordion:not([data-initialized])');
+    
+    if(uninitializedAccordions.length > 0) {
+        uninitializedAccordions.forEach(accordion => {
+            accordion.setAttribute('data-initialized', 'true');
+        });
+        initFleetAccordion();
+    }
+}
+ 
+/*---====================---Megamenu---======================---*/
+function lawnshaper_adjustMegaMenu() {
+    // Only run the function if the window width is at least 1200px
+    if (window.innerWidth >= 1200) {
+        const navbarNav = document.querySelector('.navbar_nav');
+        const megaMenuItems = document.querySelectorAll('.navbar_nav > li.mega_menu , .navbar_nav > li.flex_menu_activate.menu_fullwidth');
+        
+        megaMenuItems.forEach(item => {
+            const subMenu = item.querySelector('.sub-menu');
+            if (subMenu) {
+                const itemRect = item.getBoundingClientRect();
+                // Set the sub-menu position and width
+                subMenu.style.left = `-${itemRect.left}px`;
+                subMenu.style.width = `${window.innerWidth}px`;
+                subMenu.style.maxWidth = `${window.innerWidth}px`;
+                
+                // Add class that applies display: flex !important
+                subMenu.classList.add('submenu-visible');
+            }
+        });
+    } else {
+        // Reset styles for screens smaller than 1200px
+        const subMenus = document.querySelectorAll('.navbar_nav .sub-menu');
+        subMenus.forEach(subMenu => {
+            subMenu.style.left = '';
+            subMenu.style.width = '';
+            subMenu.style.maxWidth = '';
+            subMenu.classList.remove('submenu-visible');
+        });
+    }
+}
+
+// Run on page load (DOMContentLoaded) and window resize
+window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(lawnshaper_adjustMegaMenu, 500);  // Delay to ensure all elements are ready
+});
+window.addEventListener('resize', lawnshaper_adjustMegaMenu);
+
+function luxrideinitSwiperCarousels() { 
+    // Check if we're in Elementor editor
+    if (window.elementorFrontend && elementorFrontend.isEditMode()) {
+        // Delay initialization in editor
+        setTimeout(function() {
+            var swiperElements = document.querySelectorAll('.swiper_container');
+            swiperElements.forEach(function(swiperElement) {
+                // Destroy existing Swiper instances if any
+                if (swiperElement.swiper) {
+                    swiperElement.swiper.destroy();
+                }
+
+                var swiperOptions = JSON.parse(swiperElement.getAttribute('data-swiper'));
+                var mySwiper = new Swiper(swiperElement, {
+                    ...swiperOptions,
+                    on: {
+                        init: function() {
+                            this.update();
+                        }
+                    }
+                });
+
+                swiperElement.addEventListener('mouseenter', function() {
+                    mySwiper.autoplay.stop();
+                });
+
+                swiperElement.addEventListener('mouseleave', function() {
+                    mySwiper.autoplay.start();
+                });
+            });
+        }, 100);
+    } else {
+        document.addEventListener('DOMContentLoaded', function() {
+            var swiperElements = document.querySelectorAll('.swiper_container');
+            swiperElements.forEach(function(swiperElement) {
+                var swiperOptions = JSON.parse(swiperElement.getAttribute('data-swiper'));
+                var mySwiper = new Swiper(swiperElement, {
+                    ...swiperOptions,
+                    on: {
+                        init: function() {
+                            this.update();
+                        }
+                    }
+                });
+        
+                swiperElement.addEventListener('mouseenter', function() {
+                    mySwiper.autoplay.stop();
+                });
+        
+                swiperElement.addEventListener('mouseleave', function() {
+                    mySwiper.autoplay.start();
+                });
+            });
+        });
+    }
+}
+luxrideinitSwiperCarousels();
+
+   function luxride_scroll_items() {
+        let selector = '.scroll_carousel_box'; // Replace with your fixed selector
+        let elems = document.querySelectorAll(selector);
+        if (elems.length > 0) {
+          elems.forEach(item => {
+            let $this = item; 
+            let _speed = $this.dataset.speed ? JSON.parse($this.dataset.speed) : null;
+            let _smartSpeed = $this.dataset.smartSpeed ? JSON.parse($this.dataset.smartSpeed) : false;
+            let _autoplay = $this.dataset.autoplay ? JSON.parse($this.dataset.autoplay) : true;
+            let _margin = $this.dataset.margin ? JSON.parse($this.dataset.margin) : null;
+            let _dir = $this.dataset.dir ? $this.dataset.dir : 'ltr';
+      
+            // Assuming the ScrollCarousel class is defined and included properly
+            const scrollText = new ScrollCarousel($this, {
+              speed: _speed,
+              margin: _margin,
+              direction: _dir,
+              autoplay: _autoplay,
+              smartSpeed: _smartSpeed,
+            });
+          });
+        }  
+    } 
+
+   class MovingTitleWidget {
+        constructor(container) {
+            this.container = $(container);
+            this.wrapper = this.container.find('.moving-title-wrapper');
+            this.titleWords = this.container.find('.title-word');
+            this.pauseOnHover = this.container.data('pause-on-hover') === true;
+            this.animationSpeed = this.container.data('speed') || 25;
+
+            this.init();
+        }
+
+        init() {
+            this.setupAnimation();
+            this.setupHoverEffects();
+            this.clearInlineStyles();
+        }
+
+        setupAnimation() {
+            this.wrapper.css({
+                'animation-duration': this.animationSpeed + 's'
+            });
+        }
+
+        setupHoverEffects() {
+            const self = this;
+
+            this.titleWords.each(function() {
+                const $word = $(this);
+                const $image = $word.find('.hover-image');
+
+                if ($image.length > 0) {
+                    $word.on('mouseenter.movingTitle', function() {
+                        if (self.pauseOnHover) {
+                            self.container.addClass('animation-paused');
+                        }
+                    });
+
+                    $word.on('mouseleave.movingTitle', function() {
+                        if (self.pauseOnHover) {
+                            self.container.removeClass('animation-paused');
+                        }
+                    });
+                }
+            });
+
+            this.container.on('mouseleave.movingTitle', function() {
+                self.container.removeClass('animation-paused');
+            });
+        }
+
+        clearInlineStyles() {
+            this.titleWords.each(function() {
+                const $word = $(this);
+                const $image = $word.find('.hover-image');
+
+                if ($image.length > 0) {
+                    $image.css({
+                        'top': '',
+                        'left': '',
+                        'transform': '',
+                        'position': '',
+                        'width': '',
+                        'height': ''
+                    });
+                }
+            });
+        }
+
+        destroy() {
+            this.titleWords.off('.movingTitle');
+            this.container.off('.movingTitle');
+            $(window).off('.movingTitle');
+        }
+
+        pause() {
+            this.container.addClass('animation-paused');
+        }
+
+        resume() {
+            this.container.removeClass('animation-paused');
+        }
+
+        setSpeed(speed) {
+            this.animationSpeed = speed;
+            this.wrapper.css('animation-duration', speed + 's');
+        }
+    }
+
+    function initMovingTitleWidgets() {
+        $('.moving-title-container').each(function() {
+            const $container = $(this);
+
+            if (!$container.data('movingTitleWidget')) {
+                const widget = new MovingTitleWidget(this);
+                $container.data('movingTitleWidget', widget);
+            }
+        });
+    }
+
+    $(document).ready(function() {
+        initMovingTitleWidgets();
+    });
+
+    window.MovingTitleWidget = MovingTitleWidget;
+ 
+    // Elementor hooks
+    $window.on('elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-slider-builder.default', luxrideinitSwiperCarousels);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-slider-builder.default', luxride_theme_swiper_sliderbtwo);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-slider-1.default', luxrideinitSwiperCarousels);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-client-carousel-widget.default', luxrideinitSwiperCarousels);
+		elementorFrontend.hooks.addAction('frontend/element_ready/luxride-tab-with-content-v1.default', luxrideinitSwiperCarousels);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-image-carousel-widget.default', luxrideinitSwiperCarousels);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-contact-form-v1.default', luxrideinitTabs);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-metform-v1.default', luxrideinitTabs);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-fun-facts-box.default', luxrideinitCounter);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-service-carousel-v1.default', luxrideinitSwiperCarousels);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-service-grid-v1.default', luxrideinitAjaxLoaders);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-blog-carousel-v1.default', luxrideinitSwiperCarousels);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-blog-grid-v1.default', luxrideinitAjaxLoaders);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-fleet-carousel-v1.default', luxrideinitSwiperCarousels);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-tab-fleet-carousel-v1.default', luxrideinitSwiperCarousels);
+        
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-fleet-grid-v1.default', luxrideinitAjaxLoaders);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-testimonial-carousel-v1.default', luxrideinitSwiperCarousels_two);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-faqs-v1.default', luxrideinitFaqs);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-tab-team-content-v1.default', luxrideinitTabs);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-team-grid-v1.default', luxrideinitAjaxLoaders);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-contact-form-v1.default', luxrideinitModals);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-metform-v1.default', luxrideinitModals); 
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-Booking.default', luxrideinitBookingModal);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-extra-items-v1.default', luxride_search);
+        //  tab fleet
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-tab-fleet-content-v1.default', tabfleet);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-accordin-fleet-content-v1.default', initFleetAccordion);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-testimonial-carousel-v3.default', testisliderfunction);
+
+        
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-instagram-v1.default', luxride_scroll_items);
+        elementorFrontend.hooks.addAction('frontend/element_ready/moving_title.default', initMovingTitleWidgets);
+        elementorFrontend.hooks.addAction('frontend/element_ready/luxride-testimonial-carousel-v4.default', testisliderfunction_four);
+        
+     
+    });
+    jQuery(window).on('load', function() {
+        (function($) {  
+          luxride_scroll_items();
+        
+    
+    testisliderfunction_four();
+        })(jQuery);
+    });
+    // Trigger WooCommerce fragment refresh
+    $(document.body).trigger('wc_fragment_refresh');
+
+  jQuery(document).ready(function($) {
+    var $year = $('.year');
+    if ($year.length) {
+        $year.text(new Date().getFullYear());
+    }
+});
+ 
+})(jQuery);

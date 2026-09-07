@@ -6,6 +6,7 @@ import { Search, LocateFixed, Plane as LucidePlane, ChevronDown } from 'lucide-r
 import { useAppContext } from '../context/AppContext';
 import { airportList } from '../assets/assets';
 import SEO from '../components/SEO';
+import PageFaqSection from '../components/PageFaqSection';
 
 const MotionDiv = motion.div;
 
@@ -1024,6 +1025,35 @@ const Booking = () => {
         )}
 
       </div>
+
+      {/* Booking FAQs Section */}
+      <PageFaqSection
+        badge="Booking Help & Policies"
+        title="Frequently Asked Questions About Booking"
+        subtitle="Need clarification on driver details, payment options, or free cancellations? Here is everything you need to know."
+        faqs={[
+          {
+            q: "How soon will I receive my driver and cab details after booking?",
+            a: "Your chauffeur's name, mobile number, vehicle registration number, and a live GPS tracking link are sent directly to your registered phone number and WhatsApp 2 to 3 hours prior to your scheduled pickup time."
+          },
+          {
+            q: "Can I pay cash or UPI directly to the driver on pickup?",
+            a: "Yes! You can choose 'Pay Cash/UPI to Driver on Pickup' with zero advance deposit required. Alternatively, you can pay online securely via UPI, Credit/Debit cards, or NetBanking."
+          },
+          {
+            q: "What is your cancellation and refund policy?",
+            a: "We offer 100% free cancellation with zero cancellation charges up to 2 hours before your scheduled pickup time. Any prepaid amount will be refunded directly to your original payment method within 3 to 5 business days."
+          },
+          {
+            q: "What happens if my flight is delayed for an airport booking?",
+            a: "For airport transfers, our automated dispatch software tracks your flight number in real time. We automatically adjust your chauffeur's arrival time, and your 45-minute complimentary waiting time begins only from the actual wheel-touchdown time."
+          },
+          {
+            q: "Are toll taxes, parking fees, and driver allowances included?",
+            a: "Our pricing is 100% transparent. Toll taxes and parking charges can be paid at actual FastTag rates or bundled into all-inclusive packages. There are zero surprise surge fees or hidden additions."
+          }
+        ]}
+      />
     </main>
   );
 };

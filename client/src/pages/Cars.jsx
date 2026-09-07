@@ -7,6 +7,7 @@ import SEO from '../components/SEO';
 import { assets } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
 import { getCarViewImages } from '../carViewImages';
+import PageFaqSection from '../components/PageFaqSection';
 
 const MotionDiv = motion.div;
 
@@ -530,6 +531,35 @@ const Cars = () => {
             </div>
           </div>
         </section>
+
+        {/* Fleet & Vehicle FAQs Section */}
+        <PageFaqSection
+          badge="Fleet & Capacity FAQs"
+          title="Frequently Asked Questions About Our Fleet"
+          subtitle="Learn about passenger capacities, luggage allowances, AC hill performance, and commercial vehicle safety."
+          faqs={[
+            {
+              q: "How do I choose between a Sedan, SUV, and Innova Crysta for my luggage?",
+              a: "A Sedan (Dzire/Etios) comfortably fits 4 passengers with 2 medium suitcases. A Family SUV (Ertiga/Carens) accommodates 6 passengers with 3 to 4 bags. For maximum highway comfort and large luggage capacity (up to 5 large bags), we recommend the Toyota Innova Crysta or Hycross with reclining captain seats."
+            },
+            {
+              q: "Is air conditioning (AC) kept on during steep hill climbs (Ooty, Manali, Shimla)?",
+              a: "Air conditioning remains on throughout all plains, expressways, and regular highways. During exceptionally steep, high-gradient hill climbs, chauffeurs may temporarily regulate the AC blower to prevent engine overheating, in accordance with standard automotive safety protocols."
+            },
+            {
+              q: "Are all vehicles verified, sanitized, and commercially permitted?",
+              a: "Yes, 100% of our fleet holds valid yellow commercial registrations, All-India Tourist Permits (AITP), up-to-date fitness certificates, and comprehensive passenger liability insurance. Every vehicle undergoes full cabin sanitization and vacuuming prior to dispatch."
+            },
+            {
+              q: "Can I request a specific vehicle model or color preference?",
+              a: "Yes! While booking online or coordinating with our concierge, you can specify your model preference (e.g. Maruti Dzire vs Honda Amaze, or Innova Crysta vs Innova Hycross), and our dispatch managers will prioritize your choice based on hub availability."
+            },
+            {
+              q: "Do you offer group vans (Force Urbania) and charter coaches (Volvo)?",
+              a: "Yes, our fleet includes 9 to 26-seater Force Urbania and luxury Tempo Travellers, as well as 35 to 55-seater Volvo and BharatBenz air-suspension coaches with certified dual-driver crews for large group travel."
+            }
+          ]}
+        />
       </div>
     </div>
   );

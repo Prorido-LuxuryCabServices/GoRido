@@ -60,7 +60,7 @@ const About = () => {
 
         {/* Highway Ribbon Transit Path SVG Motif */}
         <svg
-          className="absolute top-10 left-0 w-96 h-48 text-blue-200/35 pointer-events-none -z-10 select-none"
+          className="hidden sm:block absolute top-10 left-0 w-96 h-48 text-blue-200/35 pointer-events-none -z-10 select-none"
           viewBox="0 0 380 180"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

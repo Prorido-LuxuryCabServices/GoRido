@@ -91,7 +91,7 @@ const Home = () => {
         {/* ============================================================ */}
         {/* TOP-LEFT BACKGROUND PATTERN: Financial Clarity & Gauge Arcs  */}
         {/* ============================================================ */}
-        <div className="absolute top-0 left-0 w-80 sm:w-96 md:w-[480px] h-80 sm:h-96 md:h-[480px] pointer-events-none overflow-hidden select-none z-0">
+        <div className="hidden sm:block absolute top-0 left-0 w-80 sm:w-96 md:w-[480px] h-80 sm:h-96 md:h-[480px] pointer-events-none overflow-hidden select-none z-0">
           <svg viewBox="0 0 480 480" fill="none" className="w-full h-full text-[#1D61F2]">
             {/* Concentric Gauge Arcs */}
             <circle cx="20" cy="20" r="90" stroke="currentColor" strokeWidth="1" strokeOpacity="0.08" />

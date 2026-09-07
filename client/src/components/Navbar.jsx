@@ -21,14 +21,18 @@ import {
   HelpCircle,
   BookOpen,
   Briefcase,
+  Users,
   ArrowRight,
+  MapPin,
 } from 'lucide-react';
 
 const servicesList = [
-  { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/booking?serviceType=airport_transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
-  { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/booking?serviceType=outstation_oneway', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
-  { name: 'Hourly City Rental', desc: 'Chauffeur on standby for 4h, 8h, or 12h', path: '/booking?serviceType=local_hourly', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
-  { name: 'Wedding & Luxury Rental', desc: 'Premium chauffeur-driven vehicles', path: '/booking?serviceType=wedding', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
+  { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
+  { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
+  { name: 'Hourly City Rental', desc: 'Chauffeur on standby for 4h, 8h, or 12h', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
+  { name: 'Wedding & Bridal Cars', desc: 'Showstopping bridal cars & guest convoys', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
+  { name: 'Private Van Rental', desc: 'Force Urbania & tempo travellers 9-26 seats', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
+  { name: 'Group Charter Coach', desc: 'Volvo & BharatBenz buses 35-55 seats', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
 ];
 
 const Navbar = () => {
@@ -171,6 +175,18 @@ const Navbar = () => {
             }`}
           >
             Fleet
+          </Link>
+
+          <Link
+            to="/our-presence"
+            onClick={() => handleNavClick('/our-presence')}
+            className={`transition hover:text-primary ${
+              location.pathname === '/our-presence' || location.pathname === '/presence' || location.pathname === '/cities'
+                ? 'text-primary font-bold'
+                : ''
+            }`}
+          >
+            Our Presence
           </Link>
 
           <Link
@@ -412,6 +428,20 @@ const Navbar = () => {
                     Quick Navigation
                   </h4>
                   <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      to="/our-presence"
+                      onClick={() => handleNavClick('/our-presence')}
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-primary flex items-center justify-center shrink-0">
+                        <MapPin size={16} />
+                      </div>
+                      <div>
+                        <span className="block text-xs font-bold text-slate-800">Our Presence</span>
+                        <span className="block text-[10px] text-slate-400">32 Cities Served</span>
+                      </div>
+                    </Link>
+
                     <Link
                       to="/cars"
                       onClick={() => handleNavClick('/cars')}
