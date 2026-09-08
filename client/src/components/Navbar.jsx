@@ -24,6 +24,7 @@ import {
   Users,
   ArrowRight,
   MapPin,
+  Sparkles,
 } from 'lucide-react';
 
 const servicesList = [
@@ -40,12 +41,15 @@ const Navbar = () => {
   const location = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
+  const [contactDropdown, setContactDropdown] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const navigate = useNavigate();
 
-  // Close mobile sheets when route changes
+  // Close mobile sheets and dropdowns when route changes
   useEffect(() => {
     setMoreOpen(false);
+    setServicesDropdown(false);
+    setContactDropdown(false);
     setMobileServicesOpen(false);
   }, [location.pathname]);
 
@@ -64,6 +68,7 @@ const Navbar = () => {
   const handleNavClick = (path) => {
     setMoreOpen(false);
     setServicesDropdown(false);
+    setContactDropdown(false);
     if (location.pathname === path || (path === '/' && location.pathname === '')) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -109,23 +114,17 @@ const Navbar = () => {
             onMouseEnter={() => setServicesDropdown(true)}
             onMouseLeave={() => setServicesDropdown(false)}
           >
-            <button
-              type="button"
-              onClick={() => {
-                setServicesDropdown(false);
-                if (location.pathname === '/services') {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                  navigate('/services');
-                }
-              }}
+            <Link
+              to="/services"
+              target="_blank"
+              rel="noopener noreferrer"
               className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
                 location.pathname.startsWith('/services') ? 'text-primary font-bold' : ''
               }`}
             >
               <span>Services & Fares</span>
               <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
-            </button>
+            </Link>
 
             {/* Dropdown Menu */}
             {servicesDropdown && (
@@ -136,6 +135,8 @@ const Navbar = () => {
                     <Link
                       key={idx}
                       to={srv.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={() => setServicesDropdown(false)}
                       className="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition group/item"
                     >
@@ -156,7 +157,9 @@ const Navbar = () => {
                 <div className="border-t border-borderColor/60 mt-2 pt-2 px-2">
                   <Link
                     to="/services"
-                    onClick={() => handleNavClick('/services')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setServicesDropdown(false)}
                     className="flex items-center justify-center gap-1 py-1 text-center text-xs font-bold text-primary hover:underline"
                   >
                     <span>Explore All Pricing & Routes</span>
@@ -168,18 +171,22 @@ const Navbar = () => {
           </div>
 
           <Link
-            to="/cars"
-            onClick={() => handleNavClick('/cars')}
+            to="/airports"
+            target="_blank"
+            rel="noopener noreferrer"
             className={`transition hover:text-primary ${
-              location.pathname === '/cars' || location.pathname === '/fleet' ? 'text-primary font-bold' : ''
+              location.pathname === '/airports' || location.pathname === '/airport-cabs'
+                ? 'text-primary font-bold'
+                : ''
             }`}
           >
-            Fleet
+            Airports Served
           </Link>
 
           <Link
             to="/our-presence"
-            onClick={() => handleNavClick('/our-presence')}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`transition hover:text-primary ${
               location.pathname === '/our-presence' || location.pathname === '/presence' || location.pathname === '/cities'
                 ? 'text-primary font-bold'
@@ -190,8 +197,20 @@ const Navbar = () => {
           </Link>
 
           <Link
+            to="/cars"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`transition hover:text-primary ${
+              location.pathname === '/cars' || location.pathname === '/fleet' ? 'text-primary font-bold' : ''
+            }`}
+          >
+            Fleet
+          </Link>
+
+          <Link
             to="/booking"
-            onClick={() => handleNavClick('/booking')}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`transition hover:text-primary ${
               location.pathname === '/booking' ? 'text-primary font-bold' : ''
             }`}
@@ -200,8 +219,20 @@ const Navbar = () => {
           </Link>
 
           <Link
+            to="/blog"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`transition hover:text-primary ${
+              location.pathname === '/blog' ? 'text-primary font-bold' : ''
+            }`}
+          >
+            Blog
+          </Link>
+
+          <Link
             to="/about"
-            onClick={() => handleNavClick('/about')}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`transition hover:text-primary ${
               location.pathname === '/about' ? 'text-primary font-bold' : ''
             }`}
@@ -209,15 +240,84 @@ const Navbar = () => {
             About
           </Link>
 
-          <Link
-            to="/contact"
-            onClick={() => handleNavClick('/contact')}
-            className={`transition hover:text-primary ${
-              location.pathname === '/contact' ? 'text-primary font-bold' : ''
-            }`}
+          {/* Contact Us Dropdown matching user requirements */}
+          <div 
+            className="relative group"
+            onMouseEnter={() => setContactDropdown(true)}
+            onMouseLeave={() => setContactDropdown(false)}
           >
-            Contact
-          </Link>
+            <Link
+              to="/contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
+                location.pathname.startsWith('/contact') ||
+                location.pathname === '/business-enquiry' ||
+                location.pathname === '/corporate-enquiry' ||
+                location.pathname === '/partner-with-us' ||
+                location.pathname === '/influencers' ||
+                location.pathname === '/influencer-program'
+                  ? 'text-primary font-bold'
+                  : ''
+              }`}
+            >
+              <span>Contact Us</span>
+              <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
+            </Link>
+
+            {/* Dropdown Menu */}
+            {contactDropdown && (
+              <div className="absolute top-full left-0 w-64 pt-1 z-50">
+                <div className="bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-2.5 px-2 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <Link
+                    to="/business-enquiry"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setContactDropdown(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+                  >
+                    <Briefcase size={15} className="text-blue-600 shrink-0" />
+                    <span>Business Enquiry</span>
+                  </Link>
+
+                  <Link
+                    to="/partner-with-us"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setContactDropdown(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+                  >
+                    <Car size={15} className="text-emerald-600 shrink-0" />
+                    <span>Partner With Us</span>
+                  </Link>
+
+                  <Link
+                    to="/influencers"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setContactDropdown(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+                  >
+                    <Sparkles size={15} className="text-violet-600 shrink-0" />
+                    <span>Influencers</span>
+                  </Link>
+
+                  <div className="border-t border-borderColor/60 mt-1.5 pt-2 px-1">
+                    <Link
+                      to="/contact"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setContactDropdown(false)}
+                      className="flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-primary hover:bg-slate-50 transition"
+                    >
+                      <span>General Support &amp; Desk</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Tablet & Desktop Action Buttons */}
@@ -394,7 +494,9 @@ const Navbar = () => {
                     </span>
                     <Link
                       to="/services"
-                      onClick={() => handleNavClick('/services')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
                       className="text-[11px] font-bold text-primary hover:underline inline-flex items-center gap-0.5"
                     >
                       <span>View All Fares</span>
@@ -408,6 +510,8 @@ const Navbar = () => {
                         <Link
                           key={idx}
                           to={srv.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           onClick={() => setMoreOpen(false)}
                           className="p-2.5 bg-white rounded-xl border border-slate-200/80 hover:border-primary/50 transition flex flex-col justify-between"
                         >
@@ -430,7 +534,9 @@ const Navbar = () => {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       to="/our-presence"
-                      onClick={() => handleNavClick('/our-presence')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
                       <div className="w-8 h-8 rounded-lg bg-blue-50 text-primary flex items-center justify-center shrink-0">
@@ -443,8 +549,26 @@ const Navbar = () => {
                     </Link>
 
                     <Link
+                      to="/airports"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                        <PlaneTakeoff size={16} />
+                      </div>
+                      <div>
+                        <span className="block text-xs font-bold text-slate-800">Airports Served</span>
+                        <span className="block text-[10px] text-slate-400">33 Pan-India Hubs</span>
+                      </div>
+                    </Link>
+
+                    <Link
                       to="/cars"
-                      onClick={() => handleNavClick('/cars')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
                       <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
@@ -458,7 +582,9 @@ const Navbar = () => {
 
                     <Link
                       to="/about"
-                      onClick={() => handleNavClick('/about')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
                       <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
@@ -471,22 +597,74 @@ const Navbar = () => {
                     </Link>
 
                     <Link
+                      to="/business-enquiry"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <Briefcase size={16} />
+                      </div>
+                      <div>
+                        <span className="block text-xs font-bold text-slate-800">Business Enquiry</span>
+                        <span className="block text-[10px] text-slate-400">Corporate Travel</span>
+                      </div>
+                    </Link>
+
+                    <Link
+                      to="/partner-with-us"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <Car size={16} />
+                      </div>
+                      <div>
+                        <span className="block text-xs font-bold text-slate-800">Partner With Us</span>
+                        <span className="block text-[10px] text-slate-400">Attach Vehicle</span>
+                      </div>
+                    </Link>
+
+                    <Link
+                      to="/influencers"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                        <Sparkles size={16} />
+                      </div>
+                      <div>
+                        <span className="block text-xs font-bold text-slate-800">Influencers</span>
+                        <span className="block text-[10px] text-slate-400">Creator Program</span>
+                      </div>
+                    </Link>
+
+                    <Link
                       to="/contact"
-                      onClick={() => handleNavClick('/contact')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
                       <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                         <Phone size={16} />
                       </div>
                       <div>
-                        <span className="block text-xs font-bold text-slate-800">Contact</span>
-                        <span className="block text-[10px] text-slate-400">24/7 Helpline</span>
+                        <span className="block text-xs font-bold text-slate-800">Contact Us</span>
+                        <span className="block text-[10px] text-slate-400">24/7 Support Desk</span>
                       </div>
                     </Link>
 
                     <Link
                       to="/faq"
-                      onClick={() => handleNavClick('/faq')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
                     >
                       <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
@@ -500,7 +678,9 @@ const Navbar = () => {
 
                     <Link
                       to="/blog"
-                      onClick={() => handleNavClick('/blog')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMoreOpen(false)}
                       className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition col-span-2"
                     >
                       <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">

@@ -142,57 +142,127 @@ const AirportTransferPage = () => {
       </div>
 
       {/* HERO SECTION: Editorial & Instant Fare Engine */}
-      <section className="relative z-10 pt-10 pb-16 lg:pt-14 lg:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="relative w-full overflow-hidden border-b border-blue-100/70">
+        {/* Full-width Panoramic Modern Airplane Flying Background Image (Ultra-HD 2K) */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            src="https://i.pinimg.com/originals/ca/ca/98/caca98f0598bb1190ab25019894c6069.jpg"
+            alt="Modern Passenger Airliner Soaring Above Sunset Clouds"
+            className="w-full h-full object-cover object-[center_35%] scale-100 opacity-95"
+            onError={(e) => {
+              e.currentTarget.src = 'https://i.pinimg.com/originals/17/45/98/17459866458409dbd5c669e243fd9bbb.jpg';
+            }}
+          />
+          {/* High-visibility responsive contrast overlay:
+              - Mobile & Tablet: soft translucent wash so dark text is 100% legible against sunset clouds
+              - Desktop: pristine horizontal gradient that protects text on the left (col 1-7) while fading to clear transparency over the soaring airplane on the right (col 8-12)
+          */}
+          <div className="absolute inset-0 bg-white/85 sm:bg-white/80 lg:hidden" />
+          <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-white via-white/85 via-50% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#F8F9FF] via-transparent to-transparent" />
+        </div>
+
+        <div className="relative z-10 pt-10 pb-16 lg:pt-14 lg:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          {/* Left Column: Editorial & Value Proposition */}
+          {/* Left Column: Editorial, Open Stats & Frosted Terminal Hubs (High Contrast for All Devices) */}
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D61F2] border border-blue-200/80 w-fit text-xs font-bold uppercase tracking-wider shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D61F2] border border-blue-200 w-fit text-xs font-bold uppercase tracking-wider shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-[#1D61F2] animate-ping"></span>
               GoRido Premium Aviation Transit
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-[1.15] drop-shadow-2xs">
               Executive Chauffeur-Driven Airport Transfers Across India
             </h1>
 
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              Seamless 24x7 curbside & tarmac connectivity across <strong className="text-slate-900 font-semibold">33 Indian airport hubs</strong>. Enjoy guaranteed flight tracking with our <strong className="text-blue-600 font-semibold">60-minute complimentary grace period</strong>, inside-terminal personalized meet & greet, and crystal-clear flat fares spanning DEL, BOM, BLR, HYD, CCU, MAA, and more.
+            <p className="text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+              Seamless 24x7 curbside & tarmac connectivity across <strong className="text-slate-950 font-bold">33 Indian airport hubs</strong>. Enjoy guaranteed flight tracking with our <strong className="text-blue-700 font-bold">60-minute complimentary grace period</strong>, inside-terminal personalized meet & greet, and crystal-clear flat fares spanning DEL, BOM, BLR, HYD, CCU, MAA, and more.
             </p>
 
-            {/* Flight Shield Assurance Pills */}
+            {/* Flight Shield Assurance Pills: High contrast white with subtle borders for crisp readability */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-blue-100 shadow-2xs">
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xs">
                 <Radar className="w-4 h-4 text-[#1D61F2]" />
-                <span className="text-xs font-bold text-slate-800">Live Flight Radar Sync</span>
+                <span className="text-xs font-bold text-slate-900">Live Flight Radar Sync</span>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-blue-100 shadow-2xs">
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xs">
                 <BadgeCheck className="w-4 h-4 text-[#1D61F2]" />
-                <span className="text-xs font-bold text-slate-800">Terminal Name Placard</span>
+                <span className="text-xs font-bold text-slate-900">Terminal Name Placard</span>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-blue-100 shadow-2xs">
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xs">
                 <Receipt className="w-4 h-4 text-[#1D61F2]" />
-                <span className="text-xs font-bold text-slate-800">Tolls & Parking Included</span>
+                <span className="text-xs font-bold text-slate-900">Tolls & Parking Included</span>
               </div>
             </div>
 
-            {/* Hero Lifestyle Image Card */}
-            <div className="relative mt-4 rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 group">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBenWZkaAUTK0SoudB1ITHw1aP5g4mKfxydyQd675qsGZgYH2E7YcmuWYwkdXF9eeXzi-szgbdFDwyZsDQvF15p0-Gr2EGgdGzpKDXvEtIztQZyqeIlnroviddG_B1TgwhQ42MsK4MK0hkbP_5BLD7FxmLnPhyaWfx4EHTLiUNAGZxvIOL8SWo8aCAe_lCxrfVwFrr_8rn3imMkHBQiCdVXR86uXKNN25mPuMYTWhHnmhDJj-kYvx7nfg"
-                alt="Executive Airport Chauffeur Meet and Greet at Terminal"
-                className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6">
-                <div className="text-white flex flex-col sm:flex-row sm:items-center justify-between w-full gap-3">
-                  <div>
-                    <p className="text-xs font-bold text-blue-300 uppercase tracking-wider">VIP Airside Transit</p>
-                    <p className="text-base sm:text-lg font-bold">Delhi IGI T3 Private Terminal Escort Protocol</p>
-                  </div>
-                  <span className="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold border border-white/30 self-start sm:self-auto">
-                    Commercial Cleared Chauffeurs
-                  </span>
-                </div>
+            {/* Open KPI Stats Row: High-contrast typography directly over background */}
+            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-300/60">
+              <div>
+                <p className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">60<span className="text-blue-600 text-2xl font-bold">m</span></p>
+                <p className="text-xs font-extrabold text-slate-900 uppercase tracking-wide mt-1">Free Grace Buffer</p>
+                <p className="text-[11px] text-slate-700 font-semibold">Flight delay auto-adjusted</p>
+              </div>
+              <div>
+                <p className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">33<span className="text-blue-600 text-2xl font-bold">+</span></p>
+                <p className="text-xs font-extrabold text-slate-900 uppercase tracking-wide mt-1">Indian Terminals</p>
+                <p className="text-[11px] text-slate-700 font-semibold">T1, T2 & T3 gate coverage</p>
+              </div>
+              <div>
+                <p className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">0<span className="text-blue-600 text-2xl font-bold">₹</span></p>
+                <p className="text-xs font-extrabold text-slate-900 uppercase tracking-wide mt-1">Hidden Surcharges</p>
+                <p className="text-[11px] text-slate-700 font-semibold">All parking & tolls included</p>
+              </div>
+            </div>
+
+            {/* Interactive Quick-Select Airport Route Chips: High readability buttons */}
+            <div className="flex flex-col gap-2.5 pt-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                <Plane className="w-3.5 h-3.5 text-blue-600" />
+                Quick Select Major Airport Hub:
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { code: 'DEL', name: 'Delhi IGI' },
+                  { code: 'BOM', name: 'Mumbai CSMIA' },
+                  { code: 'BLR', name: 'Bengaluru Kempegowda' },
+                  { code: 'HYD', name: 'Hyderabad RGI' },
+                  { code: 'CCU', name: 'Kolkata Netaji' },
+                  { code: 'MAA', name: 'Chennai Anna' }
+                ].map((hub) => (
+                  <button
+                    key={hub.code}
+                    type="button"
+                    onClick={() => setSelectedAirportCode(hub.code)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                      selectedAirportCode === hub.code
+                        ? 'bg-[#1D61F2] text-white border-[#1D61F2] shadow-sm ring-2 ring-blue-400/30'
+                        : 'bg-white/90 hover:bg-white text-slate-900 border-slate-200/90 hover:border-blue-400 shadow-2xs'
+                    }`}
+                  >
+                    {hub.code} • {hub.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Executive Service Standards Checklist (High Contrast for All Screens) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs font-bold text-slate-900">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Uniformed chauffeur with arrival terminal placard</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Luggage handling from carousel to boot</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Real-time aircraft tail tracking via radar</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Executive sanitized fleet with bottled water</span>
               </div>
             </div>
           </div>
@@ -357,6 +427,7 @@ const AirportTransferPage = () => {
               Zero cancellation fee up to 2 hours prior to touchdown. Instant corporate GST invoice provided.
             </p>
           </div>
+        </div>
         </div>
       </section>
 
@@ -629,43 +700,74 @@ const AirportTransferPage = () => {
           </div>
 
           {/* Directory Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredAirports.map((apt) => (
               <div
                 key={apt.id}
-                className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-2xs hover:border-[#1D61F2] hover:shadow-md transition-all flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-[#1D61F2] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
               >
                 <div>
-                  <div className="flex justify-between items-start mb-2.5">
-                    <span className="font-extrabold text-sm text-[#1D61F2] bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200/60 font-mono">
-                      {apt.code}
-                    </span>
-                    <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <Timer className="w-3 h-3 text-[#1D61F2]" /> {apt.gateToCar} to car
-                    </span>
+                  {/* Visual Header with Landmark/Airport Image and Badges */}
+                  <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={apt.image || 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800'}
+                      alt={`${apt.name} (${apt.code})`}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800';
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
+
+                    {/* Top Overlay Badges: Code & Gate-to-Car */}
+                    <div className="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none">
+                      <span className="font-extrabold text-xs text-white bg-[#1D61F2]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20 font-mono shadow-xs">
+                        {apt.code}
+                      </span>
+                      <span className="text-[11px] font-bold text-white bg-slate-950/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5 shadow-xs">
+                        <Timer className="w-3 h-3 text-blue-400" /> {apt.gateToCar} to car
+                      </span>
+                    </div>
+
+                    {/* Bottom Image Overlay: City & State */}
+                    <div className="absolute bottom-3 left-3.5 right-3.5 text-white pointer-events-none">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-300 block">
+                        {apt.state}
+                      </span>
+                      <h3 className="text-lg font-bold leading-tight drop-shadow-sm text-white line-clamp-1">
+                        {apt.city} • {apt.code}
+                      </h3>
+                    </div>
                   </div>
 
-                  <h4 className="text-base font-bold text-slate-900 group-hover:text-[#1D61F2] transition">
-                    {apt.name}
-                  </h4>
-                  <p className="text-xs text-slate-500 mt-0.5 font-medium">
-                    {apt.city}, {apt.state} • {apt.terminal}
-                  </p>
+                  {/* Card Body */}
+                  <div className="p-5">
+                    <h4 className="text-base font-bold text-slate-900 group-hover:text-[#1D61F2] transition line-clamp-1">
+                      {apt.name}
+                    </h4>
+                    <p className="text-xs text-slate-500 mt-0.5 font-medium line-clamp-1">
+                      {apt.city}, {apt.state} • {apt.terminal}
+                    </p>
 
-                  <div className="mt-3.5 space-y-1 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/60">
-                    <p className="leading-snug">
-                      <strong className="text-slate-800">Curbside Bay:</strong> {apt.pickupBay}
-                    </p>
-                    <p className="leading-snug">
-                      <strong className="text-slate-800">Routing:</strong> {apt.expressRouting}
-                    </p>
+                    <div className="mt-3.5 space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200/60">
+                      <p className="leading-snug">
+                        <strong className="text-slate-800">Curbside Bay:</strong> {apt.pickupBay}
+                      </p>
+                      <p className="leading-snug">
+                        <strong className="text-slate-800">Routing:</strong> {apt.expressRouting}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                {/* Card Footer: Tariff & Action Button */}
+                <div className="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
                   <div>
                     <span className="text-[10px] text-slate-400 font-bold uppercase block">Starting Fare</span>
-                    <span className="text-sm font-extrabold text-slate-900">₹{apt.startingFare.toLocaleString()}</span>
+                    <span className="text-sm font-extrabold text-slate-900">
+                      ₹{apt.startingFare.toLocaleString('en-IN')}
+                    </span>
                   </div>
                   <button
                     type="button"

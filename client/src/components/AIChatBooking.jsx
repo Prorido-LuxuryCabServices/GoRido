@@ -6,7 +6,7 @@ import axios from 'axios';
 
 const INITIAL_MESSAGE = {
   sender: 'ai',
-  text: 'Namaste! 🙏 Welcome to GoRido AI Concierge.\n\nI can help you find available cars, compare fares, check rental policies, or track your booking. How can I assist your journey today?',
+  text: 'Namaste! 🙏 Welcome to GoRido Trip Desk.\n\nI can help you check real-time cab availability, compare vehicle categories, check airport transfer fares, or verify our transparent rental policies. How can I assist your journey today?',
   chips: [
     '🚘 7-Seater Family Cars',
     '✈️ Airport Transfer Fares',
@@ -177,15 +177,15 @@ const AIChatBooking = () => {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 hover:from-primary-dull hover:to-blue-700 text-white rounded-full shadow-xl shadow-primary/30 border border-white/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          aria-label="Toggle GoRido AI Assistant"
+          aria-label="Toggle GoRido Trip Concierge"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
-          <Sparkles size={16} className="text-amber-300 animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+          <MessageSquare size={16} className="text-white" />
           <span className="text-xs font-semibold tracking-wide hidden sm:inline">
-            {isOpen ? 'Close Concierge' : 'GoRido AI Concierge'}
+            {isOpen ? 'Close Concierge' : '24x7 Trip Concierge'}
           </span>
           <span className="text-xs font-semibold tracking-wide sm:hidden">
-            {isOpen ? 'Close' : 'AI Assistant'}
+            {isOpen ? 'Close' : 'Trip Helpdesk'}
           </span>
         </button>
       </div>
@@ -204,18 +204,18 @@ const AIChatBooking = () => {
             <div className="bg-gradient-to-r from-primary via-blue-600 to-indigo-600 text-white px-4 py-3.5 flex items-center justify-between shadow-xs">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center text-white shadow-xs">
-                  <Bot size={19} className="text-white" />
+                  <MessageSquare size={18} className="text-white" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-xs font-bold text-white tracking-wide">GoRido AI Concierge</h3>
-                    <span className="text-[9px] px-1.5 py-0.5 bg-white/20 text-white font-semibold rounded-full uppercase tracking-wider">
-                      Gemini
+                    <h3 className="text-xs font-bold text-white tracking-wide">GoRido Trip Concierge</h3>
+                    <span className="text-[9px] px-1.5 py-0.5 bg-emerald-500/80 text-white font-semibold rounded-full tracking-wider">
+                      24/7 Live
                     </span>
                   </div>
                   <span className="text-[10px] text-blue-100 font-medium flex items-center gap-1 mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    Live Fleet Search • Instant Quotes
+                    Instant Fares • Fleet Availability Desk
                   </span>
                 </div>
               </div>
@@ -345,10 +345,10 @@ const AIChatBooking = () => {
               {isLoading && (
                 <div className="flex items-center gap-2 text-slate-500 p-2 text-xs">
                   <div className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-                    <Sparkles size={12} className="animate-spin" />
+                    <CarIcon size={12} className="animate-pulse" />
                   </div>
                   <span className="text-[11px] italic text-slate-500">
-                    GoRido AI is searching fleet & thinking...
+                    Checking fleet availability & calculating fares...
                   </span>
                 </div>
               )}

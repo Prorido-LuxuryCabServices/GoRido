@@ -68,12 +68,6 @@ const Login = () => {
   }, []);
 
   const handleClose = () => {
-    try {
-      sessionStorage.setItem('gorido_welcome_seen', 'true');
-      localStorage.setItem('gorido_welcome_seen', 'true');
-    } catch (e) {
-      console.error("Storage error:", e);
-    }
     setShowLogin(false);
   };
 

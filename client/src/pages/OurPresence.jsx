@@ -25,7 +25,8 @@ import {
   RotateCw,
   X,
   SlidersHorizontal,
-  BadgeCheck
+  BadgeCheck,
+  Award
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import PresenceBgPattern from '../components/PresenceBgPattern';
@@ -37,6 +38,63 @@ const fadeUp = (delay = 0) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.45, delay }
 });
+
+const getTagTheme = (tag, region = []) => {
+  if (tag === 'VIP Leisure' || region.includes('leisure')) {
+    return {
+      badge: 'bg-amber-500 text-slate-950 font-bold',
+      subtitle: 'text-amber-200',
+      button: 'text-amber-700 hover:text-amber-900 bg-amber-50 hover:bg-amber-100'
+    };
+  }
+  if (tag === 'Heritage' || region.includes('heritage')) {
+    return {
+      badge: 'bg-rose-500 text-white',
+      subtitle: 'text-rose-200',
+      button: 'text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100'
+    };
+  }
+  if (tag === 'Coastal' || region.includes('coastal')) {
+    return {
+      badge: 'bg-teal-600 text-white',
+      subtitle: 'text-teal-200',
+      button: 'text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100'
+    };
+  }
+  if (tag === 'Clean City') {
+    return {
+      badge: 'bg-emerald-600 text-white',
+      subtitle: 'text-emerald-200',
+      button: 'text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100'
+    };
+  }
+  if (tag === 'Port Hub') {
+    return {
+      badge: 'bg-cyan-700 text-white',
+      subtitle: 'text-cyan-200',
+      button: 'text-cyan-700 hover:text-cyan-900 bg-cyan-50 hover:bg-cyan-100'
+    };
+  }
+  if (tag === 'HQ Hub') {
+    return {
+      badge: 'bg-orange-600 text-white',
+      subtitle: 'text-orange-200',
+      button: 'text-orange-700 hover:text-orange-900 bg-orange-50 hover:bg-orange-100'
+    };
+  }
+  if (tag === 'Metro Hub' || region.includes('tier1')) {
+    return {
+      badge: 'bg-blue-600/90 text-white',
+      subtitle: 'text-blue-200',
+      button: 'text-blue-600 hover:text-blue-800 bg-blue-50/80 hover:bg-blue-100'
+    };
+  }
+  return {
+    badge: 'bg-slate-800 text-white',
+    subtitle: 'text-blue-200',
+    button: 'text-blue-600 hover:text-blue-800 bg-blue-50/80 hover:bg-blue-100'
+  };
+};
 
 const OurPresence = () => {
   const navigate = useNavigate();
@@ -196,54 +254,18 @@ const OurPresence = () => {
             </div>
           </motion.div>
 
-          {/* Interactive Search & Regional Categorization Tabs */}
-          <motion.div
-            {...fadeUp(0.4)}
-            className="mt-8 p-3 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3"
-          >
-            {/* Live City Search Field */}
-            <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={19} />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search pickup city (e.g. Mumbai, Bengaluru, Visakhapatnam)..."
-                className="w-full h-12 pl-11 pr-10 bg-slate-50 border border-transparent focus:border-primary focus:bg-white rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </div>
-
-            {/* Regional Quick Filter Segment Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar touch-pan-x scroll-smooth overscroll-x-contain">
-              {regionalCategories.map((cat) => {
-                const isActive = activeFilter === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveFilter(cat.id);
-                    }}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                      isActive
-                        ? 'bg-primary text-white shadow-sm'
-                        : 'bg-slate-100 text-slate-600 hover:text-primary hover:bg-slate-200/70'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
+          {/* Hero Quick Navigation Action */}
+          <motion.div {...fadeUp(0.4)} className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#all-cities-directory"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-bold shadow-sm hover:shadow transition-all cursor-pointer"
+            >
+              <span>Explore All 32 Cities &amp; Hubs</span>
+              <ArrowRight size={14} />
+            </a>
+            <span className="text-xs text-slate-500">
+              Uniform tariffs &amp; flight delay protection nationwide
+            </span>
           </motion.div>
         </div>
       </section>
@@ -286,7 +308,7 @@ const OurPresence = () => {
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent" />
-                  
+
                   {/* Top Pill */}
                   <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-md shadow-xs">
                     <span className="text-[11px] font-bold text-primary uppercase tracking-wide">
@@ -348,117 +370,174 @@ const OurPresence = () => {
       {/* =========================================================================
           SECTION 3: ALL 32 CITIES REGIONAL DIRECTORY
       ========================================================================= */}
-      <section className="w-full py-16 px-4 sm:px-6 lg:px-8">
+      <section id="all-cities-directory" className="w-full py-16 px-4 sm:px-6 lg:px-8 scroll-mt-6" data-purpose="hub-directory-content">
         <div className="max-w-7xl mx-auto space-y-8">
-          {/* Section Header with Realtime Counter */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          {/* Hero Directory Title Section */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-primary">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold uppercase tracking-wider mb-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
                 Regional Directory
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-                All 32 Cities & Regional Hubs
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+                All 32 Cities &amp; Regional Hubs
               </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Guaranteed uniform tariffs, chauffeur background checks, and flight delay protection
-                nationwide.
+              <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+                Guaranteed uniform tariffs, chauffeur background checks, and flight delay protection nationwide.
               </p>
             </div>
-            
-            <div className="flex items-center gap-2 text-slate-700 font-medium text-xs bg-white border border-slate-200 px-4 py-2 rounded-xl shadow-xs self-start sm:self-auto">
-              <SlidersHorizontal size={15} className="text-primary" />
-              <span>
-                Displaying:{' '}
-                <strong className="text-slate-900 font-bold text-sm">
-                  {filteredCities.length}
-                </strong>{' '}
-                Locations
+
+            {/* Live Total Counter Badge */}
+            <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-xl border border-slate-200/80 shadow-xs self-start md:self-auto">
+              <MapPin className="w-4 h-4 text-blue-600" />
+              <span className="text-xs text-slate-500 font-medium">Displaying:</span>
+              <span className="text-xs font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md">
+                {filteredCities.length} Locations
               </span>
             </div>
           </div>
 
-          {/* 4-Column Card Grid covering filtered cities */}
+          {/* Filters & Category Navigation Bar */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            {/* Filter Tabs */}
+            <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar py-1">
+              {regionalCategories.map((cat) => {
+                const isActive = activeFilter === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveFilter(cat.id)}
+                    className={`px-4 py-2 text-xs font-semibold rounded-lg transition cursor-pointer whitespace-nowrap ${isActive
+                        ? 'bg-blue-600 text-white shadow-xs'
+                        : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
+                      }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Fast Search Input */}
+            <div className="relative w-full md:w-72">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter by city, code (BLR, DEL)..."
+                className="w-full text-xs bg-white pl-9 pr-8 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent placeholder-slate-400 transition shadow-xs"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 4-Column PresenceGrid */}
           {filteredCities.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-purpose="city-cards-grid">
               {filteredCities.map((city) => {
-                const isMetro = city.region && city.region.includes('tier1');
-                const isHeritage = city.region && city.region.includes('heritage');
+                const theme = getTagTheme(city.tag, city.region);
+                const displayAirportCode = city.airportCode || city.name;
 
                 return (
-                  <div
+                  <article
                     key={city.id}
-                    className="flex flex-col p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200"
+                    className="city-card group bg-white rounded-2xl border border-slate-200/80 shadow-subtle hover:shadow-hover hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
                   >
-                    {/* Header: State & Badge */}
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <span className="text-[11px] font-bold text-primary uppercase tracking-wide">
+                    {/* Visual Header with Landmark Image and Badges */}
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={city.image}
+                        alt={`${city.displayName || city.name} Landmark`}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.src =
+                            'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800';
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+
+                      {/* Category Badge */}
+                      <div className="absolute top-3 right-3">
+                        <span
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-sm shadow-xs ${theme.badge}`}
+                        >
+                          {city.tag || 'Metro Hub'}
+                        </span>
+                      </div>
+
+                      {/* State & City Overlay */}
+                      <div className="absolute bottom-3 left-3.5 text-white">
+                        <span
+                          className={`text-[10px] font-semibold uppercase tracking-wider block ${theme.subtitle}`}
+                        >
                           {city.state}
                         </span>
-                        <h4 className="text-lg font-extrabold text-slate-900 tracking-tight">
+                        <h3 className="text-xl font-bold leading-tight drop-shadow-sm">
                           {city.displayName || city.name}
-                        </h4>
-                      </div>
-
-                      <span
-                        className={`px-2 py-0.5 rounded-md text-[10px] uppercase font-bold border shrink-0 ${
-                          isMetro
-                            ? 'bg-blue-50 text-primary border-blue-100'
-                            : isHeritage
-                            ? 'bg-amber-50 text-amber-700 border-amber-200'
-                            : 'bg-slate-100 text-slate-600 border-slate-200'
-                        }`}
-                      >
-                        {city.tag || 'Active Hub'}
-                      </span>
-                    </div>
-
-                    {/* Middle: Airport & Corridors */}
-                    <div className="mt-4 space-y-2 text-xs text-slate-600 flex-1">
-                      <div className="flex items-center gap-2">
-                        <Plane size={15} className="text-primary shrink-0" />
-                        <span className="truncate">{city.airportName}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Navigation size={15} className="text-slate-400 shrink-0" />
-                        <span className="truncate">{city.corridors}</span>
+                        </h3>
                       </div>
                     </div>
 
-                    {/* Footer: Price & Direct Booking Link */}
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                      <span className="text-xs text-slate-500">
-                        From{' '}
-                        <strong className="text-slate-900 font-bold text-sm">
-                          ₹{city.startingFare.toLocaleString('en-IN')}
-                        </strong>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleBookCity(city.name)}
-                        className="text-xs font-bold text-primary hover:text-primary-dull transition-colors flex items-center gap-1 group cursor-pointer"
-                      >
-                        <span>Book {city.airportCode || city.name}</span>
-                        <ArrowRight
-                          size={13}
-                          className="group-hover:translate-x-0.5 transition-transform"
-                        />
-                      </button>
+                    {/* Card Body */}
+                    <div className="p-4 flex-grow flex flex-col justify-between">
+                      <div className="space-y-2.5 mb-4">
+                        <div className="flex items-start gap-2 text-xs text-slate-700">
+                          <Plane className="w-3.5 h-3.5 text-blue-600 mt-0.5 shrink-0" />
+                          <span className="line-clamp-1">
+                            {city.airportName}{' '}
+                            <strong className="text-blue-700 font-mono">
+                              ({city.airportCode})
+                            </strong>
+                          </span>
+                        </div>
+                        <div className="flex items-start gap-2 text-xs text-slate-500">
+                          <Navigation className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                          <span className="line-clamp-2">{city.corridors}</span>
+                        </div>
+                      </div>
+
+                      {/* Tariff and Direct Booking CTA */}
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                          <span className="text-[10px] text-slate-400 block font-medium">Fixed Tariff</span>
+                          <span className="text-sm font-extrabold text-slate-900">
+                            From ₹{city.startingFare.toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleBookCity(city.name)}
+                          className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${theme.button}`}
+                        >
+                          <span>Book {displayAirportCode.split(' ')?.[0] || city.name}</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
           ) : (
-            /* Empty State */
-            <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-md mx-auto space-y-4 shadow-xs">
-              <div className="w-14 h-14 rounded-2xl bg-blue-50 text-primary flex items-center justify-center mx-auto">
-                <Search size={26} />
+            /* No Results Placeholder */
+            <div className="py-16 text-center">
+              <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600">
+                <MapPin className="w-8 h-8 opacity-60" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">No matching locations found</h3>
-              <p className="text-xs text-slate-500">
-                We couldn't find any served cities matching &quot;{searchQuery}&quot;. Try checking
-                the spelling or resetting the regional filter.
+              <h3 className="text-lg font-bold text-slate-900">No regional hubs found</h3>
+              <p className="text-slate-500 text-sm mt-1 max-w-sm mx-auto">
+                Try searching for another airport code (like BLR, BOM, GOX) or clear your current filters.
               </p>
               <button
                 type="button"
@@ -466,12 +545,46 @@ const OurPresence = () => {
                   setSearchQuery('');
                   setActiveFilter('all');
                 }}
-                className="px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-xl shadow-xs hover:bg-primary-dull transition cursor-pointer"
+                className="mt-4 px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition cursor-pointer"
               >
-                Reset All Filters
+                View All 32 Cities
               </button>
             </div>
           )}
+
+          {/* Assurance Banner Strip */}
+          <section className="mt-14 p-6 sm:p-8 bg-slate-900 rounded-3xl text-white shadow-xl relative overflow-hidden" data-purpose="service-assurance">
+            <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
+                  <ShieldCheck className="w-6 h-6 text-blue-400" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-base text-white">Uniform Nationwide Tariffs</h4>
+                  <p className="text-xs text-slate-300 mt-1">Zero peak surges. Fixed corporate and airport transit fares in all 32 connected cities.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
+                  <Clock className="w-6 h-6 text-amber-400" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-base text-white">Automated Flight Tracking</h4>
+                  <p className="text-xs text-slate-300 mt-1">Chauffeurs automatically adjust pickup times for delayed, diverted, or early domestic flights.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
+                  <Award className="w-6 h-6 text-emerald-400" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-base text-white">Top 1% Vetted Chauffeurs</h4>
+                  <p className="text-xs text-slate-300 mt-1">Police background checked, English-speaking, trained for VIP, business and embassy guests.</p>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 

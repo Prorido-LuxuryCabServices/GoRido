@@ -50,34 +50,10 @@ const About = () => {
       {/* Hero Section */}
       <section className="relative pt-12 md:pt-16 pb-20 md:pb-28 overflow-hidden">
         {/* Subtle Background Pattern Texture */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-35 pointer-events-none" />
-
-        {/* Sweeping Concentric Orbit Rings */}
-        <div className="absolute -left-28 -top-28 w-[500px] h-[500px] rounded-full border border-blue-200/40 pointer-events-none" />
-        <div className="absolute -left-12 -top-12 w-[360px] h-[360px] rounded-full border border-blue-200/25 pointer-events-none" />
-        <div className="absolute -right-32 -bottom-32 w-[540px] h-[540px] rounded-full border border-indigo-200/35 pointer-events-none" />
-        <div className="absolute -right-16 -bottom-16 w-[380px] h-[380px] rounded-full border border-indigo-200/20 pointer-events-none" />
-
-        {/* Highway Ribbon Transit Path SVG Motif */}
-        <svg
-          className="hidden sm:block absolute top-10 left-0 w-96 h-48 text-blue-200/35 pointer-events-none -z-10 select-none"
-          viewBox="0 0 380 180"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M 10 160 C 80 160, 140 100, 240 70 C 290 55, 340 60, 370 65"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeDasharray="6 6"
-          />
-          <circle cx="240" cy="70" r="4" fill="#2563eb" fillOpacity="0.4" />
-          <circle cx="10" cy="160" r="3" fill="#2563eb" fillOpacity="0.4" />
-        </svg>
+        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
 
         {/* Ambient subtle backdrops */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute top-1/3 left-10 w-80 h-80 bg-blue-600/5 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -226,30 +202,6 @@ const About = () => {
         {/* Pattern texture overlay */}
         <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
 
-        {/* Concentric Decorative Orbit Arcs */}
-        <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full border border-blue-200/30 pointer-events-none" />
-        <div className="absolute -left-6 top-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full border border-blue-200/20 pointer-events-none" />
-        <div className="absolute -right-24 top-1/3 w-[460px] h-[460px] rounded-full border border-emerald-200/30 pointer-events-none" />
-
-        {/* Ambient Radial Backlights */}
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[350px] bg-blue-500/[0.04] blur-[90px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[350px] bg-emerald-500/[0.04] blur-[90px] rounded-full pointer-events-none" />
-
-        {/* Winding Route SVG Track */}
-        <svg
-          className="absolute -right-10 top-1/4 w-80 h-40 text-blue-200/25 pointer-events-none select-none"
-          viewBox="0 0 320 160"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M 0 80 C 80 40, 160 120, 240 60 C 280 30, 310 50, 320 60"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeDasharray="5 5"
-          />
-        </svg>
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF4FF] border border-blue-200 shadow-sm">
@@ -259,10 +211,10 @@ const About = () => {
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#131b2e] tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
-              Transforming Intercity Mobility with Technology
+              Reliable Intercity Travel, Built on Trust
             </h2>
             <p className="text-base sm:text-lg text-[#434655] leading-relaxed">
-              Long-distance intercity rides shouldn't be plagued with last-minute cancellations, murky pricing, and fatigued drivers. We re-engineered the transit journey from route-matching to door-to-door arrival.
+              Long-distance road travel shouldn't be plagued with last-minute cancellations, ambiguous pricing, or fatigued drivers. We built GoRido to deliver punctuality, transparent billing, and executive safety on every trip.
             </p>
           </div>
 
@@ -275,10 +227,10 @@ const About = () => {
                   <Route className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#131b2e] mb-2 font-['Plus_Jakarta_Sans',sans-serif]">
-                  Dynamic Route Intelligence
+                  Transparent Highway Transit
                 </h3>
                 <p className="text-sm text-[#434655] leading-relaxed mb-6">
-                  Our predictive route optimization algorithms calibrate tolls, road quality, and live congestion data to ensure seamless transit without detour markups.
+                  Every intercity route is calibrated with upfront toll calculations, state tax inclusions, and zero return dead-mileage charges on one-way trips.
                 </p>
               </div>
               <div className="flex items-center gap-2 text-[#2563eb] text-xs font-semibold border-t border-slate-100 pt-4">
@@ -494,14 +446,7 @@ const About = () => {
         className="py-16 md:py-24 bg-[#f2f3ff]/70 border-t border-slate-200 relative overflow-hidden"
       >
         {/* Subtle Background Pattern Texture */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-35 pointer-events-none" />
-
-        {/* Ambient Ring Accents */}
-        <div className="absolute -left-28 bottom-0 w-[450px] h-[450px] rounded-full border border-blue-200/35 pointer-events-none" />
-        <div className="absolute -right-28 top-0 w-[480px] h-[480px] rounded-full border border-indigo-200/30 pointer-events-none" />
-
-        {/* Ambient Radial Backlights */}
-        <div className="absolute top-1/2 left-10 w-96 h-96 bg-blue-500/[0.04] blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

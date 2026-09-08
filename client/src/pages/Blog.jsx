@@ -24,7 +24,7 @@ const articles = [
     date: 'Aug 18, 2024',
     author: 'GoRido Travel Desk',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800',
+    image: assets.blog_family_roadtrip,
     summary: 'From budget tips to vehicle types, discover how to select the ideal SUV or sedan for a safe, comfortable, and memorable highway journey.',
     content: `Planning a family road trip requires careful consideration of vehicle capacity, passenger comfort, and highway performance. When travelling with 4 or more family members, luggage space quickly becomes a priority.
     
@@ -41,7 +41,7 @@ const articles = [
     date: 'Aug 12, 2024',
     author: 'Mobility Insights',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800',
+    image: assets.blog_oneway_intercity,
     summary: 'Learn how one-way cab rentals work, their key benefits, and why they are the smartest choice for flexible and affordable travel across India.',
     content: `Traditionally, if you needed a taxi to travel from New York to Boston or city to city, operators charged two-way fares to cover the car's return trip without a passenger.
     
@@ -59,7 +59,7 @@ const articles = [
     date: 'Aug 06, 2024',
     author: 'Aviation Logistics',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800',
+    image: assets.blog_airport_transfer,
     summary: 'Everything you need to know about flight scheduling, pickup timing, luggage assistance, and choosing the right cab for a stress-free airport transfer.',
     content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido guarantees on-time chauffeur dispatch.
     
@@ -77,7 +77,7 @@ const articles = [
     date: 'Jul 29, 2024',
     author: 'City Mobility Desk',
     readTime: '4 min read',
-    image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=800',
+    image: assets.blog_chauffeur_city,
     summary: 'Why booking an 8hr/80km dedicated chauffeur cab is superior to calling multiple on-demand rides for multi-stop days.',
     content: `When you have back-to-back client meetings, wedding shopping, or doctor appointments across town, summoning individual rides after every stop creates unnecessary friction and surge surge pricing.
     
@@ -90,7 +90,7 @@ const articles = [
     date: 'Jul 21, 2024',
     author: 'GoRido Tech Team',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800',
+    image: assets.blog_pricing_tech,
     summary: 'Take a peek under the hood of our pricing engine to see how base fares, extra km rates, and GST taxes are calculated with precision.',
     content: `Transparency is at the heart of GoRido. Our dynamic pricing engine evaluates distance, package duration, vehicle category, and night allowances using deterministic formulas without arbitrary price spikes.
     
@@ -103,7 +103,7 @@ const articles = [
     date: 'Jul 14, 2024',
     author: 'Travel & Explore',
     readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800',
+    image: assets.blog_scenic_getaway,
     summary: 'Discover hand-picked weekend scenic routes, highway food stops, and serene destination retreats best explored by private cab.',
     content: `Nothing beats the feeling of the open road on a long weekend. Relax in the plush back seat of an executive sedan or spacious SUV while our seasoned chauffeur navigates mountain bends and highway expressways.
     

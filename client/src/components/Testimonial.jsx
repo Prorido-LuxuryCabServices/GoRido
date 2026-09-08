@@ -7,7 +7,7 @@ const Testimonial = () => {
       name: "Aarav Sharma",
       initial: "A",
       location: "Mumbai, Maharashtra",
-      route: "Mumbai ➔ Pune Expressway",
+      route: "Mumbai ➔ Mahabaleshwar",
       vehicle: "Toyota Innova Crysta",
       avatarBg: "bg-[#2563EB]",
       vehicleBadge: "bg-blue-50/80 text-slate-700 border-blue-100/70",
@@ -16,13 +16,13 @@ const Testimonial = () => {
       cornerGlow: "bg-emerald-100/50",
       shadowGlow: "shadow-[0_8px_30px_-6px_rgba(16,185,129,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(16,185,129,0.22)]",
       testimonial:
-        "The entire rental experience was seamless! The chauffeur was 15 minutes early, vehicle was spotless, and the fixed pricing had zero hidden highway surcharges.",
+        "Booked an Innova Crysta for a family trip to Mahabaleshwar. Chauffeur Santosh drove very responsibly through the ghats, didn't honk unnecessarily, and the vehicle had zero old-cab smell. Tolls were included upfront so no stopping for cash payments.",
     },
     {
       name: "Priya Iyer",
       initial: "P",
       location: "Bengaluru, Karnataka",
-      route: "BLR Airport ➔ Whitefield",
+      route: "BLR Airport T2 ➔ Whitefield",
       vehicle: "Maruti Suzuki Ertiga",
       avatarBg: "bg-[#0D9488]",
       vehicleBadge: "bg-blue-50/80 text-slate-700 border-blue-100/70",
@@ -31,7 +31,7 @@ const Testimonial = () => {
       cornerGlow: "bg-blue-100/50",
       shadowGlow: "shadow-[0_8px_30px_-6px_rgba(37,99,235,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(37,99,235,0.22)]",
       testimonial:
-        "Excellent car condition and even better customer support! Flight tracking worked automatically when my flight got delayed. Highly recommended!",
+        "Had a 5:30 AM red-eye flight from Kempegowda T2. Driver was parked at my apartment gate by 4:45 AM without a single frantic call. The vehicle was clean, AC was chilled, and the airport toll was already covered in the bill.",
     },
     {
       name: "Rohit Verma",
@@ -46,13 +46,13 @@ const Testimonial = () => {
       cornerGlow: "bg-purple-100/50",
       shadowGlow: "shadow-[0_8px_30px_-6px_rgba(124,58,237,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(124,58,237,0.22)]",
       testimonial:
-        "Reliable, courteous, and extremely professional service. The driver was knowledgeable and handled the Yamuna Expressway journey with total ease.",
+        "Needed a reliable sedan for client visits across Greater Noida and Agra on the Yamuna Expressway. Driver arrived in clean uniform, offered sealed mineral water bottles, and drove within speed limits. Made corporate expense filing effortless with the GST invoice.",
     },
     {
       name: "Ananya Deshmukh",
       initial: "A",
       location: "Pune, Maharashtra",
-      route: "Pune ➔ Mahabaleshwar",
+      route: "Pune ➔ Shirdi Pilgrimage",
       vehicle: "Maruti Suzuki Dzire",
       avatarBg: "bg-[#E11D48]",
       vehicleBadge: "bg-rose-50/80 text-rose-700 border-rose-100/70",
@@ -61,7 +61,7 @@ const Testimonial = () => {
       cornerGlow: "bg-rose-100/50",
       shadowGlow: "shadow-[0_8px_30px_-6px_rgba(225,29,72,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(225,29,72,0.22)]",
       testimonial:
-        "Our family holiday was memorable thanks to GoRido! The driver drove very smoothly on ghat roads, took great care of luggage, and was extremely polite.",
+        "Traveled with my elderly parents to Shirdi. The chauffeur was exceptionally courteous, helping with luggage and stopping whenever my mother needed a break. Much better experience than taking private state buses or booking unpredictable local aggregators.",
     },
     {
       name: "Vikramaditya Rao",
@@ -76,13 +76,13 @@ const Testimonial = () => {
       cornerGlow: "bg-amber-100/50",
       shadowGlow: "shadow-[0_8px_30px_-6px_rgba(217,119,6,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.22)]",
       testimonial:
-        "Booked for an urgent corporate meeting. Punctuality was 10/10, WiFi and chargers were ready in the car. The transparent toll receipts made reimbursement effortless.",
+        "Booked for an urgent site audit between Hyderabad and Vijayawada. Car arrived 15 mins early, phone charger was working, and the ride was completely rattle-free. Genuine per-km billing without any surprise return tolls.",
     },
     {
       name: "Sneha Mukherjee",
       initial: "S",
       location: "Kolkata, West Bengal",
-      route: "Kolkata ➔ Digha Beach",
+      route: "Kolkata ➔ Mandarmani Beach",
       vehicle: "Honda City Executive",
       avatarBg: "bg-[#059669]",
       vehicleBadge: "bg-emerald-50/80 text-emerald-700 border-emerald-100/70",
@@ -91,7 +91,7 @@ const Testimonial = () => {
       cornerGlow: "bg-emerald-100/50",
       shadowGlow: "shadow-[0_8px_30px_-6px_rgba(5,150,105,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(5,150,105,0.22)]",
       testimonial:
-        "Cleanest cab I've ever traveled in! AC was chilled, driver arrived 20 minutes prior with zero calls or coordination hassles. Will definitely book again.",
+        "Booked a weekend trip from Kolkata to Mandarmani beach. Pristine condition, child seat was arranged upon prior request, and our driver was polite and knew all the cleanest highway food stops.",
     },
   ];
 

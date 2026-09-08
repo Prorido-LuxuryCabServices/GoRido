@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
@@ -13,7 +13,17 @@ import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 
 const Home = () => {
-  const { currency } = useAppContext();
+  const { currency, token, setShowLogin } = useAppContext();
+
+  // Show login popup once per browser session on the homepage (if not logged in)
+  useEffect(() => {
+    if (token) return; // already logged in
+    const alreadySeen = sessionStorage.getItem('gorido_popup_seen');
+    if (alreadySeen) return; // already shown this session
+    sessionStorage.setItem('gorido_popup_seen', 'true');
+    const timer = setTimeout(() => setShowLogin(true), 1500); // slight delay for better UX
+    return () => clearTimeout(timer);
+  }, []);
 
   const tariffData = [
     {

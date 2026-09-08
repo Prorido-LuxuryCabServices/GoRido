@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Clock, Calendar, Car, BookOpen, Lightbulb } from 'lucide-react';
+import { assets } from '../assets/assets';
 
 const featuredArticles = [
   {
@@ -12,7 +13,7 @@ const featuredArticles = [
     date: 'Aug 18, 2024',
     author: 'GoRido Travel Desk',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800',
+    image: assets.blog_family_roadtrip,
     summary: 'From budget tips to vehicle types, discover how to select the ideal SUV or sedan for a safe, comfortable, and memorable highway journey.',
   },
   {
@@ -23,7 +24,7 @@ const featuredArticles = [
     date: 'Aug 12, 2024',
     author: 'Mobility Insights',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800',
+    image: assets.blog_oneway_intercity,
     summary: 'Learn how one-way cab rentals work, their key benefits, and why they are the smartest choice for flexible and affordable travel across India.',
   },
   {
@@ -34,7 +35,7 @@ const featuredArticles = [
     date: 'Aug 06, 2024',
     author: 'Aviation Logistics',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800',
+    image: assets.blog_airport_transfer,
     summary: 'Everything you need to know about flight scheduling, pickup timing, luggage assistance, and choosing the right cab for a stress-free airport transfer.',
   },
 ];

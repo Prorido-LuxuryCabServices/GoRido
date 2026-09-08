@@ -14,19 +14,9 @@ export const AppProvider = ({ children }) => {
     const [token, setToken] = useState(() => localStorage.getItem('token') || null);
     const [user, setUser] = useState(null);
     const [isOwner, setIsOwner] = useState(false);
-    // Show popup only 1 time when opening the website (if not logged in and not seen before)
-    const [showLogin, setShowLogin] = useState(() => {
-        if (localStorage.getItem('token')) return false;
-        const alreadySeen = localStorage.getItem('gorido_welcome_seen') || sessionStorage.getItem('gorido_welcome_seen');
-        if (alreadySeen) return false;
-        try {
-            localStorage.setItem('gorido_welcome_seen', 'true');
-            sessionStorage.setItem('gorido_welcome_seen', 'true');
-        } catch (e) {
-            console.error("Storage error:", e);
-        }
-        return true;
-    });
+    // Login popup: never auto-shown on load.
+    // Opens only when user clicks Login or attempts a protected action (booking, my trips, etc.)
+    const [showLogin, setShowLogin] = useState(false);
     
     // Booking flow draft state
     const [pickupDate, setPickupDate] = useState('');

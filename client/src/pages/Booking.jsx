@@ -155,7 +155,7 @@ const loadRazorpayScript = () => {
 const Booking = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { cars, currency, user, validateCoupon, axios } = useAppContext();
+  const { cars, currency, user, validateCoupon, axios, token, setShowLogin } = useAppContext();
 
   const incomingService = searchParams.get('serviceType');
   const [serviceType, setServiceType] = useState(incomingService || 'airport_transfer');
@@ -383,6 +383,13 @@ const Booking = () => {
 
   const handleConfirmBooking = async (e) => {
     e.preventDefault();
+
+    // Require login before confirming payment
+    if (!token) {
+      setShowLogin(true);
+      return;
+    }
+
     if (!customerName.trim() || !customerPhone.trim()) { toast.error('Please enter your Name and Mobile number'); return; }
     if (customerPhone.replace(/\D/g, '').length < 10) { toast.error('Please enter a valid 10-digit mobile number'); return; }
 

@@ -48,6 +48,12 @@ import fleet_uniform_sedan from "./fleet_uniform_sedan.png"
 import fleet_uniform_suv from "./fleet_uniform_suv.png"
 import fleet_uniform_hycross from "./fleet_uniform_hycross.png"
 import fleet_uniform_luxury from "./fleet_uniform_luxury.png"
+import blog_family_roadtrip from "./blogs/blog_family_roadtrip.jpg"
+import blog_oneway_intercity from "./blogs/blog_oneway_intercity.jpg"
+import blog_airport_transfer from "./blogs/blog_airport_transfer.jpg"
+import blog_chauffeur_city from "./blogs/blog_chauffeur_city.jpg"
+import blog_pricing_tech from "./blogs/blog_pricing_tech.jpg"
+import blog_scenic_getaway from "./blogs/blog_scenic_getaway.jpg"
 
 export const airportList = [
     "Delhi IGI T1",
@@ -173,7 +179,13 @@ export const assets = {
     fleet_uniform_sedan,
     fleet_uniform_suv,
     fleet_uniform_hycross,
-    fleet_uniform_luxury
+    fleet_uniform_luxury,
+    blog_family_roadtrip,
+    blog_oneway_intercity,
+    blog_airport_transfer,
+    blog_chauffeur_city,
+    blog_pricing_tech,
+    blog_scenic_getaway
 }
 
 export const menuLinks = [

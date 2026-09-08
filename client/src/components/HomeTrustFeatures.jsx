@@ -164,7 +164,7 @@ const HomeTrustFeatures = () => {
       <div className="border-b border-borderColor/60 py-4 bg-white">
         <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
           <div className="shrink-0 text-xs font-bold text-gray-800 uppercase tracking-wider md:border-r border-borderColor/80 md:pr-6">
-            Brands we love to serve
+            Fleet Powered By
           </div>
 
           {/* Infinite Moving Carousel */}
@@ -537,117 +537,90 @@ const HomeTrustFeatures = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { 
-                title: "Safety First", 
-                desc: "Travel confidently with verified drivers, vehicle GPS tracking, and round-the-clock emergency support.", 
+                title: "Police-Verified Chauffeurs", 
+                desc: "All chauffeurs hold verified commercial badges, clean driving records, and undergo background checks and defensive highway training.", 
+                tag: "100% Background Checked",
+                metric: "Verified Commercial Badges",
                 icon: ShieldCheck, 
-                badge: "bg-emerald-100/70 text-emerald-600",
-                numColor: "text-emerald-400",
-                waveFill: "fill-emerald-100/80",
-                glow: "bg-emerald-200/40"
+                badge: "bg-blue-50 text-[#1D61F2] border border-blue-100",
               },
               { 
-                title: "Complete Care", 
-                desc: "Dedicated trip coordinators and courteous chauffeurs trained to make every journey effortlessly smooth.", 
-                icon: Heart, 
-                badge: "bg-rose-100/70 text-rose-500",
-                numColor: "text-rose-400",
-                waveFill: "fill-rose-100/80",
-                glow: "bg-rose-200/40"
-              },
-              { 
-                title: "Well Maintained", 
-                desc: "All cars undergo a 40-point safety and cleanliness inspection before every long-distance assignment.", 
-                icon: Sparkles, 
-                badge: "bg-amber-100/70 text-amber-500",
-                numColor: "text-amber-400",
-                waveFill: "fill-amber-100/80",
-                glow: "bg-amber-200/40"
-              },
-              { 
-                title: "Go the Extra Mile", 
-                desc: "Complimentary bottled mineral water, smartphone chargers, and baggage assistance on all outstation routes.", 
-                icon: Zap, 
-                badge: "bg-blue-100/70 text-blue-500",
-                numColor: "text-blue-400",
-                waveFill: "fill-blue-100/80",
-                glow: "bg-blue-200/40"
-              },
-              { 
-                title: "24x7x365 Reliability", 
-                desc: "Guaranteed on-time cab arrival with zero cancellations once assigned. Your flight or meeting is protected.", 
-                icon: Clock, 
-                badge: "bg-purple-100/70 text-purple-500",
-                numColor: "text-purple-400",
-                waveFill: "fill-purple-100/80",
-                glow: "bg-purple-200/40"
-              },
-              { 
-                title: "Act with Integrity", 
-                desc: "Transparent upfront pricing with zero surge pricing, no hidden parking or toll surcharges without notice.", 
+                title: "Zero Surge & Transparent Tolls", 
+                desc: "Fixed upfront per-km pricing with itemized GST, toll, and state permit breakdowns. Never pay return fares on one-way trips.", 
+                tag: "No Hidden Costs",
+                metric: "Zero Surge Pricing",
                 icon: Scale, 
-                badge: "bg-pink-100/70 text-pink-500",
-                numColor: "text-pink-400",
-                waveFill: "fill-pink-100/80",
-                glow: "bg-pink-200/40"
+                badge: "bg-emerald-50 text-emerald-600 border border-emerald-100",
               },
               { 
-                title: "Private Solutions", 
-                desc: "Custom outstation trips, airport transfers, city hourly rentals, and large tempo travellers for family groups.", 
-                icon: Compass, 
-                badge: "bg-teal-100/70 text-teal-500",
-                numColor: "text-teal-400",
-                waveFill: "fill-teal-100/80",
-                glow: "bg-teal-200/40"
+                title: "40-Point Pre-Trip Inspection", 
+                desc: "Every vehicle undergoes mandatory tyre tread, brake fluid, engine health, and AC cooling checks before every long-distance assignment.", 
+                tag: "Sanitized & Road-Ready",
+                metric: "40 Safety Checks",
+                icon: CheckCircle2, 
+                badge: "bg-amber-50 text-amber-600 border border-amber-100",
               },
               { 
-                title: "Break New Ground", 
-                desc: "Industry-leading digital guest experience with live trip tracking and friendly instant phone support.", 
-                icon: Award, 
-                badge: "bg-sky-100/70 text-sky-500",
-                numColor: "text-sky-400",
-                waveFill: "fill-sky-100/80",
-                glow: "bg-sky-200/40"
+                title: "Guaranteed On-Time Pickup", 
+                desc: "Your chauffeur arrives 15 minutes before scheduled departure. Zero driver cancellations once your ride confirmation is issued.", 
+                tag: "Zero Cancellation Risk",
+                metric: "15-Min Arrival Buffer",
+                icon: Clock, 
+                badge: "bg-purple-50 text-purple-600 border border-purple-100",
+              },
+              { 
+                title: "Live GPS & 24/7 Safety Desk", 
+                desc: "One-click live journey sharing for family safety, speed alert monitoring, and a round-the-clock central dispatch control room.", 
+                tag: "24x7 Control Room",
+                metric: "Real-Time Telematics",
+                icon: Navigation, 
+                badge: "bg-sky-50 text-sky-600 border border-sky-100",
+              },
+              { 
+                title: "Sanitized Sanctuary & Amenities", 
+                desc: "Spotless, odor-free cabins featuring complimentary sealed mineral water bottles, multi-port phone chargers, and luggage assistance.", 
+                tag: "Executive Amenities",
+                metric: "Fresh Cabin Protocol",
+                icon: Car, 
+                badge: "bg-indigo-50 text-indigo-600 border border-indigo-100",
               }
             ].map((pillar, idx) => {
               const PillarIcon = pillar.icon;
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-100 shadow-[0_4px_24px_-6px_rgba(15,23,42,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group text-left relative overflow-hidden"
+                  className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group text-left relative overflow-hidden"
                 >
-                  {/* Bottom-Right Corner Ambient Glow */}
-                  <div className={`absolute -right-6 -bottom-6 w-20 h-20 rounded-full blur-xl pointer-events-none transition-opacity duration-300 opacity-60 group-hover:opacity-100 ${pillar.glow}`} />
-
-                  {/* Organic Corner Wave Shape */}
-                  <svg
-                    className="absolute -right-0.5 -bottom-0.5 w-24 sm:w-28 h-18 sm:h-20 pointer-events-none transition-transform duration-300 group-hover:scale-105 z-0"
-                    viewBox="0 0 100 70"
-                    fill="none"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M 12 70 C 26 55, 38 34, 56 42 C 74 50, 86 28, 100 14 L 100 70 Z"
-                      className={pillar.waveFill}
-                    />
-                  </svg>
-
-                  {/* Corner Step Numeral Positioned on top of the Wave */}
-                  <span className={`absolute right-4 bottom-3 text-2xl sm:text-3xl font-black select-none pointer-events-none tracking-tight z-10 transition-transform duration-300 group-hover:scale-105 ${pillar.numColor}`}>
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-
-                  <div className="relative z-10">
-                    {/* Circular Icon Badge */}
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-5 group-hover:scale-110 transition-transform ${pillar.badge}`}>
-                      <PillarIcon size={22} strokeWidth={2.2} />
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      {/* Icon Badge */}
+                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:scale-108 transition-transform shadow-2xs ${pillar.badge}`}>
+                        <PillarIcon size={22} strokeWidth={2.2} />
+                      </div>
+                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50 px-2.5 py-1 rounded-full border border-slate-200/60">
+                        {pillar.tag}
+                      </span>
                     </div>
-                    <h4 className="font-bold text-slate-900 text-base sm:text-lg">{pillar.title}</h4>
-                    <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                    <h4 className="font-bold text-slate-900 text-base sm:text-lg group-hover:text-primary transition-colors duration-200">
+                      {pillar.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
                       {pillar.desc}
                     </p>
+                  </div>
+
+                  {/* Clean Bottom Operational Guarantee Bar */}
+                  <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                      Operational Standard
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/60">
+                      <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
+                      {pillar.metric}
+                    </span>
                   </div>
                 </div>
               );

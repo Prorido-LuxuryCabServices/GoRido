@@ -21,6 +21,9 @@ import RouteLandingPage from './pages/RouteLandingPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import AirportTransferPage from './pages/AirportTransferPage';
 import OurPresence from './pages/OurPresence';
+import BusinessEnquiry from './pages/BusinessEnquiry';
+import PartnerWithUs from './pages/PartnerWithUs';
+import Influencers from './pages/Influencers';
 import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
 
@@ -43,53 +46,11 @@ import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
 
 const App = () => {
-  const { showLogin } = useAppContext();
-  const isOwnerPath = useLocation().pathname.startsWith('/owner');
+  const { showLogin, setShowLogin } = useAppContext();
+  const location = useLocation();
+  const isOwnerPath = location.pathname.startsWith('/owner');
 
-  // Global link handler: Ensure every link opens in a new page/tab
-  useEffect(() => {
-    const handleGlobalLinkClick = (e) => {
-      // Ignore non-primary clicks or modifier keys (they already handle tabs)
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-        return;
-      }
 
-      const anchor = e.target.closest('a');
-      if (!anchor) return;
-
-      const href = anchor.getAttribute('href');
-      // Do not intercept on-page hash anchors (#pricing), javascript:, tel:, mailto:
-      if (
-        !href ||
-        href.startsWith('#') ||
-        href.startsWith('javascript:') ||
-        href.startsWith('tel:') ||
-        href.startsWith('mailto:')
-      ) {
-        return;
-      }
-
-      // Preserve internal owner admin panel sub-tabs navigation
-      if (
-        window.location.pathname.startsWith('/owner') &&
-        (href.startsWith('/owner') || href.startsWith('owner'))
-      ) {
-        return;
-      }
-
-      // Intercept click and open in new window/tab
-      e.preventDefault();
-      e.stopPropagation();
-
-      const targetUrl = anchor.href;
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
-    };
-
-    document.addEventListener('click', handleGlobalLinkClick, true);
-    return () => {
-      document.removeEventListener('click', handleGlobalLinkClick, true);
-    };
-  }, []);
 
   return (
     <>
@@ -116,11 +77,16 @@ const App = () => {
         <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
         <Route path="/my-bookings" element={<MyBookings />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/business-enquiry" element={<BusinessEnquiry />} />
+        <Route path="/corporate-enquiry" element={<BusinessEnquiry />} />
+        <Route path="/partner-with-us" element={<PartnerWithUs />} />
+        <Route path="/partner" element={<PartnerWithUs />} />
+        <Route path="/influencers" element={<Influencers />} />
+        <Route path="/influencer-program" element={<Influencers />} />
         <Route path="/about" element={<About />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
-        <Route path="/partner" element={<OwnerAccessRequest />} />
         <Route path="/thank-you" element={<ThankYou />} />
         <Route path="/route/:slug" element={<RouteLandingPage />} />
 
