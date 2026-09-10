@@ -42,7 +42,7 @@ export const runMonthlyPromotionCheck = async () => {
         );
 
         // Fetch eligible cars (prefer popular budget & family cars like Dzire, Ertiga, Innova, Aura, City)
-        const allCars = await Car.find({ isAvaliable: true });
+        const allCars = await Car.find({ $or: [{ isAvailable: true }, { isAvaliable: true }] });
         if (!allCars.length) {
             console.log("[PromoService] No cars found to apply monthly promo.");
             return;

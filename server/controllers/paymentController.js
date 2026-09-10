@@ -149,3 +149,69 @@ export const getPaymentTransactions = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+
+// Razorpay Asynchronous Webhook Handler
+export const handleRazorpayWebhook = async (req, res) => {
+    try {
+        const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_KEY_SECRET;
+        const signature = req.headers["x-razorpay-signature"];
+
+        if (webhookSecret && signature && req.rawBody) {
+            const expectedSignature = crypto
+                .createHmac("sha256", webhookSecret)
+                .update(req.rawBody)
+                .digest("hex");
+
+            if (expectedSignature !== signature) {
+                console.warn("Razorpay Webhook: Invalid signature received");
+                return res.status(400).json({ success: false, message: "Invalid webhook signature" });
+            }
+        }
+
+        const event = req.body;
+        const eventType = event.event;
+
+        if (eventType === "payment.captured") {
+            const payment = event.payload?.payment?.entity;
+            if (payment) {
+                const bookingId = payment.notes?.bookingId;
+                const orderId = payment.order_id;
+
+                const booking = bookingId
+                    ? await Booking.findById(bookingId)
+                    : await Booking.findOne({ razorpayOrderId: orderId });
+
+                if (booking && booking.paymentStatus !== "paid") {
+                    booking.paymentStatus = "paid";
+                    booking.status = "confirmed";
+                    booking.paymentMethod = "razorpay";
+                    booking.razorpayPaymentId = payment.id;
+                    await booking.save();
+                    console.log(`Razorpay Webhook: Booking ${booking._id} marked paid via captured event`);
+                }
+            }
+        } else if (eventType === "payment.failed") {
+            const payment = event.payload?.payment?.entity;
+            if (payment) {
+                const bookingId = payment.notes?.bookingId;
+                const orderId = payment.order_id;
+
+                const booking = bookingId
+                    ? await Booking.findById(bookingId)
+                    : await Booking.findOne({ razorpayOrderId: orderId });
+
+                if (booking && booking.paymentStatus === "pending") {
+                    booking.paymentStatus = "failed";
+                    await booking.save();
+                    console.log(`Razorpay Webhook: Booking ${booking._id} marked failed via failed event`);
+                }
+            }
+        }
+
+        res.status(200).json({ status: "ok" });
+    } catch (error) {
+        console.error("Razorpay webhook error:", error);
+        res.status(500).json({ status: "error", message: error.message });
+    }
+};
+

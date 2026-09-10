@@ -83,7 +83,7 @@ const TOOLS = [
 async function executeTool(name, args) {
   try {
     if (name === "searchCars") {
-      const filter = { isAvaliable: true };
+      const filter = { $or: [{ isAvailable: true }, { isAvaliable: true }] };
 
       if (args.minSeats) {
         filter.seating_capacity = { $gte: Number(args.minSeats) };
@@ -102,7 +102,11 @@ async function executeTool(name, args) {
       }
       if (args.keyword) {
         const kw = new RegExp(args.keyword, "i");
-        filter.$or = [{ brand: kw }, { model: kw }, { name: kw }, { category: kw }];
+        filter.$and = [
+          { $or: [{ isAvailable: true }, { isAvaliable: true }] },
+          { $or: [{ brand: kw }, { model: kw }, { name: kw }, { category: kw }] }
+        ];
+        delete filter.$or;
       }
 
       const cars = await Car.find(filter)
@@ -112,7 +116,7 @@ async function executeTool(name, args) {
 
       if (!cars || cars.length === 0) {
         // Fallback: show top available fleet cars so the customer is not left empty-handed
-        const fallbackCars = await Car.find({ isAvaliable: true })
+        const fallbackCars = await Car.find({ $or: [{ isAvailable: true }, { isAvaliable: true }] })
           .select("_id brand model name category seating_capacity transmission fuel_type pricePerDay pricePerKm image starting_from airport_base_price luggage")
           .limit(4)
           .lean();
@@ -129,8 +133,10 @@ async function executeTool(name, args) {
     if (name === "getCarDetails") {
       const kw = new RegExp(args.carNameOrModel, "i");
       const car = await Car.findOne({
-        isAvaliable: true,
-        $or: [{ brand: kw }, { model: kw }, { name: kw }]
+        $and: [
+          { $or: [{ isAvailable: true }, { isAvaliable: true }] },
+          { $or: [{ brand: kw }, { model: kw }, { name: kw }] }
+        ]
       }).lean();
 
       if (!car) {

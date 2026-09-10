@@ -64,6 +64,7 @@ const carSchema = new mongoose.Schema({
     location: { type: String, default: "Delhi" },
     description: { type: String, default: "" },
     features: [{ type: String }],
+    isAvailable: { type: Boolean, default: true },
     isAvaliable: { type: Boolean, default: true },
     monthlyPromo: {
         active: { type: Boolean, default: false },
@@ -76,6 +77,16 @@ const carSchema = new mongoose.Schema({
         default: ["White", "Silver", "Black"]
     }
 }, { timestamps: true });
+
+// Ensure isAvailable and legacy isAvaliable are always synchronized
+carSchema.pre("save", function (next) {
+    if (this.isAvailable !== undefined) {
+        this.isAvaliable = this.isAvailable;
+    } else if (this.isAvaliable !== undefined) {
+        this.isAvailable = this.isAvaliable;
+    }
+    next();
+});
 
 const Car = mongoose.model('Car', carSchema);
 

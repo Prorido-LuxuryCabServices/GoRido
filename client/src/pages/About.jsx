@@ -487,7 +487,7 @@ const About = () => {
                     Flight Delay Tracking
                   </h4>
                   <p className="text-sm text-[#434655]">
-                    45 mins complimentary airport wait time with automatic arrival sync.
+                    15 mins complimentary airport wait time with automatic arrival sync.
                   </p>
                 </div>
 

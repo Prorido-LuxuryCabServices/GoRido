@@ -43,12 +43,12 @@ const fallbackServices = [
     icon: Plane,
     badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
     tagline: "Guaranteed on-time airport pickup and drop-off with live flight tracking",
-    description: "Never miss a flight or wait at the arrivals terminal. Our polite drivers track your flight status in real time and provide complimentary 45 minutes of wait time with meet & greet at arrival gates.",
+    description: "Never miss a flight or wait at the arrivals terminal. Our polite drivers track your flight status in real time and provide complimentary 15 minutes of wait time with meet & greet at arrival gates.",
     startingPrice: 799,
     pricingUnit: "flat package",
     features: [
       "Live flight delay & arrival tracking",
-      "45 mins complimentary waiting time",
+      "15 mins complimentary waiting time",
       "Meet & Greet service with personalized nameboard",
       "Spacious boot space for luggage & travel bags"
     ],
@@ -731,7 +731,7 @@ const Services = () => {
           },
           {
             q: "What benefits are included with the Airport Cab Transfer service?",
-            a: "Every airport transfer includes live flight delay tracking, complimentary 45 minutes of terminal wait time from touchdown, Meet & Greet with personalized nameboards, and spacious luggage boot space."
+            a: "Every airport transfer includes live flight delay tracking, complimentary 15 minutes of terminal wait time from touchdown, Meet & Greet with personalized nameboards, and spacious luggage boot space."
           },
           {
             q: "Can I book multiple vehicles for weddings, conferences, or group events?",

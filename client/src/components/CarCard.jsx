@@ -3,7 +3,7 @@ import { assets } from '../assets/assets';
 import { useNavigate } from 'react-router-dom';
 import { getCarViewImages } from '../carViewImages';
 import { useAppContext } from '../context/AppContext';
-import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight } from 'lucide-react';
+import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle } from 'lucide-react';
 
 const CarCard = ({ car }) => {
   const { currency = '₹', setBookingDraft } = useAppContext() || {};
@@ -64,7 +64,7 @@ const CarCard = ({ car }) => {
             {tierInfo.label}
           </div>
 
-          {car.isAvaliable ? (
+          {(car.isAvailable ?? car.isAvaliable ?? true) ? (
             <div className="absolute top-3 right-3 bg-emerald-500 text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
               Instant Confirm
             </div>
@@ -147,6 +147,17 @@ const CarCard = ({ car }) => {
           <span>Book Cab</span>
           <ArrowRight size={13} />
         </button>
+        <a
+          href={`https://api.whatsapp.com/send?phone=919873041678&text=${encodeURIComponent(
+            `Hi GoRido, I am interested in renting the ${car.brand} ${car.model} (${car.year || 2024}). Could you share availability and fare details?`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition flex items-center justify-center shrink-0 cursor-pointer"
+          title="Instant WhatsApp Booking Inquiry"
+        >
+          <MessageCircle size={15} />
+        </a>
       </div>
     </div>
   );

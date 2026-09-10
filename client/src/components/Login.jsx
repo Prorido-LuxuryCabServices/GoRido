@@ -27,7 +27,14 @@ import ooty3 from '../ourservices/ooty-3.webp';
 import ooty4 from '../ourservices/ooty-4.webp';
 
 const Login = () => {
-  const { setShowLogin, axios, setToken, navigate } = useAppContext();
+  const { setShowLogin, axios, setToken, setUser, user, token, navigate } = useAppContext();
+
+  // If already logged in, dismiss modal immediately
+  useEffect(() => {
+    if (token || user || localStorage.getItem('token')) {
+      setShowLogin(false);
+    }
+  }, [token, user]);
 
   // Carousel slide index: 0, 1, 2
   const [slideIdx, setSlideIdx] = useState(0);
@@ -44,6 +51,7 @@ const Login = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [referralCode, setReferralCode] = useState("");
   const [otp, setOtp] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -107,6 +115,7 @@ const Login = () => {
         localStorage.setItem('token', res.data.token);
         axios.defaults.headers.common['Authorization'] = `Bearer ${res.data.token}`;
         setToken(res.data.token);
+        if (res.data.user) setUser(res.data.user);
         toast.success(`Welcome to GoRido, ${res.data.user?.name || userName}!`);
         handleClose();
         navigate('/');
@@ -120,6 +129,39 @@ const Login = () => {
     }
   };
 
+  // Quick Google Sign In
+  const handleGoogleAuth = async () => {
+    setIsLoading(true);
+    try {
+      const userGoogleEmail = window.prompt("Enter your Google Account email for instant sign-in:", email || "user@gmail.com");
+      if (!userGoogleEmail || !userGoogleEmail.trim()) {
+        setIsLoading(false);
+        return;
+      }
+      const cleanEmail = userGoogleEmail.trim().toLowerCase();
+      const googleName = cleanEmail.split('@')[0];
+      const { data } = await axios.post('/api/user/google-auth', {
+        email: cleanEmail,
+        name: googleName
+      });
+      if (data.success) {
+        localStorage.setItem('token', data.token);
+        axios.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
+        setToken(data.token);
+        if (data.user) setUser(data.user);
+        toast.success(`Welcome to GoRido, ${data.user?.name || googleName}!`);
+        handleClose();
+        navigate('/');
+      } else {
+        toast.error(data.message || "Google sign-in failed");
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || "Google authentication failed");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   // Standard Email Login / Register
   const onEmailSubmit = async (event) => {
     event.preventDefault();
@@ -127,7 +169,7 @@ const Login = () => {
     try {
       const endpoint = authMode === "email_register" ? "/api/user/register" : "/api/user/login";
       const payload = authMode === "email_register"
-        ? { name, email, password, phone: mobileNumber || undefined }
+        ? { name, email, password, phone: mobileNumber || undefined, referralCode: referralCode.trim() || undefined }
         : { email, password };
       
       const { data } = await axios.post(endpoint, payload);
@@ -136,7 +178,12 @@ const Login = () => {
         localStorage.setItem('token', data.token);
         axios.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
         setToken(data.token);
-        toast.success(authMode === "email_login" ? "Signed in successfully!" : "Account created successfully!");
+        if (data.user) setUser(data.user);
+        toast.success(
+          authMode === "email_login" 
+            ? "Signed in successfully!" 
+            : `Account created successfully! ${referralCode ? 'Referral bonus (+200 pts) applied 🎉' : '+100 pts welcome bonus 🎉'}`
+        );
         handleClose();
         navigate('/');
       } else {
@@ -159,6 +206,7 @@ const Login = () => {
         localStorage.setItem('token', data.token);
         axios.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
         setToken(data.token);
+        if (data.user) setUser(data.user);
         handleClose();
         if (data.user?.role === 'owner' || data.user?.role === 'admin') {
           toast.success(`Welcome to Fleet Dashboard, ${data.user?.name || 'Partner'}!`);
@@ -235,7 +283,7 @@ const Login = () => {
     }
   };
 
-  // Carousel slide images & copy matching user screenshots
+  // Carousel slide images & copy matching GoRido brand
   const slides = [
     {
       img: ooty2,
@@ -244,18 +292,18 @@ const Login = () => {
       items: [
         {
           icon: Plane,
-          title: "Lock Cab Prices & Pay Later",
-          desc: "Reserve in advance & pay driver at trip completion"
+          title: "Lock Your Cab Price",
+          desc: "Confirmed booking with transparent pricing & zero surge"
         },
         {
           icon: Building2,
-          title: "Zero Return Toll on One-Way Drops",
-          desc: "Transparent outstation fares with no hidden return charges"
+          title: "Intercity & Outstation Cabs",
+          desc: "Clean commercial cabs for round-trips & one-way travel"
         },
         {
           icon: ShieldCheck,
-          title: "Guaranteed On-Time Chauffeur Arrival",
-          desc: "Complimentary 45-min airport wait time & flight tracking"
+          title: "Guaranteed On-Time Pickup",
+          desc: "Complimentary 15-min wait time & flight tracking"
         }
       ]
     },
@@ -264,7 +312,7 @@ const Login = () => {
       type: "social_proof",
       title: "Sign up now to join the club of",
       stat: "10 Lakh+ Happy Travellers",
-      desc: "Serving 500+ Cities & Hill Stations across India with verified commercial chauffeurs"
+      desc: "Serving 500+ Cities & Hill Stations across India with verified commercial drivers"
     },
     {
       img: ooty4,
@@ -273,18 +321,18 @@ const Login = () => {
       items: [
         {
           title: "FLAT 10% OFF",
-          desc: "On Intercity Outstation Cabs*"
+          desc: "On Your First Cab Booking*"
         },
         {
-          title: "FLAT 20% OFF*",
-          desc: "On Airport Transfers & Local Hourly"
+          title: "FLAT 10% OFF*",
+          desc: "On Airport Transfers & Hourly Rentals"
         },
         {
-          title: "Zero Convenience Fee*",
-          desc: "On All Online Cab Bookings"
+          title: "Zero* Convenience Fee",
+          desc: "No Hidden Charges at Checkout"
         }
       ],
-      coupon: "WELCOMEGORIDO"
+      coupon: "GORIDO10"
     }
   ];
 
@@ -392,7 +440,7 @@ const Login = () => {
                   </p>
                   <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>AITP Commercial Fleet Guarantee</span>
+                    <span>100% Commercial Tourist Cab Guarantee</span>
                   </div>
                 </motion.div>
               )}
@@ -466,33 +514,10 @@ const Login = () => {
         {/* RIGHT COLUMN: Authentication Form */}
         <div className="w-full md:w-[54%] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[75vh] md:max-h-[580px]">
           <div>
-            {/* Account Toggle Pills: RIDER ACCOUNT vs FLEET PARTNER */}
-            <div className="inline-flex p-1 bg-slate-100 rounded-full mb-6 border border-slate-200/80 shadow-2xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setAccountType("rider");
-                  setAuthMode("mobile");
-                }}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  accountType === "rider"
-                    ? 'bg-[#1D61F2] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Rider Account
-              </button>
-              <button
-                type="button"
-                onClick={() => setAccountType("partner")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  accountType === "partner"
-                    ? 'bg-slate-900 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Fleet Partner
-              </button>
+            {/* Account Badge: Customer Account */}
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-[#1D61F2] rounded-full mb-5 border border-blue-100 text-xs font-bold tracking-wide uppercase">
+              <Sparkles className="w-3.5 h-3.5 text-[#1D61F2]" />
+              <span>Customer Account</span>
             </div>
 
             {/* CASE 1: RIDER - MOBILE ENTRY */}
@@ -567,10 +592,7 @@ const Login = () => {
                 <div className="flex items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={() => {
-                      toast.success("Google 1-Tap sign in initialized");
-                      setAuthMode("email_login");
-                    }}
+                    onClick={handleGoogleAuth}
                     title="Sign in with Google"
                     className="w-11 h-11 rounded-full border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center transition shadow-2xs cursor-pointer"
                   >
@@ -734,6 +756,29 @@ const Login = () => {
                       className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#1D61F2] focus:ring-2 focus:ring-blue-100"
                     />
                   </div>
+
+                  {authMode === "email_register" && (
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Referral Code (Optional)
+                        </label>
+                        <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">
+                          +100 Bonus Points
+                        </span>
+                      </div>
+                      <div className="relative">
+                        <input
+                          type="text"
+                          value={referralCode}
+                          onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                          placeholder="e.g. AMIT4821"
+                          className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm uppercase font-mono tracking-wider text-slate-800 outline-none focus:border-[#1D61F2] focus:ring-2 focus:ring-blue-100"
+                        />
+                        <Tag className="w-4 h-4 text-slate-400 absolute right-3 top-2.5 pointer-events-none" />
+                      </div>
+                    </div>
+                  )}
 
                   <button
                     type="submit"

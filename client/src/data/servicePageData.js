@@ -23,7 +23,7 @@ export const servicePageList = [
     tagline: "Guaranteed on-time airport pickup and drop-off with automated live flight tracking",
     heroTitle: "Executive Airport Chauffeur & Cab Transfers",
     heroDescription:
-      "Never miss a flight or wait at the arrivals terminal again. GoRido monitors your flight in real-time, adjusts pickup schedules for delays, provides complimentary 45 minutes of wait time, and offers personalized Meet & Greet at terminal gates.",
+      "Never miss a flight or wait at the arrivals terminal again. GoRido monitors your flight in real-time, adjusts pickup schedules for delays, provides complimentary 15 minutes of wait time, and offers personalized Meet & Greet at terminal gates.",
     startingPrice: "₹799",
     pricingUnit: "all-inclusive flat package",
     bgPatternType: "airport",
@@ -41,13 +41,13 @@ export const servicePageList = [
     heroImage: airportCabImg,
     heroStats: [
       { label: "On-Time Rate", value: "99.8%" },
-      { label: "Complimentary Wait", value: "45 Mins" },
+      { label: "Complimentary Wait", value: "15 Mins" },
       { label: "Airports Served", value: "35+ Hubs" },
       { label: "Driver Rating", value: "4.92 ★" },
     ],
     features: [
       "Real-time flight arrival & delay synchronization",
-      "Complimentary 45-minute terminal waiting time",
+      "Complimentary 15-minute terminal waiting time",
       "Meet & Greet service with personalized passenger placard",
       "Pre-cooled, sanitized cabin with generous boot space",
       "Assistance with luggage loading and terminal drop-off",
@@ -128,7 +128,7 @@ export const servicePageList = [
     faqs: [
       {
         q: "What happens if my inbound flight lands late or gets rescheduled?",
-        a: "Our dispatch system continuously syncs with live airport flight radar data. We automatically adjust your chauffeur's pickup schedule, and your 45-minute complimentary wait time starts only from the actual wheel-touchdown time."
+        a: "Our dispatch system continuously syncs with live airport flight radar data. We automatically adjust your chauffeur's pickup schedule, and your 15-minute complimentary wait time starts only from the actual wheel-touchdown time."
       },
       {
         q: "Where will I meet my chauffeur at the airport?",

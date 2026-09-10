@@ -18,7 +18,8 @@ export const protect = async (req, res, next) => {
             return res.json({ success: false, message: "not authorized" });
         }
 
-        const user = await User.findById(decoded).select("-password");
+        const userId = (typeof decoded === 'object' && decoded !== null) ? (decoded.id || decoded._id || decoded) : decoded;
+        const user = await User.findById(userId).select("-password");
 
         if (!user) {
             return res.json({ success: false, message: "not authorized - user not found" });
@@ -43,7 +44,8 @@ export const protectOptional = async (req, res, next) => {
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         if (decoded) {
-            const user = await User.findById(decoded).select("-password");
+            const userId = (typeof decoded === 'object' && decoded !== null) ? (decoded.id || decoded._id || decoded) : decoded;
+            const user = await User.findById(userId).select("-password");
             req.user = user || null;
         } else {
             req.user = null;

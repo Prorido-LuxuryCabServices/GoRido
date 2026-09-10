@@ -33,7 +33,7 @@ export const cityRoutes = [
       },
       {
         q: 'Can I request a pickup directly from Delhi Airport (DEL)?',
-        a: 'Yes, GoRido provides 24/7 doorstep pickup from all Indira Gandhi International Airport terminals (T1, T2, T3) with complimentary 45 min flight delay tracking.',
+        a: 'Yes, GoRido provides 24/7 doorstep pickup from all Indira Gandhi International Airport terminals (T1, T2, T3) with complimentary 15 min flight delay waiting time.',
       },
     ],
   },

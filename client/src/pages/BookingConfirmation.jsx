@@ -355,19 +355,38 @@ const BookingConfirmation = () => {
           </div>
 
           {/* Bottom Footer Actions */}
-          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-borderColor pt-6 sm:flex-row sm:justify-end print:hidden">
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-borderColor pt-6 sm:justify-end print:hidden">
             <Link
               to="/booking"
               className="rounded-xl border border-borderColor px-6 py-3 text-center text-xs font-semibold text-gray-700 transition hover:bg-light"
             >
               Book Another Journey
             </Link>
+            <a
+              href={`https://api.whatsapp.com/send?phone=919873041678&text=${encodeURIComponent(
+                `Hello GoRido! I just booked reservation #${booking._id.slice(-8).toUpperCase()} for ${car.brand} ${car.model}. Pickup: ${booking.pickupLocation} on ${booking.pickupDate.split('T')[0]}.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>WhatsApp Updates</span>
+            </a>
+            <a
+              href={`/api/bookings/invoice/${booking._id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className="rounded-xl bg-primary hover:bg-primary-dull px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>Download Official Invoice (PDF)</span>
+            </a>
             <button
               type="button"
               onClick={handlePrintInvoice}
               className="rounded-xl bg-slate-900 hover:bg-slate-800 px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs cursor-pointer"
             >
-              Print / Save PDF Receipt
+              Print Receipt
             </button>
           </div>
         </div>

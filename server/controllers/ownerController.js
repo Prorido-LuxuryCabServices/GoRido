@@ -213,10 +213,17 @@ export const toggleCarAvailability = async (req, res) => {
             return res.json({ success: false, message: "Car not found" });
         }
 
-        car.isAvaliable = !car.isAvaliable;
+        const currentVal = (car.isAvailable !== undefined ? car.isAvailable : car.isAvaliable);
+        car.isAvailable = !currentVal;
+        car.isAvaliable = !currentVal;
         await car.save();
 
-        res.json({ success: true, message: `Car marked as ${car.isAvaliable ? 'Available' : 'Unavailable'}`, isAvaliable: car.isAvaliable });
+        res.json({
+            success: true,
+            message: `Car marked as ${car.isAvailable ? 'Available' : 'Unavailable'}`,
+            isAvailable: car.isAvailable,
+            isAvaliable: car.isAvaliable
+        });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
@@ -282,7 +289,18 @@ export const getDashboardData = async (req, res) => {
 // API to get all customers with booking statistics
 export const getAllCustomers = async (req, res) => {
     try {
-        const users = await User.find({}).select("-password").sort({ createdAt: -1 });
+        const page = parseInt(req.query.page, 10) || 1;
+        const limit = parseInt(req.query.limit, 10) || 0;
+
+        let query = User.find({}).select("-password").sort({ createdAt: -1 });
+        const totalCustomers = await User.countDocuments();
+
+        if (limit > 0) {
+            const skip = (page - 1) * limit;
+            query = query.skip(skip).limit(limit);
+        }
+
+        const users = await query;
         const bookings = await Booking.find({});
 
         const customerList = users.map(user => {
@@ -299,7 +317,16 @@ export const getAllCustomers = async (req, res) => {
             };
         });
 
-        res.json({ success: true, customers: customerList });
+        res.json({
+            success: true,
+            customers: customerList,
+            pagination: limit > 0 ? {
+                total: totalCustomers,
+                page,
+                limit,
+                pages: Math.ceil(totalCustomers / limit)
+            } : null
+        });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
@@ -310,30 +337,66 @@ export const updateUserImage = async (req, res) => {
     try {
         const { _id } = req.user;
         const imageFile = req.file;
+        let finalImageUrl = "";
 
-        if (!imageFile) {
-            return res.json({ success: false, message: "No image uploaded" });
+        if (imageFile) {
+            const fileBuffer = fs.readFileSync(imageFile.path);
+
+            if (process.env.IMAGEKIT_PUBLIC_KEY && process.env.IMAGEKIT_PRIVATE_KEY && process.env.IMAGEKIT_URL_ENDPOINT) {
+                try {
+                    const response = await imagekit.upload({
+                        file: fileBuffer,
+                        fileName: imageFile.originalname,
+                        folder: '/users'
+                    });
+
+                    finalImageUrl = imagekit.url({
+                        path: response.filePath,
+                        transformation: [
+                            { width: '400' },
+                            { quality: 'auto' },
+                            { format: 'webp' }
+                        ]
+                    });
+                } catch (ikErr) {
+                    console.warn("ImageKit upload error, falling back to data URL:", ikErr.message);
+                }
+            }
+
+            // Resilient Fallback: Convert to Base64 data URL
+            if (!finalImageUrl) {
+                const mime = imageFile.mimetype || 'image/jpeg';
+                finalImageUrl = `data:${mime};base64,${fileBuffer.toString('base64')}`;
+            }
+
+            // Cleanup local temp file
+            try {
+                if (fs.existsSync(imageFile.path)) {
+                    fs.unlinkSync(imageFile.path);
+                }
+            } catch (cleanupErr) {
+                // Ignore cleanup errors
+            }
+        } else if (req.body && req.body.imageUrl) {
+            finalImageUrl = req.body.imageUrl;
+        } else {
+            return res.json({ success: false, message: "No image provided" });
         }
 
-        const fileBuffer = fs.readFileSync(imageFile.path);
-        const response = await imagekit.upload({
-            file: fileBuffer,
-            fileName: imageFile.originalname,
-            folder: '/users'
-        });
+        const updatedUser = await User.findByIdAndUpdate(
+            _id,
+            { image: finalImageUrl },
+            { new: true }
+        ).select("-password");
 
-        const optimizedImageUrl = imagekit.url({
-            path: response.filePath,
-            transformation: [
-                { width: '400' },
-                { quality: 'auto' },
-                { format: 'webp' }
-            ]
+        res.json({
+            success: true,
+            message: "Profile photo updated successfully",
+            image: finalImageUrl,
+            user: updatedUser
         });
-
-        await User.findByIdAndUpdate(_id, { image: optimizedImageUrl });
-        res.json({ success: true, message: "Profile image updated successfully", image: optimizedImageUrl });
     } catch (error) {
+        console.error("updateUserImage error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };

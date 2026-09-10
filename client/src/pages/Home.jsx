@@ -2,7 +2,9 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
+import HowItWorks from '../components/HowItWorks';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
+import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import ServiceCards from '../components/ServiceCards';
 import FeaturedSection from '../components/FeaturedSection';
 import Testimonial from '../components/Testimonial';
@@ -13,17 +15,7 @@ import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 
 const Home = () => {
-  const { currency, token, setShowLogin } = useAppContext();
-
-  // Show login popup once per browser session on the homepage (if not logged in)
-  useEffect(() => {
-    if (token) return; // already logged in
-    const alreadySeen = sessionStorage.getItem('gorido_popup_seen');
-    if (alreadySeen) return; // already shown this session
-    sessionStorage.setItem('gorido_popup_seen', 'true');
-    const timer = setTimeout(() => setShowLogin(true), 1500); // slight delay for better UX
-    return () => clearTimeout(timer);
-  }, []);
+  const { currency } = useAppContext();
 
   const tariffData = [
     {
@@ -47,13 +39,6 @@ const Home = () => {
       allowance: 450,
       image: assets.fleet_uniform_hycross,
     },
-    {
-      name: "Luxury",
-      models: "(Mercedes / BMW)",
-      rate: 35,
-      allowance: 600,
-      image: assets.fleet_uniform_luxury,
-    },
   ];
 
   const schema = {
@@ -72,7 +57,7 @@ const Home = () => {
       "postalCode": "248001",
       "addressCountry": "IN"
     },
-    "description": "GoRido offers outstation one-way cabs, local hourly rentals, and airport transfer services with transparent dynamic pricing."
+    "description": "GoRido offers outstation cabs, local hourly rentals, and airport transfer services with transparent dynamic pricing."
   };
 
   return (
@@ -83,17 +68,23 @@ const Home = () => {
         schema={schema}
       />
 
-      {/* Hero Section with Multi-Tab Search */}
+      {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
       <Hero />
 
-      {/* Trust & Security, Moving Brands Marquee, How It Works, and Why GoRido */}
-      <HomeTrustFeatures />
+      {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
+      <FeaturedSection />
 
-      {/* Services Grid Showcase with Watermarks */}
+      {/* How It Works - 4 Simple Steps */}
+      <HowItWorks />
+
+      {/* Services Grid Showcase */}
       <ServiceCards />
 
-      {/* Featured Fleet Catalog */}
-      <FeaturedSection />
+      {/* Popular Intercity Routes & Airport Hubs */}
+      <PopularRoutesAirports />
+
+      {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
+      <HomeTrustFeatures />
 
       {/* Transparent Pricing Engine Section */}
       <section id="pricing" className="relative scroll-mt-28 py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-slate-50/70 via-blue-50/20 to-white border-y border-slate-100">
@@ -209,57 +200,57 @@ const Home = () => {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/70 text-[#1D61F2] text-xs font-bold tracking-wider uppercase mb-5 shadow-2xs w-fit">
                 <BarChart3 size={14} className="text-[#1D61F2]" />
-                <span>Transparent Pricing Engine</span>
+                <span>Clear &amp; Honest Pricing</span>
               </div>
 
               {/* Heading */}
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-black text-slate-900 leading-[1.12] tracking-tight">
-                No Hidden Surges. <br />
+                No Hidden Charges. <br />
                 <span className="text-[#1D61F2]">Pay Only For What You Travel.</span>
               </h2>
 
               {/* Subtitle */}
               <p className="text-slate-500 text-sm sm:text-[15px] mt-4 leading-relaxed font-normal max-w-xl">
-                GoRido eliminates unclear pricing. Our proprietary dynamic pricing engine computes exact fares based on vehicle category, included kilometres, extra km tariffs, and transparent driver allowances.
+                We believe in simple, honest pricing. You see the exact cab fare before you book, with clear per-km rates, free included distance, and zero surprise surge.
               </p>
 
               {/* 3 Benefit Feature Cards */}
               <div className="space-y-3.5 mt-8">
-                {/* Card 1: Zero Return Fare */}
+                {/* Card 1: Fixed Per-KM Rates */}
                 <div className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-emerald-200/50 transition-all">
                   <div className="w-11 h-11 rounded-2xl bg-emerald-100/80 flex items-center justify-center shrink-0 text-emerald-600">
                     <Check size={20} className="stroke-[3]" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Zero Return Fare for One-Way</h3>
+                    <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Fixed Per-KM Rates</h3>
                     <p className="text-xs sm:text-[13px] text-slate-500 mt-1 leading-relaxed">
-                      Why pay round-trip fare when you are only travelling one-way? Save up to 50% on outstation travel.
+                      Clean commercial cabs with simple per-km prices and zero hidden surprises when you pay.
                     </p>
                   </div>
                 </div>
 
-                {/* Card 2: Included Kilometres & Hours */}
+                {/* Card 2: Free Kilometres Included */}
                 <div className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-blue-200/50 transition-all">
                   <div className="w-11 h-11 rounded-2xl bg-blue-100/80 flex items-center justify-center shrink-0 text-[#1D61F2]">
                     <MapPin size={20} className="fill-[#1D61F2] text-[#1D61F2]" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Included Kilometres & Hours</h3>
+                    <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Free Kilometres Included</h3>
                     <p className="text-xs sm:text-[13px] text-slate-500 mt-1 leading-relaxed">
-                      Every local package includes dedicated distance upfront. Clear extra-km rates apply only if you exceed.
+                      Every package comes with free distance upfront. Extra km rates only apply if you travel further.
                     </p>
                   </div>
                 </div>
 
-                {/* Card 3: Clear Tax & Toll Invoicing */}
+                {/* Card 3: Clear GST & Toll Bills */}
                 <div className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-amber-200/50 transition-all">
                   <div className="w-11 h-11 rounded-2xl bg-amber-100/80 flex items-center justify-center shrink-0 text-amber-600">
                     <FileText size={20} className="stroke-[2.2]" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Clear Tax & Toll Invoicing</h3>
+                    <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Clear GST &amp; Toll Bills</h3>
                     <p className="text-xs sm:text-[13px] text-slate-500 mt-1 leading-relaxed">
-                      GST taxes and parking/toll guidelines are clearly outlined before booking confirmation.
+                      Tolls, state taxes, and GST bills are clearly listed so you always know what you are paying for.
                     </p>
                   </div>
                 </div>
@@ -271,22 +262,22 @@ const Home = () => {
                   to="/booking"
                   className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#1D61F2] hover:bg-blue-700 text-white font-bold text-sm rounded-2xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 transition-all hover:-translate-y-0.5 active:translate-y-0 shrink-0 whitespace-nowrap"
                 >
-                  <span>Calculate Your Trip Fare</span>
+                  <span>Check Your Trip Fare</span>
                   <ArrowRight size={16} className="stroke-[2.5]" />
                 </Link>
 
                 <div className="flex items-center gap-3.5 sm:gap-5 text-xs font-semibold text-slate-600 shrink-0 whitespace-nowrap">
                   <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <Lock size={14} className="text-[#1D61F2] stroke-[2.4] shrink-0" />
-                    <span>100% Transparent</span>
+                    <span>100% Clear Pricing</span>
                   </span>
                   <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <Star size={14} className="text-amber-400 fill-amber-400 shrink-0" />
-                    <span>Trusted by Travellers</span>
+                    <span>Loved by Travellers</span>
                   </span>
                   <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <Users size={14} className="text-slate-500 stroke-[2.4] shrink-0" />
-                    <span>All India Service</span>
+                    <span>All India Rides</span>
                   </span>
                 </div>
               </div>

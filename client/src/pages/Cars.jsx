@@ -23,6 +23,10 @@ const Cars = () => {
 
   const [input, setInput] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedFuel, setSelectedFuel] = useState('All');
+  const [selectedSeats, setSelectedSeats] = useState('All');
+  const [selectedTransmission, setSelectedTransmission] = useState('All');
+  const [maxPrice, setMaxPrice] = useState(0);
   const [sortBy, setSortBy] = useState('price-low');
   const [filteredCars, setFilteredCars] = useState([]);
   const [carColors, setCarColors] = useState({});
@@ -51,6 +55,32 @@ const Cars = () => {
       }
     }
 
+    // Fuel Type filter
+    if (selectedFuel !== 'All') {
+      result = result.filter((c) => (c.fuel_type || '').toLowerCase() === selectedFuel.toLowerCase());
+    }
+
+    // Seating Capacity filter
+    if (selectedSeats !== 'All') {
+      if (selectedSeats === '4-5') {
+        result = result.filter((c) => (c.seating_capacity || 4) <= 5);
+      } else if (selectedSeats === '6-7') {
+        result = result.filter((c) => (c.seating_capacity || 4) >= 6 && (c.seating_capacity || 4) <= 7);
+      } else if (selectedSeats === '8+') {
+        result = result.filter((c) => (c.seating_capacity || 4) >= 8);
+      }
+    }
+
+    // Transmission filter
+    if (selectedTransmission !== 'All') {
+      result = result.filter((c) => (c.transmission || '').toLowerCase() === selectedTransmission.toLowerCase());
+    }
+
+    // Max Price filter
+    if (maxPrice > 0) {
+      result = result.filter((c) => (c.starting_from || c.pricePerDay || c.airport_base_price || 0) <= maxPrice);
+    }
+
     // Sort (default: price-low / economy first)
     if (sortBy === 'price-low' || sortBy === 'featured') {
       result.sort((a, b) => (a.airport_base_price || a.starting_from || a.pricePerDay || 0) - (b.airport_base_price || b.starting_from || b.pricePerDay || 0));
@@ -61,7 +91,7 @@ const Cars = () => {
     }
 
     setFilteredCars(result);
-  }, [input, selectedCategory, sortBy, cars]);
+  }, [input, selectedCategory, selectedFuel, selectedSeats, selectedTransmission, maxPrice, sortBy, cars]);
 
   const handleBookNow = (car) => {
     const chosenColor = carColors[car._id] || 'White';
@@ -143,37 +173,121 @@ const Cars = () => {
       {/* Search & Filter Bar */}
       <div id="fleet-list" className="relative scroll-mt-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
         <span id="fleet" className="absolute -top-24 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
-        <div className="bg-white rounded-2xl p-5 border border-borderColor/70 shadow-xs flex flex-wrap items-center justify-between gap-4">
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-gray-400 uppercase mr-1">Category:</span>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${selectedCategory === cat
-                  ? 'bg-primary text-white shadow-xs'
-                  : 'bg-light text-gray-600 hover:bg-gray-200'
-                  }`}
+        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
+          {/* Top Row: Category Tabs */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Vehicle Type:</span>
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${selectedCategory === cat
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            {/* Sort Filter */}
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-slate-400 uppercase">Sort:</span>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50 focus:bg-white outline-none cursor-pointer font-semibold"
               >
-                {cat}
-              </button>
-            ))}
+                <option value="featured">Featured / Recommended</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="seats">Capacity: Seats (High to Low)</option>
+              </select>
+            </div>
           </div>
 
-          {/* Dropdown & Sort Filters */}
-          <div className="flex flex-wrap items-center gap-3">
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="px-3.5 py-1.5 rounded-xl border border-borderColor text-xs text-gray-700 bg-white outline-none cursor-pointer font-medium"
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="seats">Capacity: Seats</option>
-            </select>
+          {/* Bottom Secondary Filter Bar: Fuel, Seating, Transmission, Budget */}
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
+            {/* Fuel Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-slate-500">Fuel:</span>
+              <select
+                value={selectedFuel}
+                onChange={(e) => setSelectedFuel(e.target.value)}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+              >
+                <option value="All">All Fuels</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Electric">Electric (EV)</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+
+            {/* Seating Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-slate-500">Capacity:</span>
+              <select
+                value={selectedSeats}
+                onChange={(e) => setSelectedSeats(e.target.value)}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+              >
+                <option value="All">All Capacities</option>
+                <option value="4-5">4 - 5 Seater</option>
+                <option value="6-7">6 - 7 Seater (Family)</option>
+                <option value="8+">8+ Seater (Tempo/Van)</option>
+              </select>
+            </div>
+
+            {/* Transmission Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-slate-500">Gearbox:</span>
+              <select
+                value={selectedTransmission}
+                onChange={(e) => setSelectedTransmission(e.target.value)}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+              >
+                <option value="All">All Transmissions</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+
+            {/* Price Cap Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-slate-500">Max Budget:</span>
+              <select
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(Number(e.target.value))}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+              >
+                <option value="0">Any Budget</option>
+                <option value="5000">Under {currency}5,000</option>
+                <option value="15000">Under {currency}15,000</option>
+                <option value="35000">Under {currency}35,000</option>
+              </select>
+            </div>
+
+            {/* Reset All */}
+            {(selectedCategory !== 'All' || selectedFuel !== 'All' || selectedSeats !== 'All' || selectedTransmission !== 'All' || maxPrice > 0 || input) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('All');
+                  setSelectedFuel('All');
+                  setSelectedSeats('All');
+                  setSelectedTransmission('All');
+                  setMaxPrice(0);
+                  setInput('');
+                }}
+                className="ml-auto text-primary text-xs font-bold hover:underline cursor-pointer flex items-center gap-1"
+              >
+                <span>Reset All Filters</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -182,17 +296,6 @@ const Cars = () => {
           <p>
             Showing <strong>{filteredCars.length}</strong> cab{filteredCars.length !== 1 ? 's' : ''} available with verified chauffeurs
           </p>
-          {(selectedCategory !== 'All' || input) && (
-            <button
-              onClick={() => {
-                setSelectedCategory('All');
-                setInput('');
-              }}
-              className="text-primary text-xs font-semibold hover:underline cursor-pointer"
-            >
-              Reset Filters
-            </button>
-          )}
         </div>
 
         {/* Loading Skeleton */}
@@ -247,7 +350,7 @@ const Cars = () => {
                         <span>{car.monthlyPromo.badge || 'Monthly Special'}</span>
                       </div>
                     )}
-                    {car.isAvaliable ? (
+                    {(car.isAvailable ?? car.isAvaliable ?? true) ? (
                       <div className="absolute top-3 right-3 bg-emerald-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
                         Available
                       </div>

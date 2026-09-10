@@ -1,380 +1,313 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Star, ShieldCheck, Car, MapPin, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import React from "react";
+import { Star, ShieldCheck, Car, MapPin, Quote } from "lucide-react";
+
+const testimonials = [
+  {
+    name: "Aarav Sharma",
+    initial: "A",
+    location: "Mumbai",
+    route: "Mumbai ➔ Lonavala",
+    vehicle: "Innova Crysta",
+    image: "/testimonials/customer_aarav.jpg",
+    avatarBg: "bg-blue-600",
+    testimonial:
+      "Booked an Innova Crysta for a weekend family trip. The driver was polite, drove smoothly in the ghats, and the car was spotless with cold AC.",
+  },
+  {
+    name: "Priya Iyer",
+    initial: "P",
+    location: "Bengaluru",
+    route: "BLR Airport ➔ Electronic City",
+    vehicle: "Maruti Ertiga",
+    image: "/testimonials/customer_priya.jpg",
+    avatarBg: "bg-teal-600",
+    testimonial:
+      "Early 5 AM airport pickup. Driver arrived 10 minutes before time and waited patiently. Clear billing with no surprise airport parking charges.",
+  },
+  {
+    name: "Rohit Verma",
+    initial: "R",
+    location: "Delhi NCR",
+    route: "Delhi ➔ Agra Highway",
+    vehicle: "Maruti Dzire",
+    image: "/testimonials/customer_rohit.jpg",
+    avatarBg: "bg-indigo-600",
+    testimonial:
+      "Needed a cab for a quick same-day business trip to Agra. Clean sedan, working phone charger, and smooth fast-tag toll transit throughout.",
+  },
+  {
+    name: "Ananya Deshmukh",
+    initial: "A",
+    location: "Pune",
+    route: "Pune ➔ Shirdi",
+    vehicle: "Toyota Etios",
+    image: "/testimonials/customer_ananya.jpg",
+    avatarBg: "bg-rose-600",
+    testimonial:
+      "Traveled with elderly parents. The driver was respectful, helped with all our luggage, and made comfortable stops along the highway.",
+  },
+  {
+    name: "Vikramaditya Rao",
+    initial: "V",
+    location: "Hyderabad",
+    route: "Hyderabad ➔ Vijayawada",
+    vehicle: "Innova Crysta",
+    image: "/testimonials/customer_vikram.jpg",
+    avatarBg: "bg-amber-600",
+    testimonial:
+      "Comfortable intercity ride. The per-km price was transparent with zero hidden fees. Driver had great knowledge of the best highway dhabas.",
+  },
+  {
+    name: "Sneha Mukherjee",
+    initial: "S",
+    location: "Kolkata",
+    route: "CCU Airport ➔ Salt Lake",
+    vehicle: "Honda City",
+    image: "/testimonials/customer_sneha.jpg",
+    avatarBg: "bg-emerald-600",
+    testimonial:
+      "Our flight landed late at midnight. Driver was waiting right at the arrival gate with our name. Felt very safe and comfortable.",
+  },
+  {
+    name: "Rajesh Patel",
+    initial: "R",
+    location: "Ahmedabad",
+    route: "Ahmedabad ➔ Vadodara",
+    vehicle: "Maruti Dzire",
+    image: "/testimonials/customer_rajesh.jpg",
+    avatarBg: "bg-cyan-600",
+    testimonial:
+      "Regularly book GoRido for business commute between Ahmedabad and Baroda. Always on time, polite drivers, and instant GST invoice download.",
+  },
+  {
+    name: "Meera Nambiar",
+    initial: "M",
+    location: "Chennai",
+    route: "Chennai ➔ Pondicherry",
+    vehicle: "Toyota Innova",
+    image: "/testimonials/customer_meera.jpg",
+    avatarBg: "bg-purple-600",
+    testimonial:
+      "Scenic road trip along ECR. Driver drove carefully and let us stop for photos. The car was fresh and smelled great throughout the 4-hour ride.",
+  },
+  {
+    name: "Karan Johar",
+    initial: "K",
+    location: "Chandigarh",
+    route: "Chandigarh ➔ Shimla",
+    vehicle: "Maruti Ertiga",
+    image: "/testimonials/customer_karan.jpg",
+    avatarBg: "bg-orange-600",
+    testimonial:
+      "Hill driving requires experienced drivers. Our driver was skilled and drove safely on mountain turns. Highly recommended for family hill trips.",
+  },
+  {
+    name: "Divya Menon",
+    initial: "D",
+    location: "Kochi",
+    route: "COK Airport ➔ Munnar",
+    vehicle: "Innova Crysta",
+    image: "/testimonials/customer_divya.jpg",
+    avatarBg: "bg-sky-600",
+    testimonial:
+      "Booked for our Kerala vacation. The vehicle was clean and spacious for all our suitcases. Hassle-free booking experience from start to finish.",
+  },
+];
 
 const Testimonial = () => {
-  const testimonials = [
-    {
-      name: "Aarav Sharma",
-      initial: "A",
-      location: "Mumbai, Maharashtra",
-      route: "Mumbai ➔ Mahabaleshwar",
-      vehicle: "Toyota Innova Crysta",
-      avatarBg: "bg-[#2563EB]",
-      vehicleBadge: "bg-blue-50/80 text-slate-700 border-blue-100/70",
-      carIconColor: "text-blue-500",
-      cardBorder: "border-slate-100 hover:border-emerald-200",
-      cornerGlow: "bg-emerald-100/50",
-      shadowGlow: "shadow-[0_8px_30px_-6px_rgba(16,185,129,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(16,185,129,0.22)]",
-      testimonial:
-        "Booked an Innova Crysta for a family trip to Mahabaleshwar. Chauffeur Santosh drove very responsibly through the ghats, didn't honk unnecessarily, and the vehicle had zero old-cab smell. Tolls were included upfront so no stopping for cash payments.",
-    },
-    {
-      name: "Priya Iyer",
-      initial: "P",
-      location: "Bengaluru, Karnataka",
-      route: "BLR Airport T2 ➔ Whitefield",
-      vehicle: "Maruti Suzuki Ertiga",
-      avatarBg: "bg-[#0D9488]",
-      vehicleBadge: "bg-blue-50/80 text-slate-700 border-blue-100/70",
-      carIconColor: "text-blue-500",
-      cardBorder: "border-slate-100 hover:border-blue-200",
-      cornerGlow: "bg-blue-100/50",
-      shadowGlow: "shadow-[0_8px_30px_-6px_rgba(37,99,235,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(37,99,235,0.22)]",
-      testimonial:
-        "Had a 5:30 AM red-eye flight from Kempegowda T2. Driver was parked at my apartment gate by 4:45 AM without a single frantic call. The vehicle was clean, AC was chilled, and the airport toll was already covered in the bill.",
-    },
-    {
-      name: "Rohit Verma",
-      initial: "R",
-      location: "Delhi NCR",
-      route: "Delhi ➔ Agra Highway",
-      vehicle: "Toyota Urban Cruiser Hyryder",
-      avatarBg: "bg-[#7C3AED]",
-      vehicleBadge: "bg-purple-50/80 text-purple-800 border-purple-100/70",
-      carIconColor: "text-purple-500",
-      cardBorder: "border-slate-100 hover:border-purple-200",
-      cornerGlow: "bg-purple-100/50",
-      shadowGlow: "shadow-[0_8px_30px_-6px_rgba(124,58,237,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(124,58,237,0.22)]",
-      testimonial:
-        "Needed a reliable sedan for client visits across Greater Noida and Agra on the Yamuna Expressway. Driver arrived in clean uniform, offered sealed mineral water bottles, and drove within speed limits. Made corporate expense filing effortless with the GST invoice.",
-    },
-    {
-      name: "Ananya Deshmukh",
-      initial: "A",
-      location: "Pune, Maharashtra",
-      route: "Pune ➔ Shirdi Pilgrimage",
-      vehicle: "Maruti Suzuki Dzire",
-      avatarBg: "bg-[#E11D48]",
-      vehicleBadge: "bg-rose-50/80 text-rose-700 border-rose-100/70",
-      carIconColor: "text-rose-500",
-      cardBorder: "border-slate-100 hover:border-rose-200",
-      cornerGlow: "bg-rose-100/50",
-      shadowGlow: "shadow-[0_8px_30px_-6px_rgba(225,29,72,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(225,29,72,0.22)]",
-      testimonial:
-        "Traveled with my elderly parents to Shirdi. The chauffeur was exceptionally courteous, helping with luggage and stopping whenever my mother needed a break. Much better experience than taking private state buses or booking unpredictable local aggregators.",
-    },
-    {
-      name: "Vikramaditya Rao",
-      initial: "V",
-      location: "Hyderabad, Telangana",
-      route: "Hyderabad ➔ Vijayawada",
-      vehicle: "Innova Crysta Luxury",
-      avatarBg: "bg-[#D97706]",
-      vehicleBadge: "bg-amber-50/80 text-amber-700 border-amber-100/70",
-      carIconColor: "text-amber-500",
-      cardBorder: "border-slate-100 hover:border-amber-200",
-      cornerGlow: "bg-amber-100/50",
-      shadowGlow: "shadow-[0_8px_30px_-6px_rgba(217,119,6,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(217,119,6,0.22)]",
-      testimonial:
-        "Booked for an urgent site audit between Hyderabad and Vijayawada. Car arrived 15 mins early, phone charger was working, and the ride was completely rattle-free. Genuine per-km billing without any surprise return tolls.",
-    },
-    {
-      name: "Sneha Mukherjee",
-      initial: "S",
-      location: "Kolkata, West Bengal",
-      route: "Kolkata ➔ Mandarmani Beach",
-      vehicle: "Honda City Executive",
-      avatarBg: "bg-[#059669]",
-      vehicleBadge: "bg-emerald-50/80 text-emerald-700 border-emerald-100/70",
-      carIconColor: "text-emerald-500",
-      cardBorder: "border-slate-100 hover:border-emerald-200",
-      cornerGlow: "bg-emerald-100/50",
-      shadowGlow: "shadow-[0_8px_30px_-6px_rgba(5,150,105,0.12)] hover:shadow-[0_16px_36px_-6px_rgba(5,150,105,0.22)]",
-      testimonial:
-        "Booked a weekend trip from Kolkata to Mandarmani beach. Pristine condition, child seat was arranged upon prior request, and our driver was polite and knew all the cleanest highway food stops.",
-    },
-  ];
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);
-  const [itemsPerView, setItemsPerView] = useState(3);
-  const timerRef = useRef(null);
-
-  // Responsive items-per-view calculation
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 640) {
-        setItemsPerView(1);
-      } else if (window.innerWidth < 1024) {
-        setItemsPerView(2);
-      } else {
-        setItemsPerView(3);
-      }
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Move to next slide
-  const nextSlide = () => {
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => prev + 1);
-  };
-
-  // Move to previous slide
-  const prevSlide = () => {
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
-  };
-
-  // Seamless circular loop when index reaches testimonials.length
-  useEffect(() => {
-    if (currentIndex === testimonials.length) {
-      const snapTimer = setTimeout(() => {
-        setIsTransitioning(false);
-        setCurrentIndex(0);
-      }, 600); // Wait for the 600ms transition to complete before snapping
-      return () => clearTimeout(snapTimer);
-    }
-  }, [currentIndex, testimonials.length]);
-
-  // 2-second interval auto-advance (pauses on hover)
-  useEffect(() => {
-    if (isPaused) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
-
-    timerRef.current = setInterval(() => {
-      nextSlide();
-    }, 2000);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPaused, currentIndex]);
-
-  // Double-extended list so transition is always smooth and never empty
-  const displayList = [...testimonials, ...testimonials.slice(0, 3)];
-
   return (
-    <section className="relative py-20 sm:py-28 overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-[#F0F6FF]/30 border-y border-slate-200/70">
-      {/* Background Micro-Dot Matrix Texture */}
-      <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
+    <section className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F0F5FF]/40 border-y border-blue-100/60 overflow-hidden">
+      {/* 1. Subtle Dot Matrix Texture */}
+      <div className="absolute inset-0 bg-dot-matrix-subtle opacity-35 pointer-events-none" />
 
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-blue-500/[0.04] blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[550px] h-[350px] bg-indigo-500/[0.04] blur-[100px] rounded-full pointer-events-none" />
+      {/* 2. Ambient Soft Glows */}
+      <div className="absolute top-1/4 left-1/10 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Framing Background Motifs (Bound to Max Content Width so they frame the header gracefully across all screens) */}
-      <div className="hidden sm:block absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 h-full pointer-events-none z-0">
-        {/* Top-Left Background Motif: Floating Quote Bubble & Dashed Path */}
-        <div className="absolute -left-6 sm:left-2 lg:left-6 top-6 sm:top-10 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-          <div className="absolute -left-12 -top-12 w-64 h-64 rounded-full border border-blue-200/40 pointer-events-none" />
-          <div className="absolute -left-4 -top-4 w-48 h-48 rounded-full border border-blue-200/25 pointer-events-none" />
+      {/* 3. Decorative Journey & Highway SVG Patterns (Left & Right) */}
+      <div className="hidden sm:block absolute top-0 left-0 w-80 sm:w-96 md:w-[450px] h-full pointer-events-none select-none z-0 overflow-hidden">
+        <svg viewBox="0 0 450 600" fill="none" className="w-full h-full text-[#1D61F2]">
+          {/* Concentric Journey Rings */}
+          <circle cx="30" cy="80" r="100" stroke="currentColor" strokeWidth="1" strokeOpacity="0.08" />
+          <circle cx="30" cy="80" r="180" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" strokeOpacity="0.12" />
+          <circle cx="30" cy="80" r="260" stroke="currentColor" strokeWidth="1" strokeOpacity="0.06" />
 
-          {/* Quote Bubble Badge with floating effect */}
-          <div className="relative w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-blue-100/80 border border-blue-200/70 flex items-center justify-center shadow-xs animate-bounce" style={{ animationDuration: '4s' }}>
-            <Quote size={22} className="text-blue-500 fill-blue-500/20 transform rotate-180" />
-          </div>
+          {/* Highway Ribbon Spline Curve */}
+          <path
+            d="M -30 280 C 70 200, 120 340, 240 240 C 310 180, 360 210, 420 170"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeDasharray="6 8"
+            strokeOpacity="0.16"
+          />
 
-          {/* Dashed trajectory line */}
-          <svg
-            className="w-36 sm:w-56 h-24 sm:h-36 text-blue-300/70 mt-2"
-            viewBox="0 0 200 120"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+          {/* Floating Quote Motif */}
+          <g transform="translate(180, 100)" opacity="0.12">
             <path
-              d="M 20 10 C 20 50, 60 90, 150 110"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeDasharray="4 6"
-              strokeLinecap="round"
+              d="M10 25h12v-12h-8c0-5 3-8 8-8v-5c-8 0-12 5-12 13v12zm24 0h12v-12h-8c0-5 3-8 8-8v-5c-8 0-12 5-12 13v12z"
+              fill="currentColor"
             />
-          </svg>
-        </div>
+          </g>
 
-        {/* Top-Right Background Motif: Floating Car Badge & Dashed Path */}
-        <div className="absolute -right-6 sm:right-2 lg:right-6 top-6 sm:top-10 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-          <div className="absolute -right-16 -top-16 w-68 h-68 rounded-full border border-blue-200/40 pointer-events-none" />
-          <div className="absolute -right-8 -top-8 w-52 h-52 rounded-full border border-blue-200/25 pointer-events-none" />
+          {/* Route Milestone Dots */}
+          <circle cx="120" cy="285" r="3.5" fill="currentColor" fillOpacity="0.25" />
+          <circle cx="240" cy="240" r="4.5" fill="currentColor" fillOpacity="0.3" />
+          <circle cx="360" cy="195" r="3" fill="currentColor" fillOpacity="0.2" />
 
-          {/* Car Badge with smooth animation */}
-          <div className="relative ml-auto mr-2 sm:mr-0 w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-blue-100/80 border border-blue-200/70 flex items-center justify-center shadow-xs animate-pulse">
-            <Car size={24} className="text-blue-500 fill-blue-500/20" />
-          </div>
-
-          {/* Dashed trajectory line */}
-          <svg
-            className="w-36 sm:w-56 h-24 sm:h-36 text-blue-300/70 mt-2"
-            viewBox="0 0 200 120"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M 180 10 C 180 50, 140 90, 50 110"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeDasharray="4 6"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
+          {/* Coordinate Marks */}
+          <path d="M 60 420 L 72 420 M 66 414 L 66 426" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.18" />
+          <path d="M 180 500 L 192 500 M 186 494 L 186 506" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.18" />
+        </svg>
       </div>
 
-      <div className="relative px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 max-w-7xl mx-auto z-10">
+      <div className="hidden sm:block absolute bottom-0 right-0 w-80 sm:w-96 md:w-[450px] h-full pointer-events-none select-none z-0 overflow-hidden">
+        <svg viewBox="0 0 450 600" fill="none" className="w-full h-full text-[#1D61F2]">
+          {/* Journey Path Arcs */}
+          <path
+            d="M 450 350 C 350 420, 260 300, 160 400 C 90 470, 40 440, -10 500"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeDasharray="8 6"
+            strokeOpacity="0.14"
+          />
+          <path
+            d="M 450 460 C 370 510, 310 440, 210 520"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeOpacity="0.09"
+          />
+
+          {/* Concentric Radar Rings on bottom right */}
+          <circle cx="400" cy="500" r="90" stroke="currentColor" strokeWidth="1" strokeOpacity="0.08" />
+          <circle cx="400" cy="500" r="170" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" strokeOpacity="0.1" />
+
+          {/* Milestone Badge Pill */}
+          <g transform="translate(210, 410)">
+            <circle cx="0" cy="0" r="3.5" fill="currentColor" fillOpacity="0.35" />
+            <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.35" fontSize="10" fontWeight="bold" fontFamily="sans-serif">HAPPY RIDERS</text>
+          </g>
+
+          {/* Grid Dots */}
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3].map((c) => (
+              <circle
+                key={`testi-dot-${r}-${c}`}
+                cx={320 + c * 24}
+                cy={220 + r * 22}
+                r="1.5"
+                fill="currentColor"
+                fillOpacity={0.08 + (r + c) * 0.015}
+              />
+            ))
+          )}
+        </svg>
+      </div>
+
+      <div className="relative px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/70 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3.5 shadow-2xs">
-            <Star size={13} className="text-blue-500 fill-blue-500/20" />
-            Verified Rider Feedback
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1D61F2] text-xs font-bold uppercase tracking-wider mb-3.5 shadow-2xs">
+            <Star size={13} className="text-amber-500 fill-amber-500" />
+            Happy Riders Across India
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             What Our <span className="text-[#1D61F2]">Customers</span> Say
           </h2>
-          <p className="text-slate-500 text-sm sm:text-base mt-3 leading-relaxed">
-            See why travelers across India trust GoRido for a comfortable, transparent, and verified chauffeur experience.
+          <p className="text-slate-500 text-xs sm:text-sm md:text-base mt-2.5 leading-relaxed">
+            Real stories from people who travel with GoRido every day for comfortable and on-time rides.
           </p>
         </div>
 
-        {/* Carousel Container with Hover-Pause */}
-        <div
-          className="relative overflow-hidden py-4 -my-4"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          {/* Slider Track: shifts by 1 card every 2 seconds */}
-          <div
-            className="flex"
-            style={{
-              transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
-              transition: isTransitioning
-                ? "transform 600ms cubic-bezier(0.16, 1, 0.3, 1)"
-                : "none",
-            }}
-          >
-            {displayList.map((item, index) => (
-              <div
-                key={index}
-                className="shrink-0 px-3"
-                style={{ width: `${100 / itemsPerView}%` }}
-              >
-                <div
-                  className={`group relative bg-white p-6 sm:p-7 rounded-[2rem] border ${item.cardBorder} ${item.shadowGlow} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden h-full`}
-                >
-                  {/* Corner Ambient Glow Wash */}
-                  <div
-                    className={`absolute -right-10 -bottom-10 w-36 h-36 rounded-full blur-2xl pointer-events-none transition-opacity duration-300 opacity-70 group-hover:opacity-100 ${item.cornerGlow}`}
-                  />
-
-                  <div>
-                    {/* Header: Circle Avatar, Name & Verified Badge */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-12 h-12 rounded-full ${item.avatarBg} text-white flex items-center justify-center font-bold text-lg shadow-xs group-hover:scale-105 transition-transform`}
-                        >
-                          {item.initial}
-                        </div>
-
-                        <div>
-                          <h4 className="font-bold text-slate-900 text-base leading-snug">
-                            {item.name}
-                          </h4>
-                          <p className="text-xs text-slate-400 mt-0.5">{item.location}</p>
-                        </div>
-                      </div>
-
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/80 shadow-2xs">
-                        <ShieldCheck size={13} className="text-emerald-600" />
-                        Verified
-                      </span>
+        {/* 10 Testimonials Grid: 5 top row + 5 bottom row on desktop; 1-2 on mobile */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-4">
+          {testimonials.map((item, idx) => (
+            <div
+              key={idx}
+              className="bg-white/95 backdrop-blur-xs rounded-xl sm:rounded-2xl p-4 sm:p-4.5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 flex flex-col justify-between group"
+            >
+              <div>
+                {/* User Header */}
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-sm ring-1 ring-slate-200 group-hover:ring-blue-400 group-hover:scale-105 transition-all">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-cover object-center"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          if (e.currentTarget.nextElementSibling) {
+                            e.currentTarget.nextElementSibling.style.display = 'flex';
+                          }
+                        }}
+                      />
+                    ) : null}
+                    <div
+                      className={`w-full h-full ${item.avatarBg} text-white font-bold text-sm items-center justify-center ${item.image ? 'hidden' : 'flex'}`}
+                    >
+                      {item.initial}
                     </div>
-
-                    {/* Stars Rating & Vehicle Tag */}
-                    <div className="flex items-center justify-between mt-5 pt-4 border-t border-slate-100 gap-2">
-                      <div className="flex items-center gap-1 shrink-0">
-                        {Array(5)
-                          .fill(0)
-                          .map((_, i) => (
-                            <Star
-                              key={i}
-                              size={15}
-                              className="text-amber-400 fill-amber-400"
-                            />
-                          ))}
-                        <span className="text-xs font-bold text-slate-800 ml-1">5.0</span>
-                      </div>
-
-                      <span
-                        className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md border shrink-0 ${item.vehicleBadge}`}
-                      >
-                        <Car size={13} className={item.carIconColor} />
-                        {item.vehicle}
-                      </span>
-                    </div>
-
-                    {/* Testimonial Quote Text */}
-                    <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed mt-4 font-normal relative z-10">
-                      "{item.testimonial}"
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-bold text-xs sm:text-sm text-slate-900 truncate leading-tight">
+                      {item.name}
+                    </h4>
+                    <p className="text-[11px] text-slate-400 truncate flex items-center gap-1 mt-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0" />
+                      <span>{item.location}</span>
                     </p>
                   </div>
-
-                  {/* Bottom Route Footer */}
-                  <div className="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs relative z-10">
-                    <div className="flex items-center gap-1.5 text-slate-400 font-medium">
-                      <MapPin size={13} className="text-slate-400" />
-                      <span>Route:</span>
-                    </div>
-                    <span className="font-bold text-[#1D61F2] tracking-tight">{item.route}</span>
-                  </div>
                 </div>
+
+                {/* Rating Stars & Vehicle */}
+                <div className="flex items-center justify-between gap-1 mb-2.5 pb-2.5 border-b border-slate-100">
+                  <div className="flex items-center gap-0.5">
+                    {Array(5)
+                      .fill(0)
+                      .map((_, i) => (
+                        <Star
+                          key={i}
+                          size={11}
+                          className="text-amber-400 fill-amber-400"
+                        />
+                      ))}
+                    <span className="text-[11px] font-bold text-slate-700 ml-1">5.0</span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 bg-slate-100/80 px-2 py-0.5 rounded">
+                    <Car size={10} className="text-[#1D61F2]" />
+                    <span className="truncate max-w-[80px]">{item.vehicle}</span>
+                  </span>
+                </div>
+
+                {/* Quote Text */}
+                <p className="text-slate-600 text-xs leading-relaxed italic">
+                  "{item.testimonial}"
+                </p>
               </div>
-            ))}
-          </div>
+
+              {/* Bottom Route Badge */}
+              <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-slate-500">
+                <MapPin size={11} className="text-blue-500 shrink-0" />
+                <span className="font-semibold text-slate-700 truncate">{item.route}</span>
+              </div>
+            </div>
+          ))}
         </div>
 
-        {/* Carousel Navigation Bar & Pagination Dots */}
-        <div className="flex items-center justify-between mt-10 max-w-sm mx-auto">
-          {/* Previous Arrow Button */}
-          <button
-            onClick={prevSlide}
-            aria-label="Previous testimonial"
-            className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#1D61F2] hover:border-blue-300 shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
-          >
-            <ChevronLeft size={20} />
-          </button>
-
-          {/* Active Dot Indicators */}
-          <div className="flex items-center gap-2">
-            {testimonials.map((_, dotIndex) => (
-              <button
-                key={dotIndex}
-                onClick={() => {
-                  setIsTransitioning(true);
-                  setCurrentIndex(dotIndex);
-                }}
-                aria-label={`Go to slide ${dotIndex + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  currentIndex % testimonials.length === dotIndex
-                    ? "w-7 bg-[#1D61F2]"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
-                }`}
-              />
-            ))}
+        {/* Trust Footer Bar */}
+        <div className="mt-10 pt-6 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-600 font-medium text-center">
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck size={16} className="text-emerald-600" />
+            <span>100% Verified Rides</span>
           </div>
-
-          {/* Next Arrow Button */}
-          <button
-            onClick={nextSlide}
-            aria-label="Next testimonial"
-            className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#1D61F2] hover:border-blue-300 shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
-          >
-            <ChevronRight size={20} />
-          </button>
+          <div className="flex items-center gap-1.5">
+            <Star size={16} className="text-amber-500 fill-amber-500" />
+            <span>4.9 / 5 Average Rating</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Car size={16} className="text-blue-600" />
+            <span>Cabs in 500+ Indian Cities</span>
+          </div>
         </div>
       </div>
     </section>
@@ -382,4 +315,3 @@ const Testimonial = () => {
 };
 
 export default Testimonial;
-

@@ -6,7 +6,11 @@ import {
     getBookingById,
     getOwnerBookings,
     getUserBookings,
-    cancelUserBooking
+    cancelUserBooking,
+    submitReview,
+    modifyBooking,
+    getBookedDates,
+    downloadInvoice
 } from "../controllers/bookingController.js";
 import { assignDriver } from "../controllers/ownerController.js";
 import { protect, protectOptional } from "../middleware/auth.js";
@@ -20,6 +24,10 @@ bookingRouter.get('/owner', protect, getOwnerBookings);
 bookingRouter.post('/change-status', protect, changeBookingStatus);
 bookingRouter.post('/assign-driver', protect, assignDriver);
 bookingRouter.post('/cancel', protect, cancelUserBooking);
+bookingRouter.post('/review', protect, submitReview);
+bookingRouter.post('/modify', protect, modifyBooking);
+bookingRouter.get('/booked-dates/:carId', getBookedDates);
+bookingRouter.get('/invoice/:bookingId', protectOptional, downloadInvoice);
 bookingRouter.get('/:bookingId', protectOptional, getBookingById);
 
 export default bookingRouter;

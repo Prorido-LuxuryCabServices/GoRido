@@ -1,7 +1,9 @@
 import Booking from "../models/Booking.js";
 import Car from "../models/Car.js";
+import User from "../models/User.js";
 import { computeFareBreakdown, computeAirportFareBreakdown } from "./pricingController.js";
 import { sendBookingConfirmationEmail } from "../utils/emailService.js";
+import { generateInvoicePDF } from "../utils/invoiceGenerator.js";
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (carId, pickupDate, returnDate) => {
@@ -19,7 +21,7 @@ export const checkAvailabilityOfCar = async (req, res) => {
     try {
         const { location, pickupDate, returnDate } = req.body;
 
-        const query = { isAvaliable: true };
+        const query = { $or: [{ isAvailable: true }, { isAvaliable: true }] };
         if (location) {
             query.location = { $regex: new RegExp(location, "i") };
         }
@@ -262,19 +264,40 @@ export const cancelUserBooking = async (req, res) => {
     }
 };
 
-// API to get Owner / Admin Bookings
+// API to get Owner / Admin Bookings with optional Pagination
 export const getOwnerBookings = async (req, res) => {
     try {
         if (req.user.role !== "owner" && req.user.role !== "admin") {
             return res.json({ success: false, message: "Unauthorized" });
         }
 
-        const bookings = await Booking.find({})
+        const page = parseInt(req.query.page, 10) || 1;
+        const limit = parseInt(req.query.limit, 10) || 0; // 0 means return all (backwards compatible)
+
+        let query = Booking.find({})
             .populate("car user")
             .select("-user.password")
             .sort({ createdAt: -1 });
 
-        res.json({ success: true, bookings });
+        const totalBookings = await Booking.countDocuments();
+
+        if (limit > 0) {
+            const skip = (page - 1) * limit;
+            query = query.skip(skip).limit(limit);
+        }
+
+        const bookings = await query;
+
+        res.json({
+            success: true,
+            bookings,
+            pagination: limit > 0 ? {
+                total: totalBookings,
+                page,
+                limit,
+                pages: Math.ceil(totalBookings / limit)
+            } : null
+        });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
@@ -301,6 +324,171 @@ export const changeBookingStatus = async (req, res) => {
 
         res.json({ success: true, message: "Booking updated successfully", booking });
     } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Customer Submit Trip Review & Rating
+export const submitReview = async (req, res) => {
+    try {
+        const { bookingId, rating, review } = req.body;
+
+        if (!bookingId || !rating) {
+            return res.json({ success: false, message: "Booking ID and numeric rating (1-5) are required" });
+        }
+
+        const booking = await Booking.findById(bookingId);
+        if (!booking) {
+            return res.json({ success: false, message: "Booking not found" });
+        }
+
+        // Verify authorization: check either req.user._id or customerEmail
+        const isOwnerOfBooking =
+            (req.user && booking.user && booking.user.toString() === req.user._id.toString()) ||
+            (req.user && booking.customerEmail && booking.customerEmail.toLowerCase().trim() === req.user.email.toLowerCase().trim());
+
+        if (!isOwnerOfBooking && req.user.role !== "admin") {
+            return res.json({ success: false, message: "You can only review your own trips" });
+        }
+
+        booking.rating = Number(rating);
+        booking.review = (review || "").trim();
+        booking.reviewedAt = new Date();
+        await booking.save();
+
+        // Award 50 bonus loyalty points to user for reviewing!
+        if (req.user) {
+            await User.findByIdAndUpdate(req.user._id, { $inc: { loyaltyPoints: 50 } });
+        }
+
+        res.json({
+            success: true,
+            message: "Thank you for your feedback! 50 GoRido Reward Points have been added to your account.",
+            booking
+        });
+    } catch (error) {
+        console.error("submitReview error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Modify Booking Dates & Times
+export const modifyBooking = async (req, res) => {
+    try {
+        const { bookingId, pickupDate, returnDate, pickupTime, notes } = req.body;
+
+        if (!bookingId || !pickupDate || !returnDate) {
+            return res.json({ success: false, message: "Booking ID, new pickup and return dates are required" });
+        }
+
+        const booking = await Booking.findById(bookingId);
+        if (!booking) {
+            return res.json({ success: false, message: "Booking not found" });
+        }
+
+        const isOwnerOfBooking =
+            (req.user && booking.user && booking.user.toString() === req.user._id.toString()) ||
+            (req.user && booking.customerEmail && booking.customerEmail.toLowerCase().trim() === req.user.email.toLowerCase().trim()) ||
+            req.user.role === "admin" || req.user.role === "owner";
+
+        if (!isOwnerOfBooking) {
+            return res.json({ success: false, message: "Unauthorized to modify this booking" });
+        }
+
+        if (booking.status === "cancelled" || booking.status === "completed") {
+            return res.json({ success: false, message: `Cannot modify a ${booking.status} trip` });
+        }
+
+        // Check if car is available for the new date range (excluding current booking)
+        const conflictingBookings = await Booking.find({
+            _id: { $ne: booking._id },
+            car: booking.car,
+            status: { $in: ["pending", "confirmed"] },
+            pickupDate: { $lte: new Date(returnDate) },
+            returnDate: { $gte: new Date(pickupDate) }
+        });
+
+        if (conflictingBookings.length > 0) {
+            return res.json({
+                success: false,
+                message: "Vehicle is already booked by another customer for the selected dates. Please choose alternative dates."
+            });
+        }
+
+        // Log modification history
+        booking.modificationHistory.push({
+            modifiedAt: new Date(),
+            previousPickupDate: booking.pickupDate,
+            previousReturnDate: booking.returnDate,
+            previousPickupTime: booking.pickupTime,
+            previousPrice: booking.price,
+            priceDifference: 0,
+            notes: notes || "Dates adjusted by user"
+        });
+
+        booking.pickupDate = new Date(pickupDate);
+        booking.returnDate = new Date(returnDate);
+        if (pickupTime) booking.pickupTime = pickupTime;
+
+        await booking.save();
+
+        res.json({
+            success: true,
+            message: "Your booking dates have been successfully updated!",
+            booking
+        });
+    } catch (error) {
+        console.error("modifyBooking error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Get Booked Dates for Car Availability Calendar
+export const getBookedDates = async (req, res) => {
+    try {
+        const { carId } = req.params;
+        if (!carId) {
+            return res.json({ success: false, message: "Car ID is required" });
+        }
+
+        // Fetch all upcoming confirmed/pending bookings
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const bookings = await Booking.find({
+            car: carId,
+            status: { $in: ["confirmed", "pending"] },
+            returnDate: { $gte: today }
+        }).select("pickupDate returnDate");
+
+        const bookedRanges = bookings.map(b => ({
+            from: b.pickupDate,
+            to: b.returnDate
+        }));
+
+        res.json({ success: true, bookedRanges });
+    } catch (error) {
+        console.error("getBookedDates error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Download PDF Tax Invoice
+export const downloadInvoice = async (req, res) => {
+    try {
+        const { bookingId } = req.params;
+        const booking = await Booking.findById(bookingId).populate("car user");
+
+        if (!booking) {
+            return res.status(404).json({ success: false, message: "Booking not found" });
+        }
+
+        res.setHeader("Content-Type", "application/pdf");
+        res.setHeader("Content-Disposition", `attachment; filename="GoRido-Invoice-${booking._id.toString().slice(-6).toUpperCase()}.pdf"`);
+
+        generateInvoicePDF(booking, res);
+    } catch (error) {
+        console.error("downloadInvoice error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };

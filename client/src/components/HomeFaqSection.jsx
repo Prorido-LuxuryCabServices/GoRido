@@ -16,7 +16,7 @@ const homeFaqs = [
   },
   {
     question: "What happens if my flight is delayed for an airport pickup?",
-    answer: "Our automated flight-tracking system monitors your flight number in real time. Your chauffeur will automatically adjust their arrival time to your actual touchdown, and we provide 45 minutes of complimentary waiting time.",
+    answer: "Our automated flight-tracking system monitors your flight number in real time. Your chauffeur will automatically adjust their arrival time to your actual touchdown, and we provide 15 minutes of complimentary waiting time.",
     category: "Airport Transfers",
   },
   {

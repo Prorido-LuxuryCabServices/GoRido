@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Lock,
   Car,
@@ -10,6 +10,14 @@ import {
   Phone,
   Clock,
   ArrowRight,
+  Star,
+  Download,
+  Edit2,
+  CheckCircle2,
+  AlertCircle,
+  MessageCircle,
+  Sparkles,
+  ChevronRight
 } from 'lucide-react';
 import { assets } from '../assets/assets';
 import Title from '../components/Title';
@@ -18,12 +26,28 @@ import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 
 const MyBookings = () => {
-  const { axios, user, currency, setShowLogin, cars } = useAppContext();
+  const { axios, user, currency, setShowLogin } = useAppContext();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  // Cancellation State
   const [cancelModalBooking, setCancelModalBooking] = useState(null);
   const [cancelReason, setCancelReason] = useState('');
   const [isCancelling, setIsCancelling] = useState(false);
+
+  // Review Modal State
+  const [reviewModalBooking, setReviewModalBooking] = useState(null);
+  const [rating, setRating] = useState(5);
+  const [hoverRating, setHoverRating] = useState(0);
+  const [reviewText, setReviewText] = useState('');
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
+
+  // Modify Booking Modal State
+  const [modifyModalBooking, setModifyModalBooking] = useState(null);
+  const [modifyPickupDate, setModifyPickupDate] = useState('');
+  const [modifyReturnDate, setModifyReturnDate] = useState('');
+  const [modifyPickupTime, setModifyPickupTime] = useState('10:00 AM');
+  const [isModifying, setIsModifying] = useState(false);
 
   const fetchMyBookings = async () => {
     try {
@@ -65,6 +89,67 @@ const MyBookings = () => {
     }
   };
 
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    if (!reviewModalBooking) return;
+
+    try {
+      setIsSubmittingReview(true);
+      const { data } = await axios.post('/api/bookings/review', {
+        bookingId: reviewModalBooking._id,
+        rating,
+        review: reviewText
+      });
+
+      if (data.success) {
+        toast.success(data.message || 'Review recorded successfully! +50 Points');
+        setReviewModalBooking(null);
+        setReviewText('');
+        fetchMyBookings();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    } finally {
+      setIsSubmittingReview(false);
+    }
+  };
+
+  const handleOpenModify = (booking) => {
+    setModifyModalBooking(booking);
+    setModifyPickupDate(booking.pickupDate ? booking.pickupDate.split('T')[0] : '');
+    setModifyReturnDate(booking.returnDate ? booking.returnDate.split('T')[0] : '');
+    setModifyPickupTime(booking.pickupTime || '10:00 AM');
+  };
+
+  const handleSubmitModify = async (e) => {
+    e.preventDefault();
+    if (!modifyModalBooking) return;
+
+    try {
+      setIsModifying(true);
+      const { data } = await axios.post('/api/bookings/modify', {
+        bookingId: modifyModalBooking._id,
+        pickupDate: modifyPickupDate,
+        returnDate: modifyReturnDate,
+        pickupTime: modifyPickupTime
+      });
+
+      if (data.success) {
+        toast.success(data.message);
+        setModifyModalBooking(null);
+        fetchMyBookings();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    } finally {
+      setIsModifying(false);
+    }
+  };
+
   useEffect(() => {
     if (user) {
       fetchMyBookings();
@@ -73,19 +158,37 @@ const MyBookings = () => {
     }
   }, [user]);
 
+  // Helper to determine status step in live timeline
+  const getTimelineStep = (booking) => {
+    if (booking.status === 'cancelled') return -1;
+    if (booking.status === 'completed') return 4;
+    if (booking.driverName) return 3;
+    if (booking.status === 'confirmed' || booking.paymentStatus === 'paid') return 2;
+    return 1;
+  };
+
   return (
-    <div className="bg-light/30 min-h-screen py-8 sm:py-12 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32">
+    <div className="bg-gradient-to-b from-[#F3F6FF]/60 via-light/20 to-white min-h-screen py-8 sm:py-12 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32">
       <SEO
-        title="My Bookings & Travel History"
-        description="View your active and past GoRido car rental bookings, download receipts, track driver dispatch, or manage cancellations."
+        title="My Bookings & Travel History - GoRido"
+        description="View your active and past GoRido car rental bookings, download receipts, track driver dispatch, rate your trips, or manage cancellations."
       />
 
       <div className="max-w-6xl mx-auto">
-        <Title
-          title="My Bookings"
-          subTitle="View and manage all your active reservations, past trips, and tax invoices"
-          align="left"
-        />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <Title
+            title="My Bookings & Trips"
+            subTitle="View and manage all your active reservations, past trips, and tax invoices"
+            align="left"
+          />
+          <Link
+            to="/profile"
+            className="self-start sm:self-center px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-primary text-slate-700 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs"
+          >
+            <User size={13} className="text-primary" />
+            <span>My Profile & Rewards</span>
+          </Link>
+        </div>
 
         {!user ? (
           <div className="mt-12 bg-white rounded-3xl p-10 sm:p-14 text-center border border-borderColor shadow-sm max-w-lg mx-auto">
@@ -96,14 +199,14 @@ const MyBookings = () => {
             </p>
             <button
               onClick={() => setShowLogin(true)}
-              className="mt-6 px-8 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer inline-flex items-center gap-1.5"
+              className="mt-6 px-8 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer inline-flex items-center gap-1.5 active:scale-95"
             >
               <span>Sign In / Register</span>
               <ArrowRight size={13} />
             </button>
           </div>
         ) : loading ? (
-          <div className="text-center py-20 text-gray-500">Loading your reservations...</div>
+          <div className="text-center py-20 text-gray-500 font-medium">Loading your reservations...</div>
         ) : bookings.length === 0 ? (
           <div className="mt-10 space-y-10">
             <div className="bg-white rounded-3xl p-10 sm:p-12 text-center border border-borderColor shadow-sm">
@@ -134,138 +237,276 @@ const MyBookings = () => {
             {bookings.map((booking, index) => {
               const isPaid = booking.paymentStatus === 'paid';
               const canCancel = booking.status === 'pending' || booking.status === 'confirmed';
+              const canModify = booking.status === 'pending' || booking.status === 'confirmed';
+              const isCompleted = booking.status === 'completed';
+              const step = getTimelineStep(booking);
 
               return (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.08, duration: 0.4 }}
+                  transition={{ delay: index * 0.06, duration: 0.35 }}
                   key={booking._id}
-                  className="bg-white rounded-3xl p-6 sm:p-7 border border-borderColor/80 shadow-sm hover:shadow-md transition grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                  className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md transition space-y-5"
                 >
-                  {/* Car Image + Details (Col 4) */}
-                  <div className="md:col-span-4 flex items-center gap-4">
-                    <img
-                      src={booking.car?.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
-                      alt=""
-                      className="w-24 h-20 sm:w-28 sm:h-24 aspect-video rounded-2xl object-cover bg-light border border-borderColor shrink-0"
-                    />
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-light text-primary">
-                          {booking.serviceType ? booking.serviceType.replace('_', ' ') : 'Rental'}
+                  {/* Card Top Row: Image & Car, Service, Status */}
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    {/* Car Image + Details (Col 4) */}
+                    <div className="md:col-span-4 flex items-center gap-4">
+                      <img
+                        src={booking.car?.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
+                        alt=""
+                        className="w-24 h-20 sm:w-28 sm:h-24 aspect-video rounded-2xl object-cover bg-light border border-borderColor shrink-0"
+                      />
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-light text-primary">
+                            {booking.serviceType ? booking.serviceType.replace('_', ' ') : 'Rental'}
+                          </span>
+                        </div>
+                        <h4 className="text-base font-bold text-gray-900 mt-1">
+                          {booking.car ? `${booking.car.brand} ${booking.car.model}` : 'Vehicle'}
+                        </h4>
+                        <p className="text-xs text-gray-400 mt-0.5 font-mono">
+                          Booking ID: #{booking._id.slice(-6).toUpperCase()}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Trip Details (Col 5) */}
+                    <div className="md:col-span-5 text-xs text-gray-600 space-y-2 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold capitalize ${
+                          booking.status === 'confirmed'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : booking.status === 'completed'
+                            ? 'bg-blue-100 text-blue-800'
+                            : booking.status === 'cancelled'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-amber-100 text-amber-800'
+                        }`}>
+                          Status: {booking.status}
+                        </span>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
+                          isPaid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600'
+                        }`}>
+                          {isPaid ? 'Paid' : 'Pay on Pickup'}
                         </span>
                       </div>
-                      <h4 className="text-base font-bold text-gray-900 mt-1">
-                        {booking.car ? `${booking.car.brand} ${booking.car.model}` : 'Vehicle'}
-                      </h4>
-                      <p className="text-xs text-gray-400 mt-0.5">
-                        Booking ID: #{booking._id.slice(-6).toUpperCase()}
-                      </p>
-                    </div>
-                  </div>
 
-                  {/* Trip Details (Col 5) */}
-                  <div className="md:col-span-5 text-xs text-gray-600 space-y-2.5 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold capitalize ${
-                        booking.status === 'confirmed'
-                          ? 'bg-green-100 text-green-700'
-                          : booking.status === 'completed'
-                          ? 'bg-blue-100 text-blue-700'
-                          : booking.status === 'cancelled'
-                          ? 'bg-red-100 text-red-700'
-                          : 'bg-amber-100 text-amber-700'
-                      }`}>
-                        Status: {booking.status}
-                      </span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
-                        isPaid ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-100 text-gray-600'
-                      }`}>
-                        {isPaid ? 'Paid' : 'Pay on Pickup'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-start gap-2 text-gray-800 font-medium">
-                      <MapPin size={14} className="text-primary shrink-0 mt-0.5" />
-                      <span>{booking.pickupLocation} {booking.dropLocation && `➔ ${booking.dropLocation}`}</span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-gray-500">
-                      <Calendar size={14} className="text-slate-400 shrink-0" />
-                      <span>
-                        {booking.pickupDate.split('T')[0]} ({booking.pickupTime || '10:00 AM'}) to {booking.returnDate.split('T')[0]}
-                      </span>
-                    </div>
-
-                    {/* Driver Card / Dispatch Notice */}
-                    {booking.driverName ? (
-                      <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-900 space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-xs flex items-center gap-1.5 text-emerald-800">
-                            <User size={13} className="text-emerald-700" />
-                            <span>{booking.driverName}</span>
-                            {booking.vehicleNumber && <span className="px-1.5 py-0.2 bg-white text-emerald-700 rounded border border-emerald-300 text-[10px] uppercase font-mono">{booking.vehicleNumber}</span>}
-                          </span>
-                          <a
-                            href={`tel:${booking.driverPhone}`}
-                            className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"
-                          >
-                            <Phone size={11} />
-                            <span>Call</span>
-                          </a>
-                        </div>
-                        {booking.driverETA && (
-                          <p className="text-[11px] text-emerald-700 flex items-center gap-1">
-                            <Clock size={11} /> ETA: {booking.driverETA}
-                          </p>
-                        )}
+                      <div className="flex items-start gap-2 text-gray-800 font-medium">
+                        <MapPin size={14} className="text-primary shrink-0 mt-0.5" />
+                        <span>{booking.pickupLocation} {booking.dropLocation && `➔ ${booking.dropLocation}`}</span>
                       </div>
-                    ) : booking.status !== 'cancelled' ? (
-                      <p className="text-[11px] text-gray-400 italic flex items-center gap-1">
-                        <Car size={13} className="text-slate-400 shrink-0" />
-                        <span>Chauffeur details will be assigned & sent via SMS/Email before pickup.</span>
-                      </p>
-                    ) : null}
-                  </div>
 
-                  {/* Price & Actions (Col 3) */}
-                  <div className="md:col-span-3 text-right flex flex-col justify-between items-end gap-3 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
-                    <div>
-                      <span className="text-[11px] text-gray-400 block uppercase">Total Fare</span>
-                      <span className="text-2xl font-extrabold text-primary">
-                        {currency}{booking.price}
-                      </span>
+                      <div className="flex items-center gap-2 text-gray-500">
+                        <Calendar size={14} className="text-slate-400 shrink-0" />
+                        <span>
+                          {booking.pickupDate.split('T')[0]} ({booking.pickupTime || '10:00 AM'}) to {booking.returnDate.split('T')[0]}
+                        </span>
+                      </div>
+
+                      {/* Driver Details */}
+                      {booking.driverName ? (
+                        <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-900 space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="font-bold text-xs flex items-center gap-1.5 text-emerald-800">
+                              <User size={13} className="text-emerald-700" />
+                              <span>{booking.driverName}</span>
+                              {booking.vehicleNumber && (
+                                <span className="px-1.5 py-0.2 bg-white text-emerald-700 rounded border border-emerald-300 text-[10px] uppercase font-mono">
+                                  {booking.vehicleNumber}
+                                </span>
+                              )}
+                            </span>
+                            <a
+                              href={`tel:${booking.driverPhone}`}
+                              className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"
+                            >
+                              <Phone size={11} />
+                              <span>Call</span>
+                            </a>
+                          </div>
+                          {booking.driverETA && (
+                            <p className="text-[11px] text-emerald-700 flex items-center gap-1">
+                              <Clock size={11} /> ETA: {booking.driverETA}
+                            </p>
+                          )}
+                        </div>
+                      ) : booking.status !== 'cancelled' ? (
+                        <p className="text-[11px] text-gray-400 italic flex items-center gap-1">
+                          <Car size={13} className="text-slate-400 shrink-0" />
+                          <span>Chauffeur will be assigned & sent via SMS/WhatsApp before pickup.</span>
+                        </p>
+                      ) : null}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-end gap-2">
-                      <Link
-                        to={`/booking-confirmation/${booking._id}`}
-                        className="px-3.5 py-2 rounded-xl bg-light hover:bg-gray-200 text-gray-800 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1"
-                      >
-                        <span>Receipt / Invoice</span>
-                        <ArrowRight size={12} />
-                      </Link>
+                    {/* Price & Primary Actions (Col 3) */}
+                    <div className="md:col-span-3 text-right flex flex-col justify-between items-end gap-3 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
+                      <div>
+                        <span className="text-[11px] text-gray-400 block uppercase font-medium">Total Fare</span>
+                        <span className="text-2xl font-black text-primary">
+                          {currency}{booking.price?.toLocaleString('en-IN')}
+                        </span>
+                      </div>
 
-                      {/* 1-Tap Rebook for Past/Completed Bookings */}
-                      {(booking.status === 'completed' || booking.status === 'confirmed') && (
-                        <Link
-                          to={`/booking?serviceType=${booking.serviceType || 'airport_transfer'}&pickupLocation=${encodeURIComponent(booking.pickupLocation || '')}&dropLocation=${encodeURIComponent(booking.dropLocation || '')}&passengers=${booking.passengerCount || 1}`}
-                          className="px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                      <div className="flex flex-wrap items-center justify-end gap-2">
+                        {/* PDF Invoice Download */}
+                        <a
+                          href={`/api/bookings/invoice/${booking._id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          download
+                          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition inline-flex items-center gap-1 cursor-pointer"
+                          title="Download PDF Tax Invoice"
                         >
-                          <span>Rebook Trip</span>
-                          <ArrowRight size={12} />
-                        </Link>
+                          <Download size={13} />
+                          <span>Invoice PDF</span>
+                        </a>
+
+                        {/* WhatsApp Support Button */}
+                        <a
+                          href={`https://api.whatsapp.com/send?phone=919873041678&text=${encodeURIComponent(
+                            `Hello GoRido Support, I have a question regarding my booking #${booking._id.slice(-6).toUpperCase()} for ${booking.car?.brand || 'Cab'}.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition inline-flex items-center gap-1 border border-emerald-200 cursor-pointer"
+                        >
+                          <MessageCircle size={13} />
+                          <span>WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Visual Status Progress Tracker Timeline */}
+                  {booking.status !== 'cancelled' && (
+                    <div className="pt-3 border-t border-slate-100">
+                      <div className="flex items-center justify-between max-w-2xl mx-auto px-2 relative">
+                        {/* Connecting Line */}
+                        <div className="absolute top-3.5 left-6 right-6 h-0.5 bg-slate-200 -z-0" />
+                        <div
+                          className="absolute top-3.5 left-6 h-0.5 bg-primary transition-all duration-500 -z-0"
+                          style={{
+                            width:
+                              step === 1 ? '10%' : step === 2 ? '40%' : step === 3 ? '75%' : '95%'
+                          }}
+                        />
+
+                        {/* Step 1 */}
+                        <div className="flex flex-col items-center relative z-10">
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+                            step >= 1 ? 'bg-primary text-white ring-4 ring-blue-50' : 'bg-slate-200 text-slate-500'
+                          }`}>
+                            1
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-700 mt-1">Requested</span>
+                        </div>
+
+                        {/* Step 2 */}
+                        <div className="flex flex-col items-center relative z-10">
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+                            step >= 2 ? 'bg-primary text-white ring-4 ring-blue-50' : 'bg-slate-200 text-slate-500'
+                          }`}>
+                            2
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-700 mt-1">Confirmed</span>
+                        </div>
+
+                        {/* Step 3 */}
+                        <div className="flex flex-col items-center relative z-10">
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+                            step >= 3 ? 'bg-primary text-white ring-4 ring-blue-50' : 'bg-slate-200 text-slate-500'
+                          }`}>
+                            3
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-700 mt-1">Chauffeur Ready</span>
+                        </div>
+
+                        {/* Step 4 */}
+                        <div className="flex flex-col items-center relative z-10">
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+                            step >= 4 ? 'bg-emerald-500 text-white ring-4 ring-emerald-50' : 'bg-slate-200 text-slate-500'
+                          }`}>
+                            ✓
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-700 mt-1">Completed</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Card Bottom Row: Action Controls (Review, Modify, Cancel, Rebook) */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                    {/* Left: Review Feedback Display */}
+                    <div>
+                      {booking.rating ? (
+                        <div className="flex items-center gap-1.5 text-xs text-slate-700 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-xl">
+                          <div className="flex text-amber-500">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                size={13}
+                                className={i < booking.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}
+                              />
+                            ))}
+                          </div>
+                          <span className="font-bold text-amber-900">{booking.rating}/5</span>
+                          {booking.review && <span className="italic text-slate-600 truncate max-w-xs">"{booking.review}"</span>}
+                        </div>
+                      ) : isCompleted ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReviewModalBooking(booking);
+                            setRating(5);
+                            setReviewText('');
+                          }}
+                          className="px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Star size={13} className="text-amber-500 fill-amber-400" />
+                          <span>Rate This Journey (+50 Points)</span>
+                        </button>
+                      ) : null}
+                    </div>
+
+                    {/* Right: Modification & Cancellation Buttons */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {canModify && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenModify(booking)}
+                          className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:border-primary text-slate-700 text-xs font-semibold transition flex items-center gap-1 cursor-pointer"
+                        >
+                          <Edit2 size={12} />
+                          <span>Modify Dates</span>
+                        </button>
                       )}
 
                       {canCancel && (
                         <button
                           type="button"
                           onClick={() => setCancelModalBooking(booking)}
-                          className="px-3.5 py-2 rounded-xl border border-red-200 hover:bg-red-50 text-red-600 text-xs font-semibold transition cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition cursor-pointer"
                         >
                           Cancel
                         </button>
+                      )}
+
+                      {/* 1-Tap Rebook for Past/Completed Bookings */}
+                      {(booking.status === 'completed' || booking.status === 'confirmed') && (
+                        <Link
+                          to={`/booking?serviceType=${booking.serviceType || 'airport_transfer'}&pickupLocation=${encodeURIComponent(
+                            booking.pickupLocation || ''
+                          )}&dropLocation=${encodeURIComponent(booking.dropLocation || '')}&passengers=${
+                            booking.passengerCount || 1
+                          }`}
+                          className="px-3.5 py-1.5 rounded-xl bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                        >
+                          <span>Rebook Trip</span>
+                          <ArrowRight size={12} />
+                        </Link>
                       )}
                     </div>
                   </div>
@@ -275,6 +516,145 @@ const MyBookings = () => {
           </div>
         )}
       </div>
+
+      {/* Review Modal */}
+      {reviewModalBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-borderColor animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+                <Sparkles size={18} className="text-amber-500" />
+                <span>Rate Your Ride</span>
+              </h3>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                +50 Reward Pts
+              </span>
+            </div>
+            <p className="text-xs text-gray-500 mb-4">
+              How was your trip with {reviewModalBooking.car ? `${reviewModalBooking.car.brand} ${reviewModalBooking.car.model}` : 'our cab'}? Your feedback helps us maintain 5-star service.
+            </p>
+
+            <form onSubmit={handleSubmitReview} className="space-y-4">
+              {/* Star Rating selector */}
+              <div className="flex items-center justify-center gap-2 py-2">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRating(star)}
+                    onMouseEnter={() => setHoverRating(star)}
+                    onMouseLeave={() => setHoverRating(0)}
+                    className="p-1 cursor-pointer transition transform hover:scale-115"
+                  >
+                    <Star
+                      size={28}
+                      className={
+                        (hoverRating || rating) >= star
+                          ? 'fill-amber-400 text-amber-400'
+                          : 'text-slate-300'
+                      }
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Share Your Experience (Optional)
+                </label>
+                <textarea
+                  value={reviewText}
+                  onChange={(e) => setReviewText(e.target.value)}
+                  placeholder="The chauffeur was punctual, car was clean and comfortable..."
+                  rows="3"
+                  className="w-full rounded-xl border border-slate-200 p-3 text-xs outline-none focus:border-primary focus:bg-white bg-slate-50 transition"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setReviewModalBooking(null)}
+                  className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:bg-light cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSubmittingReview}
+                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-bold transition shadow-sm cursor-pointer"
+                >
+                  {isSubmittingReview ? 'Submitting...' : 'Submit Review'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modify Booking Dates Modal */}
+      {modifyModalBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-borderColor animate-in fade-in zoom-in-95 duration-150">
+            <h3 className="text-lg font-bold text-gray-900 mb-1">Modify Trip Dates</h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Reschedule your booking #{modifyModalBooking._id.slice(-6).toUpperCase()} with no extra date-change fee.
+            </p>
+
+            <form onSubmit={handleSubmitModify} className="space-y-3">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">New Pickup Date</label>
+                <input
+                  type="date"
+                  value={modifyPickupDate}
+                  onChange={(e) => setModifyPickupDate(e.target.value)}
+                  required
+                  className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs text-slate-800 bg-slate-50 focus:bg-white focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">New Return Date</label>
+                <input
+                  type="date"
+                  value={modifyReturnDate}
+                  onChange={(e) => setModifyReturnDate(e.target.value)}
+                  required
+                  className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs text-slate-800 bg-slate-50 focus:bg-white focus:border-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">Pickup Time</label>
+                <input
+                  type="text"
+                  value={modifyPickupTime}
+                  onChange={(e) => setModifyPickupTime(e.target.value)}
+                  placeholder="e.g. 10:00 AM"
+                  className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs text-slate-800 bg-slate-50 focus:bg-white focus:border-primary"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-3">
+                <button
+                  type="button"
+                  onClick={() => setModifyModalBooking(null)}
+                  className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:bg-light cursor-pointer"
+                >
+                  Close
+                </button>
+                <button
+                  type="submit"
+                  disabled={isModifying}
+                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-bold transition shadow-sm cursor-pointer"
+                >
+                  {isModifying ? 'Updating...' : 'Save New Dates'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Cancellation Modal */}
       {cancelModalBooking && (
@@ -311,7 +691,7 @@ const MyBookings = () => {
                 type="button"
                 onClick={handleCancelBooking}
                 disabled={isCancelling}
-                className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-sm cursor-pointer"
               >
                 {isCancelling ? 'Cancelling...' : 'Confirm Cancellation'}
               </button>

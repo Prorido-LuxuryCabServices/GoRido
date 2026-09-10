@@ -2,18 +2,18 @@ import User from "../models/User.js"
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import Car from "../models/Car.js";
+import Booking from "../models/Booking.js";
 import { sendPasswordResetOtpEmail } from "../utils/emailService.js";
 
-// Generate JWT Token
-const generateToken = (userId)=>{
-    const payload = userId;
-    return jwt.sign(payload, process.env.JWT_SECRET)
-}
+// Generate JWT Token with 7-day expiration
+const generateToken = (userId) => {
+    return jwt.sign({ id: userId.toString() }, process.env.JWT_SECRET, { expiresIn: '7d' });
+};
 
 // Register User
 export const registerUser = async (req, res)=>{
     try {
-        const {name, email, password} = req.body
+        const {name, email, password, referralCode} = req.body
 
         if(!name || !email || !password || password.length < 8){
             return res.json({success: false, message: 'Fill all the fields (Password must be at least 8 characters)'})
@@ -24,10 +24,31 @@ export const registerUser = async (req, res)=>{
             return res.json({success: false, message: 'User already exists with this email'})
         }
 
+        let referredByUser = null;
+        if (referralCode && typeof referralCode === 'string' && referralCode.trim().length > 0) {
+            referredByUser = await User.findOne({ referralCode: referralCode.trim().toUpperCase() });
+        }
+
         const hashedPassword = await bcrypt.hash(password, 10)
-        const user = await User.create({name, email: email.toLowerCase().trim(), password: hashedPassword})
+        const user = await User.create({
+            name,
+            email: email.toLowerCase().trim(),
+            password: hashedPassword,
+            referredBy: referredByUser ? referredByUser._id : null,
+            loyaltyPoints: referredByUser ? 200 : 100 // +100 bonus welcome points if referred!
+        });
+
+        // Reward the referrer with 150 points and upgrade tier if applicable
+        if (referredByUser) {
+            referredByUser.loyaltyPoints = (referredByUser.loyaltyPoints || 0) + 150;
+            if (referredByUser.loyaltyPoints >= 3000) referredByUser.loyaltyTier = "Platinum";
+            else if (referredByUser.loyaltyPoints >= 1500) referredByUser.loyaltyTier = "Gold";
+            else if (referredByUser.loyaltyPoints >= 500) referredByUser.loyaltyTier = "Silver";
+            await referredByUser.save();
+        }
+
         const token = generateToken(user._id.toString())
-        res.json({success: true, token, user: { _id: user._id, name: user.name, email: user.email, role: user.role }})
+        res.json({success: true, token, user: { _id: user._id, name: user.name, email: user.email, role: user.role, loyaltyPoints: user.loyaltyPoints, loyaltyTier: user.loyaltyTier }})
 
     } catch (error) {
         console.log(error.message);
@@ -149,13 +170,188 @@ export const getUserData = async (req, res) =>{
     }
 }
 
+// Get Extended User Profile with Booking Stats
+export const getUserProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id).select("-password");
+        if (!user) {
+            return res.json({ success: false, message: "User not found" });
+        }
+
+        // Calculate user booking statistics
+        const userBookings = await Booking.find({
+            $or: [
+                { user: user._id },
+                { customerEmail: user.email.toLowerCase().trim() }
+            ]
+        }).sort({ createdAt: -1 });
+
+        const totalBookings = userBookings.length;
+        const completedTrips = userBookings.filter(b => b.status === "completed").length;
+        const activeBookings = userBookings.filter(b => b.status === "confirmed" || b.status === "pending").length;
+        const totalSpent = userBookings
+            .filter(b => b.status === "confirmed" || b.status === "completed" || b.paymentStatus === "paid")
+            .reduce((sum, b) => sum + (b.price || 0), 0);
+
+        // Compute Loyalty Tier dynamically if needed
+        let computedTier = "Bronze";
+        if (totalSpent > 100000 || completedTrips >= 15) computedTier = "Platinum";
+        else if (totalSpent > 50000 || completedTrips >= 8) computedTier = "Gold";
+        else if (totalSpent > 15000 || completedTrips >= 3) computedTier = "Silver";
+
+        if (user.loyaltyTier !== computedTier) {
+            user.loyaltyTier = computedTier;
+            await User.findByIdAndUpdate(user._id, { loyaltyTier: computedTier });
+        }
+
+        if (!user.referralCode) {
+            const newCode = (user.name?.replace(/[^a-zA-Z]/g, "").slice(0, 4).toUpperCase() || "RIDE") + Math.floor(1000 + Math.random() * 9000);
+            user.referralCode = newCode;
+            await User.findByIdAndUpdate(user._id, { referralCode: newCode });
+        }
+
+        res.json({
+            success: true,
+            user,
+            stats: {
+                totalBookings,
+                completedTrips,
+                activeBookings,
+                totalSpent,
+                loyaltyPoints: user.loyaltyPoints || 100,
+                loyaltyTier: user.loyaltyTier || computedTier,
+                referralCode: user.referralCode
+            }
+        });
+    } catch (error) {
+        console.error("getUserProfile error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Update User Profile (name, phone, address)
+export const updateUserProfile = async (req, res) => {
+    try {
+        const { name, phone, address } = req.body;
+        const user = await User.findById(req.user._id);
+
+        if (!user) {
+            return res.json({ success: false, message: "User not found" });
+        }
+
+        if (name && name.trim()) user.name = name.trim();
+        if (phone !== undefined) user.phone = phone.trim();
+        if (address !== undefined) user.address = address.trim();
+        if (req.body.image !== undefined) user.image = req.body.image;
+
+        await user.save();
+
+        res.json({
+            success: true,
+            message: "Profile updated successfully",
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone,
+                address: user.address,
+                role: user.role,
+                image: user.image,
+                loyaltyPoints: user.loyaltyPoints,
+                loyaltyTier: user.loyaltyTier,
+                referralCode: user.referralCode
+            }
+        });
+    } catch (error) {
+        console.error("updateUserProfile error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Change User Password
+export const changePassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+
+        if (!currentPassword || !newPassword) {
+            return res.json({ success: false, message: "Please provide current and new password" });
+        }
+
+        if (newPassword.length < 8) {
+            return res.json({ success: false, message: "New password must be at least 8 characters long" });
+        }
+
+        const user = await User.findById(req.user._id);
+        if (!user) {
+            return res.json({ success: false, message: "User not found" });
+        }
+
+        const isMatch = await bcrypt.compare(currentPassword, user.password);
+        if (!isMatch) {
+            return res.json({ success: false, message: "Current password is incorrect" });
+        }
+
+        user.password = await bcrypt.hash(newPassword, 10);
+        await user.save();
+
+        res.json({ success: true, message: "Password changed successfully" });
+    } catch (error) {
+        console.error("changePassword error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 // Get All Cars for the Frontend
 export const getCars = async (req, res) =>{
     try {
-        const cars = await Car.find({isAvaliable: true})
+        const cars = await Car.find({ $or: [{ isAvailable: true }, { isAvaliable: true }] });
         res.json({success: true, cars})
     } catch (error) {
         console.log(error.message);
         res.json({success: false, message: error.message})
     }
 }
+
+// Google / Quick Social Login
+export const googleAuth = async (req, res) => {
+    try {
+        const { email, name, picture } = req.body;
+        if (!email) {
+            return res.json({ success: false, message: "Email is required for Google Sign-In" });
+        }
+
+        const cleanEmail = email.toLowerCase().trim();
+        let user = await User.findOne({ email: cleanEmail });
+
+        if (!user) {
+            const randomPassword = Math.random().toString(36).slice(-10) + "GoRido!9";
+            const hashedPassword = await bcrypt.hash(randomPassword, 10);
+            user = await User.create({
+                name: name || cleanEmail.split('@')[0],
+                email: cleanEmail,
+                password: hashedPassword,
+                image: picture || '',
+                loyaltyPoints: 100,
+                loyaltyTier: 'Bronze'
+            });
+        }
+
+        const token = generateToken(user._id.toString());
+        res.json({
+            success: true,
+            token,
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role,
+                image: user.image,
+                loyaltyPoints: user.loyaltyPoints,
+                loyaltyTier: user.loyaltyTier
+            }
+        });
+    } catch (error) {
+        console.error("googleAuth error:", error.message);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};

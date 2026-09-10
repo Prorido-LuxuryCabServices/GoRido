@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { BookOpen, Sparkles, Car, Route, Lightbulb, ArrowRight, Calendar, Clock } from 'lucide-react';
+import axios from 'axios';
 import SEO from '../components/SEO';
 import PageFaqSection from '../components/PageFaqSection';
 import { assets } from '../assets/assets';
@@ -64,7 +65,7 @@ const articles = [
     content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido guarantees on-time chauffeur dispatch.
     
     **How Flight Tracking Works:**
-    When you provide your flight number during booking, our dispatch software monitors live FAA / radar flight statuses. If your incoming flight is delayed by 2 hours, your driver automatically adjusts their arrival time, with 45 minutes of complimentary terminal wait time included after touchdown.
+    When you provide your flight number during booking, our dispatch software monitors live radar flight statuses. If your incoming flight is delayed, your driver automatically adjusts their arrival time, with 15 minutes of complimentary terminal wait time included after touchdown.
     
     **Tips for Stress-Free Airport Transit:**
     - Always schedule your pickup at least 3 hours before international departures.
@@ -115,16 +116,44 @@ const categories = ['All Articles', 'Road Trips', 'Travel Tips', 'Booking Guide'
 const articlesPerPage = 6;
 
 const Blog = () => {
+  const [blogList, setBlogList] = useState(articles);
   const [selectedCategory, setSelectedCategory] = useState('All Articles');
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedArticle, setSelectedArticle] = useState(null);
 
+  useEffect(() => {
+    const fetchApiBlogs = async () => {
+      try {
+        const { data } = await axios.get('/api/blogs');
+        if (data.success && data.blogs?.length > 0) {
+          // Normalize server blogs to match frontend fields
+          const formatted = data.blogs.map((b) => ({
+            id: b.slug || b._id,
+            title: b.title,
+            category: b.category,
+            date: new Date(b.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' }),
+            author: b.author || 'GoRido Travel Desk',
+            readTime: b.readTime || '5 min read',
+            image: b.image || assets.blog_family_roadtrip,
+            summary: b.summary,
+            content: b.content
+          }));
+          // Put newest dynamic blogs at the top, followed by default guide articles
+          setBlogList([...formatted, ...articles]);
+        }
+      } catch (err) {
+        console.error('Error fetching dynamic blogs:', err);
+      }
+    };
+    fetchApiBlogs();
+  }, []);
+
   const visibleArticles = useMemo(
     () =>
       selectedCategory === 'All Articles'
-        ? articles
-        : articles.filter((article) => article.category === selectedCategory),
-    [selectedCategory]
+        ? blogList
+        : blogList.filter((article) => article.category === selectedCategory),
+    [selectedCategory, blogList]
   );
 
   const totalPages = Math.ceil(visibleArticles.length / articlesPerPage);

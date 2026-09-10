@@ -96,67 +96,6 @@ const BrandLogos = [
   }
 ];
 
-const howItWorksSteps = [
-  {
-    number: '01',
-    title: 'Choose Service',
-    desc: 'Select your service: Airport Transfer, Outstation One-Way/Round-Trip, Hourly City Cabs, or Wedding.',
-    icon: MapPin,
-    badgeColor: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-    borderHover: 'hover:border-emerald-300',
-    numColor: 'text-emerald-500',
-    waveFill: 'fill-emerald-100/80',
-    glow: 'bg-emerald-200/40',
-    tag: 'Fast Selection',
-    tagColor: 'text-emerald-600',
-    arrowBg: 'bg-emerald-500',
-  },
-  {
-    number: '02',
-    title: 'Fill Quick Details',
-    desc: 'Enter pickup city, destination, airport terminal, preferred date, and pickup time.',
-    icon: Navigation,
-    badgeColor: 'bg-blue-50 text-blue-600 border-blue-100',
-    borderHover: 'hover:border-blue-300',
-    numColor: 'text-blue-500',
-    waveFill: 'fill-blue-100/80',
-    glow: 'bg-blue-200/40',
-    tag: 'Instant Routing',
-    tagColor: 'text-blue-600',
-    arrowBg: 'bg-blue-500',
-  },
-  {
-    number: '03',
-    title: 'Pick Your Cab',
-    desc: 'Compare Dzire, Etios, Ertiga, Innova Crysta, and luxury sedans with upfront all-inclusive pricing.',
-    icon: Car,
-    badgeColor: 'bg-amber-50 text-amber-600 border-amber-100',
-    borderHover: 'hover:border-amber-300',
-    numColor: 'text-amber-500',
-    waveFill: 'fill-amber-100/80',
-    glow: 'bg-amber-200/40',
-    tag: 'Best Prices',
-    tagColor: 'text-amber-600',
-    arrowBg: 'bg-amber-500',
-  },
-  {
-    number: '04',
-    title: 'Enjoy the Ride',
-    desc: 'Receive chauffeur details 2 hours before pickup. Sit back, relax, and travel seamlessly.',
-    icon: CheckCircle2,
-    badgeColor: 'bg-violet-50 text-violet-600 border-violet-100',
-    borderHover: 'hover:border-violet-300',
-    numColor: 'text-violet-500',
-    waveFill: 'fill-violet-100/80',
-    glow: 'bg-violet-200/40',
-    tag: 'Book Now',
-    tagColor: 'text-violet-600',
-    arrowBg: 'bg-violet-500',
-    isLink: true,
-    link: '/booking',
-  },
-];
-
 const HomeTrustFeatures = () => {
   return (
     <div className="w-full bg-white border-b border-borderColor/60 overflow-hidden">
@@ -198,7 +137,7 @@ const HomeTrustFeatures = () => {
         </div>
       </div>
 
-      {/* 2. STATS COUNTER & TRUST CARDS (MATCHING USER SCREENSHOT) */}
+      {/* 2. STATS COUNTER & TRUST CARDS */}
       <div id="trust-safety" className="scroll-mt-24 py-10 sm:py-14 bg-slate-50/60 border-b border-borderColor/60 overflow-hidden">
         <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
           {/* 4 Trust Metrics */}
@@ -239,209 +178,6 @@ const HomeTrustFeatures = () => {
         </div>
       </div>
 
-      {/* 3. HOW IT WORKS? SECTION WITH AIRPLANE, SKYLINE, CONNECTOR & BACKGROUND PATTERNS */}
-      <div id="how-it-works" className="relative scroll-mt-24 py-20 sm:py-28 bg-gradient-to-b from-[#F8FAFC] via-[#F0F6FF]/50 to-white border-y border-slate-200/70 overflow-hidden">
-        {/* Subtle Background Pattern Texture */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-35 pointer-events-none" />
-
-        {/* Sweeping Orbit Rings / Waves across the section */}
-        <div className="absolute -left-36 -top-36 w-[550px] h-[550px] rounded-full border border-blue-200/40 pointer-events-none" />
-        <div className="absolute -left-20 -top-20 w-[420px] h-[420px] rounded-full border border-blue-200/30 pointer-events-none" />
-        <div className="absolute -right-36 -bottom-36 w-[600px] h-[600px] rounded-full border border-indigo-200/30 pointer-events-none" />
-        <div className="absolute -right-20 -bottom-20 w-[440px] h-[440px] rounded-full border border-indigo-200/20 pointer-events-none" />
-
-        {/* Ambient Colored Glows Behind Each Card Position */}
-        <div className="hidden lg:grid grid-cols-4 max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 absolute inset-0 pointer-events-none z-0">
-          <div className="relative flex items-center justify-center">
-            <div className="w-56 h-56 rounded-full bg-emerald-500/[0.07] blur-3xl" />
-          </div>
-          <div className="relative flex items-center justify-center">
-            <div className="w-56 h-56 rounded-full bg-blue-500/[0.07] blur-3xl" />
-          </div>
-          <div className="relative flex items-center justify-center">
-            <div className="w-56 h-56 rounded-full bg-amber-500/[0.07] blur-3xl" />
-          </div>
-          <div className="relative flex items-center justify-center">
-            <div className="w-56 h-56 rounded-full bg-purple-500/[0.07] blur-3xl" />
-          </div>
-        </div>
-        
-        {/* Framing Background Motifs (Bound to Max Content Width so they frame the header gracefully across all screens) */}
-        <div className="hidden sm:block absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 h-full pointer-events-none z-0">
-          {/* Left Side: Airplane & Curved Flight Trail */}
-          <div className="absolute -left-6 sm:left-2 lg:left-4 top-4 sm:top-8 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-            {/* Subtle concentric ripple circles on left */}
-            <div className="absolute -left-16 -top-16 w-72 h-72 rounded-full border border-blue-200/50 pointer-events-none" />
-            <div className="absolute -left-6 -top-6 w-52 h-52 rounded-full border border-blue-200/35 pointer-events-none" />
-            <div className="absolute left-6 top-6 w-32 h-32 rounded-full bg-blue-100/30 blur-2xl pointer-events-none" />
-
-            {/* Dotted Curved Flight Path */}
-            <svg
-              className="w-44 sm:w-64 h-24 sm:h-32 text-blue-300/70"
-              viewBox="0 0 240 120"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M 10 110 C 50 100, 100 80, 190 28"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeDasharray="4 6"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            {/* Airplane Silhouette with Gentle Floating Lift */}
-            <div className="absolute left-[155px] sm:left-[192px] top-[14px] sm:top-[18px] transform -rotate-[22deg] hover:scale-110 transition-transform duration-500 animate-pulse">
-              <svg
-                className="w-8 h-8 sm:w-11 sm:h-11 text-blue-300 drop-shadow-xs"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-              </svg>
-            </div>
-          </div>
-
-          {/* Right Side: City Skyline Silhouette & Floating Map Pin */}
-          <div className="absolute -right-8 sm:right-2 lg:right-4 top-0 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-            {/* Subtle concentric ripple circles on right */}
-            <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full border border-blue-200/40 pointer-events-none" />
-            <div className="absolute -right-8 -top-8 w-60 h-60 rounded-full border border-blue-200/30 pointer-events-none" />
-            <div className="absolute right-6 top-6 w-36 h-36 rounded-full bg-indigo-100/25 blur-2xl pointer-events-none" />
-
-            {/* Floating Location Pin */}
-            <div className="absolute right-28 sm:right-44 top-6 sm:top-10 animate-bounce" style={{ animationDuration: '3s' }}>
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-100/80 border border-blue-200 flex items-center justify-center shadow-xs">
-                <MapPin size={18} className="text-blue-500 fill-blue-400/30" />
-              </div>
-            </div>
-
-            {/* City Skyline Silhouette SVG */}
-            <svg
-              className="w-52 sm:w-80 md:w-96 h-32 sm:h-44 text-blue-200/40"
-              viewBox="0 0 400 160"
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {/* Background skyline towers */}
-              <rect x="20" y="70" width="22" height="90" rx="2" />
-              <rect x="50" y="45" width="28" height="115" rx="2" />
-              <rect x="85" y="80" width="20" height="80" rx="2" />
-              <rect x="112" y="30" width="34" height="130" rx="2" />
-              <line x1="129" y1="12" x2="129" y2="30" stroke="currentColor" strokeWidth="2" />
-              <rect x="154" y="60" width="26" height="100" rx="2" />
-              <rect x="188" y="38" width="30" height="122" rx="2" />
-              <line x1="203" y1="20" x2="203" y2="38" stroke="currentColor" strokeWidth="2" />
-              <rect x="226" y="75" width="24" height="85" rx="2" />
-              <rect x="258" y="24" width="38" height="136" rx="2" />
-              <line x1="277" y1="6" x2="277" y2="24" stroke="currentColor" strokeWidth="2" />
-              <rect x="304" y="55" width="28" height="105" rx="2" />
-              <rect x="340" y="40" width="32" height="120" rx="2" />
-              <rect x="380" y="85" width="20" height="75" rx="2" />
-            </svg>
-          </div>
-        </div>
-
-        <div className="relative px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 max-w-7xl mx-auto z-10">
-          {/* Header Section */}
-          <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
-              Simple 4-Step Process
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              How It Works<span className="text-blue-600">?</span>
-            </h2>
-            <div className="w-12 h-1 bg-blue-500 rounded-full mx-auto mt-3 mb-3.5" />
-            <p className="text-slate-500 text-sm sm:text-base mt-2">
-              Booking your dream chauffeur ride takes less than 30 seconds with zero upfront commitment.
-            </p>
-          </div>
-
-          {/* Cards Grid with Horizontal Dashed Connector */}
-          <div className="relative">
-            {/* Curved Connecting Dashed Line between cards (hidden on mobile) */}
-            <svg
-              className="hidden lg:block absolute top-[44%] left-0 w-full h-14 pointer-events-none z-0"
-              preserveAspectRatio="none"
-              viewBox="0 0 1000 60"
-              fill="none"
-            >
-              <path
-                d="M 120 30 C 230 18, 270 42, 375 30 C 485 18, 520 42, 625 30 C 735 18, 770 42, 875 30"
-                stroke="#CBD5E1"
-                strokeWidth="2"
-                strokeDasharray="4 6"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 relative z-10">
-              {howItWorksSteps.map((step, idx) => {
-                const StepIcon = step.icon;
-                return (
-                  <div
-                    key={idx}
-                    className={`bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xs hover:shadow-xl ${step.borderHover} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between relative overflow-hidden group text-left`}
-                  >
-                    {/* Top-Right Corner Ambient Glow */}
-                    <div className={`absolute -right-6 -top-6 w-20 h-20 rounded-full blur-xl pointer-events-none transition-opacity duration-300 opacity-60 group-hover:opacity-100 ${step.glow}`} />
-
-                    {/* Organic Corner Wave Shape */}
-                    <svg
-                      className="absolute -right-0.5 -top-0.5 w-24 sm:w-28 h-18 sm:h-20 pointer-events-none transition-transform duration-300 group-hover:scale-105 z-0"
-                      viewBox="0 0 100 70"
-                      fill="none"
-                      preserveAspectRatio="none"
-                    >
-                      <path
-                        d="M 12 0 C 26 15, 38 36, 56 28 C 74 20, 86 42, 100 56 L 100 0 Z"
-                        className={step.waveFill}
-                      />
-                    </svg>
-
-                    {/* Top-Right Corner Step Numeral */}
-                    <span className={`absolute right-4 top-3 text-2xl sm:text-3xl font-black select-none pointer-events-none tracking-tight z-10 transition-transform duration-300 group-hover:scale-105 ${step.numColor}`}>
-                      {step.number}
-                    </span>
-
-                    {/* Card Content */}
-                    <div className="relative z-10">
-                      <div className={`w-12 h-12 rounded-2xl ${step.badgeColor} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shadow-xs`}>
-                        <StepIcon size={22} strokeWidth={2} />
-                      </div>
-                      <h4 className="font-bold text-gray-900 text-base">{step.title}</h4>
-                      <p className="text-xs text-gray-500 mt-2 leading-relaxed">
-                        {step.desc}
-                      </p>
-                    </div>
-
-                    {/* Bottom Action / Tag Row */}
-                    <div className="mt-6 pt-3 flex items-center justify-between border-t border-slate-100 relative z-10">
-                      {step.isLink ? (
-                        <Link
-                          to={step.link}
-                          className="text-xs font-bold text-violet-600 hover:text-violet-700 inline-flex items-center gap-1"
-                        >
-                          <span>{step.tag}</span>
-                        </Link>
-                      ) : (
-                        <span className={`text-[10px] font-bold ${step.tagColor} uppercase tracking-wider`}>
-                          {step.tag}
-                        </span>
-                      )}
-                      <div className={`w-7 h-7 rounded-full ${step.arrowBg} text-white flex items-center justify-center transition-transform group-hover:scale-110 shadow-xs`}>
-                        <ArrowRight size={13} strokeWidth={2.5} />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* 4. WHY GORIDO (8-PILLAR VALUES GRID) - CLEAN LIGHT EDITION WITH HIGHWAY & JOURNEY PATTERNS */}
       <div id="why-gorido" className="relative scroll-mt-24 py-20 sm:py-28 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F0F6FF]/40 text-slate-900 overflow-hidden border-t border-slate-200/70">
         {/* Subtle Background Pattern Texture */}
@@ -451,22 +187,19 @@ const HomeTrustFeatures = () => {
         <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-blue-500/[0.04] blur-[90px] rounded-full pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[550px] h-[350px] bg-indigo-500/[0.04] blur-[90px] rounded-full pointer-events-none" />
 
-        {/* Framing Background Motifs (Bound to Max Content Width so they frame the header gracefully across all screens) */}
+        {/* Framing Background Motifs */}
         <div className="hidden sm:block absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 h-full pointer-events-none z-0">
-          {/* Left Side: Scenic Highway Ribbon & Cruising Cab Pattern (Distinct from top section) */}
+          {/* Left Side: Scenic Highway Ribbon & Cruising Cab Pattern */}
           <div className="absolute -left-6 sm:left-2 lg:left-4 top-4 sm:top-8 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-            {/* Subtle concentric journey arcs */}
             <div className="absolute -left-16 -top-16 w-72 h-72 rounded-full border border-blue-200/40 pointer-events-none" />
             <div className="absolute -left-6 -top-6 w-52 h-52 rounded-full border border-blue-200/25 pointer-events-none" />
 
-            {/* Winding Highway Ribbon SVG with center dashed line */}
             <svg
               className="w-48 sm:w-68 h-26 sm:h-36 text-blue-200/60"
               viewBox="0 0 260 130"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              {/* Road borders */}
               <path
                 d="M 10 115 C 60 115, 100 75, 180 50 C 210 40, 240 42, 255 45"
                 stroke="currentColor"
@@ -474,7 +207,6 @@ const HomeTrustFeatures = () => {
                 strokeLinecap="round"
                 className="opacity-30 text-blue-300"
               />
-              {/* Center dashed lane divider */}
               <path
                 d="M 15 115 C 60 115, 100 75, 180 50 C 210 40, 240 42, 250 45"
                 stroke="#FFFFFF"
@@ -485,33 +217,28 @@ const HomeTrustFeatures = () => {
               />
             </svg>
 
-            {/* Cruising Car Silhouette on the Highway with smooth pulse */}
             <div className="absolute left-[150px] sm:left-[185px] top-[26px] sm:top-[34px] transform -rotate-[12deg] opacity-50 hover:opacity-80 transition-opacity animate-pulse">
               <Car size={24} className="text-blue-500 fill-blue-400/20" />
             </div>
           </div>
 
-          {/* Right Side: Route Interchange & Destination Star (Distinct from skyline) */}
+          {/* Right Side: Route Interchange & Destination Star */}
           <div className="absolute -right-8 sm:right-2 lg:right-4 top-0 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-            {/* Concentric radar rings */}
             <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full border border-indigo-200/35 pointer-events-none" />
             <div className="absolute -right-8 -top-8 w-56 h-56 rounded-full border border-indigo-200/25 pointer-events-none" />
 
-            {/* Floating Compass / Destination Star Badge */}
             <div className="absolute right-28 sm:right-48 top-6 sm:top-10 animate-bounce" style={{ animationDuration: '3.5s' }}>
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-50 border border-blue-200/80 flex items-center justify-center shadow-xs">
                 <Compass size={17} className="text-blue-500" />
               </div>
             </div>
 
-            {/* Suspension Bridge / Highway Interchange Vector Silhouette */}
             <svg
               className="w-52 sm:w-80 md:w-96 h-28 sm:h-40 text-blue-200/35"
               viewBox="0 0 360 140"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              {/* Bridge suspension cables and deck */}
               <path d="M 10 120 L 350 120" stroke="currentColor" strokeWidth="4" />
               <path d="M 40 120 L 40 30 L 50 30 L 50 120" fill="currentColor" opacity="0.6" />
               <path d="M 180 120 L 180 15 L 190 15 L 190 120" fill="currentColor" opacity="0.6" />
@@ -527,63 +254,63 @@ const HomeTrustFeatures = () => {
         <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10">
           <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
             <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/60 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">
-              The GoRido Standard
+              Why GoRido
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Why Choose <span className="text-[#1D61F2]">GoRido</span>
+              Why People Choose <span className="text-[#1D61F2]">GoRido</span>
             </h2>
             <p className="text-slate-500 text-sm sm:text-base mt-2.5 leading-relaxed">
-              Engineered for comfort, punctuality, and complete peace of mind across every single mile.
+              Built for comfortable rides, polite drivers, and complete peace of mind on every journey.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { 
-                title: "Police-Verified Chauffeurs", 
-                desc: "All chauffeurs hold verified commercial badges, clean driving records, and undergo background checks and defensive highway training.", 
-                tag: "100% Background Checked",
-                metric: "Verified Commercial Badges",
+                title: "Verified, Polite Drivers", 
+                desc: "Every driver has a verified commercial taxi license, clean background, and plenty of highway driving experience.", 
+                tag: "Verified Drivers",
+                metric: "Licensed Drivers",
                 icon: ShieldCheck, 
                 badge: "bg-blue-50 text-[#1D61F2] border border-blue-100",
               },
               { 
-                title: "Zero Surge & Transparent Tolls", 
-                desc: "Fixed upfront per-km pricing with itemized GST, toll, and state permit breakdowns. Never pay return fares on one-way trips.", 
-                tag: "No Hidden Costs",
-                metric: "Zero Surge Pricing",
+                title: "Fixed Fares, No Extra Costs", 
+                desc: "Know your exact price before booking. Clear per-km rates with tolls and taxes included, and zero surprise surge fees.", 
+                tag: "Clear Prices",
+                metric: "No Hidden Surge",
                 icon: Scale, 
                 badge: "bg-emerald-50 text-emerald-600 border border-emerald-100",
               },
               { 
-                title: "40-Point Pre-Trip Inspection", 
-                desc: "Every vehicle undergoes mandatory tyre tread, brake fluid, engine health, and AC cooling checks before every long-distance assignment.", 
-                tag: "Sanitized & Road-Ready",
-                metric: "40 Safety Checks",
+                title: "Clean & Safe Cabs", 
+                desc: "Every car is cleaned and sanitized before your trip, with working AC, seatbelts, and plenty of luggage space.", 
+                tag: "Clean Cabs",
+                metric: "Sanitized & Checked",
                 icon: CheckCircle2, 
                 badge: "bg-amber-50 text-amber-600 border border-amber-100",
               },
               { 
-                title: "Guaranteed On-Time Pickup", 
-                desc: "Your chauffeur arrives 15 minutes before scheduled departure. Zero driver cancellations once your ride confirmation is issued.", 
-                tag: "Zero Cancellation Risk",
-                metric: "15-Min Arrival Buffer",
+                title: "Always On-Time Pickup", 
+                desc: "Your cab arrives on time so you never miss a flight or meeting. We guarantee zero last-minute driver cancellations.", 
+                tag: "On-Time Guarantee",
+                metric: "Never Cancelled",
                 icon: Clock, 
                 badge: "bg-purple-50 text-purple-600 border border-purple-100",
               },
               { 
-                title: "Live GPS & 24/7 Safety Desk", 
-                desc: "One-click live journey sharing for family safety, speed alert monitoring, and a round-the-clock central dispatch control room.", 
-                tag: "24x7 Control Room",
-                metric: "Real-Time Telematics",
+                title: "24/7 Phone & WhatsApp Help", 
+                desc: "Need help during your ride? Our friendly team is always available to assist you over phone call or WhatsApp message.", 
+                tag: "24/7 Support",
+                metric: "Call & WhatsApp",
                 icon: Navigation, 
                 badge: "bg-sky-50 text-sky-600 border border-sky-100",
               },
               { 
-                title: "Sanitized Sanctuary & Amenities", 
-                desc: "Spotless, odor-free cabins featuring complimentary sealed mineral water bottles, multi-port phone chargers, and luggage assistance.", 
-                tag: "Executive Amenities",
-                metric: "Fresh Cabin Protocol",
+                title: "Easy & Comfortable Rides", 
+                desc: "Relax in comfortable seats with cold AC, smooth driving, and helpful drivers who gladly assist with heavy luggage.", 
+                tag: "Comfort First",
+                metric: "Smooth Journeys",
                 icon: Car, 
                 badge: "bg-indigo-50 text-indigo-600 border border-indigo-100",
               }
@@ -615,7 +342,7 @@ const HomeTrustFeatures = () => {
                   {/* Clean Bottom Operational Guarantee Bar */}
                   <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                      Operational Standard
+                      Our Promise
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/60">
                       <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />

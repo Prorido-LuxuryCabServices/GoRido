@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { assets, menuLinks } from '../assets/assets';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
@@ -25,6 +25,8 @@ import {
   ArrowRight,
   MapPin,
   Sparkles,
+  LogOut,
+  ShieldCheck,
 } from 'lucide-react';
 
 const servicesList = [
@@ -42,14 +44,28 @@ const Navbar = () => {
   const [moreOpen, setMoreOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const [contactDropdown, setContactDropdown] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const userMenuRef = useRef(null);
   const navigate = useNavigate();
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
+        setUserMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   // Close mobile sheets and dropdowns when route changes
   useEffect(() => {
     setMoreOpen(false);
     setServicesDropdown(false);
     setContactDropdown(false);
+    setUserMenuOpen(false);
     setMobileServicesOpen(false);
   }, [location.pathname]);
 
@@ -86,296 +102,372 @@ const Navbar = () => {
   return (
     <>
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 py-3 sm:py-3.5 text-slate-700 border-b border-blue-200/60 bg-gradient-to-r from-[#EEF4FF]/95 via-[#F8FAFC]/95 to-[#EEF4FF]/95 backdrop-blur-md transition-all shadow-[0_2px_15px_-3px_rgba(37,99,235,0.07)]">
-        {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2" onClick={() => handleNavClick('/')}>
-          <img
-            src={assets.logo}
-            alt="GoRido Car Rental"
-            className="h-7 sm:h-9 w-auto"
-          />
-        </Link>
-
-        {/* Tablet & Desktop Navigation Links (md and above) */}
-        <nav className="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-8 text-xs lg:text-sm font-semibold text-slate-600">
-          <Link
-            to="/"
-            onClick={() => handleNavClick('/')}
-            className={`transition hover:text-primary ${
-              location.pathname === '/' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            Home
+      <header className="sticky top-0 z-50 px-4 sm:px-6 lg:px-8 xl:px-12 py-2.5 sm:py-3 text-slate-700 border-b border-blue-200/60 bg-gradient-to-r from-[#EEF4FF]/95 via-[#F8FAFC]/95 to-[#EEF4FF]/95 backdrop-blur-md transition-all shadow-[0_2px_15px_-3px_rgba(37,99,235,0.07)]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
+          {/* Brand Logo */}
+          <Link to="/" className="flex items-center gap-2 shrink-0 select-none py-1 mr-2" onClick={() => handleNavClick('/')}>
+            <img
+              src={assets.logo}
+              alt="GoRido Car Rental"
+              className="h-7 sm:h-8 lg:h-9 w-auto object-contain"
+            />
           </Link>
 
-          {/* Services Dropdown */}
-          <div 
-            className="relative group"
-            onMouseEnter={() => setServicesDropdown(true)}
-            onMouseLeave={() => setServicesDropdown(false)}
-          >
-            <Link
-              to="/services"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
-                location.pathname.startsWith('/services') ? 'text-primary font-bold' : ''
-              }`}
+          {/* Tablet & Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 text-xs lg:text-sm font-semibold text-slate-600">
+            {/* Services Dropdown */}
+            <div 
+              className="relative group"
+              onMouseEnter={() => setServicesDropdown(true)}
+              onMouseLeave={() => setServicesDropdown(false)}
             >
-              <span>Services & Fares</span>
-              <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
-            </Link>
+              <Link
+                to="/services"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
+                  location.pathname.startsWith('/services') ? 'text-primary font-bold' : ''
+                }`}
+              >
+                <span>Services &amp; Fares</span>
+                <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
+              </Link>
 
-            {/* Dropdown Menu */}
-            {servicesDropdown && (
-              <div className="absolute top-full left-0 w-80 bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                {servicesList.map((srv, idx) => {
-                  const SrvIcon = srv.icon;
-                  return (
+              {/* Dropdown Menu */}
+              {servicesDropdown && (
+                <div className="absolute top-full left-0 w-80 bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                  {servicesList.map((srv, idx) => {
+                    const SrvIcon = srv.icon;
+                    return (
+                      <Link
+                        key={idx}
+                        to={srv.path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setServicesDropdown(false)}
+                        className="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition group/item"
+                      >
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${srv.iconColor}`}>
+                          <SrvIcon size={16} strokeWidth={2} />
+                        </div>
+                        <div>
+                          <span className="block text-xs font-bold text-gray-800 group-hover/item:text-primary transition">
+                            {srv.name}
+                          </span>
+                          <span className="block text-[11px] text-gray-400 mt-0.5">
+                            {srv.desc}
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                  <div className="border-t border-borderColor/60 mt-2 pt-2 px-2">
                     <Link
-                      key={idx}
-                      to={srv.path}
+                      to="/services"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setServicesDropdown(false)}
-                      className="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition group/item"
+                      className="flex items-center justify-center gap-1 py-1 text-center text-xs font-bold text-primary hover:underline"
                     >
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${srv.iconColor}`}>
-                        <SrvIcon size={16} strokeWidth={2} />
-                      </div>
-                      <div>
-                        <span className="block text-xs font-bold text-gray-800 group-hover/item:text-primary transition">
-                          {srv.name}
-                        </span>
-                        <span className="block text-[11px] text-gray-400 mt-0.5">
-                          {srv.desc}
-                        </span>
-                      </div>
+                      <span>Explore All Pricing &amp; Routes</span>
+                      <ArrowRight size={13} />
                     </Link>
-                  );
-                })}
-                <div className="border-t border-borderColor/60 mt-2 pt-2 px-2">
-                  <Link
-                    to="/services"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setServicesDropdown(false)}
-                    className="flex items-center justify-center gap-1 py-1 text-center text-xs font-bold text-primary hover:underline"
-                  >
-                    <span>Explore All Pricing & Routes</span>
-                    <ArrowRight size={13} />
-                  </Link>
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          <Link
-            to="/airports"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`transition hover:text-primary ${
-              location.pathname === '/airports' || location.pathname === '/airport-cabs'
-                ? 'text-primary font-bold'
-                : ''
-            }`}
-          >
-            Airports Served
-          </Link>
-
-          <Link
-            to="/our-presence"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`transition hover:text-primary ${
-              location.pathname === '/our-presence' || location.pathname === '/presence' || location.pathname === '/cities'
-                ? 'text-primary font-bold'
-                : ''
-            }`}
-          >
-            Our Presence
-          </Link>
-
-          <Link
-            to="/cars"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`transition hover:text-primary ${
-              location.pathname === '/cars' || location.pathname === '/fleet' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            Fleet
-          </Link>
-
-          <Link
-            to="/booking"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`transition hover:text-primary ${
-              location.pathname === '/booking' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            Book Now
-          </Link>
-
-          <Link
-            to="/blog"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`transition hover:text-primary ${
-              location.pathname === '/blog' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            Blog
-          </Link>
-
-          <Link
-            to="/about"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`transition hover:text-primary ${
-              location.pathname === '/about' ? 'text-primary font-bold' : ''
-            }`}
-          >
-            About
-          </Link>
-
-          {/* Contact Us Dropdown matching user requirements */}
-          <div 
-            className="relative group"
-            onMouseEnter={() => setContactDropdown(true)}
-            onMouseLeave={() => setContactDropdown(false)}
-          >
             <Link
-              to="/contact"
+              to="/cars"
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
-                location.pathname.startsWith('/contact') ||
-                location.pathname === '/business-enquiry' ||
-                location.pathname === '/corporate-enquiry' ||
-                location.pathname === '/partner-with-us' ||
-                location.pathname === '/influencers' ||
-                location.pathname === '/influencer-program'
+              className={`transition hover:text-primary ${
+                location.pathname === '/cars' || location.pathname === '/fleet' ? 'text-primary font-bold' : ''
+              }`}
+            >
+              Fleet
+            </Link>
+
+            <Link
+              to="/airports"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`transition hover:text-primary ${
+                location.pathname === '/airports' || location.pathname === '/airport-cabs'
                   ? 'text-primary font-bold'
                   : ''
               }`}
             >
-              <span>Contact Us</span>
-              <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
+              Airports
             </Link>
 
-            {/* Dropdown Menu */}
-            {contactDropdown && (
-              <div className="absolute top-full left-0 w-64 pt-1 z-50">
-                <div className="bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-2.5 px-2 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <Link
-                    to="/business-enquiry"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setContactDropdown(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
-                  >
-                    <Briefcase size={15} className="text-blue-600 shrink-0" />
-                    <span>Business Enquiry</span>
-                  </Link>
+            <Link
+              to="/our-presence"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`transition hover:text-primary ${
+                location.pathname === '/our-presence' || location.pathname === '/presence' || location.pathname === '/cities'
+                  ? 'text-primary font-bold'
+                  : ''
+              }`}
+            >
+              Presence
+            </Link>
 
-                  <Link
-                    to="/partner-with-us"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setContactDropdown(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
-                  >
-                    <Car size={15} className="text-emerald-600 shrink-0" />
-                    <span>Partner With Us</span>
-                  </Link>
+            <Link
+              to="/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`transition hover:text-primary ${
+                location.pathname === '/blog' ? 'text-primary font-bold' : ''
+              }`}
+            >
+              Blog
+            </Link>
 
-                  <Link
-                    to="/influencers"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setContactDropdown(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
-                  >
-                    <Sparkles size={15} className="text-violet-600 shrink-0" />
-                    <span>Influencers</span>
-                  </Link>
+            {/* Contact & More Dropdown */}
+            <div 
+              className="relative group"
+              onMouseEnter={() => setContactDropdown(true)}
+              onMouseLeave={() => setContactDropdown(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setContactDropdown(!contactDropdown)}
+                className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
+                  location.pathname.startsWith('/contact') ||
+                  location.pathname === '/about' ||
+                  location.pathname === '/business-enquiry' ||
+                  location.pathname === '/faq'
+                    ? 'text-primary font-bold'
+                    : ''
+                }`}
+              >
+                <span>More</span>
+                <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
+              </button>
 
-                  <div className="border-t border-borderColor/60 mt-1.5 pt-2 px-1">
+              {/* Dropdown Menu */}
+              {contactDropdown && (
+                <div className="absolute top-full right-0 w-64 pt-1 z-50">
+                  <div className="bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-2.5 px-2 animate-in fade-in slide-in-from-top-2 duration-150">
                     <Link
-                      to="/contact"
+                      to="/about"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setContactDropdown(false)}
-                      className="flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-primary hover:bg-slate-50 transition"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
                     >
-                      <span>General Support &amp; Desk</span>
-                      <ArrowRight size={12} />
+                      <Building2 size={15} className="text-indigo-600 shrink-0" />
+                      <span>About GoRido</span>
                     </Link>
+
+                    <Link
+                      to="/business-enquiry"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setContactDropdown(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+                    >
+                      <Briefcase size={15} className="text-blue-600 shrink-0" />
+                      <span>Business Enquiry</span>
+                    </Link>
+
+                    <Link
+                      to="/faq"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setContactDropdown(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+                    >
+                      <HelpCircle size={15} className="text-purple-600 shrink-0" />
+                      <span>FAQ &amp; Help</span>
+                    </Link>
+
+                    <div className="border-t border-borderColor/60 mt-1.5 pt-2 px-1">
+                      <Link
+                        to="/contact"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setContactDropdown(false)}
+                        className="flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-primary hover:bg-slate-50 transition"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <Phone size={13} className="text-rose-500" />
+                          <span>Contact Support</span>
+                        </span>
+                        <ArrowRight size={12} />
+                      </Link>
+                    </div>
                   </div>
                 </div>
+              )}
+            </div>
+          </nav>
+
+          {/* Right Action Area (Both Mobile & Desktop) */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {user ? (
+              <div className="flex items-center gap-2.5" ref={userMenuRef}>
+                {/* Admin Quick Button (only if admin/owner) */}
+                {isOwner && (
+                  <Link
+                    to="/owner"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 hover:bg-amber-500/20 transition text-xs font-bold"
+                  >
+                    <ShieldCheck size={14} className="text-amber-600" />
+                    <span>Admin Panel</span>
+                  </Link>
+                )}
+
+                {/* My Bookings Quick Button on large screens */}
+                <Link
+                  to="/my-bookings"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleNavClick('/my-bookings')}
+                  className={`hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    location.pathname === '/my-bookings'
+                      ? 'bg-primary/10 text-primary'
+                      : 'text-slate-600 hover:text-primary hover:bg-slate-100/80'
+                  }`}
+                >
+                  <CalendarCheck size={14} />
+                  <span>My Bookings</span>
+                </Link>
+
+                {/* Modern User Menu Dropdown Button */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setUserMenuOpen(!userMenuOpen)}
+                    className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 sm:py-1.5 rounded-full border border-slate-200 hover:border-primary/40 bg-white hover:bg-slate-50 transition shadow-2xs cursor-pointer select-none"
+                    aria-expanded={userMenuOpen}
+                  >
+                    {user.image ? (
+                      <img src={user.image} alt={user.name} className="w-7 h-7 rounded-full object-cover ring-1 ring-primary/30" />
+                    ) : (
+                      <div className="w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-xs flex items-center justify-center">
+                        {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
+                      </div>
+                    )}
+                    <div className="hidden sm:flex flex-col items-start leading-none text-left">
+                      <span className="text-xs font-bold text-slate-800 max-w-[90px] truncate">
+                        {user.name ? user.name.split(' ')[0] : 'Account'}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-semibold mt-0.5">
+                        {isOwner ? 'Admin' : (user.loyaltyTier || 'Bronze')}
+                      </span>
+                    </div>
+                    <ChevronDown size={13} className={`text-slate-400 transition-transform duration-200 ${userMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {/* Dropdown Card */}
+                  {userMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                      {/* User Info Header */}
+                      <div className="px-4 py-2 border-b border-slate-100">
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs font-bold text-slate-900 truncate">{user.name || 'GoRido Member'}</p>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            isOwner ? 'bg-amber-100 text-amber-800' : 'bg-primary/10 text-primary'
+                          }`}>
+                            {isOwner ? 'Admin' : `${user.loyaltyTier || 'Bronze'} Tier`}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-400 truncate mt-0.5">{user.email}</p>
+                        <div className="mt-2 flex items-center justify-between text-[11px] bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                          <span className="text-slate-500 font-medium">Reward Points:</span>
+                          <span className="font-bold text-amber-600 flex items-center gap-1">
+                            <Sparkles size={11} className="text-amber-500" />
+                            {user.loyaltyPoints ?? 100} pts
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Menu Links */}
+                      <div className="py-1.5 px-2 space-y-0.5">
+                        <Link
+                          to="/profile"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-primary/5 hover:text-primary transition"
+                        >
+                          <User size={15} className="text-slate-400" />
+                          <div>
+                            <span className="block font-bold">My Profile &amp; Rewards</span>
+                            <span className="block text-[10px] text-slate-400">Account settings &amp; referrals</span>
+                          </div>
+                        </Link>
+
+                        <Link
+                          to="/my-bookings"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-primary/5 hover:text-primary transition"
+                        >
+                          <CalendarCheck size={15} className="text-slate-400" />
+                          <div>
+                            <span className="block font-bold">My Bookings</span>
+                            <span className="block text-[10px] text-slate-400">Track trips &amp; tax invoices</span>
+                          </div>
+                        </Link>
+
+                        {isOwner && (
+                          <Link
+                            to="/owner"
+                            onClick={() => setUserMenuOpen(false)}
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-amber-800 bg-amber-50/70 hover:bg-amber-100/70 transition"
+                          >
+                            <ShieldCheck size={15} className="text-amber-600" />
+                            <div>
+                              <span className="block font-bold">Admin &amp; Fleet Panel</span>
+                              <span className="block text-[10px] text-amber-600">Cars, bookings, coupons &amp; blogs</span>
+                            </div>
+                          </Link>
+                        )}
+                      </div>
+
+                      {/* Sign Out */}
+                      <div className="border-t border-slate-100 mt-1 pt-1 px-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUserMenuOpen(false);
+                            logout();
+                          }}
+                          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                        >
+                          <LogOut size={15} />
+                          <span>Sign Out</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/booking"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-primary hover:bg-slate-100/80 rounded-xl transition"
+                >
+                  <Zap size={14} className="text-primary" />
+                  <span>Book Cab</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setShowLogin(true)}
+                  className="px-4 sm:px-5 py-2 sm:py-2.5 bg-primary hover:bg-primary-dull transition text-white rounded-xl text-xs font-bold shadow-xs hover:shadow cursor-pointer inline-flex items-center gap-1.5 active:scale-95"
+                >
+                  <User size={14} />
+                  <span>Sign In</span>
+                </button>
               </div>
             )}
           </div>
-        </nav>
-
-        {/* Tablet & Desktop Action Buttons */}
-        <div className="hidden md:flex items-center gap-3 text-sm font-semibold">
-          {user ? (
-            <>
-              <Link
-                to="/my-bookings"
-                onClick={() => handleNavClick('/my-bookings')}
-                className="text-gray-700 hover:text-primary transition text-xs lg:text-sm"
-              >
-                My Bookings
-              </Link>
-
-              <button
-                onClick={handleOwnerClick}
-                className="px-3.5 py-2 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary transition cursor-pointer text-xs font-bold"
-              >
-                {isOwner ? 'Admin Panel' : 'Partner Access'}
-              </button>
-
-              <button
-                onClick={logout}
-                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl transition text-xs font-bold cursor-pointer"
-              >
-                Logout
-              </button>
-            </>
-          ) : (
-            <button
-              onClick={() => setShowLogin(true)}
-              className="px-5 py-2.5 bg-primary hover:bg-primary-dull transition text-white rounded-xl text-xs font-bold shadow-sm hover:shadow cursor-pointer flex items-center gap-1.5"
-            >
-              <User size={14} />
-              <span>Sign In / Register</span>
-            </button>
-          )}
-        </div>
-
-        {/* Mobile Top Header Right Action (< md) */}
-        <div className="flex md:hidden items-center gap-2">
-          {!user ? (
-            <button
-              onClick={() => setShowLogin(true)}
-              className="px-3.5 py-1.5 bg-primary hover:bg-primary-dull text-white rounded-xl text-xs font-bold transition shadow-2xs active:scale-95 cursor-pointer flex items-center gap-1.5"
-            >
-              <User size={13} />
-              <span>Sign In</span>
-            </button>
-          ) : (
-            <button
-              onClick={() => navigate('/my-bookings')}
-              className="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>{user.name ? user.name.split(' ')[0] : 'My Account'}</span>
-            </button>
-          )}
         </div>
       </header>
 
@@ -397,6 +489,8 @@ const Navbar = () => {
           {/* Tab 2: Book Cab (Primary Action CTA) */}
           <Link
             to="/booking"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => handleNavClick('/booking')}
             className="flex items-center gap-1.5 py-2 px-4 bg-primary hover:bg-primary-dull text-white rounded-xl text-xs font-bold shadow-sm transition active:scale-95"
           >
@@ -612,37 +706,7 @@ const Navbar = () => {
                       </div>
                     </Link>
 
-                    <Link
-                      to="/partner-with-us"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMoreOpen(false)}
-                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                        <Car size={16} />
-                      </div>
-                      <div>
-                        <span className="block text-xs font-bold text-slate-800">Partner With Us</span>
-                        <span className="block text-[10px] text-slate-400">Attach Vehicle</span>
-                      </div>
-                    </Link>
 
-                    <Link
-                      to="/influencers"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMoreOpen(false)}
-                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
-                        <Sparkles size={16} />
-                      </div>
-                      <div>
-                        <span className="block text-xs font-bold text-slate-800">Influencers</span>
-                        <span className="block text-[10px] text-slate-400">Creator Program</span>
-                      </div>
-                    </Link>
 
                     <Link
                       to="/contact"
@@ -710,19 +774,39 @@ const Navbar = () => {
 
                 {/* Auth Details / Logout */}
                 {user ? (
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                    <div className="text-xs text-slate-500">
-                      Signed in as <strong className="text-slate-900">{user.name || user.email}</strong>
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs text-slate-500">
+                        Signed in as <strong className="text-slate-900">{user.name || user.email}</strong>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setMoreOpen(false);
+                          logout();
+                        }}
+                        className="px-3 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold cursor-pointer transition"
+                      >
+                        Logout
+                      </button>
                     </div>
-                    <button
-                      onClick={() => {
-                        setMoreOpen(false);
-                        logout();
-                      }}
-                      className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold cursor-pointer transition"
-                    >
-                      Logout
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <Link
+                        to="/profile"
+                        onClick={() => setMoreOpen(false)}
+                        className="flex-1 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold text-center transition flex items-center justify-center gap-1.5"
+                      >
+                        <User size={13} />
+                        <span>My Profile & Rewards</span>
+                      </Link>
+                      <Link
+                        to="/my-bookings"
+                        onClick={() => setMoreOpen(false)}
+                        className="flex-1 py-2 px-3 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl text-xs font-bold text-center transition flex items-center justify-center gap-1.5"
+                      >
+                        <CalendarCheck size={13} />
+                        <span>My Bookings</span>
+                      </Link>
+                    </div>
                   </div>
                 ) : (
                   <div className="pt-2">

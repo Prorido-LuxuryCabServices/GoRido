@@ -1,7 +1,10 @@
 import express from "express";
 import "dotenv/config";
 import cors from "cors";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import connectDB from "./configs/db.js";
+import { validateEnv } from "./configs/validateEnv.js";
 import userRouter from "./routes/userRoutes.js";
 import ownerRouter from "./routes/ownerRoutes.js";
 import bookingRouter from "./routes/bookingRoutes.js";
@@ -10,8 +13,12 @@ import serviceRouter from "./routes/serviceRoutes.js";
 import enquiryRouter from "./routes/enquiryRoutes.js";
 import paymentRouter from "./routes/paymentRoutes.js";
 import aiRouter from "./routes/aiRoutes.js";
+import blogRouter from "./routes/blogRoutes.js";
 import { seedInitialData } from "./configs/seeder.js";
 import { startMonthlyPromotionScheduler } from "./services/promoService.js";
+
+// Validate Environment Variables
+validateEnv();
 
 // Initialize Express App
 const app = express();
@@ -21,9 +28,77 @@ await connectDB();
 await seedInitialData();
 startMonthlyPromotionScheduler();
 
-// Middleware
-app.use(cors());
-app.use(express.json());
+// Security Headers via Helmet
+app.use(
+    helmet({
+        crossOriginResourcePolicy: { policy: "cross-origin" },
+        contentSecurityPolicy: false // Allow external CDNs / ImageKit
+    })
+);
+
+// CORS Policy Configuration
+const allowedOrigins = [
+    process.env.CLIENT_URL,
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5173"
+].filter(Boolean);
+
+app.use(
+    cors({
+        origin: function (origin, callback) {
+            // Allow requests with no origin (like mobile apps, curl, server-to-server) or listed origins
+            if (!origin || allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV !== "production") {
+                callback(null, true);
+            } else {
+                callback(new Error("CORS not allowed for this origin"));
+            }
+        },
+        credentials: true
+    })
+);
+
+// Body Parser with Raw Body capture for webhook signature verification
+app.use(
+    express.json({
+        verify: (req, res, buf) => {
+            req.rawBody = buf;
+        }
+    })
+);
+
+// Rate Limiters
+const globalLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 500, // limit each IP to 500 requests per windowMs
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "Too many requests from this IP, please try again later." }
+});
+
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 30, // 30 attempts per 15 minutes for auth endpoints
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "Too many login/registration attempts. Please wait 15 minutes." }
+});
+
+const aiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 60, // 60 chat queries per 15 minutes
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "AI assistant limit reached. Please try again shortly." }
+});
+
+// Apply Limiters
+app.use("/api", globalLimiter);
+app.use("/api/user/login", authLimiter);
+app.use("/api/user/register", authLimiter);
+app.use("/api/user/forgot-password", authLimiter);
+app.use("/api/user/reset-password", authLimiter);
+app.use("/api/ai", aiLimiter);
 
 // API Routes
 app.get('/', (req, res) => res.json({ success: true, message: "GoRido API Server is operational" }));
@@ -35,7 +110,7 @@ app.use('/api/services', serviceRouter);
 app.use('/api/enquiry', enquiryRouter);
 app.use('/api/payment', paymentRouter);
 app.use('/api/ai', aiRouter);
-
+app.use('/api/blogs', blogRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`GoRido Server running on port ${PORT}`));

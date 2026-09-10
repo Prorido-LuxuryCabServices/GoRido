@@ -112,8 +112,28 @@ const bookingSchema = new mongoose.Schema({
     // Post-trip Review & Rating
     rating: { type: Number, min: 1, max: 5, default: null },
     review: { type: String, default: "" },
-    reviewedAt: { type: Date, default: null }
+    reviewedAt: { type: Date, default: null },
+
+    // Booking Modification Log
+    modificationHistory: [
+        {
+            modifiedAt: { type: Date, default: Date.now },
+            previousPickupDate: Date,
+            previousReturnDate: Date,
+            previousPickupTime: String,
+            previousPrice: Number,
+            priceDifference: Number,
+            notes: String
+        }
+    ]
 }, { timestamps: true });
+
+// High-Performance Query Indexes
+bookingSchema.index({ car: 1, status: 1, pickupDate: 1, returnDate: 1 });
+bookingSchema.index({ user: 1, createdAt: -1 });
+bookingSchema.index({ customerPhone: 1, createdAt: -1 });
+bookingSchema.index({ status: 1, createdAt: -1 });
+bookingSchema.index({ razorpayOrderId: 1 });
 
 const Booking = mongoose.model('Booking', bookingSchema);
 

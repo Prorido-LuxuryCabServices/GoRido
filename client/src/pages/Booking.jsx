@@ -1053,7 +1053,7 @@ const Booking = () => {
           },
           {
             q: "What happens if my flight is delayed for an airport booking?",
-            a: "For airport transfers, our automated dispatch software tracks your flight number in real time. We automatically adjust your chauffeur's arrival time, and your 45-minute complimentary waiting time begins only from the actual wheel-touchdown time."
+            a: "For airport transfers, our automated dispatch software tracks your flight number in real time. We automatically adjust your chauffeur's arrival time, and your 15-minute complimentary waiting time begins only from the actual wheel-touchdown time."
           },
           {
             q: "Are toll taxes, parking fees, and driver allowances included?",

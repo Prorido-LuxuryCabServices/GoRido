@@ -204,6 +204,8 @@ export const ownerMenuLinks = [
     { name: "Add Car", path: "/owner/add-car", icon: addIcon, coloredIcon: addIconColored },
     { name: "Services", path: "/owner/manage-services", icon: dashboardIcon, coloredIcon: dashboardIconColored },
     { name: "Pricing Engine", path: "/owner/manage-pricing", icon: listIcon, coloredIcon: listIconColored },
+    { name: "Coupons & Promos", path: "/owner/manage-coupons", icon: check_icon, coloredIcon: check_icon },
+    { name: "Blog CMS", path: "/owner/manage-blog", icon: edit_icon, coloredIcon: edit_icon },
     { name: "Customers", path: "/owner/manage-customers", icon: users_icon, coloredIcon: users_icon },
     { name: "Enquiries", path: "/owner/manage-enquiries", icon: listIcon, coloredIcon: listIconColored },
     { name: "Payments", path: "/owner/manage-payments", icon: tick_icon, coloredIcon: tick_icon },

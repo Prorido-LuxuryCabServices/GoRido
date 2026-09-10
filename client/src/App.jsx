@@ -24,6 +24,7 @@ import OurPresence from './pages/OurPresence';
 import BusinessEnquiry from './pages/BusinessEnquiry';
 import PartnerWithUs from './pages/PartnerWithUs';
 import Influencers from './pages/Influencers';
+import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
 
@@ -35,6 +36,8 @@ import ManageCars from './pages/owner/ManageCars';
 import ManageBookings from './pages/owner/ManageBookings';
 import ManageServices from './pages/owner/ManageServices';
 import ManagePricing from './pages/owner/ManagePricing';
+import ManageCoupons from './pages/owner/ManageCoupons';
+import ManageBlog from './pages/owner/ManageBlog';
 import ManageCustomers from './pages/owner/ManageCustomers';
 import ManageEnquiries from './pages/owner/ManageEnquiries';
 import ManagePayments from './pages/owner/ManagePayments';
@@ -46,17 +49,17 @@ import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
 
 const App = () => {
-  const { showLogin, setShowLogin } = useAppContext();
+  const { showLogin, setShowLogin, token, user } = useAppContext();
   const location = useLocation();
   const isOwnerPath = location.pathname.startsWith('/owner');
 
-
+  const isLoggedIn = Boolean(token || user || localStorage.getItem('token'));
 
   return (
     <>
       <ScrollToAnchor />
       <Toaster position="top-right" />
-      {showLogin && <Login />}
+      {showLogin && !isLoggedIn && <Login />}
 
       {!isOwnerPath && <Navbar />}
 
@@ -76,12 +79,13 @@ const App = () => {
         <Route path="/car-details/:id" element={<CarDetails />} />
         <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
         <Route path="/my-bookings" element={<MyBookings />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/business-enquiry" element={<BusinessEnquiry />} />
         <Route path="/corporate-enquiry" element={<BusinessEnquiry />} />
+        <Route path="/attach-cab" element={<PartnerWithUs />} />
         <Route path="/partner-with-us" element={<PartnerWithUs />} />
         <Route path="/partner" element={<PartnerWithUs />} />
-        <Route path="/influencers" element={<Influencers />} />
         <Route path="/influencer-program" element={<Influencers />} />
         <Route path="/about" element={<About />} />
         <Route path="/faq" element={<Faq />} />
@@ -103,6 +107,8 @@ const App = () => {
           <Route path="add-car" element={<AddCar />} />
           <Route path="manage-services" element={<ManageServices />} />
           <Route path="manage-pricing" element={<ManagePricing />} />
+          <Route path="manage-coupons" element={<ManageCoupons />} />
+          <Route path="manage-blog" element={<ManageBlog />} />
           <Route path="manage-customers" element={<ManageCustomers />} />
           <Route path="manage-enquiries" element={<ManageEnquiries />} />
           <Route path="manage-payments" element={<ManagePayments />} />

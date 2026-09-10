@@ -9,7 +9,10 @@ import {
   MapPin,
   Check,
   ShieldCheck,
+  Calendar as CalendarIcon,
+  MessageCircle,
 } from 'lucide-react';
+import axios from 'axios';
 import { assets } from '../assets/assets';
 import Loader from '../components/Loader';
 import SEO from '../components/SEO';
@@ -24,11 +27,37 @@ const CarDetails = () => {
   const [car, setCar] = useState(null);
   const [activeView, setActiveView] = useState('f3qv');
   const [selectedService, setSelectedService] = useState('airport_transfer');
+  const [bookedRanges, setBookedRanges] = useState([]);
 
   useEffect(() => {
     setCar(cars.find((item) => item._id === id) || null);
     setActiveView('f3qv');
+    if (id) {
+      axios.get(`/api/bookings/booked-dates/${id}`)
+        .then(({ data }) => {
+          if (data.success) {
+            setBookedRanges(data.bookedRanges || []);
+          }
+        })
+        .catch((err) => console.error('Error fetching car booked dates:', err));
+    }
   }, [cars, id]);
+
+  const isDateBooked = (dateObj) => {
+    const time = dateObj.getTime();
+    return bookedRanges.some((range) => {
+      const from = new Date(range.from).setHours(0, 0, 0, 0);
+      const to = new Date(range.to).setHours(23, 59, 59, 999);
+      return time >= from && time <= to;
+    });
+  };
+
+  const next14Days = Array.from({ length: 14 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() + i);
+    d.setHours(0, 0, 0, 0);
+    return d;
+  });
 
   if (!car) return <Loader />;
 
@@ -69,7 +98,7 @@ const CarDetails = () => {
       "@type": "Offer",
       "price": car.pricePerDay,
       "priceCurrency": "INR",
-      "availability": car.isAvaliable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+      "availability": (car.isAvailable ?? car.isAvaliable ?? true) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
     }
   };
 
@@ -156,7 +185,7 @@ const CarDetails = () => {
                 <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 text-primary">
                   {car.category}
                 </span>
-                {car.isAvaliable ? (
+                {(car.isAvailable ?? car.isAvaliable ?? true) ? (
                   <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> Available Now
                   </span>
@@ -261,6 +290,47 @@ const CarDetails = () => {
                   <span className="font-semibold text-gray-900">Instant SMS & WhatsApp</span>
                 </div>
               </div>
+
+              {/* 14-Day Availability Preview */}
+              <div className="pt-2 border-t border-borderColor/60">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-semibold text-gray-700 flex items-center gap-1.5">
+                    <CalendarIcon size={13} className="text-primary" />
+                    Next 14 Days Availability
+                  </span>
+                  <span className="text-[10px] text-gray-400">Live Status</span>
+                </div>
+                <div className="grid grid-cols-7 gap-1">
+                  {next14Days.map((d, idx) => {
+                    const booked = isDateBooked(d);
+                    const dayName = d.toLocaleDateString('en-US', { weekday: 'narrow' });
+                    const dayNum = d.getDate();
+                    return (
+                      <div
+                        key={idx}
+                        title={`${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: ${booked ? 'Already Reserved' : 'Available for Booking'}`}
+                        className={`flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border text-center transition ${
+                          booked
+                            ? 'bg-red-50/70 border-red-200 text-red-700'
+                            : 'bg-emerald-50/80 border-emerald-200 text-emerald-800'
+                        }`}
+                      >
+                        <span className="text-[8px] font-semibold opacity-70">{dayName}</span>
+                        <span className="text-[11px] font-bold leading-tight">{dayNum}</span>
+                        <span className={`w-1 h-1 mt-0.5 rounded-full ${booked ? 'bg-red-500' : 'bg-emerald-500'}`} />
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mt-2 flex items-center justify-center gap-4 text-[10px] text-gray-500">
+                  <span className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" /> Available
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" /> Reserved
+                  </span>
+                </div>
+              </div>
             </div>
 
             <button
@@ -270,6 +340,17 @@ const CarDetails = () => {
               <span>Book This Cab Now</span>
               <ArrowRight size={14} />
             </button>
+
+            <a
+              href={`https://wa.me/919873041678?text=${encodeURIComponent(`Hi GoRido! I would like to inquire about booking the ${car.brand} ${car.model} (${car.category}). Is it available for an upcoming trip?`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 w-full rounded-xl border border-emerald-500/40 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-800 py-2.5 text-xs font-bold transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <MessageCircle size={15} className="text-emerald-600 fill-emerald-600" />
+              <span>Ask Fare Quote on WhatsApp</span>
+            </a>
+
             <p className="mt-3 text-center text-xs text-gray-400">
               No advance credit card required • Pay on pickup
             </p>

@@ -14,6 +14,7 @@ import {
   Lock,
   ChevronRight,
   Headphones,
+  MessageCircle,
 } from "lucide-react";
 
 const fadeUp = (delay = 0) => ({
@@ -78,6 +79,15 @@ const Footer = () => {
                 <ArrowRight size={16} />
               </Link>
               <a
+                href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20cab."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center gap-2 shadow-lg shadow-emerald-600/20 hover:scale-[1.02]"
+              >
+                <MessageCircle size={15} />
+                <span>WhatsApp Desk</span>
+              </a>
+              <a
                 href="tel:+919873041678"
                 className="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition flex items-center gap-2 hover:border-slate-600"
               >
@@ -102,39 +112,43 @@ const Footer = () => {
               className="inline-flex items-center gap-2.5 group"
             >
               {/* Crisp SVG Logo adapted for dark theme */}
-              <svg width="150" height="38" viewBox="0 0 165 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="5" width="34" height="32" rx="10" fill="url(#goridoGradDark)"/>
-                <path d="M9 22L13 14H25L29 22H9Z" fill="white" fillOpacity="0.2" stroke="white" strokeWidth="1.8" strokeLinejoin="round"/>
-                <path d="M8 22H30V26C30 26.6 29.6 27 29 27H9C8.4 27 8 26.6 8 26V22Z" fill="white"/>
-                <circle cx="13" cy="24.5" r="1.5" fill="#2563EB"/>
-                <circle cx="25" cy="24.5" r="1.5" fill="#2563EB"/>
-                <rect x="15" y="16" width="8" height="4" rx="1" fill="white" fillOpacity="0.9"/>
-                <text x="44" y="29" fontFamily="'Plus Jakarta Sans', Inter, -apple-system, sans-serif" fontSize="25" fontWeight="900" letterSpacing="-0.8">
-                  <tspan fill="#FFFFFF">Go</tspan><tspan fill="#60A5FA">Rido</tspan>
+              <svg width="180" height="42" viewBox="0 0 200 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* Crown Icon */}
+                <circle cx="9" cy="8" r="2.2" fill="#60A5FA"/>
+                <circle cx="21" cy="4.5" r="2.5" fill="#60A5FA"/>
+                <circle cx="33" cy="8" r="2.2" fill="#60A5FA"/>
+                <path d="M9 10L14 17L21 6.5L28 17L33 10L31 18.5H11L9 10Z" fill="#60A5FA"/>
+                <rect x="9" y="19.5" width="24" height="3.5" rx="0.8" fill="#FFFFFF"/>
+                <circle cx="14" cy="21.2" r="0.9" fill="#1E293B"/>
+                <circle cx="21" cy="21.2" r="0.9" fill="#1E293B"/>
+                <circle cx="28" cy="21.2" r="0.9" fill="#1E293B"/>
+                {/* Faceted Diamond Icon */}
+                <polygon points="9,24.5 15.5,24.5 21,41.5 9,24.5" fill="#94A3B8"/>
+                <polygon points="17,24.5 25,24.5 21,41.5 17,24.5" fill="#FFFFFF"/>
+                <polygon points="26.5,24.5 33,24.5 21,41.5 26.5,24.5" fill="#94A3B8"/>
+                {/* Brand Typography */}
+                <text x="46" y="24" fontFamily="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" fontSize="21" fontWeight="900" letterSpacing="1.5" fill="#FFFFFF">
+                  GORIDO
                 </text>
-                <circle cx="152" cy="25" r="3.5" fill="#60A5FA"/>
-                <defs>
-                  <linearGradient id="goridoGradDark" x1="2" y1="5" x2="36" y2="37" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#3B82F6"/>
-                    <stop offset="1" stopColor="#1D4ED8"/>
-                  </linearGradient>
-                </defs>
+                <text x="47" y="37" fontFamily="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" fontSize="8.5" fontWeight="800" letterSpacing="3.8" fill="#60A5FA">
+                  PREMIUM CABS
+                </text>
               </svg>
             </Link>
 
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              India&apos;s premier intercity chauffeur car rental platform. Guaranteed upfront fares, flight tracking, and verified chauffeurs across 32+ cities and 33 airport hubs.
+              India&apos;s trusted chauffeur-driven cab platform for intercity travel, airport transfers, and local hourly rentals across major cities with honesty, integrity, and on-time service.
             </p>
 
             {/* Trust Micro-Badges */}
             <div className="space-y-2 pt-1">
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <ShieldCheck size={15} className="text-blue-400 shrink-0" />
-                <span>100% GST Invoicing & Corporate Compliant</span>
+                <span>100% Commercial Tourist Cabs & GST Invoices</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <Clock size={15} className="text-emerald-400 shrink-0" />
-                <span>Free 60-min Airport Flight Delay Buffer</span>
+                <span>15-min Complimentary Wait Time at Pickups</span>
               </div>
             </div>
 
@@ -303,25 +317,9 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/partner-with-us"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-emerald-400 font-medium transition flex items-center gap-1"
-                >
-                  <ChevronRight size={13} className="text-emerald-500" />
-                  <span>Partner With Us</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/influencers"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-purple-400 font-medium transition flex items-center gap-1"
-                >
-                  <ChevronRight size={13} className="text-purple-500" />
-                  <span>Creator Program</span>
+                <Link to="/about" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                  <ChevronRight size={13} className="text-slate-600" />
+                  <span>About GoRido</span>
                 </Link>
               </li>
               <li>
@@ -331,21 +329,15 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/about" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/business-enquiry" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>About GoRido</span>
+                  <span>Business Enquiry</span>
                 </Link>
               </li>
               <li>
                 <Link to="/faq" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Help Center & FAQ</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/owner-access-request" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
-                  <ChevronRight size={13} className="text-slate-600" />
-                  <span>Fleet Owner Portal</span>
                 </Link>
               </li>
             </ul>

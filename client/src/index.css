@@ -42,3 +42,72 @@ html {
   }
 }
 
+/* Google Places Autocomplete dropdown customization - full address display */
+.pac-container {
+  background-color: #ffffff !important;
+  z-index: 999999 !important;
+  border-radius: 16px !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 20px 45px -8px rgba(15, 23, 42, 0.22), 0 8px 16px -4px rgba(15, 23, 42, 0.08) !important;
+  margin-top: 6px !important;
+  padding: 8px 0 !important;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif !important;
+  min-width: 380px !important;
+  max-width: min(540px, calc(100vw - 32px)) !important;
+  width: auto !important;
+}
+
+.pac-item {
+  padding: 10px 16px !important;
+  font-size: 13.5px !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  border-top: 1px solid #f1f5f9 !important;
+  white-space: normal !important;
+  line-height: 1.45 !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  text-overflow: unset !important;
+  overflow: visible !important;
+  word-break: break-word !important;
+}
+
+.pac-item:first-child {
+  border-top: none !important;
+}
+
+.pac-item:hover,
+.pac-item-selected {
+  background-color: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+
+.pac-icon {
+  margin-top: 3px !important;
+  margin-right: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.pac-item-query {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  padding-right: 4px !important;
+  white-space: normal !important;
+  display: inline !important;
+}
+
+.pac-item span {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  word-break: break-word !important;
+}
+
+.pac-matched {
+  font-weight: 800 !important;
+  color: #1d61f2 !important;
+}
+
+
