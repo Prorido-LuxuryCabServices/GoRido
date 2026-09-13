@@ -29,6 +29,7 @@ import {
   Loader2
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import { TravelLogPattern } from '../components/ContextualBgPatterns';
 
 const PRESET_AVATARS = [
   { id: 'aarav', name: 'Aarav', url: '/testimonials/customer_aarav.jpg' },
@@ -354,7 +355,8 @@ const Profile = () => {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/30 py-8 px-4 sm:px-6 md:px-12 lg:px-24">
+    <main className="relative overflow-hidden min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/30 py-8 px-4 sm:px-6 md:px-12 lg:px-24">
+      <TravelLogPattern />
       <SEO
         title="My Profile & Loyalty Rewards - GoRido"
         description="Manage your GoRido account, view booking history statistics, access referral rewards and update your preferences."

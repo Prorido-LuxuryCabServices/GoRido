@@ -11,6 +11,15 @@ import {
   ShieldCheck,
   Calendar as CalendarIcon,
   MessageCircle,
+  Crown,
+  Gem,
+  BusFront,
+  Bus,
+  Briefcase,
+  Star,
+  Car as CarIcon,
+  Zap,
+  Layers,
 } from 'lucide-react';
 import axios from 'axios';
 import { assets } from '../assets/assets';
@@ -19,6 +28,21 @@ import SEO from '../components/SEO';
 import CarCard from '../components/CarCard';
 import { useAppContext } from '../context/AppContext';
 import { getCarViewImages } from '../carViewImages';
+import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
+import { getSegmentForCar } from '../data/fleetSegmentsData';
+import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';
+
+const SEGMENT_ICONS = {
+  all: Layers,
+  'ultra-luxury': Crown,
+  'mid-luxury': Gem,
+  'luxury-van': BusFront,
+  'luxury-coach': Bus,
+  'executive-luxury': Briefcase,
+  premium: Star,
+  standard: CarIcon,
+  'electric-ev': Zap,
+};
 
 const CarDetails = () => {
   const { id } = useParams();
@@ -103,7 +127,8 @@ const CarDetails = () => {
   };
 
   return (
-    <main className="px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
+    <main className="relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
+      <CarDetailsPattern />
       <SEO
         title={`${car.brand} ${car.model} (${car.year}) - Rent from ${currency}${car.pricePerDay}/day`}
         description={`Rent ${car.brand} ${car.model} (${car.year}) in ${car.location}. ${car.seating_capacity} seats, ${car.transmission}, ${car.fuel_type}. Available for outstation and city hire.`}
@@ -121,7 +146,7 @@ const CarDetails = () => {
 
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
           {/* Left Column: Photos & Details */}
-          <section>
+          <ScrollBlurReveal as="section">
             <div className="overflow-hidden rounded-3xl border border-borderColor bg-white shadow-sm">
               <div className="aspect-[16/9] w-full">
                 <img
@@ -180,26 +205,36 @@ const CarDetails = () => {
             </div>
 
             {/* Title & Category Header */}
-            <div className="mt-8 border-b border-borderColor pb-6">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 text-primary">
-                  {car.category}
-                </span>
-                {(car.isAvailable ?? car.isAvaliable ?? true) ? (
-                  <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> Available Now
-                  </span>
-                ) : (
-                  <span className="text-xs font-semibold text-red-500">Currently Booked</span>
-                )}
-              </div>
-              <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl mt-2">
-                {car.brand} {car.model}
-              </h1>
-              <p className="mt-1 text-sm text-gray-500">
-                Model Year {car.year} • Registered in {car.location}
-              </p>
-            </div>
+            {(() => {
+              const segment = getSegmentForCar(car);
+              const SegmentIcon = SEGMENT_ICONS[segment.id] || CarIcon;
+              return (
+                <div className="mt-8 border-b border-borderColor pb-6">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border shadow-2xs ${segment.accentBg}`}>
+                      <SegmentIcon size={13} strokeWidth={2} />
+                      <span>{segment.badge}</span>
+                    </span>
+                    <span className="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                      {segment.name}
+                    </span>
+                    {(car.isAvailable ?? car.isAvaliable ?? true) ? (
+                      <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1 ml-auto sm:ml-0">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> Available Now
+                      </span>
+                    ) : (
+                      <span className="text-xs font-semibold text-red-500 ml-auto sm:ml-0">Currently Booked</span>
+                    )}
+                  </div>
+                  <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl mt-3">
+                    {car.brand} {car.model}
+                  </h1>
+                  <p className="mt-1 text-sm text-gray-500 font-normal">
+                    Model Year {car.year} • Registered in {car.location} • {segment.tagline}
+                  </p>
+                </div>
+              );
+            })()}
 
             {/* Specifications Grid */}
             <div className="grid grid-cols-2 gap-y-6 border-b border-borderColor py-6 sm:grid-cols-4">
@@ -238,10 +273,10 @@ const CarDetails = () => {
                 ))}
               </ul>
             </div>
-          </section>
+          </ScrollBlurReveal>
 
           {/* Right Column: Pricing Card & Direct Booking */}
-          <div className="rounded-3xl border border-borderColor bg-white p-6 shadow-xl lg:sticky lg:top-24">
+          <ScrollBlurReveal delay={0.15} className="rounded-3xl border border-borderColor bg-white p-6 shadow-xl lg:sticky lg:top-24">
             <div className="border-b border-borderColor pb-5">
               <span className="text-xs font-bold text-gray-400 uppercase">Fixed & Transparent Cab Tariff</span>
               <div className="flex items-baseline justify-between mt-2">
@@ -354,12 +389,13 @@ const CarDetails = () => {
             <p className="mt-3 text-center text-xs text-gray-400">
               No advance credit card required • Pay on pickup
             </p>
-          </div>
+          </ScrollBlurReveal>
         </div>
 
         {/* Similar Vehicles Cross-Sell Section */}
         {cars.filter((c) => c._id !== car._id && c.category === car.category).length > 0 && (
-          <div className="mt-16 pt-12 border-t border-borderColor/70">
+          <ScrollBlurReveal className="relative overflow-hidden rounded-3xl p-6 sm:p-8 mt-16 pt-12 border-t border-borderColor/70">
+            <SimilarCarsPattern />
             <div className="flex items-center justify-between mb-8">
               <div>
                 <span className="text-primary text-xs font-bold uppercase tracking-wider">
@@ -382,11 +418,11 @@ const CarDetails = () => {
               {cars
                 .filter((c) => c._id !== car._id && c.category === car.category)
                 .slice(0, 3)
-                .map((similarCar) => (
-                  <CarCard key={similarCar._id} car={similarCar} />
+                .map((similarCar, i) => (
+                  <CarCard key={similarCar._id} car={similarCar} index={i} />
                 ))}
             </div>
-          </div>
+          </ScrollBlurReveal>
         )}
       </div>
     </main>

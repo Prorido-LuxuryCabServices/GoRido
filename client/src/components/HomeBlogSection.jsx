@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Clock, Calendar, Car, BookOpen, Lightbulb } from 'lucide-react';
 import { assets } from '../assets/assets';
+import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 
 const featuredArticles = [
   {
@@ -121,15 +122,9 @@ const HomeBlogSection = () => {
         </svg>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 25 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
-        className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10"
-      >
+      <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-5 mb-10 sm:mb-12">
+        <ScrollBlurReveal className="flex flex-col md:flex-row md:items-start justify-between gap-5 mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-[#1D61F2] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 bg-[#1D61F2]/10 rounded-full border border-[#1D61F2]/20 mb-4 shadow-2xs">
               <BookOpen size={12} className="shrink-0" />
@@ -150,19 +145,17 @@ const HomeBlogSection = () => {
             <span>View All Guides</span>
             <ArrowRight size={14} />
           </Link>
-        </div>
+        </ScrollBlurReveal>
 
         {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {featuredArticles.map((article, idx) => {
             const CategoryIcon = article.categoryIcon;
             return (
-              <motion.div
+              <BlurRevealItem
                 key={article.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                index={idx}
+                stagger={0.08}
               >
                 <Link
                   to="/blog"
@@ -224,11 +217,11 @@ const HomeBlogSection = () => {
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </BlurRevealItem>
             );
           })}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

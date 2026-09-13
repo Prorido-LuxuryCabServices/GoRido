@@ -7,12 +7,14 @@ import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import ServiceCards from '../components/ServiceCards';
 import FeaturedSection from '../components/FeaturedSection';
+import FleetSegmentsShowcase from '../components/FleetSegmentsShowcase';
 import Testimonial from '../components/Testimonial';
 import HomeBlogSection from '../components/HomeBlogSection';
 import HomeFaqSection from '../components/HomeFaqSection';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 
 const Home = () => {
   const { currency } = useAppContext();
@@ -74,17 +76,11 @@ const Home = () => {
       {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
       <FeaturedSection />
 
-      {/* How It Works - 4 Simple Steps */}
-      <HowItWorks />
-
-      {/* Services Grid Showcase */}
-      <ServiceCards />
-
-      {/* Popular Intercity Routes & Airport Hubs */}
-      <PopularRoutesAirports />
-
       {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
       <HomeTrustFeatures />
+
+      {/* 8-Segment Fleet Hierarchy Showcase */}
+      <FleetSegmentsShowcase />
 
       {/* Transparent Pricing Engine Section */}
       <section id="pricing" className="relative scroll-mt-28 py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-slate-50/70 via-blue-50/20 to-white border-y border-slate-100">
@@ -109,7 +105,7 @@ const Home = () => {
               strokeDasharray="5 5"
               strokeOpacity="0.18"
             />
-            
+
             {/* Dynamic meter / bar motif representing pricing transparency */}
             <rect x="75" y="80" width="7" height="32" rx="3.5" fill="currentColor" fillOpacity="0.08" />
             <rect x="90" y="65" width="7" height="47" rx="3.5" fill="currentColor" fillOpacity="0.12" />
@@ -194,9 +190,9 @@ const Home = () => {
         {/* ============================================================ */}
         <div className="relative px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 max-w-7xl mx-auto z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
-            
+
             {/* Left Column: Heading, Subtitle, 3 Benefit Cards, CTA & Badges */}
-            <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center">
+            <ScrollBlurReveal className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/70 text-[#1D61F2] text-xs font-bold tracking-wider uppercase mb-5 shadow-2xs w-fit">
                 <BarChart3 size={14} className="text-[#1D61F2]" />
@@ -217,7 +213,7 @@ const Home = () => {
               {/* 3 Benefit Feature Cards */}
               <div className="space-y-3.5 mt-8">
                 {/* Card 1: Fixed Per-KM Rates */}
-                <div className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-emerald-200/50 transition-all">
+                <BlurRevealItem index={0} className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-emerald-200/50 transition-all">
                   <div className="w-11 h-11 rounded-2xl bg-emerald-100/80 flex items-center justify-center shrink-0 text-emerald-600">
                     <Check size={20} className="stroke-[3]" />
                   </div>
@@ -227,10 +223,10 @@ const Home = () => {
                       Clean commercial cabs with simple per-km prices and zero hidden surprises when you pay.
                     </p>
                   </div>
-                </div>
+                </BlurRevealItem>
 
                 {/* Card 2: Free Kilometres Included */}
-                <div className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-blue-200/50 transition-all">
+                <BlurRevealItem index={1} className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-blue-200/50 transition-all">
                   <div className="w-11 h-11 rounded-2xl bg-blue-100/80 flex items-center justify-center shrink-0 text-[#1D61F2]">
                     <MapPin size={20} className="fill-[#1D61F2] text-[#1D61F2]" />
                   </div>
@@ -240,10 +236,10 @@ const Home = () => {
                       Every package comes with free distance upfront. Extra km rates only apply if you travel further.
                     </p>
                   </div>
-                </div>
+                </BlurRevealItem>
 
                 {/* Card 3: Clear GST & Toll Bills */}
-                <div className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-amber-200/50 transition-all">
+                <BlurRevealItem index={2} className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-amber-200/50 transition-all">
                   <div className="w-11 h-11 rounded-2xl bg-amber-100/80 flex items-center justify-center shrink-0 text-amber-600">
                     <FileText size={20} className="stroke-[2.2]" />
                   </div>
@@ -253,7 +249,7 @@ const Home = () => {
                       Tolls, state taxes, and GST bills are clearly listed so you always know what you are paying for.
                     </p>
                   </div>
-                </div>
+                </BlurRevealItem>
               </div>
 
               {/* Action Button & Trust Badges (Same Line on desktop/tablets) */}
@@ -281,10 +277,10 @@ const Home = () => {
                   </span>
                 </div>
               </div>
-            </div>
+            </ScrollBlurReveal>
 
             {/* Right Column: Tariff Card */}
-            <div className="lg:col-span-6 xl:col-span-6 relative">
+            <ScrollBlurReveal delay={0.2} duration={0.7} className="lg:col-span-6 xl:col-span-6 relative">
               {/* Vibrant Ambient Blue Shading shining through the glass */}
               <div className="hidden lg:block absolute -top-10 left-[calc(100%-40px)] w-80 h-80 bg-gradient-to-bl from-blue-400/35 via-blue-200/25 to-transparent rounded-full blur-3xl pointer-events-none z-0" />
 
@@ -365,12 +361,20 @@ const Home = () => {
                   * Minimum 250 km/day applies on round-trip bookings. Night charges apply 10 PM – 6 AM.
                 </p>
               </div>
-            </div>
+            </ScrollBlurReveal>
 
           </div>
         </div>
       </section>
 
+      {/* Services Grid Showcase */}
+      <ServiceCards />
+
+      {/* Popular Intercity Routes & Airport Hubs */}
+      <PopularRoutesAirports />
+
+      {/* How It Works - 4 Simple Steps */}
+      <HowItWorks />
 
       {/* Customer Testimonials */}
       <div id="testimonials" className="scroll-mt-24">

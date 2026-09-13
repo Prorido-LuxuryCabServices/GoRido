@@ -14,6 +14,7 @@ import enquiryRouter from "./routes/enquiryRoutes.js";
 import paymentRouter from "./routes/paymentRoutes.js";
 import aiRouter from "./routes/aiRoutes.js";
 import blogRouter from "./routes/blogRoutes.js";
+import airportRouter from "./routes/airportRoutes.js";
 import { seedInitialData } from "./configs/seeder.js";
 import { startMonthlyPromotionScheduler } from "./services/promoService.js";
 
@@ -111,6 +112,7 @@ app.use('/api/enquiry', enquiryRouter);
 app.use('/api/payment', paymentRouter);
 app.use('/api/ai', aiRouter);
 app.use('/api/blogs', blogRouter);
+app.use('/api/airports', airportRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`GoRido Server running on port ${PORT}`));

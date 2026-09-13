@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Plane, ArrowRight, Star, ShieldCheck, Car } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
+import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
+import TiltCard from './animations/TiltCard';
 
 const popularRoutes = [
   { from: 'Delhi NCR', to: 'Agra', price: '₹2,199', time: '3.5 hrs', distance: '210 km' },
@@ -160,12 +162,13 @@ const PopularRoutesAirports = () => {
         </svg>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 z-10">
+      {/* Main Content Area */}
+      <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1D61F2] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
-            <Car size={13} className="text-[#1D61F2]" />
-            Popular Travel Routes
+        <ScrollBlurReveal className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1D61F2] text-xs font-bold uppercase tracking-wider mb-2.5">
+            <Car size={13} />
+            Verified City Pairs
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             Top Intercity Cabs &amp; <span className="text-[#1D61F2]">Airport Transfers</span>
@@ -173,84 +176,100 @@ const PopularRoutesAirports = () => {
           <p className="text-slate-500 text-xs sm:text-sm md:text-base mt-2 leading-relaxed">
             Our most booked city pairs and airport rides. Fixed fares, clean cars, and on-time pickup guaranteed.
           </p>
-        </div>
+        </ScrollBlurReveal>
 
         {/* 10 Popular Intercity Routes Grid */}
         <div className="mb-14">
-          <div className="flex items-center justify-between mb-4">
+          <ScrollBlurReveal yOffset={16} blur="8px" className="flex items-center justify-between mb-4">
             <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
               <MapPin size={16} className="text-[#1D61F2]" />
               <span>Popular Intercity Routes</span>
             </h3>
             <span className="text-xs text-slate-500 font-medium hidden sm:inline">Easy 1-Click Booking</span>
-          </div>
+          </ScrollBlurReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {popularRoutes.map((route, idx) => (
-              <div
+              <BlurRevealItem
                 key={idx}
-                onClick={() => handleRouteClick(route)}
-                className="bg-white rounded-xl sm:rounded-2xl p-4 border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+                index={idx}
+                stagger={0.04}
+                className="w-full h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between text-xs text-slate-400 font-medium mb-2 pb-2 border-b border-slate-100">
-                    <span>{route.time}</span>
-                    <span>{route.distance}</span>
-                  </div>
-
-                  <div className="text-sm font-extrabold text-slate-900 group-hover:text-[#1D61F2] transition-colors leading-snug mb-1">
-                    {route.from} ➔ {route.to}
-                  </div>
-                  <div className="text-xs text-slate-500">AC Sedan / SUV</div>
-                </div>
-
-                <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <TiltCard
+                  scale={1.03}
+                  maxTilt={8}
+                  onClick={() => handleRouteClick(route)}
+                  innerClassName="bg-white rounded-xl sm:rounded-2xl p-4 border border-slate-200 hover:border-blue-300 hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between group h-full"
+                >
                   <div>
-                    <span className="text-[10px] text-slate-400 block leading-tight">Starting from</span>
-                    <span className="text-sm sm:text-base font-black text-[#1D61F2]">{route.price}</span>
+                    <div className="flex items-center justify-between text-xs text-slate-400 font-medium mb-2 pb-2 border-b border-slate-100">
+                      <span>{route.time}</span>
+                      <span>{route.distance}</span>
+                    </div>
+
+                    <div className="text-sm font-extrabold text-slate-900 group-hover:text-[#1D61F2] transition-colors leading-snug mb-1">
+                      {route.from} ➔ {route.to}
+                    </div>
+                    <div className="text-xs text-slate-500">AC Sedan / SUV</div>
                   </div>
-                  <span className="w-7 h-7 rounded-full bg-blue-50 text-[#1D61F2] group-hover:bg-[#1D61F2] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                    <ArrowRight size={13} />
-                  </span>
-                </div>
-              </div>
+
+                  <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] text-slate-400 block leading-tight">Starting from</span>
+                      <span className="text-sm sm:text-base font-black text-[#1D61F2]">{route.price}</span>
+                    </div>
+                    <span className="w-7 h-7 rounded-full bg-blue-50 text-[#1D61F2] group-hover:bg-[#1D61F2] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+                      <ArrowRight size={13} />
+                    </span>
+                  </div>
+                </TiltCard>
+              </BlurRevealItem>
             ))}
           </div>
         </div>
 
         {/* Top 6 Airports Strip */}
         <div>
-          <div className="flex items-center justify-between mb-4">
+          <ScrollBlurReveal yOffset={16} blur="8px" className="flex items-center justify-between mb-4">
             <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
               <Plane size={16} className="text-[#1D61F2]" />
               <span>Top Indian Airports</span>
             </h3>
             <span className="text-xs text-slate-500 font-medium hidden sm:inline">15 Minutes Free Waiting</span>
-          </div>
+          </ScrollBlurReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-3.5">
             {topAirports.map((airport, idx) => (
-              <div
+              <BlurRevealItem
                 key={idx}
-                onClick={() => handleAirportClick(airport)}
-                className="bg-white rounded-xl p-3.5 border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+                index={idx}
+                stagger={0.05}
+                className="w-full h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="px-2 py-0.5 rounded bg-blue-50 text-[#1D61F2] font-black text-xs">
-                      {airport.code}
-                    </span>
-                    <Plane size={14} className="text-slate-400 group-hover:text-[#1D61F2] transition-colors" />
+                <TiltCard
+                  scale={1.03}
+                  maxTilt={8}
+                  onClick={() => handleAirportClick(airport)}
+                  innerClassName="bg-white rounded-xl p-3.5 border border-slate-200 hover:border-blue-300 hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between group h-full"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="px-2 py-0.5 rounded bg-blue-50 text-[#1D61F2] font-black text-xs">
+                        {airport.code}
+                      </span>
+                      <Plane size={14} className="text-slate-400 group-hover:text-[#1D61F2] transition-colors" />
+                    </div>
+                    <h4 className="font-bold text-xs sm:text-[13px] text-slate-900 line-clamp-2 leading-snug">
+                      {airport.name}
+                    </h4>
                   </div>
-                  <h4 className="font-bold text-xs sm:text-[13px] text-slate-900 line-clamp-2 leading-snug">
-                    {airport.name}
-                  </h4>
-                </div>
-                <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="truncate">{airport.terminals}</span>
-                  <ArrowRight size={11} className="text-slate-400 group-hover:text-[#1D61F2] shrink-0" />
-                </div>
-              </div>
+                  <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <span className="truncate">{airport.terminals}</span>
+                    <ArrowRight size={11} className="text-slate-400 group-hover:text-[#1D61F2] shrink-0" />
+                  </div>
+                </TiltCard>
+              </BlurRevealItem>
             ))}
           </div>
         </div>

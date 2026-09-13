@@ -7,6 +7,7 @@ import { useAppContext } from '../context/AppContext';
 import { airportList } from '../assets/assets';
 import SEO from '../components/SEO';
 import PageFaqSection from '../components/PageFaqSection';
+import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
 
 const MotionDiv = motion.div;
 
@@ -188,6 +189,54 @@ const Booking = () => {
 
   const incomingAddress = searchParams.get('airportAddress') || (incomingAirportTripType === 'airport_drop' ? searchParams.get('pickupLocation') : searchParams.get('dropLocation')) || '';
   const [cityAddress, setCityAddress] = useState(incomingAddress || 'Pune, Maharashtra');
+  const cityAddressInputRef = useRef(null);
+
+  // Google Places Autocomplete for Airport City Address
+  useEffect(() => {
+    let autocomplete = null;
+    const initBookingAutocomplete = () => {
+      if (!cityAddressInputRef.current) return;
+      if (!window.google || !window.google.maps || !window.google.maps.places) return;
+
+      try {
+        autocomplete = new window.google.maps.places.Autocomplete(cityAddressInputRef.current, {
+          componentRestrictions: { country: 'in' },
+          fields: ['formatted_address', 'geometry', 'name']
+        });
+        autocomplete.addListener('place_changed', () => {
+          const place = autocomplete.getPlace();
+          const address = place.formatted_address || place.name || cityAddressInputRef.current?.value;
+          if (address) {
+            setCityAddress(address);
+          }
+        });
+      } catch (err) {
+        console.warn('Booking Places Autocomplete init error:', err);
+      }
+    };
+
+    if (window.google?.maps?.places) {
+      initBookingAutocomplete();
+    } else {
+      let attempts = 0;
+      const interval = setInterval(() => {
+        attempts++;
+        if (window.google?.maps?.places) {
+          clearInterval(interval);
+          initBookingAutocomplete();
+        } else if (attempts > 20) {
+          clearInterval(interval);
+        }
+      }, 300);
+      return () => clearInterval(interval);
+    }
+
+    return () => {
+      if (window.google?.maps?.event && autocomplete) {
+        window.google.maps.event.clearInstanceListeners(autocomplete);
+      }
+    };
+  }, [serviceType, airportTripType]);
 
   const [fromCity, setFromCity] = useState(searchParams.get('pickupLocation') || searchParams.get('from') || 'Delhi NCR');
   const [toCity, setToCity] = useState(searchParams.get('dropLocation') || searchParams.get('to') || 'Dehradun');
@@ -234,6 +283,10 @@ const Booking = () => {
   const [step, setStep] = useState(1);
   const [selectedCar, setSelectedCar] = useState(null);
   const [calculatedFare, setCalculatedFare] = useState(null);
+  const [liveFares, setLiveFares] = useState({});
+  const [liveFaresLoading, setLiveFaresLoading] = useState(false);
+  const [selectedFareBreakdown, setSelectedFareBreakdown] = useState(null);
+  const [extraKm, setExtraKm] = useState(0);
 
   const [customerName, setCustomerName] = useState(user?.name || '');
   const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
@@ -256,6 +309,64 @@ const Booking = () => {
   const incomingTierParam = searchParams.get('tier');
   const incomingCarId = searchParams.get('carId');
 
+  // Fetch real airport transfer fare breakdown from backend for all vehicle tiers
+  const fetchLiveAirportFares = useCallback(async () => {
+    if (serviceType !== 'airport_transfer' || !selectedAirport || cars.length === 0) {
+      setLiveFares({});
+      return;
+    }
+    setLiveFaresLoading(true);
+    try {
+      const sorted = [...cars].sort(
+        (a, b) => (a.airport_base_price || a.starting_from || a.pricePerDay || 0) - (b.airport_base_price || b.starting_from || b.pricePerDay || 0)
+      );
+      const sedan = sorted.find((c) => c.category?.toLowerCase() === 'sedan') || sorted[0];
+      const suv = sorted.find((c) => c.category?.toLowerCase() === 'suv' || (c.seating_capacity || 4) === 6) || sorted[1] || sorted[0];
+      const innova = sorted.find((c) => c.model?.toLowerCase().includes('innova') || c.name?.toLowerCase().includes('innova')) || sorted[2] || suv;
+      const luxury = sorted.find((c) => c.category?.toLowerCase() === 'luxury' || (c.pricePerDay || 0) > 8000) || sorted[sorted.length - 1];
+
+      const tiers = [
+        { id: 'sedan', car: sedan },
+        { id: 'suv', car: suv },
+        { id: 'innova', car: innova },
+        { id: 'luxury', car: luxury }
+      ];
+
+      const results = await Promise.all(
+        tiers.map(async ({ id, car }) => {
+          if (!car?._id) return { id, data: null };
+          try {
+            const { data } = await axios.post('/api/pricing/calculate-airport', {
+              carId: car._id,
+              tripSubtype: airportTripType,
+              airportName: selectedAirport,
+              extraKm: Number(extraKm) || 0,
+              couponCode: appliedCoupon?.code || couponCode || ''
+            });
+            return { id, data: data?.success ? data : null };
+          } catch (err) {
+            console.warn(`Airport fare calc failed for ${id}:`, err);
+            return { id, data: null };
+          }
+        })
+      );
+
+      const fareMap = {};
+      results.forEach(({ id, data }) => {
+        if (data) fareMap[id] = data;
+      });
+      setLiveFares(fareMap);
+    } catch (err) {
+      console.error('Error fetching live airport fares:', err);
+    } finally {
+      setLiveFaresLoading(false);
+    }
+  }, [serviceType, selectedAirport, airportTripType, cars, extraKm, appliedCoupon?.code, couponCode, axios]);
+
+  useEffect(() => {
+    fetchLiveAirportFares();
+  }, [fetchLiveAirportFares]);
+
   const vehicleTiers = useMemo(() => {
     const sorted = [...cars].sort(
       (a, b) => (a.airport_base_price || a.starting_from || a.pricePerDay || 0) - (b.airport_base_price || b.starting_from || b.pricePerDay || 0)
@@ -265,22 +376,162 @@ const Booking = () => {
     const innova = sorted.find((c) => c.model?.toLowerCase().includes('innova') || c.name?.toLowerCase().includes('innova')) || sorted[2] || suv;
     const luxury = sorted.find((c) => c.category?.toLowerCase() === 'luxury' || (c.pricePerDay || 0) > 8000) || sorted[sorted.length - 1];
     return [
-      { tierId: 'sedan', name: 'Prime Sedan', models: 'Dzire, Etios, Aura or equivalent', seats: '4 Seats', luggage: '2-3 Bags', ac: 'All-Weather AC', badge: 'Most Popular', badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200', car: sedan, getPrice: () => { if (serviceType === 'airport_transfer') return 1299; if (serviceType === 'outstation_oneway') return 3499; if (serviceType === 'outstation_roundtrip') return 4999; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 1199 : selectedPackage.hours === 8 ? 2199 : 2999; return 7999; }, inclusions: 'Tolls, Fuel & Driver Allowance Included' },
-      { tierId: 'suv', name: 'Spacious SUV', models: 'Ertiga, Carens, Triber', seats: '6 Seats', luggage: '4 Bags', ac: 'Dual AC Vents', badge: 'Family Favorite', badgeColor: 'bg-blue-50 text-blue-700 border-blue-200', car: suv, getPrice: () => { if (serviceType === 'airport_transfer') return 1799; if (serviceType === 'outstation_oneway') return 4499; if (serviceType === 'outstation_roundtrip') return 6499; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 1699 : selectedPackage.hours === 8 ? 2899 : 3799; return 9999; }, inclusions: 'Tolls, Fuel & Extra Luggage Boot' },
-      { tierId: 'innova', name: 'Premium Innova Crysta', models: 'Toyota Innova Crysta / Hycross', seats: '7 Seats', luggage: '5 Bags', ac: 'Climate AC', badge: 'Highway Comfort', badgeColor: 'bg-amber-50 text-amber-700 border-amber-200', car: innova, getPrice: () => { if (serviceType === 'airport_transfer') return 2399; if (serviceType === 'outstation_oneway') return 5999; if (serviceType === 'outstation_roundtrip') return 8499; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 2299 : selectedPackage.hours === 8 ? 3999 : 5199; return 14999; }, inclusions: 'Highway shock absorption & pushback seats' },
-      { tierId: 'luxury', name: 'Executive Luxury', models: 'BMW, Mercedes, Audi, Fortuner', seats: '4 Seats', luggage: '3 Bags', ac: 'Multi-zone AC', badge: 'VIP Experience', badgeColor: 'bg-purple-50 text-purple-700 border-purple-200', car: luxury, getPrice: () => { if (serviceType === 'airport_transfer') return 4999; if (serviceType === 'outstation_oneway') return 11999; if (serviceType === 'outstation_roundtrip') return 16999; if (serviceType === 'local_hourly') return selectedPackage.hours === 4 ? 4999 : selectedPackage.hours === 8 ? 8999 : 11999; return 21999; }, inclusions: 'Suit-clad chauffeur & premium interior' },
+      {
+        tierId: 'sedan',
+        name: 'Prime Sedan',
+        models: 'Dzire, Etios, Aura or equivalent',
+        seats: '4 Seats',
+        luggage: '2-3 Bags',
+        ac: 'All-Weather AC',
+        badge: 'Most Popular',
+        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        car: sedan,
+        getPrice: () => {
+          if (!sedan) return 2985;
+          if (serviceType === 'airport_transfer') {
+            if (liveFares['sedan']?.fareBreakdown?.totalPayable) {
+              return liveFares['sedan'].fareBreakdown.totalPayable;
+            }
+            return sedan.airport_base_price || 2985;
+          }
+          if (serviceType === 'outstation_oneway') return sedan.outstation_base_price || 5400;
+          if (serviceType === 'outstation_roundtrip') return (sedan.outstation_base_price || 5400) * 1.5;
+          if (serviceType === 'local_hourly') {
+            if (selectedPackage.hours === 4) return Math.round((sedan.city_base_price_1 || 2800) * 0.65);
+            if (selectedPackage.hours === 8) return sedan.city_base_price_1 || 2800;
+            if (selectedPackage.hours === 10) return sedan.city_base_price_2 || 3640;
+            return sedan.city_base_price_3 || 4480;
+          }
+          return sedan.city_full_day_price || 5400;
+        },
+        inclusions: serviceType === 'airport_transfer' && liveFares['sedan']?.fareBreakdown ? 'Expressway Toll, Airport Fee & Fuel Included' : 'Tolls, Fuel & Driver Allowance Included'
+      },
+      {
+        tierId: 'suv',
+        name: 'Spacious SUV',
+        models: 'Ertiga, Carens, Triber',
+        seats: '6 Seats',
+        luggage: '4 Bags',
+        ac: 'Dual AC Vents',
+        badge: 'Family Favorite',
+        badgeColor: 'bg-blue-50 text-blue-700 border-blue-200',
+        car: suv,
+        getPrice: () => {
+          if (!suv) return 3485;
+          if (serviceType === 'airport_transfer') {
+            if (liveFares['suv']?.fareBreakdown?.totalPayable) {
+              return liveFares['suv'].fareBreakdown.totalPayable;
+            }
+            return suv.airport_base_price || 3485;
+          }
+          if (serviceType === 'outstation_oneway') return suv.outstation_base_price || 7200;
+          if (serviceType === 'outstation_roundtrip') return (suv.outstation_base_price || 7200) * 1.5;
+          if (serviceType === 'local_hourly') {
+            if (selectedPackage.hours === 4) return Math.round((suv.city_base_price_1 || 3300) * 0.65);
+            if (selectedPackage.hours === 8) return suv.city_base_price_1 || 3300;
+            if (selectedPackage.hours === 10) return suv.city_base_price_2 || 4380;
+            return suv.city_base_price_3 || 5460;
+          }
+          return suv.city_full_day_price || 7200;
+        },
+        inclusions: serviceType === 'airport_transfer' && liveFares['suv']?.fareBreakdown ? 'Expressway Toll, Airport Fee & Large Boot Included' : 'Tolls, Fuel & Extra Luggage Boot'
+      },
+      {
+        tierId: 'innova',
+        name: 'Premium Innova Crysta',
+        models: 'Toyota Innova Crysta / Hycross',
+        seats: '7 Seats',
+        luggage: '5 Bags',
+        ac: 'Climate AC',
+        badge: 'Highway Comfort',
+        badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
+        car: innova,
+        getPrice: () => {
+          if (!innova) return 3685;
+          if (serviceType === 'airport_transfer') {
+            if (liveFares['innova']?.fareBreakdown?.totalPayable) {
+              return liveFares['innova'].fareBreakdown.totalPayable;
+            }
+            return innova.airport_base_price || 3685;
+          }
+          if (serviceType === 'outstation_oneway') return innova.outstation_base_price || 7800;
+          if (serviceType === 'outstation_roundtrip') return (innova.outstation_base_price || 7800) * 1.5;
+          if (serviceType === 'local_hourly') {
+            if (selectedPackage.hours === 4) return Math.round((innova.city_base_price_1 || 3500) * 0.65);
+            if (selectedPackage.hours === 8) return innova.city_base_price_1 || 3500;
+            if (selectedPackage.hours === 10) return innova.city_base_price_2 || 4660;
+            return innova.city_base_price_3 || 5820;
+          }
+          return innova.city_full_day_price || 7800;
+        },
+        inclusions: serviceType === 'airport_transfer' && liveFares['innova']?.fareBreakdown ? 'All-Inclusive Tolls, Terminal Parking & Pushback Comfort' : 'Highway shock absorption & pushback seats'
+      },
+      {
+        tierId: 'luxury',
+        name: 'Executive Luxury',
+        models: 'BMW, Mercedes, Audi, Fortuner',
+        seats: '4 Seats',
+        luggage: '3 Bags',
+        ac: 'Multi-zone AC',
+        badge: 'VIP Experience',
+        badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
+        car: luxury,
+        getPrice: () => {
+          if (!luxury) return 13185;
+          if (serviceType === 'airport_transfer') {
+            if (liveFares['luxury']?.fareBreakdown?.totalPayable) {
+              return liveFares['luxury'].fareBreakdown.totalPayable;
+            }
+            return luxury.airport_base_price || 13185;
+          }
+          if (serviceType === 'outstation_oneway') return luxury.outstation_base_price || 39000;
+          if (serviceType === 'outstation_roundtrip') return (luxury.outstation_base_price || 39000) * 1.5;
+          if (serviceType === 'local_hourly') {
+            if (selectedPackage.hours === 4) return Math.round((luxury.city_base_price_1 || 13000) * 0.65);
+            if (selectedPackage.hours === 8) return luxury.city_base_price_1 || 13000;
+            if (selectedPackage.hours === 10) return luxury.city_base_price_2 || 18200;
+            return luxury.city_base_price_3 || 23400;
+          }
+          return luxury.city_full_day_price || 39000;
+        },
+        inclusions: serviceType === 'airport_transfer' && liveFares['luxury']?.fareBreakdown ? 'VIP Terminal Meet & Greet, Tolls & Chauffeur Included' : 'Suit-clad chauffeur & premium interior'
+      },
     ];
-  }, [cars, serviceType, selectedPackage]);
+  }, [cars, serviceType, selectedPackage, liveFares]);
 
   useEffect(() => {
     if (cars.length > 0 && vehicleTiers.length > 0) {
       if (incomingTierParam) {
         const matchedTier = vehicleTiers.find((t) => t.tierId === incomingTierParam);
-        if (matchedTier) { setSelectedCar(matchedTier.car || cars[0]); setCalculatedFare(matchedTier.getPrice()); setStep(2); return; }
+        if (matchedTier) {
+          setSelectedCar(matchedTier.car || cars[0]);
+          const live = liveFares[matchedTier.tierId];
+          if (serviceType === 'airport_transfer' && live?.fareBreakdown) {
+            setCalculatedFare(live.fareBreakdown.totalPayable);
+            setSelectedFareBreakdown(live.fareBreakdown);
+          } else {
+            setCalculatedFare(matchedTier.getPrice());
+          }
+          setStep(2);
+          return;
+        }
       }
       if (incomingCarId) {
         const found = cars.find((c) => c._id === incomingCarId);
-        if (found) { setSelectedCar(found); const matched = vehicleTiers.find((t) => t.car?._id === found._id); if (matched) setCalculatedFare(matched.getPrice()); return; }
+        if (found) {
+          setSelectedCar(found);
+          const matched = vehicleTiers.find((t) => t.car?._id === found._id);
+          if (matched) {
+            const live = liveFares[matched.tierId];
+            if (serviceType === 'airport_transfer' && live?.fareBreakdown) {
+              setCalculatedFare(live.fareBreakdown.totalPayable);
+              setSelectedFareBreakdown(live.fareBreakdown);
+            } else {
+              setCalculatedFare(matched.getPrice());
+            }
+          }
+          return;
+        }
       }
       if (!selectedCar) {
         const defaultEconomy = cars.find((c) => c.model?.toLowerCase().includes('dzire') || c.name?.toLowerCase().includes('dzire')) || cars.find((c) => c.model?.toLowerCase().includes('etios')) || cars[0];
@@ -289,9 +540,28 @@ const Booking = () => {
     }
   }, [cars, incomingTierParam, incomingCarId, vehicleTiers]);
 
+  // Keep selected fare breakdown synchronized when live fares or selectedCar changes
+  useEffect(() => {
+    if (serviceType === 'airport_transfer' && selectedCar && Object.keys(liveFares).length > 0) {
+      const matchedTier = vehicleTiers.find((t) => t.car?._id === selectedCar._id) || vehicleTiers[0];
+      const live = liveFares[matchedTier?.tierId];
+      if (live?.fareBreakdown) {
+        setSelectedFareBreakdown(live.fareBreakdown);
+        setCalculatedFare(live.fareBreakdown.totalPayable);
+      }
+    }
+  }, [liveFares, selectedCar, serviceType, vehicleTiers]);
+
   const handleSelectTier = (tier) => {
     setSelectedCar(tier.car || cars[0]);
-    setCalculatedFare(tier.getPrice());
+    const live = liveFares[tier.tierId];
+    if (serviceType === 'airport_transfer' && live?.fareBreakdown) {
+      setCalculatedFare(live.fareBreakdown.totalPayable);
+      setSelectedFareBreakdown(live.fareBreakdown);
+    } else {
+      setCalculatedFare(tier.getPrice());
+      setSelectedFareBreakdown(null);
+    }
     setStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -300,9 +570,15 @@ const Booking = () => {
     if (!couponCode.trim()) return;
     try {
       const res = await validateCoupon(couponCode, calculatedFare || 1500);
-      if (res && res.success) { setAppliedCoupon(res.coupon); toast.success(`Coupon applied! Saved ${currency}${res.coupon.discount}`); }
-      else { toast.error(res?.message || 'Invalid or expired coupon'); }
-    } catch { toast.error('Could not apply coupon'); }
+      if (res && res.success) {
+        setAppliedCoupon(res.coupon);
+        toast.success(`Coupon applied! Saved ${currency}${res.coupon.discount}`);
+      } else {
+        toast.error(res?.message || 'Invalid or expired coupon');
+      }
+    } catch {
+      toast.error('Could not apply coupon');
+    }
   };
 
   const getWhatsAppBookingLink = () => {
@@ -316,6 +592,14 @@ const Booking = () => {
   };
 
   const getFinalPrice = () => {
+    if (serviceType === 'airport_transfer' && selectedFareBreakdown) {
+      if (selectedFareBreakdown.discount > 0) {
+        return selectedFareBreakdown.totalPayable;
+      }
+      return appliedCoupon
+        ? Math.max(0, selectedFareBreakdown.totalPayable - (appliedCoupon.discount || 0))
+        : selectedFareBreakdown.totalPayable;
+    }
     const base = calculatedFare || 1499;
     return appliedCoupon ? Math.max(0, base - appliedCoupon.discount) : base;
   };
@@ -420,7 +704,8 @@ const Booking = () => {
         selectedColor,
         passengerDetails: { name: customerName, phone: customerPhone, email: customerEmail },
         additionalRequirements: driverNotes,
-        paymentMethod, price: finalPrice, couponCode: appliedCoupon?.code || ''
+        paymentMethod, price: finalPrice, couponCode: appliedCoupon?.code || '',
+        extraKm: Number(extraKm) || 0
       };
 
       const { data } = await axios.post('/api/bookings/create', payload);
@@ -451,7 +736,8 @@ const Booking = () => {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] py-6 sm:py-8 px-3 sm:px-6 lg:px-8">
+    <main className="relative overflow-hidden min-h-screen bg-[#F8FAFC] py-6 sm:py-8 px-3 sm:px-6 lg:px-8">
+      <DispatchBookingPattern />
       <SEO
         title="Book Cab Online | Transparent Fares - GoRido"
         description="Book airport cabs, outstation one-way cabs, and hourly rentals with transparent fixed fares. No login required. Fast 30-second confirmation."
@@ -606,28 +892,58 @@ const Booking = () => {
 
                         {/* 2. PICKUP / DROP ADDRESS */}
                         <div className="sm:col-span-5 bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
-                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
-                            {airportTripType === 'airport_drop' ? 'PICKUP ADDRESS' : 'DROP ADDRESS'}
-                          </label>
+                          <div className="flex items-center justify-between mb-1">
+                            <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                              {airportTripType === 'airport_drop' ? 'PICKUP ADDRESS' : 'DROP ADDRESS'}
+                            </label>
+                            <span className="text-[10px] font-semibold text-[#008ba3]">Google Places</span>
+                          </div>
                           <div className="flex items-center gap-2">
                             <Search className="w-4 h-4 text-[#008ba3] shrink-0" />
                             <input
+                              ref={cityAddressInputRef}
                               type="text"
                               value={cityAddress}
                               onChange={(e) => setCityAddress(e.target.value)}
-                              placeholder="Area, city, or PIN (e.g. 4...)"
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') e.preventDefault();
+                              }}
+                              placeholder="Search hotel, area, city or landmark..."
+                              autoComplete="off"
                               className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
                             />
                             <button
                               type="button"
                               onClick={() => {
                                 if (navigator.geolocation) {
+                                  toast.loading('Detecting GPS location...', { id: 'booking-gps' });
                                   navigator.geolocation.getCurrentPosition(
-                                    () => setCityAddress('Current Location (GPS)'),
-                                    () => setCityAddress('Pune, Maharashtra')
+                                    (pos) => {
+                                      const { latitude, longitude } = pos.coords;
+                                      if (window.google?.maps?.Geocoder) {
+                                        const geocoder = new window.google.maps.Geocoder();
+                                        geocoder.geocode({ location: { lat: latitude, lng: longitude } }, (results, status) => {
+                                          if (status === 'OK' && results?.[0]) {
+                                            setCityAddress(results[0].formatted_address);
+                                            toast.success('Location detected!', { id: 'booking-gps' });
+                                          } else {
+                                            setCityAddress('Current GPS Location');
+                                            toast.success('Location coordinates saved!', { id: 'booking-gps' });
+                                          }
+                                        });
+                                      } else {
+                                        setCityAddress('Current GPS Location');
+                                        toast.success('Location coordinates saved!', { id: 'booking-gps' });
+                                      }
+                                    },
+                                    (err) => {
+                                      console.warn('GPS error:', err.message);
+                                      toast.error('Location permission denied or unavailable', { id: 'booking-gps' });
+                                    },
+                                    { timeout: 10000, enableHighAccuracy: true }
                                   );
                                 } else {
-                                  setCityAddress('Pune, Maharashtra');
+                                  toast.error('Geolocation not supported by browser', { id: 'booking-gps' });
                                 }
                               }}
                               title="Detect current location"
@@ -801,12 +1117,27 @@ const Booking = () => {
               </div>
             )}
 
+            {/* Airport Fallback Notice if airport couldn't be matched to custom municipal list */}
+            {serviceType === 'airport_transfer' && !liveFaresLoading && liveFares['sedan'] && !liveFares['sedan'].airport && (
+              <div className="bg-amber-50 border border-amber-200/90 rounded-2xl p-3.5 flex items-center gap-2.5 text-xs text-amber-900 shadow-2xs">
+                <span className="text-base shrink-0">ℹ️</span>
+                <div>
+                  <span className="font-semibold">Standard Airport Allowance Applied: </span>
+                  <span>Specific terminal rates for "{selectedAirport}" are based on standard national airport FastTag toll & parking allowances. No hidden extra charges.</span>
+                </div>
+              </div>
+            )}
+
             {/* CAB PRICE COMPARISON LIST */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-1">
                 <div>
                   <h2 className="text-base sm:text-lg font-semibold text-slate-800">Available Cabs & Fixed Fares</h2>
-                  <p className="text-xs text-slate-500 font-normal">Select a cab to confirm your ride. Zero advance deposit needed.</p>
+                  <p className="text-xs text-slate-500 font-normal">
+                    {serviceType === 'airport_transfer'
+                      ? 'Live real-time airport tariff including terminal parking and expressway toll.'
+                      : 'Select a cab to confirm your ride. Zero advance deposit needed.'}
+                  </p>
                 </div>
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                   <Icons.Check className="w-3 h-3 text-emerald-600" /><span>100% On-Time Guarantee</span>
@@ -817,6 +1148,7 @@ const Booking = () => {
                 {vehicleTiers.map((tier) => {
                   const price = tier.getPrice();
                   const isRecommended = passengerCount >= 5 && (tier.tierId === 'suv' || tier.tierId === 'innova');
+                  const tierFare = liveFares[tier.tierId]?.fareBreakdown;
                   return (
                     <div key={tier.tierId} className={`bg-white rounded-2xl p-4 sm:p-5 border shadow-xs hover:shadow-sm transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${isRecommended ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200/80 hover:border-primary/60'}`}>
                       <div className="flex items-center gap-4">
@@ -842,8 +1174,18 @@ const Booking = () => {
                       </div>
                       <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 gap-2 shrink-0">
                         <div className="text-left sm:text-right">
-                          <div className="text-lg sm:text-xl font-bold text-slate-900">{currency}{price.toLocaleString('en-IN')}</div>
-                          <span className="text-[10px] text-emerald-600 font-medium block">All Inclusive Fixed Fare</span>
+                          {liveFaresLoading && serviceType === 'airport_transfer' ? (
+                            <div className="h-7 w-24 bg-slate-200 animate-pulse rounded-lg my-0.5 sm:ml-auto" />
+                          ) : (
+                            <div className="text-lg sm:text-xl font-bold text-slate-900">{currency}{price.toLocaleString('en-IN')}</div>
+                          )}
+                          <span className="text-[10px] text-emerald-600 font-medium block">
+                            {serviceType === 'airport_transfer' && tierFare ? (
+                              `All-Inclusive (Toll & Entry incl.)`
+                            ) : (
+                              'All Inclusive Fixed Fare'
+                            )}
+                          </span>
                         </div>
                         <button type="button" onClick={() => handleSelectTier(tier)} className="px-5 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-medium rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
                           <span>Book Cab</span><Icons.ArrowRight className="w-3.5 h-3.5 text-white" />
@@ -900,7 +1242,118 @@ const Booking = () => {
                   <span className="text-slate-700 font-medium">{selectedColor}</span>
                 </div>
               </div>
+
+              {/* Itemized Airport Fare Breakdown */}
+              {serviceType === 'airport_transfer' && selectedFareBreakdown && (
+                <div className="pt-3 border-t border-slate-100 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+                    <span>Itemized Fare Breakdown & Inclusions</span>
+                    <span className="text-[11px] font-normal text-emerald-600 flex items-center gap-1">
+                      <Icons.Check className="w-3 h-3 text-emerald-600" /> Transparent All-Inclusive Rate
+                    </span>
+                  </div>
+                  <div className="bg-slate-50/70 rounded-xl p-3 border border-slate-100 space-y-2 text-xs">
+                    <div className="flex justify-between items-center text-slate-600">
+                      <span>Base Transfer Tariff (up to 50 KM)</span>
+                      <span className="font-medium text-slate-800">{currency}{selectedFareBreakdown.baseFare.toLocaleString('en-IN')}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-slate-600">
+                      <span>Expressway Toll / FastTag</span>
+                      <span className="font-medium text-slate-800">
+                        {selectedFareBreakdown.airportToll > 0 ? `${currency}${selectedFareBreakdown.airportToll.toLocaleString('en-IN')}` : 'Included / ₹0'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-slate-600">
+                      <span>Airport Authority Entry & Parking</span>
+                      <span className="font-medium text-slate-800">
+                        {selectedFareBreakdown.airportEntryFee > 0 ? `${currency}${selectedFareBreakdown.airportEntryFee.toLocaleString('en-IN')}` : 'Included / ₹0'}
+                      </span>
+                    </div>
+                    {selectedFareBreakdown.extraKm > 0 && selectedFareBreakdown.extraKmAmount > 0 && (
+                      <div className="flex justify-between items-center text-slate-600">
+                        <span>Extra Distance ({selectedFareBreakdown.extraKm} KM × {currency}{selectedFareBreakdown.extraKmRate}/km)</span>
+                        <span className="font-medium text-slate-800">{currency}{selectedFareBreakdown.extraKmAmount.toLocaleString('en-IN')}</span>
+                      </div>
+                    )}
+                    {selectedFareBreakdown.discount > 0 && (
+                      <div className="flex justify-between items-center text-emerald-600 font-medium">
+                        <span>Coupon Discount</span>
+                        <span>-{currency}{selectedFareBreakdown.discount.toLocaleString('en-IN')}</span>
+                      </div>
+                    )}
+                    <div className="border-t border-slate-200/80 pt-2 flex justify-between items-center text-xs font-bold text-slate-900">
+                      <span>Total All-Inclusive Amount</span>
+                      <span className="text-sm font-black text-primary">{currency}{getFinalPrice().toLocaleString('en-IN')}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
+
+            {/* Airport Privileges & Free Wait Guarantee */}
+            {serviceType === 'airport_transfer' && (
+              <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5 sm:p-4 text-xs text-emerald-900 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold flex items-center gap-1.5 text-emerald-800">
+                    <Icons.Shield className="w-4 h-4 text-emerald-600" />
+                    <span>Included Airport Privileges</span>
+                  </span>
+                  <span className="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-300">
+                    {liveFares[vehicleTiers.find(t => t.car?._id === selectedCar._id)?.tierId]?.airport?.free_wait || 45} Mins Complimentary Wait
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-emerald-800 font-medium">
+                  <div className="flex items-center gap-1.5">
+                    <Icons.Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Live flight delay tracking & auto time adjustment</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Icons.Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Terminal arrival meet & greet with nameboard</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Icons.Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Expressway FastTag toll charge covered</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Icons.Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Curbside luggage loading & clean vehicle</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Optional Extra KM Request */}
+            {serviceType === 'airport_transfer' && (
+              <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80 space-y-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-800">Traveling beyond 50 KM airport limit?</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">Standard flat rate includes 50 KM. Add optional extra distance if your drop location is far.</p>
+                  </div>
+                  <span className="text-xs font-bold text-slate-700 shrink-0">
+                    {currency}{selectedFareBreakdown?.extraKmRate || 18} / extra km
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 pt-1">
+                  <input
+                    type="number"
+                    min="0"
+                    max="200"
+                    value={extraKm || ''}
+                    onChange={(e) => setExtraKm(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                    placeholder="0"
+                    className="w-24 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-primary text-center"
+                  />
+                  <span className="text-xs text-slate-600 font-medium">Extra KM requested</span>
+                  {extraKm > 0 && selectedFareBreakdown?.extraKmAmount > 0 && (
+                    <span className="text-xs font-bold text-primary ml-auto">
+                      +{currency}{selectedFareBreakdown.extraKmAmount.toLocaleString('en-IN')} added to total
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* Festive / Holiday Peak Season Notice */}
             {isPeakSeason && (

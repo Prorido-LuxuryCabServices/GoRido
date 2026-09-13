@@ -20,9 +20,9 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import ContactBgPattern from '../components/ContactBgPattern';
+import { CorporateFleetPattern, HotlineCardPattern, CorporateFaqPattern } from '../components/ContextualBgPatterns';
 import { useAppContext } from '../context/AppContext';
-
-const MotionDiv = motion.div;
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 
 const corporatePillars = [
   {
@@ -136,12 +136,13 @@ const BusinessEnquiry = () => {
 
       {/* Decorative Non-Overlapping Background Pattern */}
       <ContactBgPattern variant="business" />
+      <CorporateFleetPattern />
 
       {/* Foreground Content Stack */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
         
         {/* Header Breadcrumb & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <ScrollBlurReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
             <Building2 size={14} className="text-blue-600" />
             <span>GoRido Enterprise Mobility Solutions</span>
@@ -174,18 +175,13 @@ const BusinessEnquiry = () => {
               <span className="text-xs text-slate-500 font-medium">Dedicated Desk</span>
             </div>
           </div>
-        </div>
+        </ScrollBlurReveal>
 
         {/* Main 2-Column Section: Corporate Form + Value Propositions */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Interactive Business Enquiry Form (7 Cols) */}
-          <MotionDiv
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-10 border border-blue-100/90 shadow-xl shadow-blue-500/5"
-          >
+          <ScrollBlurReveal className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-10 border border-blue-100/90 shadow-xl shadow-blue-500/5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -336,11 +332,34 @@ const BusinessEnquiry = () => {
                 </p>
               </div>
             </form>
-          </MotionDiv>
+          </ScrollBlurReveal>
 
           {/* Right Column: Key Pillars, Direct Contact & Assurance (5 Cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          <ScrollBlurReveal delay={0.15} className="lg:col-span-5 space-y-6">
             
+            {/* Executive Commercial Showcase Video */}
+            <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-900 aspect-video group">
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              >
+                <source src="/videos/executive_commercial.mp4" type="video/mp4" />
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 right-4 text-white">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-600 text-[10px] font-bold uppercase tracking-wider mb-1">
+                  Executive Standard
+                </span>
+                <p className="text-xs font-semibold text-white/95 leading-snug">
+                  Pristine Executive Vehicles &amp; White-Glove Corporate Chauffeurs
+                </p>
+              </div>
+            </div>
+
             {/* Why GoRido Corporate Grid */}
             <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-100 shadow-xl shadow-blue-500/5">
               <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
@@ -367,16 +386,17 @@ const BusinessEnquiry = () => {
             </div>
 
             {/* Direct Corporate Hotline Card */}
-            <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl">
-              <span className="inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-3">
+            <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl">
+              <HotlineCardPattern />
+              <span className="relative z-10 inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-3">
                 Priority Corporate Desk
               </span>
-              <h4 className="text-base sm:text-lg font-bold">Have an Immediate Tender or RFP?</h4>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+              <h4 className="relative z-10 text-base sm:text-lg font-bold">Have an Immediate Tender or RFP?</h4>
+              <p className="relative z-10 text-xs text-slate-300 mt-1 leading-relaxed">
                 Connect directly with our Enterprise Solutions Director for customized service agreements and fleet contracts.
               </p>
 
-              <div className="mt-5 space-y-3 pt-4 border-t border-white/10 text-xs">
+              <div className="relative z-10 mt-5 space-y-3 pt-4 border-t border-white/10 text-xs">
                 <a
                   href="tel:+919873041678"
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition text-slate-200"
@@ -401,12 +421,13 @@ const BusinessEnquiry = () => {
               </div>
             </div>
 
-          </div>
+          </ScrollBlurReveal>
 
         </div>
 
         {/* Corporate FAQ Section */}
-        <div className="mt-16 sm:mt-20 max-w-4xl mx-auto">
+        <ScrollBlurReveal className="relative overflow-hidden rounded-3xl p-6 sm:p-8 mt-16 sm:mt-20 max-w-4xl mx-auto">
+          <CorporateFaqPattern />
           <div className="text-center mb-10">
             <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Frequently Asked Questions by Enterprise Clients
@@ -418,8 +439,10 @@ const BusinessEnquiry = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {corporateFaqs.map((faq, index) => (
-              <div
+              <BlurRevealItem
                 key={index}
+                index={index}
+                stagger={0.06}
                 className="bg-white/90 backdrop-blur-xs rounded-2xl p-5 border border-slate-100 shadow-xs"
               >
                 <h4 className="text-sm font-bold text-slate-900 flex items-start gap-2">
@@ -429,10 +452,10 @@ const BusinessEnquiry = () => {
                 <p className="text-xs text-slate-600 mt-2 leading-relaxed pl-6">
                   {faq.a}
                 </p>
-              </div>
+              </BlurRevealItem>
             ))}
           </div>
-        </div>
+        </ScrollBlurReveal>
 
       </div>
     </div>

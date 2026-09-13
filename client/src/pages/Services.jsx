@@ -22,6 +22,7 @@ import RouteHubs from '../components/RouteHubs';
 import PageFaqSection from '../components/PageFaqSection';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
+import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 
 import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
 import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.jpg';
@@ -81,7 +82,8 @@ const fallbackServices = [
       { name: "SUV (Ertiga / Carens)", price: "₹16 - ₹18 / km", seats: "6 Seats", luggage: "4 Bags" },
       { name: "Premium SUV (Innova Crysta)", price: "₹20 - ₹24 / km", seats: "7 Seats", luggage: "5 Bags" }
     ],
-    image: "https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg"
+    image: "https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg",
+    video: "/videos/highway_journey.mp4"
   },
   {
     id: "hourly-cabs",
@@ -128,7 +130,8 @@ const fallbackServices = [
       { name: "Executive Sedan (Dzire / Ciaz / City)", price: "Custom Monthly Billing", seats: "4 Seats", luggage: "3 Bags" },
       { name: "Corporate SUV (Ertiga / Innova)", price: "On-demand dispatch", seats: "6-7 Seats", luggage: "4 Bags" }
     ],
-    image: "https://i.pinimg.com/originals/50/dc/41/50dc41445c4c29fff46084b4a1c00cf3.jpg"
+    image: "https://i.pinimg.com/originals/50/dc/41/50dc41445c4c29fff46084b4a1c00cf3.jpg",
+    video: "/videos/executive_commercial.mp4"
   },
   {
     id: "private-group-van-rental",
@@ -230,23 +233,24 @@ const cardVariants = {
   hidden: (direction) => {
     switch (direction) {
       case 'left':
-        return { opacity: 0, x: -80, y: 0 };
+        return { opacity: 0, x: -60, y: 0, filter: 'blur(12px)' };
       case 'right':
-        return { opacity: 0, x: 80, y: 0 };
+        return { opacity: 0, x: 60, y: 0, filter: 'blur(12px)' };
       case 'top':
-        return { opacity: 0, y: -60, x: 0 };
+        return { opacity: 0, y: -50, x: 0, filter: 'blur(12px)' };
       case 'bottom':
       default:
-        return { opacity: 0, y: 60, x: 0 };
+        return { opacity: 0, y: 50, x: 0, filter: 'blur(12px)' };
     }
   },
   visible: {
     opacity: 1,
     x: 0,
     y: 0,
+    filter: 'blur(0px)',
     transition: {
-      duration: 0.55,
-      ease: [0.25, 1, 0.5, 1], // Natural continuous deceleration without hesitation or lag
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 };
@@ -496,7 +500,7 @@ const Services = () => {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.08, margin: "0px 0px -40px 0px" }}
-                style={{ willChange: 'transform, opacity' }}
+                style={{ willChange: 'transform, opacity, filter' }}
                 className={`relative overflow-hidden scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${
                   isReversed ? 'lg:grid-flow-dense' : ''
                 }`}
@@ -509,9 +513,9 @@ const Services = () => {
                   <span key={alias} id={alias} className="absolute -top-28 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
                 ))}
 
-                {/* Image Section */}
+                {/* Image / Video Section */}
                 <div className={`relative z-10 lg:col-span-5 ${isReversed ? 'lg:col-start-8' : ''}`}>
-                  <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100 shadow-inner group">
+                  <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 shadow-inner group">
                     <img
                       src={service.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
                       alt={service.name}

@@ -20,7 +20,7 @@ import {
   Target,
   ArrowLeftRight
 } from 'lucide-react';
-import { assets, cityList, airportList } from '../assets/assets';
+import { airportList } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
 
 const MotionDiv = motion.div;
@@ -211,16 +211,21 @@ const Hero = () => {
 
   return (
     <div id="hero" className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 border-b border-borderColor/50 bg-white">
-      {/* Background Car Silhouette on Desktop */}
-      <div className="absolute top-0 right-0 w-full lg:w-[58%] xl:w-[54%] h-[340px] sm:h-[420px] lg:h-[480px] pointer-events-none select-none z-0 overflow-hidden">
-        <img
-          src={assets.hero_luxury_sedan}
-          alt="GoRido Cab Booking"
-          className="w-full h-full object-cover object-center lg:object-right-center opacity-30 sm:opacity-70 lg:opacity-90"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 via-30% to-transparent hidden lg:block" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/95 to-white lg:hidden" />
-        <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent" />
+      {/* Hero Background Video */}
+      <div className="absolute top-0 right-0 w-full lg:w-[60%] xl:w-[56%] h-[360px] sm:h-[440px] lg:h-[500px] pointer-events-none select-none z-0 overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="w-full h-full object-cover object-center lg:object-right-center opacity-40 sm:opacity-80 lg:opacity-95"
+        >
+          <source src="/videos/hero_background.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 via-25% to-transparent hidden lg:block" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/90 to-white lg:hidden" />
+        <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent" />
       </div>
 
       {/* Radial Blue Accent Glow */}
@@ -283,19 +288,6 @@ const Hero = () => {
                 <span>Guaranteed On-Time</span>
               </div>
             </MotionDiv>
-          </div>
-
-          {/* Right Floating Badge */}
-          <div className="hidden lg:flex lg:col-span-4 justify-end pointer-events-none">
-            <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg text-xs font-bold text-slate-800 pointer-events-auto">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-6 h-6 text-[#1D61F2]" />
-              </div>
-              <div className="leading-tight text-left">
-                <div className="text-slate-900 font-extrabold text-sm">Safe & Verified</div>
-                <div className="text-slate-500 text-xs font-medium">All-India Commercial Fleet</div>
-              </div>
-            </div>
           </div>
         </div>
 

@@ -16,6 +16,22 @@ const carSchema = new mongoose.Schema({
     },
     year: { type: Number, default: 2024 },
     category: { type: String, required: true, default: "Sedan" },
+    segment: { 
+        type: String, 
+        enum: [
+            'ultra-luxury', 
+            'mid-luxury', 
+            'luxury-van', 
+            'luxury-coach', 
+            'executive-luxury', 
+            'premium', 
+            'standard', 
+            'electric-ev'
+        ], 
+        default: 'standard',
+        index: true 
+    },
+    segment_name: { type: String, default: "Standard Sedan / SUV" },
     seating: { type: String, default: "4" },
     seating_capacity: { type: Number, required: true, default: 4 },
     luggage: { type: String, default: "3 medium + 2 small" },

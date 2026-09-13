@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Navigation, Car, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 
 const steps = [
   {
@@ -75,7 +76,7 @@ const HowItWorks = () => {
 
       <div className="relative px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 max-w-7xl mx-auto z-10">
         {/* Header Section */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <ScrollBlurReveal className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1D61F2] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
             Simple 4-Step Booking
           </span>
@@ -85,7 +86,7 @@ const HowItWorks = () => {
           <p className="text-slate-500 text-xs sm:text-sm md:text-base mt-2.5 leading-relaxed">
             Booking a cab on GoRido takes less than a minute. No complicated forms, no hidden charges.
           </p>
-        </div>
+        </ScrollBlurReveal>
 
         {/* 4 Cards Grid */}
         <div className="relative">
@@ -109,8 +110,10 @@ const HowItWorks = () => {
             {steps.map((step, idx) => {
               const StepIcon = step.icon;
               return (
-                <div
+                <BlurRevealItem
                   key={idx}
+                  index={idx}
+                  stagger={0.1}
                   className={`bg-white rounded-2xl sm:rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl ${step.borderHover} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between relative overflow-hidden group text-left`}
                 >
                   {/* Step Numeral */}
@@ -147,7 +150,7 @@ const HowItWorks = () => {
                       <ArrowRight size={13} strokeWidth={2.5} />
                     </div>
                   </div>
-                </div>
+                </BlurRevealItem>
               );
             })}
           </div>

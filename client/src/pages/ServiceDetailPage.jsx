@@ -108,15 +108,6 @@ const ServiceDetailPage = () => {
 
   const service = getServiceBySlug(serviceSlug);
 
-  // If Airport Transfer service, render the dedicated Pan-India Executive Airport Page
-  if (
-    serviceSlug === 'airport-cab-transfer' ||
-    serviceSlug === 'airport-transfer' ||
-    serviceSlug === 'airport' ||
-    serviceSlug === 'airports'
-  ) {
-    return <AirportTransferPage />;
-  }
 
   // Quick Booking Form State
   const [pickupCity, setPickupCity] = useState('Delhi NCR');
@@ -308,14 +299,29 @@ const ServiceDetailPage = () => {
               <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-500/20 to-indigo-500/20 blur-xl group-hover:blur-2xl transition duration-300" />
 
               <div className="relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-xl">
-                {/* Hero Image */}
-                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100">
-                  <img
-                    src={service.heroImage}
-                    alt={service.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
+                {/* Hero Image / Video */}
+                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
+                  {service.heroVideo ? (
+                    <video
+                      key={service.heroVideo}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                      poster={service.heroImage}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    >
+                      <source src={service.heroVideo} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <img
+                      src={service.heroImage}
+                      alt={service.name}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent pointer-events-none" />
 
                   {/* Price Tag Overlay */}
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">

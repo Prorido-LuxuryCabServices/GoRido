@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, HelpCircle, Phone, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
+import { PageFaqPattern } from './ContextualBgPatterns';
 
 const PageFaqSection = ({
   badge = "Frequently Asked Questions",
@@ -16,8 +18,9 @@ const PageFaqSection = ({
   if (!faqs || faqs.length === 0) return null;
 
   return (
-    <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-10">
+    <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 overflow-hidden rounded-3xl">
+      <PageFaqPattern />
+      <ScrollBlurReveal className="text-center mb-10">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1D61F2] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200/60 mb-3 shadow-2xs">
           <HelpCircle className="w-3.5 h-3.5 text-[#1D61F2]" />
           <span>{badge}</span>
@@ -30,14 +33,16 @@ const PageFaqSection = ({
             {subtitle}
           </p>
         )}
-      </div>
+      </ScrollBlurReveal>
 
       <div className="space-y-3">
         {faqs.map((faq, idx) => {
           const isOpen = openIdx === idx;
           return (
-            <div
+            <BlurRevealItem
               key={idx}
+              index={idx}
+              stagger={0.06}
               className="bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md transition-all duration-200"
             >
               <button
@@ -68,13 +73,13 @@ const PageFaqSection = ({
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </BlurRevealItem>
           );
         })}
       </div>
 
       {/* Direct Concierge & Help Center Bar */}
-      <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50/40 to-blue-50 border border-blue-200/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <ScrollBlurReveal delay={0.1} className="mt-8 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50/40 to-blue-50 border border-blue-200/70 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="text-center sm:text-left">
           <p className="font-bold text-sm text-slate-900">Still have questions?</p>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -98,7 +103,7 @@ const PageFaqSection = ({
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
-      </div>
+      </ScrollBlurReveal>
     </section>
   );
 };

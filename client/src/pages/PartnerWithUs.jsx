@@ -21,8 +21,7 @@ import {
 import SEO from '../components/SEO';
 import ContactBgPattern from '../components/ContactBgPattern';
 import { useAppContext } from '../context/AppContext';
-
-const MotionDiv = motion.div;
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 
 const partnerBenefits = [
   {
@@ -165,7 +164,7 @@ const PartnerWithUs = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
         
         {/* Header Breadcrumb & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <ScrollBlurReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
             <Car size={14} className="text-emerald-600" />
             <span>GoRido Fleet Vendor &amp; Driver Network</span>
@@ -198,18 +197,13 @@ const PartnerWithUs = () => {
               <span className="text-xs text-slate-500 font-medium">Fee for First 30 Days</span>
             </div>
           </div>
-        </div>
+        </ScrollBlurReveal>
 
         {/* 2-Column Section: Onboarding Form + Partner Perks */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Partner Application Form (7 Cols) */}
-          <MotionDiv
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-10 border border-emerald-100/90 shadow-xl shadow-emerald-500/5"
-          >
+          <ScrollBlurReveal className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-10 border border-emerald-100/90 shadow-xl shadow-emerald-500/5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -363,10 +357,10 @@ const PartnerWithUs = () => {
                 </p>
               </div>
             </form>
-          </MotionDiv>
+          </ScrollBlurReveal>
 
           {/* Right Column: Key Benefits & Dedicated Helpline (5 Cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          <ScrollBlurReveal delay={0.15} className="lg:col-span-5 space-y-6">
             
             {/* Why Partner Grid */}
             <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-100 shadow-xl shadow-emerald-500/5">
@@ -428,12 +422,12 @@ const PartnerWithUs = () => {
               </div>
             </div>
 
-          </div>
+          </ScrollBlurReveal>
 
         </div>
 
         {/* 4-Step Onboarding Roadmap */}
-        <div className="mt-16 sm:mt-20">
+        <ScrollBlurReveal className="mt-16 sm:mt-20">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Simple 4-Step Onboarding Journey
@@ -445,8 +439,10 @@ const PartnerWithUs = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {partnerSteps.map((step, idx) => (
-              <div
+              <BlurRevealItem
                 key={idx}
+                index={idx}
+                stagger={0.06}
                 className="bg-white/90 backdrop-blur-xs rounded-2xl p-5 border border-slate-100 shadow-xs relative overflow-hidden group hover:border-emerald-200 transition"
               >
                 <div className="text-3xl font-black text-emerald-600/20 group-hover:text-emerald-600/30 transition mb-3">
@@ -454,13 +450,13 @@ const PartnerWithUs = () => {
                 </div>
                 <h4 className="text-sm font-bold text-slate-900">{step.title}</h4>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{step.desc}</p>
-              </div>
+              </BlurRevealItem>
             ))}
           </div>
-        </div>
+        </ScrollBlurReveal>
 
         {/* Partner FAQs */}
-        <div className="mt-16 sm:mt-20 max-w-4xl mx-auto">
+        <ScrollBlurReveal className="mt-16 sm:mt-20 max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Frequently Asked Partner Questions
@@ -472,8 +468,10 @@ const PartnerWithUs = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {partnerFaqs.map((faq, index) => (
-              <div
+              <BlurRevealItem
                 key={index}
+                index={index}
+                stagger={0.06}
                 className="bg-white/90 backdrop-blur-xs rounded-2xl p-5 border border-slate-100 shadow-xs"
               >
                 <h4 className="text-sm font-bold text-slate-900 flex items-start gap-2">
@@ -483,10 +481,10 @@ const PartnerWithUs = () => {
                 <p className="text-xs text-slate-600 mt-2 leading-relaxed pl-6">
                   {faq.a}
                 </p>
-              </div>
+              </BlurRevealItem>
             ))}
           </div>
-        </div>
+        </ScrollBlurReveal>
 
       </div>
     </div>

@@ -17,11 +17,24 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 
 const MotionMain = motion.main;
-const MotionSection = motion.section;
-const MotionDiv = motion.div;
-const MotionArticle = motion.article;
+const MotionSection = ({ children, className = '', style = {}, delay = 0, yOffset = 24, blur = '12px', as = 'section', ...props }) => (
+  <ScrollBlurReveal as={as} className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
+const MotionDiv = ({ children, className = '', style = {}, delay = 0, yOffset = 20, blur = '10px', ...props }) => (
+  <ScrollBlurReveal className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
+const MotionArticle = ({ children, className = '', style = {}, delay = 0, yOffset = 20, blur = '10px', ...props }) => (
+  <ScrollBlurReveal as="article" className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
 
 const contactCards = [
   {

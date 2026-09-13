@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import AnimatedCounter from '../components/AnimatedCounter';
+import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
 import {
   Sparkles,
   Car,
@@ -25,9 +26,20 @@ import {
 } from 'lucide-react';
 import { assets } from '../assets/assets';
 import SEO from '../components/SEO';
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+import { AboutPagePattern, PhilosophyPattern, PillarsPattern } from '../components/ContextualBgPatterns';
 
-const MotionDiv = motion.div;
-const MotionSection = motion.section;
+const MotionDiv = ({ children, className = '', style = {}, delay = 0, yOffset = 24, blur = '12px', ...props }) => (
+  <ScrollBlurReveal className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
+
+const MotionSection = ({ children, className = '', style = {}, delay = 0, yOffset = 24, blur = '12px', as = 'section', ...props }) => (
+  <ScrollBlurReveal as={as} className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
 
 const fallbackCarImg = "https://lh3.googleusercontent.com/aida-public/AB6AXuD9xRHwKCLRpyFy1qVEFxGaB7bzB8cYtv_3xzfL7TtkvX9rrH28UYkn80VLps1nd0Ad_PWk6ixC4ZVHZjWoau9I3vFlj9ha9wM_cev7B-EaUW2JQUMz7Z6Ee4kTm_FCQj1Vv6VcruJA04PaDvtRe6jQTWuSulecWunsC8_tUbuVqe7phPB3-I-nqyR54YwBvuU_Mj1FvZG3gVVw6m9wDDl9z-5SXgao8nc-gjFrtDXsjyGtTP8aVBGJ4A";
 
@@ -47,142 +59,178 @@ const About = () => {
         schema={schema}
       />
 
-      {/* Hero Section */}
-      <section className="relative pt-12 md:pt-16 pb-20 md:pb-28 overflow-hidden">
-        {/* Subtle Background Pattern Texture */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
-
-        {/* Ambient subtle backdrops */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      {/* Hero Section with Full-Cover Background Video */}
+      <section className="relative pt-16 md:pt-24 pb-24 md:pb-36 overflow-hidden">
+        {/* Full-Cover Background Video with 100% pure opacity - zero overlays */}
+        <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0 overflow-hidden">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover object-center"
+          >
+            <source src="/videos/scenic_roadtrip.mp4" type="video/mp4" />
+          </video>
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Hero Content (7 Cols) */}
-            <MotionDiv
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-7 flex flex-col items-start space-y-6"
-            >
-              {/* Badge Eyebrow */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEF4FF] border border-blue-200 shadow-sm">
-                <Sparkles className="text-[#2563eb] w-3.5 h-3.5" />
-                <span className="text-[11px] font-bold text-[#2563eb] tracking-widest uppercase font-['Plus_Jakarta_Sans',sans-serif]">
-                  About GoRido Mobility
-                </span>
-              </div>
-
-              {/* Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#131b2e] tracking-tight leading-[1.18] font-['Plus_Jakarta_Sans',sans-serif]">
-                More than a car rental, your{' '}
-                <span className="text-[#2563eb]">
-                  trusted travel partner.
-                </span>
-              </h1>
-
-              {/* Subtitle */}
-              <p className="text-base sm:text-lg text-[#434655] leading-relaxed max-w-2xl font-['Inter',sans-serif]">
-                GoRido was founded with a singular purpose: to make outstation and city travel reliable, comfortable, and 100% transparent. No hidden surge fees, no dead-mileage markups.
-              </p>
-
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  to="/booking"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#2563eb] text-white font-semibold text-sm shadow-glow-primary hover:bg-[#1D4ED8] transition-all duration-200 active:scale-[0.98]"
-                >
-                  <span>Book Your Ride</span>
-                  <Car className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#EEF4FF] text-[#2563eb] border border-blue-200 font-semibold text-sm hover:bg-blue-100/60 transition-all duration-200"
-                >
-                  <span>Our Services</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
-
-              {/* Trust Badges Under Hero */}
-              <div className="flex flex-wrap items-center gap-6 pt-6 border-t border-slate-200 w-full">
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#006c49]"></span>
-                  </span>
-                  <span className="text-sm font-semibold text-[#131b2e]">Zero Surge Guarantee</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="text-[#006c49] w-4 h-4" />
-                  <span className="text-sm font-semibold text-[#131b2e]">100% Verified Drivers</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Lock className="text-[#2563eb] w-4 h-4" />
-                  <span className="text-sm font-semibold text-[#131b2e]">256-bit Secure Booking</span>
-                </div>
-              </div>
-            </MotionDiv>
-
-            {/* Right Hero Visual Card (5 Cols) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            {/* Left Column (lg: 5 Cols): Executive Trust & Metrics Card */}
             <MotionDiv
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="lg:col-span-5 relative"
+              className="lg:col-span-5 relative order-1"
             >
-              <div className="relative rounded-3xl bg-white border border-slate-200 p-6 shadow-ambient-blue hover:-translate-y-1 transition-transform duration-300">
+              <div className="relative rounded-3xl bg-white/45 backdrop-blur-xl border border-white/60 p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(15,23,42,0.3)] hover:-translate-y-1 transition-transform duration-300">
                 {/* Floating Live Status Badge */}
-                <div className="absolute -top-3.5 right-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d1fae5] text-[#065f46] text-xs font-semibold shadow-sm border border-emerald-200">
+                <div className="absolute -top-3.5 right-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md text-[#065f46] text-xs font-semibold shadow-md border border-emerald-200">
                   <span className="w-2 h-2 rounded-full bg-[#006c49] animate-pulse"></span>
                   <span>Available in <AnimatedCounter end={150} suffix="+ Cities" duration={1800} /></span>
                 </div>
 
-                {/* Vehicle Visual Container */}
-                <div className="relative h-64 rounded-2xl overflow-hidden bg-gradient-to-tr from-[#EEF4FF] via-white to-blue-50 mb-6 flex items-center justify-center group">
-                  <img
-                    src={fallbackCarImg}
-                    onError={(e) => {
-                      e.currentTarget.src = assets.hero_luxury_sedan || assets.main_car;
-                    }}
-                    alt="GoRido Executive Fleet"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                  <div className="absolute bottom-4 left-4 text-white">
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#2563eb]/90 text-[11px] font-bold uppercase tracking-wider backdrop-blur-sm">
-                      Executive Comfort
-                    </span>
-                    <p className="text-lg font-bold text-white mt-1 font-['Plus_Jakarta_Sans',sans-serif]">
-                      Premium Chauffeured Fleet
-                    </p>
+                {/* Executive Trust Feature Box */}
+                <div className="mb-6 pt-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/70 backdrop-blur-md text-[#2563eb] text-xs font-bold uppercase tracking-wider mb-2.5 border border-blue-200/60">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>White-Glove Standards</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-black text-[#0f172a] tracking-tight leading-snug font-['Plus_Jakarta_Sans',sans-serif]">
+                    Designed for Travelers Who Value Comfort &amp; Time.
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#334155] font-medium mt-2 leading-relaxed">
+                    Every GoRido trip is backed by certified professional highway chauffeurs, sanitized vehicles, live GPS monitoring, and round-the-clock concierge support.
+                  </p>
+                </div>
+
+                {/* 3 Executive Assurance Pills */}
+                <div className="space-y-2 mb-6">
+                  <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Zero Return Fare Penalty on One-Way Cabs</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#2563eb] shrink-0" />
+                    <span>Flight Delay Tracking &amp; Auto Reschedule</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
+                    <span>Transparent Per-KM Fares &amp; Instant Tax Invoices</span>
                   </div>
                 </div>
 
                 {/* Card Metric Grid */}
-                <div className="grid grid-cols-3 gap-3 text-center border-t border-slate-200 pt-4">
-                  <div className="p-2.5 rounded-xl bg-[#F8FAFC]">
+                <div className="grid grid-cols-3 gap-3 text-center border-t border-white/60 pt-4">
+                  <div className="p-2.5 rounded-xl bg-white/55 backdrop-blur-md border border-white/60 shadow-2xs">
                     <span className="text-2xl font-black text-[#2563eb] block leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
                       <AnimatedCounter end={4.9} decimals={1} suffix="★" duration={1800} />
                     </span>
-                    <span className="text-[11px] font-semibold text-[#434655] uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[#334155] uppercase tracking-wider">
                       Rating
                     </span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#F8FAFC]">
+                  <div className="p-2.5 rounded-xl bg-white/55 backdrop-blur-md border border-white/60 shadow-2xs">
                     <span className="text-2xl font-black text-[#2563eb] block leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
                       <AnimatedCounter end={100} suffix="%" duration={1600} />
                     </span>
-                    <span className="text-[11px] font-semibold text-[#434655] uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[#334155] uppercase tracking-wider">
                       Fixed Fare
                     </span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#F8FAFC]">
+                  <div className="p-2.5 rounded-xl bg-white/55 backdrop-blur-md border border-white/60 shadow-2xs">
                     <span className="text-2xl font-black text-[#2563eb] block leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
                       0%
                     </span>
-                    <span className="text-[11px] font-semibold text-[#434655] uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[#334155] uppercase tracking-wider">
                       Cancellation Fee
                     </span>
+                  </div>
+                </div>
+              </div>
+            </MotionDiv>
+
+            {/* Right Column (lg: 7 Cols): Hero Editorial Content */}
+            <MotionDiv
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.2 }}
+              className="lg:col-span-7 relative order-2"
+            >
+              <div className="relative rounded-3xl bg-white/45 backdrop-blur-xl border border-white/60 p-6 sm:p-8 shadow-[0_25px_60px_-15px_rgba(15,23,42,0.3)] hover:-translate-y-1 transition-transform duration-300">
+                {/* Badge Eyebrow */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 shadow-sm mb-3">
+                  <Sparkles className="text-[#2563eb] w-3.5 h-3.5" />
+                  <span className="text-[11px] font-bold text-[#2563eb] tracking-widest uppercase font-['Plus_Jakarta_Sans',sans-serif]">
+                    About GoRido Mobility
+                  </span>
+                </div>
+
+                {/* Headline - Clean, permanent rendering without animation mask bugs */}
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0f172a] tracking-tight leading-[1.2] font-['Plus_Jakarta_Sans',sans-serif] mb-2.5">
+                  More than a car rental, your <span className="text-[#2563eb]">trusted travel partner.</span>
+                </h2>
+
+                {/* Subtitle */}
+                <p className="text-xs sm:text-sm text-[#334155] font-medium leading-relaxed mb-4 font-['Inter',sans-serif]">
+                  GoRido was founded with a singular purpose: to make outstation and city travel reliable, comfortable, and 100% transparent. No hidden surge fees, no dead-mileage markups.
+                </p>
+
+                {/* 4 Executive Assurance Pills - Fills the card with high-value info */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>150+ Connected City Corridors</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-[#2563eb] shrink-0" />
+                    <span>Automated Flight Delay Sync</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
+                    <span>Sanitized Executive Fleet</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
+                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>24/7 Concierge &amp; Live Tracking</span>
+                  </div>
+                </div>
+
+                {/* Action CTAs */}
+                <div className="flex flex-wrap items-center gap-3 mb-5">
+                  <Link
+                    to="/booking"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#2563eb] text-white font-semibold text-xs sm:text-sm shadow-md hover:bg-[#1D4ED8] transition-all duration-200 active:scale-[0.98]"
+                  >
+                    <span>Book Your Ride</span>
+                    <Car className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/80 backdrop-blur-md text-[#2563eb] border border-blue-200/80 font-semibold text-xs sm:text-sm hover:bg-white transition-all duration-200 shadow-sm"
+                  >
+                    <span>Our Services</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                {/* Trust Badges Under Hero */}
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-white/60 w-full text-xs font-bold text-[#0f172a]">
+                  <div className="flex items-center gap-2">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#006c49]"></span>
+                    </span>
+                    <span>Zero Surge Guarantee</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="text-[#006c49] w-4 h-4" />
+                    <span>100% Verified Drivers</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Lock className="text-[#2563eb] w-4 h-4" />
+                    <span>256-bit Secure Booking</span>
                   </div>
                 </div>
               </div>
@@ -200,7 +248,8 @@ const About = () => {
         className="py-16 md:py-24 bg-white border-y border-slate-200 relative overflow-hidden"
       >
         {/* Pattern texture overlay */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
+        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-20 pointer-events-none" />
+        <PhilosophyPattern />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-14">
@@ -293,7 +342,8 @@ const About = () => {
         className="py-16 md:py-24 relative overflow-hidden"
       >
         {/* Subtle Background Pattern Texture */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-35 pointer-events-none" />
+        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-20 pointer-events-none" />
+        <PillarsPattern />
 
         {/* Orbit Arcs framing the 3 Pillars */}
         <div className="absolute -left-36 top-1/3 w-[520px] h-[520px] rounded-full border border-blue-200/35 pointer-events-none" />
@@ -446,7 +496,8 @@ const About = () => {
         className="py-16 md:py-24 bg-[#f2f3ff]/70 border-t border-slate-200 relative overflow-hidden"
       >
         {/* Subtle Background Pattern Texture */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
+        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-20 pointer-events-none" />
+        <AboutPagePattern />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -537,7 +588,7 @@ const About = () => {
                       </div>
                       <div>
                         <span className="text-xl sm:text-2xl font-black text-[#131b2e] block leading-none font-['Plus_Jakarta_Sans',sans-serif]">
-                          <AnimatedCounter end={50000} suffix="+" duration={2000} />
+                          <CountUpNumber value="50000+" duration={2} />
                         </span>
                         <span className="text-xs text-[#434655]">Trips Completed</span>
                       </div>
@@ -553,7 +604,7 @@ const About = () => {
                       </div>
                       <div>
                         <span className="text-xl sm:text-2xl font-black text-[#131b2e] block leading-none font-['Plus_Jakarta_Sans',sans-serif]">
-                          <AnimatedCounter end={150} suffix="+" duration={1800} />
+                          <CountUpNumber value="150+" duration={1.8} />
                         </span>
                         <span className="text-xs text-[#434655]">Cities Covered</span>
                       </div>
@@ -569,13 +620,13 @@ const About = () => {
                       </div>
                       <div>
                         <span className="text-xl sm:text-2xl font-black text-[#131b2e] block leading-none font-['Plus_Jakarta_Sans',sans-serif]">
-                          <AnimatedCounter end={4.9} decimals={1} suffix=" / 5" duration={1800} />
+                          <CountUpNumber value="4.9" duration={1.8} /> / 5
                         </span>
                         <span className="text-xs text-[#434655]">Customer Rating</span>
                       </div>
                     </div>
                     <span className="text-xs font-bold text-[#2563eb] bg-[#EEF4FF] border border-blue-200 px-2.5 py-1 rounded-md">
-                      <AnimatedCounter end={28} suffix="k+ Reviews" duration={1800} />
+                      <CountUpNumber value="28" duration={1.8} />k+ Reviews
                     </span>
                   </div>
 
@@ -587,7 +638,7 @@ const About = () => {
                       </div>
                       <div>
                         <span className="text-xl sm:text-2xl font-black text-[#131b2e] block leading-none font-['Plus_Jakarta_Sans',sans-serif]">
-                          <AnimatedCounter end={1200} suffix="+" duration={2000} />
+                          <CountUpNumber value="1200+" duration={2} />
                         </span>
                         <span className="text-xs text-[#434655]">Verified Cars</span>
                       </div>

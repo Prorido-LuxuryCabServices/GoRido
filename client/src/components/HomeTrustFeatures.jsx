@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import AnimatedCounter from './AnimatedCounter';
+import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
+import { CountUpNumber, LineMaskReveal, ShimmerText } from './animations/TextAnimations';
+import { StatsCounterPattern } from './ContextualBgPatterns';
 import {
   ShieldCheck,
   Lock,
@@ -73,7 +76,7 @@ const BrandLogos = [
   {
     name: 'Kia',
     svg: (
-      <div className="font-extrabold tracking-widest text-sm uppercase font-sans text-red-600">
+      <div className="flex items-center justify-center font-black text-sm tracking-wider uppercase font-sans border-2 border-current px-2 py-0.5 rounded">
         KIA
       </div>
     )
@@ -81,8 +84,8 @@ const BrandLogos = [
   {
     name: 'Mahindra',
     svg: (
-      <div className="font-extrabold tracking-wide text-xs uppercase font-sans text-red-700">
-        MAHINDRA
+      <div className="flex items-center gap-1.5 font-bold tracking-tight text-xs font-sans text-red-700">
+        <span>MAHINDRA</span>
       </div>
     )
   },
@@ -98,18 +101,24 @@ const BrandLogos = [
 
 const HomeTrustFeatures = () => {
   return (
-    <div className="w-full bg-white border-b border-borderColor/60 overflow-hidden">
-      {/* 1. TOP MOVING BRANDS MARQUEE (Moves automatically with time gap / continuous loop) */}
-      <div className="border-b border-borderColor/60 py-4 bg-white">
-        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
-          <div className="shrink-0 text-xs font-bold text-gray-800 uppercase tracking-wider md:border-r border-borderColor/80 md:pr-6">
-            Fleet Powered By
-          </div>
+    <div className="w-full">
+      {/* 1. BRAND LOGO MARQUEE */}
+      <div className="py-6 sm:py-8 bg-white border-b border-borderColor/50 overflow-hidden">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
+          <ScrollBlurReveal blur="8px" yOffset={14} className="text-center mb-5">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">
+              Verified Commercial Vehicles From Leading Automakers
+            </span>
+          </ScrollBlurReveal>
 
-          {/* Infinite Moving Carousel */}
-          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          {/* Continuous Marquee Carousel */}
+          <div className="relative overflow-hidden w-full select-none">
+            {/* Soft Edge Fade Gradients */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
+
             <motion.div
-              className="flex items-center gap-12 sm:gap-16 whitespace-nowrap will-change-transform text-gray-700"
+              className="flex items-center gap-12 sm:gap-16 w-max text-slate-500"
               animate={{
                 x: ['0%', '-50%'],
               }}
@@ -138,133 +147,82 @@ const HomeTrustFeatures = () => {
       </div>
 
       {/* 2. STATS COUNTER & TRUST CARDS */}
-      <div id="trust-safety" className="scroll-mt-24 py-10 sm:py-14 bg-slate-50/60 border-b border-borderColor/60 overflow-hidden">
+      <div id="trust-safety" className="relative scroll-mt-24 py-10 sm:py-14 bg-slate-50/60 border-b border-borderColor/60 overflow-hidden">
+        <StatsCounterPattern />
         <div className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
           {/* 4 Trust Metrics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                <AnimatedCounter end={99.4} decimals={1} suffix="%" duration={1800} />
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
-                On-time pickup rate
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                <AnimatedCounter end={4.9} decimals={1} suffix="/5" duration={1800} />
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
-                Customer satisfaction
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                <AnimatedCounter end={50000} suffix="+" duration={2000} />
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
-                Successful trips
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
-                <AnimatedCounter end={120} suffix="+" duration={1800} />
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
-                Cities covered
-              </p>
-            </div>
+            {[
+              { end: 99.4, decimals: 1, suffix: "%", label: "On-time pickup rate" },
+              { end: 4.9, decimals: 1, suffix: "/5", label: "Customer satisfaction" },
+              { end: 50000, suffix: "+", label: "Successful trips", duration: 2000 },
+              { end: 120, suffix: "+", label: "Cities covered" }
+            ].map((stat, i) => (
+              <BlurRevealItem
+                key={i}
+                index={i}
+                stagger={0.08}
+                className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all"
+              >
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#1D61F2] tracking-tight">
+                  <AnimatedCounter end={stat.end} decimals={stat.decimals || 0} suffix={stat.suffix} duration={stat.duration || 1800} />
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
+                  {stat.label}
+                </p>
+              </BlurRevealItem>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* 4. WHY GORIDO (8-PILLAR VALUES GRID) - CLEAN LIGHT EDITION WITH HIGHWAY & JOURNEY PATTERNS */}
-      <div id="why-gorido" className="relative scroll-mt-24 py-20 sm:py-28 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F0F6FF]/40 text-slate-900 overflow-hidden border-t border-slate-200/70">
-        {/* Subtle Background Pattern Texture */}
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
+      {/* 3. WHY GORIDO (6-PILLAR VALUES GRID) */}
+      <div id="why-gorido" className="relative scroll-mt-24 py-14 sm:py-20 bg-gradient-to-b from-slate-50/90 via-blue-50/40 to-slate-50/90 text-slate-900 overflow-hidden border-t border-slate-200/80">
+        
+        {/* Rich Background Pattern 1: Geometric Precision Grid with Node Accents */}
+        <svg className="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="why-gorido-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" strokeWidth="0.75" strokeDasharray="3 3" />
+              <circle cx="40" cy="40" r="1.5" fill="#2563EB" opacity="0.6" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#why-gorido-grid)" />
+        </svg>
+
+        {/* Rich Background Pattern 2: Concentric Luxury Orbit Rings */}
+        <div className="absolute -left-28 top-1/4 w-[480px] h-[480px] rounded-full border border-blue-200/60 pointer-events-none" />
+        <div className="absolute -left-16 top-1/4 w-[380px] h-[380px] rounded-full border border-dashed border-blue-300/50 pointer-events-none" />
+        <div className="absolute -right-32 bottom-1/4 w-[520px] h-[520px] rounded-full border border-indigo-200/50 pointer-events-none" />
+        <div className="absolute -right-16 bottom-1/4 w-[400px] h-[400px] rounded-full border border-dashed border-blue-300/40 pointer-events-none" />
 
         {/* Ambient Radial Color Glows */}
-        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-blue-500/[0.04] blur-[90px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[550px] h-[350px] bg-indigo-500/[0.04] blur-[90px] rounded-full pointer-events-none" />
-
-        {/* Framing Background Motifs */}
-        <div className="hidden sm:block absolute inset-x-0 top-0 max-w-7xl mx-auto px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 h-full pointer-events-none z-0">
-          {/* Left Side: Scenic Highway Ribbon & Cruising Cab Pattern */}
-          <div className="absolute -left-6 sm:left-2 lg:left-4 top-4 sm:top-8 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-            <div className="absolute -left-16 -top-16 w-72 h-72 rounded-full border border-blue-200/40 pointer-events-none" />
-            <div className="absolute -left-6 -top-6 w-52 h-52 rounded-full border border-blue-200/25 pointer-events-none" />
-
-            <svg
-              className="w-48 sm:w-68 h-26 sm:h-36 text-blue-200/60"
-              viewBox="0 0 260 130"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M 10 115 C 60 115, 100 75, 180 50 C 210 40, 240 42, 255 45"
-                stroke="currentColor"
-                strokeWidth="18"
-                strokeLinecap="round"
-                className="opacity-30 text-blue-300"
-              />
-              <path
-                d="M 15 115 C 60 115, 100 75, 180 50 C 210 40, 240 42, 250 45"
-                stroke="#FFFFFF"
-                strokeWidth="2"
-                strokeDasharray="5 7"
-                strokeLinecap="round"
-                className="opacity-80"
-              />
-            </svg>
-
-            <div className="absolute left-[150px] sm:left-[185px] top-[26px] sm:top-[34px] transform -rotate-[12deg] opacity-50 hover:opacity-80 transition-opacity animate-pulse">
-              <Car size={24} className="text-blue-500 fill-blue-400/20" />
-            </div>
-          </div>
-
-          {/* Right Side: Route Interchange & Destination Star */}
-          <div className="absolute -right-8 sm:right-2 lg:right-4 top-0 pointer-events-none select-none opacity-30 sm:opacity-90 transition-opacity">
-            <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full border border-indigo-200/35 pointer-events-none" />
-            <div className="absolute -right-8 -top-8 w-56 h-56 rounded-full border border-indigo-200/25 pointer-events-none" />
-
-            <div className="absolute right-28 sm:right-48 top-6 sm:top-10 animate-bounce" style={{ animationDuration: '3.5s' }}>
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-50 border border-blue-200/80 flex items-center justify-center shadow-xs">
-                <Compass size={17} className="text-blue-500" />
-              </div>
-            </div>
-
-            <svg
-              className="w-52 sm:w-80 md:w-96 h-28 sm:h-40 text-blue-200/35"
-              viewBox="0 0 360 140"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M 10 120 L 350 120" stroke="currentColor" strokeWidth="4" />
-              <path d="M 40 120 L 40 30 L 50 30 L 50 120" fill="currentColor" opacity="0.6" />
-              <path d="M 180 120 L 180 15 L 190 15 L 190 120" fill="currentColor" opacity="0.6" />
-              <path d="M 310 120 L 310 30 L 320 30 L 320 120" fill="currentColor" opacity="0.6" />
-              <path d="M 10 70 Q 45 40, 185 20 Q 315 40, 350 70" stroke="currentColor" strokeWidth="2.5" />
-              <path d="M 185 20 L 185 120" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-              <path d="M 115 50 L 115 120" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-              <path d="M 255 50 L 255 120" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-            </svg>
-          </div>
-        </div>
+        <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-blue-500/[0.08] blur-[110px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-1/3 right-1/3 translate-x-1/2 translate-y-1/2 w-[600px] h-[350px] bg-indigo-500/[0.07] blur-[110px] rounded-full pointer-events-none" />
 
         <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10">
-          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/60 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3">
-              Why GoRido
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Why People Choose <span className="text-[#1D61F2]">GoRido</span>
+          {/* Header with Tightened Vertical Gap */}
+          <ScrollBlurReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            {/* Prominent Large Why GoRido Badge Box */}
+            <div className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-blue-50 border border-blue-200 text-primary text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-3 shadow-2xs hover:shadow-xs transition-all">
+              <Sparkles size={16} className="text-primary animate-pulse" />
+              <span>Why GoRido</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Why People Choose{' '}
+              <span className="bg-gradient-to-r from-[#1D61F2] via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                GoRido
+              </span>
             </h2>
-            <p className="text-slate-500 text-sm sm:text-base mt-2.5 leading-relaxed">
+
+            <p className="text-slate-600 text-sm sm:text-base mt-2.5 max-w-2xl mx-auto leading-relaxed">
               Built for comfortable rides, polite drivers, and complete peace of mind on every journey.
             </p>
-          </div>
+          </ScrollBlurReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Large Spacious 6-Pillar Value Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
               { 
                 title: "Verified, Polite Drivers", 
@@ -317,39 +275,41 @@ const HomeTrustFeatures = () => {
             ].map((pillar, idx) => {
               const PillarIcon = pillar.icon;
               return (
-                <div
+                <BlurRevealItem
                   key={idx}
-                  className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group text-left relative overflow-hidden"
+                  index={idx}
+                  stagger={0.08}
+                  className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group text-left relative overflow-hidden min-h-[300px]"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                      {/* Icon Badge */}
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:scale-108 transition-transform shadow-2xs ${pillar.badge}`}>
-                        <PillarIcon size={22} strokeWidth={2.2} />
+                    <div className="flex items-center justify-between mb-5">
+                      {/* Large Icon Box */}
+                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs ${pillar.badge}`}>
+                        <PillarIcon size={26} strokeWidth={2.2} />
                       </div>
-                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50 px-2.5 py-1 rounded-full border border-slate-200/60">
+                      <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200/70">
                         {pillar.tag}
                       </span>
                     </div>
-                    <h4 className="font-bold text-slate-900 text-base sm:text-lg group-hover:text-primary transition-colors duration-200">
+                    <h4 className="font-extrabold text-slate-900 text-lg sm:text-xl group-hover:text-primary transition-colors duration-200">
                       {pillar.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed font-normal">
+                    <p className="text-sm sm:text-[15px] text-slate-600 mt-3 leading-relaxed font-normal">
                       {pillar.desc}
                     </p>
                   </div>
 
-                  {/* Clean Bottom Operational Guarantee Bar */}
-                  <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                  {/* Enhanced Bottom Operational Guarantee Bar */}
+                  <div className="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                       Our Promise
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200/60">
-                      <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
+                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-slate-800 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80">
+                      <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
                       {pillar.metric}
                     </span>
                   </div>
-                </div>
+                </BlurRevealItem>
               );
             })}
           </div>

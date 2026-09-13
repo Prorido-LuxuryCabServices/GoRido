@@ -2,6 +2,9 @@ import Service from "../models/Service.js";
 import PricingRule from "../models/PricingRule.js";
 import Coupon from "../models/Coupon.js";
 import Car from "../models/Car.js";
+import Airport from "../models/Airport.js";
+import { seedAllAirports } from "../seedAirports.js";
+import { seedAllFleet } from "../seedFleet.js";
 
 export const seedInitialData = async () => {
     try {
@@ -301,121 +304,18 @@ export const seedInitialData = async () => {
             console.log("Seeded initial GoRido promo coupons");
         }
 
-        // 4. Seed sample cars with dynamic pricing if cars empty
+        // 4. Seed Fleet if empty
         const carCount = await Car.countDocuments();
         if (carCount === 0) {
-            const sampleCars = [
-                {
-                    brand: "Honda",
-                    model: "City",
-                    image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=800",
-                    year: 2023,
-                    category: "Sedan",
-                    seating_capacity: 4,
-                    baggage_capacity: 3,
-                    fuel_type: "Petrol",
-                    transmission: "Automatic",
-                    pricePerDay: 1800,
-                    pricePerKm: 13,
-                    baseFare: 600,
-                    location: "New York",
-                    description: "Spacious premium sedan with plush leather seats, quiet cabin, and outstanding mileage.",
-                    features: ["GPS Navigation", "Air Conditioning", "Bluetooth Audio", "Dual Airbags", "Cruise Control"],
-                    isAvaliable: true
-                },
-                {
-                    brand: "Toyota",
-                    model: "Innova Crysta",
-                    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
-                    year: 2024,
-                    category: "SUV",
-                    seating_capacity: 7,
-                    baggage_capacity: 5,
-                    fuel_type: "Diesel",
-                    transmission: "Manual",
-                    pricePerDay: 2800,
-                    pricePerKm: 18,
-                    baseFare: 800,
-                    location: "Los Angeles",
-                    description: "The gold standard of long-distance family travel. Captain seats, superior legroom, and powerful highway performance.",
-                    features: ["Rear AC Vents", "Captain Seats", "Ample Boot Space", "Touchscreen Infotainment", "USB Charging Ports"],
-                    isAvaliable: true
-                },
-                {
-                    brand: "Mercedes-Benz",
-                    model: "E-Class",
-                    image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=800",
-                    year: 2024,
-                    category: "Luxury",
-                    seating_capacity: 4,
-                    baggage_capacity: 3,
-                    fuel_type: "Petrol",
-                    transmission: "Automatic",
-                    pricePerDay: 6500,
-                    pricePerKm: 35,
-                    baseFare: 2000,
-                    location: "Chicago",
-                    description: "Executive luxury with ambient lighting, reclining rear seats, Burmester surround sound, and unmatched prestige.",
-                    features: ["Panoramic Sunroof", "Burmester Audio", "Reclining Rear Seats", "Ambient Lighting", "360 Camera"],
-                    isAvaliable: true
-                },
-                {
-                    brand: "Maruti Suzuki",
-                    model: "Swift Dzire",
-                    image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=800",
-                    year: 2023,
-                    category: "Sedan",
-                    seating_capacity: 4,
-                    baggage_capacity: 2,
-                    fuel_type: "CNG / Petrol",
-                    transmission: "Manual",
-                    pricePerDay: 1300,
-                    pricePerKm: 11,
-                    baseFare: 450,
-                    location: "Houston",
-                    description: "Economical and reliable city and outstation cab. Highly fuel-efficient with comfortable legroom.",
-                    features: ["Air Conditioning", "Power Windows", "Bluetooth System", "Clean Interiors"],
-                    isAvaliable: true
-                },
-                {
-                    brand: "Hyundai",
-                    model: "Creta",
-                    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800",
-                    year: 2024,
-                    category: "SUV",
-                    seating_capacity: 5,
-                    baggage_capacity: 4,
-                    fuel_type: "Diesel",
-                    transmission: "Automatic",
-                    pricePerDay: 2400,
-                    pricePerKm: 16,
-                    baseFare: 700,
-                    location: "New York",
-                    description: "Modern compact SUV with panoramic sunroof, ventilated front seats, and commanding road presence.",
-                    features: ["Panoramic Sunroof", "Ventilated Seats", "Bose Premium Sound", "Drive Modes", "Traction Control"],
-                    isAvaliable: true
-                },
-                {
-                    brand: "Force",
-                    model: "Urbania Luxury Tempo",
-                    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=800",
-                    year: 2024,
-                    category: "Tempo",
-                    seating_capacity: 12,
-                    baggage_capacity: 10,
-                    fuel_type: "Diesel",
-                    transmission: "Manual",
-                    pricePerDay: 4800,
-                    pricePerKm: 26,
-                    baseFare: 1500,
-                    location: "Los Angeles",
-                    description: "Luxury group travel van with individual AC vents, reclining push-back seats, LED reading lights, and huge luggage bay.",
-                    features: ["Pushback Luxury Seats", "Individual AC Vents", "Huge Luggage Compartment", "LED TV & Sound", "Air Suspension"],
-                    isAvaliable: true
-                }
-            ];
-            await Car.insertMany(sampleCars);
-            console.log("Seeded initial GoRido fleet");
+            await seedAllFleet(false);
+            console.log("Seeded GoRido fleet from authoritative CSV");
+        }
+
+        // 5. Seed Airports if empty
+        const airportCount = await Airport.countDocuments();
+        if (airportCount === 0) {
+            await seedAllAirports(false);
+            console.log("Seeded GoRido airports from authoritative CSV");
         }
     } catch (error) {
         console.error("Seeder error:", error.message);

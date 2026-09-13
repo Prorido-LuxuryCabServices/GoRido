@@ -681,3 +681,33 @@ export const searchAirports = (query) => {
       a.state.toLowerCase().includes(q)
   );
 };
+
+// Merge rich client display metadata with live database pricing from /api/airports
+export const mergeAirportsWithDb = (staticAirports = allAirportsData, dbAirports = []) => {
+  if (!dbAirports || dbAirports.length === 0) return staticAirports;
+
+  return staticAirports.map((staticApt) => {
+    const matched = dbAirports.find(
+      (dbApt) =>
+        (dbApt.iata_code && staticApt.code && dbApt.iata_code.toUpperCase() === staticApt.code.toUpperCase()) ||
+        (dbApt.city && staticApt.city && dbApt.city.toLowerCase() === staticApt.city.toLowerCase()) ||
+        (dbApt.name && staticApt.name && dbApt.name.toLowerCase().includes(staticApt.city.toLowerCase()))
+    );
+
+    if (!matched) return staticApt;
+
+    return {
+      ...staticApt,
+      dbId: matched._id,
+      entry_fee_num: matched.entry_fee,
+      entry_fee: matched.entry_fee > 0 ? `₹${matched.entry_fee}` : "Included",
+      toll_car_num: matched.toll_car,
+      toll_car: matched.toll_car > 0 ? `₹${matched.toll_car}` : "Included",
+      toll_bus_30m: matched.toll_bus_30m,
+      parking_charge_30_num: matched.parking_charge_30,
+      parking_charge_30: matched.parking_charge_30 > 0 ? `₹${matched.parking_charge_30}` : "Included",
+      free_wait: matched.free_wait ? `${matched.free_wait} Mins` : staticApt.free_wait,
+      overstay_penalty: matched.overstay_penalty && matched.overstay_penalty !== "0" ? `₹${matched.overstay_penalty}` : "Standard"
+    };
+  });
+};

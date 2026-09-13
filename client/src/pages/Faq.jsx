@@ -15,10 +15,20 @@ import {
   MessageSquare
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+import { HelpCenterPattern, FaqGroupsPattern, SupportCtaPattern } from '../components/ContextualBgPatterns';
 
 const MotionMain = motion.main;
-const MotionSection = motion.section;
-const MotionDiv = motion.div;
+const MotionSection = ({ children, className = '', style = {}, delay = 0, yOffset = 24, blur = '12px', as = 'section', ...props }) => (
+  <ScrollBlurReveal as={as} className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
+const MotionDiv = ({ children, className = '', style = {}, delay = 0, yOffset = 20, blur = '10px', ...props }) => (
+  <ScrollBlurReveal className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
 
 const faqGroups = [
   {
@@ -115,7 +125,8 @@ const Faq = () => {
   };
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-slate-50/50">
+    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative overflow-hidden bg-slate-50/50">
+      <HelpCenterPattern />
       <SEO
         title="Frequently Asked Questions & Help Center"
         description="Find answers to common questions about GoRido outstation cab bookings, dynamic pricing, airport flight tracking, Razorpay payments, and cancellation refunds."
@@ -124,6 +135,7 @@ const Faq = () => {
 
       {/* Header Banner - Clean Light Theme */}
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-24 border-b border-borderColor/60">
+        <HelpCenterPattern />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 blur-3xl rounded-full pointer-events-none" />
 
         <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
@@ -168,14 +180,15 @@ const Faq = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.5 }}
-        className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-14 md:py-20"
+        className="relative overflow-hidden px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-14 md:py-20"
       >
+        <FaqGroupsPattern />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-10">
           {filteredGroups.map((group, groupIndex) => {
             const GroupIcon = group.icon;
             const groupId = group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
             return (
-              <section id={groupId} key={group.title} className="scroll-mt-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+              <BlurRevealItem as="section" id={groupId} key={group.title} index={groupIndex} stagger={0.08} className="scroll-mt-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-3">
                     <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-2xs ${group.accent}`}>
@@ -218,6 +231,7 @@ const Faq = () => {
                             <ChevronDown size={14} strokeWidth={2.5} />
                           </span>
                         </button>
+
                         {isOpen && (
                           <div className="px-4 pb-4 text-xs sm:text-sm leading-relaxed text-gray-600 border-t border-primary/10 pt-2.5">
                             {answer}
@@ -227,7 +241,7 @@ const Faq = () => {
                     );
                   })}
                 </div>
-              </section>
+              </BlurRevealItem>
             );
           })}
         </div>
@@ -250,6 +264,7 @@ const Faq = () => {
         className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pb-20"
       >
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50/80 via-white to-slate-50 px-8 py-10 md:px-12 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-900 shadow-xl border border-slate-200/80">
+          <SupportCtaPattern />
           <div className="relative">
             <span className="text-primary text-xs font-bold uppercase tracking-wider px-3 py-1 bg-blue-50 rounded-full border border-blue-100">
               Still Need Assistance?

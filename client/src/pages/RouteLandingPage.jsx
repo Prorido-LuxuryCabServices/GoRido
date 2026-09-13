@@ -5,6 +5,7 @@ import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { cityRoutes } from '../data/cityRoutesData';
 import { useAppContext } from '../context/AppContext';
+import { RouteCorridorPattern } from '../components/ContextualBgPatterns';
 
 const RouteLandingPage = () => {
   const { slug } = useParams();
@@ -65,7 +66,8 @@ const RouteLandingPage = () => {
   };
 
   return (
-    <main className="bg-light/30 pb-20">
+    <main className="relative overflow-hidden bg-light/30 pb-20">
+      <RouteCorridorPattern />
       <SEO
         title={`${route.fromCity} to ${route.toCity} Cab Booking from ${currency}${route.startingPrice} | GoRido`}
         description={`Book verified one-way and round-trip cabs from ${route.fromCity} to ${route.toCity} via ${route.expressway}. Guaranteed lowest per-km rates, zero return penalty, and AC cars.`}

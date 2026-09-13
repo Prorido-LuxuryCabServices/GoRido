@@ -19,6 +19,8 @@ import { assets } from '../assets/assets';
 import SEO from '../components/SEO';
 import ContactBgPattern from '../components/ContactBgPattern';
 import { useAppContext } from '../context/AppContext';
+import ScrollBlurReveal, { BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
 
 const MotionDiv = motion.div;
 
@@ -140,14 +142,17 @@ const Influencers = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
         
         {/* Header Breadcrumb & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <ScrollBlurReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16" blurIntensity="md">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50 border border-violet-200/80 text-violet-700 text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
             <Sparkles size={14} className="text-violet-600" />
             <span>GoRido Creator Collaboration Hub</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Drive in Luxury, <span className="text-violet-600">Inspire Your World</span>
+            Drive in Luxury,{' '}
+            <ShimmerText gradient="from-violet-600 via-fuchsia-500 to-violet-600">
+              Inspire Your World
+            </ShimmerText>
           </h1>
 
           <p className="mt-4 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
@@ -157,32 +162,40 @@ const Influencers = () => {
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-200/60">
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-violet-600">100+</span>
+              <span className="block text-2xl font-black text-violet-600">
+                <CountUpNumber value="100+" duration={1.6} />
+              </span>
               <span className="text-xs text-slate-500 font-medium">Creators Partnered</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-slate-900">15%</span>
+              <span className="block text-2xl font-black text-slate-900">
+                <CountUpNumber value="15%" duration={1.6} />
+              </span>
               <span className="text-xs text-slate-500 font-medium">Follower Discount</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-pink-600">100%</span>
+              <span className="block text-2xl font-black text-pink-600">
+                <CountUpNumber value="100%" duration={1.6} />
+              </span>
               <span className="text-xs text-slate-500 font-medium">Sponsored Road Trips</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-amber-500">48h</span>
+              <span className="block text-2xl font-black text-amber-500">
+                <CountUpNumber value="48h" duration={1.6} />
+              </span>
               <span className="text-xs text-slate-500 font-medium">Application Review</span>
             </div>
           </div>
-        </div>
+        </ScrollBlurReveal>
 
         {/* 2-Column Section: Creator Form + Perks */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Creator Application Form (7 Cols) */}
-          <MotionDiv
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <ScrollBlurReveal
+            blurIntensity="md"
+            yOffset={25}
+            duration={0.6}
             className="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-10 border border-violet-100/90 shadow-xl shadow-violet-500/5"
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
@@ -355,13 +368,13 @@ const Influencers = () => {
                 </p>
               </div>
             </form>
-          </MotionDiv>
+          </ScrollBlurReveal>
 
           {/* Right Column: Creator Perks & Social Cards (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             
             {/* Why Collaborate Grid */}
-            <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-100 shadow-xl shadow-violet-500/5">
+            <ScrollBlurReveal blurIntensity="md" delay={0.1} className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-100 shadow-xl shadow-violet-500/5">
               <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                 <Sparkles size={18} className="text-violet-600" />
                 <span>Exclusive Creator Privileges</span>
@@ -383,10 +396,10 @@ const Influencers = () => {
                   );
                 })}
               </div>
-            </div>
+            </ScrollBlurReveal>
 
             {/* Direct Brand Collab Card */}
-            <div className="bg-gradient-to-br from-slate-900 to-violet-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl">
+            <ScrollBlurReveal blurIntensity="md" delay={0.2} className="bg-gradient-to-br from-slate-900 to-violet-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl">
               <span className="inline-block px-3 py-1 rounded-full bg-violet-500/20 text-violet-300 text-[11px] font-bold uppercase tracking-wider mb-3">
                 Media &amp; Talent Relations
               </span>
@@ -420,14 +433,14 @@ const Influencers = () => {
                   </div>
                 </a>
               </div>
-            </div>
+            </ScrollBlurReveal>
 
           </div>
 
         </div>
 
         {/* Creator FAQs */}
-        <div className="mt-16 sm:mt-20 max-w-4xl mx-auto">
+        <ScrollBlurReveal className="mt-16 sm:mt-20 max-w-4xl mx-auto" staggerChildren={0.08} blurIntensity="md">
           <div className="text-center mb-10">
             <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Frequently Asked Creator Questions
@@ -439,7 +452,7 @@ const Influencers = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {creatorFaqs.map((faq, index) => (
-              <div
+              <BlurRevealItem
                 key={index}
                 className="bg-white/90 backdrop-blur-xs rounded-2xl p-5 border border-slate-100 shadow-xs"
               >
@@ -450,10 +463,10 @@ const Influencers = () => {
                 <p className="text-xs text-slate-600 mt-2 leading-relaxed pl-6">
                   {faq.a}
                 </p>
-              </div>
+              </BlurRevealItem>
             ))}
           </div>
-        </div>
+        </ScrollBlurReveal>
 
       </div>
     </div>

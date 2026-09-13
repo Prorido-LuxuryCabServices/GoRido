@@ -6,10 +6,11 @@ import axios from 'axios';
 import SEO from '../components/SEO';
 import PageFaqSection from '../components/PageFaqSection';
 import { assets } from '../assets/assets';
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+import { BlogEditorialPattern, RoadTripCtaPattern } from '../components/ContextualBgPatterns';
 
 const MotionMain = motion.main;
 const MotionDiv = motion.div;
-const MotionArticle = motion.article;
 
 const categoryIconMap = {
   'Road Trips': Car,
@@ -175,7 +176,7 @@ const Blog = () => {
   };
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-[#F3F6FF] pb-20">
+    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative overflow-hidden bg-[#F3F6FF] pb-20">
       <SEO
         title="Travel Guides, Road Trip Tips & Mobility Insights"
         description="Read the latest articles on outstation travel, saving on one-way cabs, airport transfer flight delay tips, and dynamic pricing transparency."
@@ -184,9 +185,10 @@ const Blog = () => {
 
       {/* Header Banner - Clean Light Theme */}
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-24 text-center border-b border-borderColor/60">
+        <BlogEditorialPattern />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 blur-3xl rounded-full pointer-events-none" />
 
-        <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="relative px-6 max-w-4xl mx-auto">
+        <ScrollBlurReveal className="relative px-6 max-w-4xl mx-auto">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-primary text-xs font-bold uppercase tracking-wider">
             <BookOpen size={14} className="text-amber-500" />
             GoRido Travel Insights
@@ -197,13 +199,13 @@ const Blog = () => {
           <p className="text-slate-600 max-w-xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
             Discover practical advice, route ideas, and insider tips to make every journey effortless.
           </p>
-        </MotionDiv>
+        </ScrollBlurReveal>
       </section>
 
       {/* Blog Feed Section */}
       <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12">
         {/* Filter Navigation */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-borderColor/60 pb-6">
+        <ScrollBlurReveal className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-borderColor/60 pb-6">
           <div>
             <h2 className="text-xl font-bold text-gray-900">Featured Travel Articles</h2>
             <p className="text-xs text-gray-400 mt-0.5">Showing {visibleArticles.length} published articles</p>
@@ -224,18 +226,18 @@ const Blog = () => {
               </button>
             ))}
           </div>
-        </div>
+        </ScrollBlurReveal>
 
         {/* Articles Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8">
           {paginatedArticles.map((article, index) => {
             const CategoryIcon = categoryIconMap[article.category] || BookOpen;
             return (
-              <MotionArticle
+              <BlurRevealItem
+                as="article"
                 key={article.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.06 }}
+                index={index % 6}
+                stagger={0.08}
                 onClick={() => setSelectedArticle(article)}
                 className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-[0_4px_24px_-4px_rgba(29,97,242,0.08)] hover:shadow-[0_12px_40px_-6px_rgba(29,97,242,0.15)] border border-slate-100 hover:border-[#1D61F2]/20 transition-all duration-300 cursor-pointer h-full"
               >
@@ -294,7 +296,7 @@ const Blog = () => {
                     </span>
                   </div>
                 </div>
-              </MotionArticle>
+              </BlurRevealItem>
             );
           })}
         </div>
@@ -336,8 +338,9 @@ const Blog = () => {
         )}
 
         {/* Road Trip & Intercity Cab Pre-Footer CTA */}
-        <div className="mt-16 sm:mt-20">
+        <ScrollBlurReveal className="mt-16 sm:mt-20">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50/90 via-white to-slate-50 p-8 sm:p-12 border border-blue-200/80 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <RoadTripCtaPattern />
             <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 blur-3xl rounded-full pointer-events-none" />
             <div className="relative max-w-xl text-center md:text-left">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100">
@@ -367,7 +370,7 @@ const Blog = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </ScrollBlurReveal>
       </section>
 
       {/* Travel & Blog FAQs Section */}

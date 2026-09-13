@@ -42,6 +42,7 @@ export const AppProvider = ({ children }) => {
 
     const [cars, setCars] = useState([]);
     const [services, setServices] = useState([]);
+    const [airports, setAirports] = useState([]);
 
     // Function to check if user is logged in
     const fetchUser = async () => {
@@ -79,6 +80,18 @@ export const AppProvider = ({ children }) => {
             }
         } catch (error) {
             console.error("fetchServices error:", error.message);
+        }
+    };
+
+    // Function to fetch all database-backed airports & pricing
+    const fetchAirports = async () => {
+        try {
+            const { data } = await axios.get('/api/airports');
+            if (data.success) {
+                setAirports(data.airports || []);
+            }
+        } catch (error) {
+            console.error("fetchAirports error:", error.message);
         }
     };
 
@@ -134,6 +147,7 @@ export const AppProvider = ({ children }) => {
         }
         fetchCars();
         fetchServices();
+        fetchAirports();
     }, []);
 
     // Fetch user profile whenever token changes
@@ -160,6 +174,9 @@ export const AppProvider = ({ children }) => {
         fetchCars,
         fetchUser,
         fetchServices,
+        airports,
+        setAirports,
+        fetchAirports,
         pickupDate,
         setPickupDate,
         returnDate,

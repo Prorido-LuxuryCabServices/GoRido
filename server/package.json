@@ -6,7 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "seed:fleet": "node seedFleet.js",
+    "seed:airports": "node seedAirports.js",
+    "seed:all": "node seedAirports.js && node seedFleet.js"
   },
   "keywords": [],
   "author": "",

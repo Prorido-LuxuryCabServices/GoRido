@@ -1,28 +1,52 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Search, X, Users, Fuel, Gauge, MapPin, ArrowRight, Car as CarIcon, Briefcase, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
+import { 
+  Search, X, Users, Fuel, Gauge, MapPin, ArrowRight, 
+  Car as CarIcon, Briefcase, ShieldCheck, Sparkles, CheckCircle2, 
+  Crown, Zap, Gem, Bus, Star, Layers, BusFront 
+} from 'lucide-react';
 import Title from '../components/Title';
 import SEO from '../components/SEO';
 import { assets } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
 import { getCarViewImages } from '../carViewImages';
 import PageFaqSection from '../components/PageFaqSection';
+import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+import TiltCard from '../components/animations/TiltCard';
+import { FLEET_SEGMENTS, getSegmentById, getSegmentForCar } from '../data/fleetSegmentsData';
+import { CarsCatalogPattern, VehicleGuidePattern } from '../components/ContextualBgPatterns';
 
-const MotionDiv = motion.div;
+const SEGMENT_ICONS = {
+  all: Layers,
+  'ultra-luxury': Crown,
+  'mid-luxury': Gem,
+  'luxury-van': BusFront,
+  'luxury-coach': Bus,
+  'executive-luxury': Briefcase,
+  premium: Star,
+  standard: CarIcon,
+  'electric-ev': Zap,
+};
 
-const categories = ['All', 'Sedan', 'SUV', 'Innova', 'Luxury'];
+const MotionDiv = ({ children, className = '', style = {}, delay = 0, yOffset = 20, blur = '10px', ...props }) => (
+  <ScrollBlurReveal className={className} style={style} delay={delay} yOffset={yOffset} blur={blur} {...props}>
+    {children}
+  </ScrollBlurReveal>
+);
+
 const serviceBadges = ['Airport Transfer', 'Outstation Cabs', 'Hourly Rental'];
 
 const Cars = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const pickupLocationParam = searchParams.get('pickupLocation');
+  const segmentParam = (searchParams.get('segment') || searchParams.get('category') || 'all').toLowerCase();
 
   const { cars, currency, setBookingDraft } = useAppContext();
 
   const [input, setInput] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedSegment, setSelectedSegment] = useState(segmentParam);
   const [selectedFuel, setSelectedFuel] = useState('All');
   const [selectedSeats, setSelectedSeats] = useState('All');
   const [selectedTransmission, setSelectedTransmission] = useState('All');
@@ -30,6 +54,36 @@ const Cars = () => {
   const [sortBy, setSortBy] = useState('price-low');
   const [filteredCars, setFilteredCars] = useState([]);
   const [carColors, setCarColors] = useState({});
+
+  // Sync state if URL searchParam changes
+  useEffect(() => {
+    const currentParam = (searchParams.get('segment') || searchParams.get('category') || 'all').toLowerCase();
+    setSelectedSegment(currentParam);
+  }, [searchParams]);
+
+  // Dynamic Segment vehicle count computation
+  const segmentCounts = useMemo(() => {
+    const map = { all: cars.length };
+    FLEET_SEGMENTS.forEach((seg) => {
+      if (seg.id !== 'all') {
+        map[seg.id] = cars.filter((c) => getSegmentForCar(c).id === seg.id).length;
+      }
+    });
+    return map;
+  }, [cars]);
+
+  const handleSelectSegment = (segId) => {
+    setSelectedSegment(segId);
+    const newParams = new URLSearchParams(searchParams);
+    if (segId === 'all') {
+      newParams.delete('segment');
+      newParams.delete('category');
+    } else {
+      newParams.set('segment', segId);
+      newParams.delete('category');
+    }
+    setSearchParams(newParams, { replace: true });
+  };
 
   useEffect(() => {
     let result = [...cars];
@@ -39,20 +93,19 @@ const Cars = () => {
       const q = input.toLowerCase();
       result = result.filter(
         (c) =>
-          c.brand.toLowerCase().includes(q) ||
-          c.model.toLowerCase().includes(q) ||
-          c.category.toLowerCase().includes(q) ||
+          (c.brand && c.brand.toLowerCase().includes(q)) ||
+          (c.model && c.model.toLowerCase().includes(q)) ||
+          (c.name && c.name.toLowerCase().includes(q)) ||
+          (c.category && c.category.toLowerCase().includes(q)) ||
+          (c.segment && c.segment.toLowerCase().includes(q)) ||
+          (c.segment_name && c.segment_name.toLowerCase().includes(q)) ||
           (c.location && c.location.toLowerCase().includes(q))
       );
     }
 
-    // Category filter
-    if (selectedCategory !== 'All') {
-      if (selectedCategory === 'Innova') {
-        result = result.filter((c) => (c.model || '').toLowerCase().includes('innova') || (c.name || '').toLowerCase().includes('innova'));
-      } else {
-        result = result.filter((c) => c.category.toLowerCase() === selectedCategory.toLowerCase());
-      }
+    // 8-Segment Hierarchy Filter
+    if (selectedSegment !== 'all') {
+      result = result.filter((c) => getSegmentForCar(c).id === selectedSegment);
     }
 
     // Fuel Type filter
@@ -91,7 +144,7 @@ const Cars = () => {
     }
 
     setFilteredCars(result);
-  }, [input, selectedCategory, selectedFuel, selectedSeats, selectedTransmission, maxPrice, sortBy, cars]);
+  }, [input, selectedSegment, selectedFuel, selectedSeats, selectedTransmission, maxPrice, sortBy, cars]);
 
   const handleBookNow = (car) => {
     const chosenColor = carColors[car._id] || 'White';
@@ -119,7 +172,8 @@ const Cars = () => {
   };
 
   return (
-    <div className="bg-light/30 min-h-screen pb-20">
+    <div className="relative overflow-hidden bg-light/30 min-h-screen pb-20">
+      <CarsCatalogPattern />
       <SEO
         title="Explore Vehicle Fleet & Transparent Pricing"
         description="Browse GoRido's premium fleet of sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day tariffs with verified chauffeurs."
@@ -174,32 +228,26 @@ const Cars = () => {
       <div id="fleet-list" className="relative scroll-mt-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
         <span id="fleet" className="absolute -top-24 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
         <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
-          {/* Top Row: Category Tabs */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Vehicle Type:</span>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${selectedCategory === cat
-                    ? 'bg-primary text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                >
-                  {cat}
-                </button>
-              ))}
+          
+          {/* Top Row: Segment Title & Sort Controls */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-sm sm:text-base font-semibold text-slate-800 tracking-tight flex items-center gap-2">
+                <Sparkles size={16} className="text-primary" />
+                <span>Fleet Segments</span>
+              </h2>
+              <span className="text-xs text-slate-400 font-normal">
+                • {cars.length} vehicles in 8 tiers
+              </span>
             </div>
 
             {/* Sort Filter */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-400 uppercase">Sort:</span>
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <span className="text-xs font-medium text-slate-500">Sort:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50 focus:bg-white outline-none cursor-pointer font-semibold"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50/70 focus:bg-white outline-none cursor-pointer font-medium transition hover:border-slate-300"
               >
                 <option value="featured">Featured / Recommended</option>
                 <option value="price-low">Price: Low to High</option>
@@ -209,15 +257,96 @@ const Cars = () => {
             </div>
           </div>
 
+          {/* 8-Segment Horizontal Scrollable Tabs Bar (No native scrollbar, smooth touch/mouse wheel) */}
+          <div className="relative -mx-2 px-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth py-1">
+            <div className="flex items-center gap-2 min-w-max pb-0.5">
+              {FLEET_SEGMENTS.map((seg) => {
+                const isSelected = selectedSegment === seg.id;
+                const count = segmentCounts[seg.id] ?? 0;
+                const IconComp = SEGMENT_ICONS[seg.id] || CarIcon;
+                return (
+                  <button
+                    key={seg.id}
+                    type="button"
+                    onClick={() => handleSelectSegment(seg.id)}
+                    className={`group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer select-none whitespace-nowrap ${
+                      isSelected
+                        ? 'bg-primary text-white shadow-xs shadow-primary/30'
+                        : 'bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/70'
+                    }`}
+                  >
+                    <IconComp
+                      size={15}
+                      strokeWidth={isSelected ? 2.2 : 1.8}
+                      className={isSelected ? 'text-white' : 'text-slate-500 group-hover:text-primary transition-colors'}
+                    />
+                    <span>{seg.shortName}</span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-full text-[11px] font-normal leading-none ${
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : 'bg-slate-200/70 text-slate-600'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Active Segment Spotlight Banner */}
+          {selectedSegment !== 'all' && (() => {
+            const currentSeg = getSegmentById(selectedSegment);
+            const SpotlightIcon = SEGMENT_ICONS[currentSeg.id] || CarIcon;
+            return (
+              <motion.div
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xs border border-slate-800"
+              >
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-400">
+                        <SpotlightIcon size={16} strokeWidth={2} />
+                      </div>
+                      <h3 className="font-semibold text-sm sm:text-base text-white tracking-tight">
+                        {currentSeg.name}
+                      </h3>
+                      <span className={`inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${currentSeg.accentBg}`}>
+                        <span>{currentSeg.badge}</span>
+                      </span>
+                      <span className="text-xs font-normal text-emerald-400 bg-emerald-950/40 border border-emerald-500/25 px-2.5 py-0.5 rounded-lg">
+                        Starting ₹{currentSeg.startingPerKm}/km
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-300 mt-1 max-w-2xl font-normal">
+                      {currentSeg.tagline} • <span className="text-amber-200 font-medium">{currentSeg.sampleModels}</span>
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {currentSeg.highlights?.slice(0, 3).map((hl, i) => (
+                      <span key={i} className="text-[11px] bg-white/10 text-slate-200 px-2.5 py-1 rounded-lg border border-white/10 font-normal whitespace-nowrap">
+                        ✓ {hl}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })()}
+
           {/* Bottom Secondary Filter Bar: Fuel, Seating, Transmission, Budget */}
           <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
             {/* Fuel Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-500">Fuel:</span>
+              <span className="text-xs font-medium text-slate-500">Fuel:</span>
               <select
                 value={selectedFuel}
                 onChange={(e) => setSelectedFuel(e.target.value)}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
               >
                 <option value="All">All Fuels</option>
                 <option value="Petrol">Petrol</option>
@@ -229,26 +358,26 @@ const Cars = () => {
 
             {/* Seating Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-500">Capacity:</span>
+              <span className="text-xs font-medium text-slate-500">Capacity:</span>
               <select
                 value={selectedSeats}
                 onChange={(e) => setSelectedSeats(e.target.value)}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
               >
                 <option value="All">All Capacities</option>
                 <option value="4-5">4 - 5 Seater</option>
                 <option value="6-7">6 - 7 Seater (Family)</option>
-                <option value="8+">8+ Seater (Tempo/Van)</option>
+                <option value="8+">8+ Seater (Tempo/Van/Bus)</option>
               </select>
             </div>
 
             {/* Transmission Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-500">Gearbox:</span>
+              <span className="text-xs font-medium text-slate-500">Gearbox:</span>
               <select
                 value={selectedTransmission}
                 onChange={(e) => setSelectedTransmission(e.target.value)}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
               >
                 <option value="All">All Transmissions</option>
                 <option value="Automatic">Automatic</option>
@@ -258,11 +387,11 @@ const Cars = () => {
 
             {/* Price Cap Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-500">Max Budget:</span>
+              <span className="text-xs font-medium text-slate-500">Max Budget:</span>
               <select
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-medium cursor-pointer"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
               >
                 <option value="0">Any Budget</option>
                 <option value="5000">Under {currency}5,000</option>
@@ -272,11 +401,11 @@ const Cars = () => {
             </div>
 
             {/* Reset All */}
-            {(selectedCategory !== 'All' || selectedFuel !== 'All' || selectedSeats !== 'All' || selectedTransmission !== 'All' || maxPrice > 0 || input) && (
+            {(selectedSegment !== 'all' || selectedFuel !== 'All' || selectedSeats !== 'All' || selectedTransmission !== 'All' || maxPrice > 0 || input) && (
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('All');
+                  handleSelectSegment('all');
                   setSelectedFuel('All');
                   setSelectedSeats('All');
                   setSelectedTransmission('All');
@@ -319,14 +448,20 @@ const Cars = () => {
         ) : (
           /* Cars Grid */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-            {filteredCars.map((car, index) => (
-              <MotionDiv
+            {filteredCars.map((car, index) => {
+              const carSeg = getSegmentForCar(car);
+              return (
+              <BlurRevealItem
                 key={car._id || index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(0.04 * index, 0.25), duration: 0.35 }}
-                className="group bg-white rounded-3xl overflow-hidden border border-borderColor/70 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                index={index}
+                stagger={0.04}
+                className="w-full h-full"
               >
+                <TiltCard
+                  scale={1.025}
+                  maxTilt={7}
+                  innerClassName="group bg-white rounded-3xl overflow-hidden border border-borderColor/70 shadow-sm hover:shadow-2xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between h-full"
+                >
                 <div>
                   {/* Image Box */}
                   <div
@@ -339,24 +474,33 @@ const Cars = () => {
                     <img
                       src={getCarViewImages(car)?.f3qv || getCarViewImages(car)?.front || car.image}
                       alt={`${car.brand} ${car.model}`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-primary font-bold text-xs px-2.5 py-1 rounded-full shadow-xs">
-                      {car.category}
-                    </div>
+
+                    {(() => {
+                      const CardSegmentIcon = SEGMENT_ICONS[carSeg.id] || CarIcon;
+                      return (
+                        <div className={`absolute top-3 left-3 backdrop-blur-md inline-flex items-center gap-1.5 font-medium text-[11px] px-2.5 py-1 rounded-full shadow-xs border ${carSeg.accentBg || 'bg-white/95 text-primary border-primary/20'}`}>
+                          <CardSegmentIcon size={12} strokeWidth={2} />
+                          <span>{carSeg.badge || car.category}</span>
+                        </div>
+                      );
+                    })()}
+
+                    {(car.isAvailable ?? car.isAvaliable ?? true) ? (
+                      <div className="absolute top-3 right-3 bg-emerald-500 text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+                        Instant Confirm
+                      </div>
+                    ) : (
+                      <div className="absolute top-3 right-3 bg-slate-600 text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+                        On Request
+                      </div>
+                    )}
+
                     {car.monthlyPromo?.active && (
                       <div className="absolute top-10 left-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                         <Sparkles size={11} />
                         <span>{car.monthlyPromo.badge || 'Monthly Special'}</span>
-                      </div>
-                    )}
-                    {(car.isAvailable ?? car.isAvaliable ?? true) ? (
-                      <div className="absolute top-3 right-3 bg-emerald-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
-                        Available
-                      </div>
-                    ) : (
-                      <div className="absolute top-3 right-3 bg-red-500 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs">
-                        Booked
                       </div>
                     )}
                     <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right">
@@ -464,8 +608,10 @@ const Cars = () => {
                     <ArrowRight size={13} />
                   </button>
                 </div>
-              </MotionDiv>
-            ))}
+                </TiltCard>
+              </BlurRevealItem>
+            );
+          })}
           </div>
         )}
 
@@ -476,7 +622,7 @@ const Cars = () => {
             <p className="text-sm text-gray-500 mt-1">Try adjusting your filters or search keywords.</p>
             <button
               onClick={() => {
-                setSelectedCategory('All');
+                handleSelectSegment('all');
                 setInput('');
               }}
               className="mt-4 px-5 py-2 bg-primary text-white text-xs font-semibold rounded-xl cursor-pointer"
@@ -487,7 +633,8 @@ const Cars = () => {
         )}
 
         {/* Fleet Capacity & Luggage Fit Guide */}
-        <section className="mt-20 pt-16 border-t border-slate-200/80">
+        <section className="relative overflow-hidden rounded-3xl p-6 sm:p-8 mt-20 pt-16 border-t border-slate-200/80">
+          <VehicleGuidePattern />
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
               <Briefcase size={13} className="text-blue-500" />

@@ -24,6 +24,7 @@ import {
   VineyardWatermark,
   CitySkylineWatermark,
 } from './CardWatermarks';
+import TiltCard from './animations/TiltCard';
 
 const MotionDiv = motion.div;
 
@@ -221,51 +222,57 @@ const RouteHubs = () => {
                 transition={{ duration: 0.45, delay: index * 0.05 }}
                 className="h-full"
               >
-                <Link
-                  to={hub.link}
-                  className={`group relative flex flex-col justify-between bg-white rounded-3xl p-6 sm:p-7 h-full border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden ${hub.cardBorderHover}`}
+                <TiltCard
+                  scale={1.025}
+                  maxTilt={7}
+                  innerClassName="h-full"
                 >
-                  {/* Subtle top color highlight strip */}
-                  <div
-                    className="absolute top-0 left-6 right-6 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
-                    style={{ backgroundColor: hub.accentColor }}
-                  />
-
-                  {/* ────────────────────────────────────────────────────────
-                      INSIDE CARD WATERMARK GHOST ILLUSTRATION (Right Side)
-                  ──────────────────────────────────────────────────────── */}
-                  <div className="absolute right-1 bottom-6 w-32 h-24 sm:w-36 sm:h-28 opacity-[0.14] group-hover:opacity-[0.24] transition-all duration-500 pointer-events-none group-hover:scale-105 group-hover:-translate-y-1">
-                    <WatermarkComponent color={hub.watermarkColor} className="w-full h-full" />
-                  </div>
-
-                  {/* Top: Category Icon */}
-                  <div>
+                  <Link
+                    to={hub.link}
+                    className={`group relative flex flex-col justify-between bg-white rounded-3xl p-6 sm:p-7 h-full border border-slate-200/80 shadow-xs hover:shadow-2xl transition-all duration-300 overflow-hidden ${hub.cardBorderHover}`}
+                  >
+                    {/* Subtle top color highlight strip */}
                     <div
-                      className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 shadow-xs ${hub.iconBg}`}
-                    >
-                      <Icon size={22} strokeWidth={2} />
+                      className="absolute top-0 left-6 right-6 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
+                      style={{ backgroundColor: hub.accentColor }}
+                    />
+
+                    {/* ────────────────────────────────────────────────────────
+                        INSIDE CARD WATERMARK GHOST ILLUSTRATION (Right Side)
+                    ──────────────────────────────────────────────────────── */}
+                    <div className="absolute right-1 bottom-6 w-32 h-24 sm:w-36 sm:h-28 opacity-[0.14] group-hover:opacity-[0.24] transition-all duration-500 pointer-events-none group-hover:scale-105 group-hover:-translate-y-1">
+                      <WatermarkComponent color={hub.watermarkColor} className="w-full h-full" />
                     </div>
 
-                    {/* Card Title & Subtitle */}
-                    <div className="mt-5 relative z-10">
-                      <h3 className="text-base sm:text-[17px] font-bold text-slate-900 leading-snug group-hover:text-primary transition-colors duration-200">
-                        {hub.title}
-                      </h3>
-                      <p className="text-xs text-slate-500 mt-2 leading-relaxed max-w-[210px]">
-                        {hub.subtitle}
-                      </p>
-                    </div>
-                  </div>
+                    {/* Top: Category Icon */}
+                    <div>
+                      <div
+                        className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 shadow-xs ${hub.iconBg}`}
+                      >
+                        <Icon size={22} strokeWidth={2} />
+                      </div>
 
-                  {/* Bottom: Circular Action Button */}
-                  <div className="mt-6 pt-2 flex items-center justify-end relative z-10">
-                    <span
-                      className={`w-8 h-8 rounded-full text-white flex items-center justify-center shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:translate-x-0.5 ${hub.arrowBg}`}
-                    >
-                      <ArrowRight size={15} strokeWidth={2.5} />
-                    </span>
-                  </div>
-                </Link>
+                      {/* Card Title & Subtitle */}
+                      <div className="mt-5 relative z-10">
+                        <h3 className="text-base sm:text-[17px] font-bold text-slate-900 leading-snug group-hover:text-primary transition-colors duration-200">
+                          {hub.title}
+                        </h3>
+                        <p className="text-xs text-slate-500 mt-2 leading-relaxed max-w-[210px]">
+                          {hub.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Bottom: Circular Action Button */}
+                    <div className="mt-6 pt-2 flex items-center justify-end relative z-10">
+                      <span
+                        className={`w-8 h-8 rounded-full text-white flex items-center justify-center shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:translate-x-0.5 ${hub.arrowBg}`}
+                      >
+                        <ArrowRight size={15} strokeWidth={2.5} />
+                      </span>
+                    </div>
+                  </Link>
+                </TiltCard>
               </MotionDiv>
             );
           })}

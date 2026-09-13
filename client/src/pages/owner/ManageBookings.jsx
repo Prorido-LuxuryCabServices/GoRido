@@ -107,6 +107,28 @@ const ManageBookings = () => {
     }
   };
 
+  const handleDownloadInvoice = async (bookingId) => {
+    try {
+      toast.loading('Generating Indian GST Tax Invoice...', { id: 'invoice-toast' });
+      const res = await axios.get(`/api/bookings/invoice/${bookingId}`, {
+        responseType: 'blob'
+      });
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `GoRido-GST-Invoice-${bookingId.slice(-6).toUpperCase()}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      toast.success('GST Tax Invoice downloaded successfully!', { id: 'invoice-toast' });
+    } catch (error) {
+      console.error('Invoice error:', error);
+      toast.error('Failed to generate invoice', { id: 'invoice-toast' });
+    }
+  };
+
   useEffect(() => {
     fetchOwnerBookings();
   }, []);
@@ -282,6 +304,14 @@ const ManageBookings = () => {
                         }`}
                       >
                         <span>{booking.driverName ? '👤 Driver Assigned' : '➕ Assign Driver'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDownloadInvoice(booking._id)}
+                        className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition cursor-pointer flex items-center gap-1"
+                        title="Download GST Tax Invoice (PDF)"
+                      >
+                        <span>📄 Invoice</span>
                       </button>
                       <button
                         type="button"
@@ -526,11 +556,18 @@ const ManageBookings = () => {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-borderColor flex justify-end gap-3">
+            <div className="mt-6 pt-4 border-t border-borderColor flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => handleDownloadInvoice(selectedBooking._id)}
+                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <span>📄 Download GST Tax Invoice (PDF)</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setSelectedBooking(null)}
-                className="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-light hover:bg-gray-200 text-gray-700 text-xs font-bold cursor-pointer"
               >
                 Close
               </button>

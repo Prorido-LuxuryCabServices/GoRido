@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
@@ -45,6 +45,7 @@ import ManagePayments from './pages/owner/ManagePayments';
 import Login from './components/Login';
 import AIChatBooking from './components/AIChatBooking';
 import ScrollToAnchor from './components/ScrollToAnchor';
+import Preloader from './components/Preloader';
 import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
 
@@ -52,11 +53,24 @@ const App = () => {
   const { showLogin, setShowLogin, token, user } = useAppContext();
   const location = useLocation();
   const isOwnerPath = location.pathname.startsWith('/owner');
+  const [isLoading, setIsLoading] = useState(true);
 
   const isLoggedIn = Boolean(token || user || localStorage.getItem('token'));
 
+  useEffect(() => {
+    if (isLoading) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isLoading]);
+
   return (
     <>
+      {isLoading && <Preloader onFinish={() => setIsLoading(false)} />}
       <ScrollToAnchor />
       <Toaster position="top-right" />
       {showLogin && !isLoggedIn && <Login />}

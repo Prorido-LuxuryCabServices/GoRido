@@ -22,6 +22,7 @@ import {
 import { assets } from '../assets/assets';
 import Title from '../components/Title';
 import SEO from '../components/SEO';
+import { TravelLogPattern } from '../components/ContextualBgPatterns';
 import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 
@@ -116,6 +117,28 @@ const MyBookings = () => {
     }
   };
 
+  const handleDownloadInvoice = async (bookingId) => {
+    try {
+      toast.loading('Generating Indian GST Tax Invoice...', { id: 'invoice-toast' });
+      const res = await axios.get(`/api/bookings/invoice/${bookingId}`, {
+        responseType: 'blob'
+      });
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `GoRido-GST-Invoice-${bookingId.slice(-6).toUpperCase()}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      toast.success('GST Invoice downloaded successfully!', { id: 'invoice-toast' });
+    } catch (err) {
+      console.error('Invoice error:', err);
+      toast.error('Failed to download invoice', { id: 'invoice-toast' });
+    }
+  };
+
   const handleOpenModify = (booking) => {
     setModifyModalBooking(booking);
     setModifyPickupDate(booking.pickupDate ? booking.pickupDate.split('T')[0] : '');
@@ -168,7 +191,8 @@ const MyBookings = () => {
   };
 
   return (
-    <div className="bg-gradient-to-b from-[#F3F6FF]/60 via-light/20 to-white min-h-screen py-8 sm:py-12 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32">
+    <div className="relative overflow-hidden bg-gradient-to-b from-[#F3F6FF]/60 via-light/20 to-white min-h-screen py-8 sm:py-12 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32">
+      <TravelLogPattern />
       <SEO
         title="My Bookings & Travel History - GoRido"
         description="View your active and past GoRido car rental bookings, download receipts, track driver dispatch, rate your trips, or manage cancellations."
@@ -292,6 +316,11 @@ const MyBookings = () => {
                         }`}>
                           {isPaid ? 'Paid' : 'Pay on Pickup'}
                         </span>
+                        {booking.flightNumber && booking.flightNumber !== 'N/A' && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                            ✈️ {booking.flightNumber}
+                          </span>
+                        )}
                       </div>
 
                       <div className="flex items-start gap-2 text-gray-800 font-medium">
@@ -348,21 +377,27 @@ const MyBookings = () => {
                         <span className="text-2xl font-black text-primary">
                           {currency}{booking.price?.toLocaleString('en-IN')}
                         </span>
+                        {booking.serviceType === 'airport_transfer' && (booking.airportToll > 0 || booking.airportEntryFee > 0 || booking.fareBreakdown) && (
+                          <span className="text-[10px] text-emerald-600 font-semibold block mt-0.5">
+                            Incl. {booking.airportToll > 0 ? `₹${booking.airportToll} Toll` : ''}
+                            {booking.airportToll > 0 && booking.airportEntryFee > 0 ? ' & ' : ''}
+                            {booking.airportEntryFee > 0 ? `₹${booking.airportEntryFee} Airport Fee` : ''}
+                            {!booking.airportToll && !booking.airportEntryFee ? 'Tolls & Parking Included' : ''}
+                          </span>
+                        )}
                       </div>
 
                       <div className="flex flex-wrap items-center justify-end gap-2">
                         {/* PDF Invoice Download */}
-                        <a
-                          href={`/api/bookings/invoice/${booking._id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          download
+                        <button
+                          type="button"
+                          onClick={() => handleDownloadInvoice(booking._id)}
                           className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition inline-flex items-center gap-1 cursor-pointer"
-                          title="Download PDF Tax Invoice"
+                          title="Download 100% Compliant Indian GST Tax Invoice"
                         >
                           <Download size={13} />
                           <span>Invoice PDF</span>
-                        </a>
+                        </button>
 
                         {/* WhatsApp Support Button */}
                         <a

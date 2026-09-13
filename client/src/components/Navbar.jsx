@@ -215,14 +215,19 @@ const Navbar = () => {
             </Link>
 
             <Link
-              to="/blog"
+              to="/business-enquiry"
               target="_blank"
               rel="noopener noreferrer"
-              className={`transition hover:text-primary ${
-                location.pathname === '/blog' ? 'text-primary font-bold' : ''
+              className={`transition hover:text-primary inline-flex items-center gap-1.5 ${
+                location.pathname === '/business-enquiry' || location.pathname === '/corporate-enquiry'
+                  ? 'text-primary font-bold'
+                  : ''
               }`}
             >
-              Blog
+              <span>Corporate</span>
+              <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-600 border border-blue-200/60 leading-none">
+                B2B
+              </span>
             </Link>
 
             {/* Contact & More Dropdown */}
@@ -237,7 +242,7 @@ const Navbar = () => {
                 className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
                   location.pathname.startsWith('/contact') ||
                   location.pathname === '/about' ||
-                  location.pathname === '/business-enquiry' ||
+                  location.pathname === '/blog' ||
                   location.pathname === '/faq'
                     ? 'text-primary font-bold'
                     : ''
@@ -263,14 +268,14 @@ const Navbar = () => {
                     </Link>
 
                     <Link
-                      to="/business-enquiry"
+                      to="/blog"
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setContactDropdown(false)}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
                     >
-                      <Briefcase size={15} className="text-blue-600 shrink-0" />
-                      <span>Business Enquiry</span>
+                      <BookOpen size={15} className="text-teal-600 shrink-0" />
+                      <span>Blog &amp; Travel Guides</span>
                     </Link>
 
                     <Link
@@ -695,14 +700,17 @@ const Navbar = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMoreOpen(false)}
-                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+                      className="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50/40 border border-blue-200/70 hover:border-primary transition"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
                         <Briefcase size={16} />
                       </div>
                       <div>
-                        <span className="block text-xs font-bold text-slate-800">Business Enquiry</span>
-                        <span className="block text-[10px] text-slate-400">Corporate Travel</span>
+                        <div className="flex items-center gap-1.5">
+                          <span className="block text-xs font-bold text-slate-900">Business Enquiry</span>
+                          <span className="text-[9px] font-extrabold px-1.5 py-0.2 bg-blue-600 text-white rounded">B2B</span>
+                        </div>
+                        <span className="block text-[10px] text-slate-500">Corporate Fleet &amp; Travel</span>
                       </div>
                     </Link>
 

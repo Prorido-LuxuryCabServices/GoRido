@@ -14,6 +14,7 @@ import {
   Sparkles,
   CheckCircle2,
 } from 'lucide-react';
+import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 
 const MotionDiv = motion.div;
 
@@ -100,14 +101,14 @@ const services = [
   },
   {
     id: 'luxury',
-    title: 'Luxury Fleet',
-    badge: 'Mercedes & BMW',
-    price: 'VIP Experience',
-    subtitle: 'Mercedes-Benz, BMW & Audi executive sedans for VIP transits and weddings.',
-    highlights: ['Pristine leather interiors', 'White-glove hospitality protocol'],
+    title: 'Luxury Car Rental',
+    badge: 'VIP Chauffeur',
+    price: 'From ₹4,999',
+    subtitle: 'High-end Mercedes, BMW, Audi & Fortuner fleet for weddings & VIP delegates.',
+    highlights: ['Immaculate luxury vehicles', 'Formally trained elite chauffeurs'],
     image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80',
     icon: Gem,
-    link: '/services#luxury-fleet',
+    link: '/cars?category=luxury',
   },
 ];
 
@@ -118,11 +119,9 @@ const ServiceCard = ({ service, index }) => {
   const Icon = service.icon;
 
   return (
-    <MotionDiv
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
+    <BlurRevealItem
+      index={index}
+      stagger={0.06}
       className="h-full"
     >
       <Link
@@ -186,7 +185,7 @@ const ServiceCard = ({ service, index }) => {
           </div>
         </div>
       </Link>
-    </MotionDiv>
+    </BlurRevealItem>
   );
 };
 
@@ -217,11 +216,7 @@ const ServiceCards = () => {
 
       <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10">
         {/* Header */}
-        <MotionDiv
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.4 }}
+        <ScrollBlurReveal
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16"
         >
           <div>
@@ -244,7 +239,7 @@ const ServiceCards = () => {
             <span>Explore all services</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </Link>
-        </MotionDiv>
+        </ScrollBlurReveal>
 
         {/* Cards Grid with Photographic Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">

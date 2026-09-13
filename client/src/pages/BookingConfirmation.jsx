@@ -5,6 +5,7 @@ import Loader from '../components/Loader';
 import SEO from '../components/SEO';
 import RouteMap from '../components/RouteMap';
 import { useAppContext } from '../context/AppContext';
+import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
 import toast from 'react-hot-toast';
 
 const formatDate = (date) =>
@@ -88,7 +89,8 @@ const BookingConfirmation = () => {
   const isPaid = booking.paymentStatus === 'paid';
 
   return (
-    <main className="bg-light/40 px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 min-h-screen">
+    <main className="relative overflow-hidden bg-light/40 px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 min-h-screen">
+      <DispatchBookingPattern variant="confirmation" />
       <SEO
         title={`Booking Confirmed #${confirmationCode}`}
         description="Your GoRido journey reservation summary, route details, and printable invoice receipt."
@@ -232,24 +234,35 @@ const BookingConfirmation = () => {
                 <div className="flex justify-between">
                   <dt className="text-gray-500">Service Category:</dt>
                   <dd className="font-semibold text-gray-800 capitalize">
-                    {booking.serviceType ? booking.serviceType.replace('_', ' ') : 'Standard Rental'}
+                    {booking.serviceType ? booking.serviceType.replace(/_/g, ' ') : 'Standard Rental'}
                   </dd>
                 </div>
+                {booking.airportName && (
+                  <div className="flex justify-between">
+                    <dt className="text-gray-500">Airport Hub:</dt>
+                    <dd className="font-semibold text-gray-800">{booking.airportName}</dd>
+                  </div>
+                )}
+                {booking.flightNumber && booking.flightNumber !== 'N/A' && (
+                  <div className="flex justify-between">
+                    <dt className="text-gray-500">Flight Number:</dt>
+                    <dd className="font-bold text-primary">{booking.flightNumber}</dd>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <dt className="text-gray-500">Passenger Count:</dt>
                   <dd className="font-semibold text-gray-800">{booking.passengerCount || 1} Passenger(s)</dd>
                 </div>
                 <div className="flex justify-between items-center">
                   <dt className="text-gray-500">Booking Status:</dt>
-                  <dd className={`px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${
-                    booking.status === 'confirmed'
+                  <dd className={`px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${booking.status === 'confirmed'
                       ? 'bg-green-100 text-green-700'
                       : booking.status === 'completed'
-                      ? 'bg-blue-100 text-blue-700'
-                      : booking.status === 'cancelled'
-                      ? 'bg-red-100 text-red-700'
-                      : 'bg-amber-100 text-amber-700'
-                  }`}>
+                        ? 'bg-blue-100 text-blue-700'
+                        : booking.status === 'cancelled'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-amber-100 text-amber-700'
+                    }`}>
                     {booking.status}
                   </dd>
                 </div>
@@ -260,19 +273,48 @@ const BookingConfirmation = () => {
             <section className="rounded-2xl border border-borderColor p-6 bg-light/20">
               <div className="flex justify-between items-center">
                 <h3 className="font-bold text-gray-900 text-base">Payment Summary</h3>
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
-                  isPaid ? 'bg-green-600 text-white' : 'bg-amber-500 text-white'
-                }`}>
+                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${isPaid ? 'bg-green-600 text-white' : 'bg-amber-500 text-white'
+                  }`}>
                   {isPaid ? 'PAID (Razorpay)' : 'PAY ON PICKUP'}
                 </span>
               </div>
 
               <dl className="mt-4 space-y-3 text-xs sm:text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-gray-500">Base Fare / Daily Tariff:</dt>
-                  <dd className="font-medium text-gray-800">{currency}{booking.basePrice || car.pricePerDay}</dd>
+                  <dt className="text-gray-500">
+                    {booking.serviceType === 'airport_transfer' ? 'Base Airport Transfer Tariff:' : 'Base Fare / Daily Tariff:'}
+                  </dt>
+                  <dd className="font-medium text-gray-800">
+                    {currency}{booking.fareBreakdown?.baseFare || booking.basePrice || car.pricePerDay}
+                  </dd>
                 </div>
-                {booking.driverAllowance > 0 && (
+                {(booking.airportToll > 0 || booking.fareBreakdown?.airportToll > 0) && (
+                  <div className="flex justify-between">
+                    <dt className="text-gray-500">Expressway Toll (FastTag):</dt>
+                    <dd className="font-medium text-gray-800">
+                      {currency}{booking.airportToll || booking.fareBreakdown?.airportToll}
+                    </dd>
+                  </div>
+                )}
+                {(booking.airportEntryFee > 0 || booking.fareBreakdown?.airportEntryFee > 0) && (
+                  <div className="flex justify-between">
+                    <dt className="text-gray-500">Airport Authority Entry / Parking:</dt>
+                    <dd className="font-medium text-gray-800">
+                      {currency}{booking.airportEntryFee || booking.fareBreakdown?.airportEntryFee}
+                    </dd>
+                  </div>
+                )}
+                {(booking.extraKmCharges > 0 || booking.fareBreakdown?.extraKmAmount > 0) && (
+                  <div className="flex justify-between">
+                    <dt className="text-gray-500">
+                      Extra Distance ({booking.extraKm || booking.fareBreakdown?.extraKm} KM):
+                    </dt>
+                    <dd className="font-medium text-gray-800">
+                      {currency}{booking.extraKmCharges || booking.fareBreakdown?.extraKmAmount}
+                    </dd>
+                  </div>
+                )}
+                {booking.driverAllowance > 0 && booking.serviceType !== 'airport_transfer' && (
                   <div className="flex justify-between">
                     <dt className="text-gray-500">Driver & Toll Allowance:</dt>
                     <dd className="font-medium text-gray-800">{currency}{booking.driverAllowance}</dd>
@@ -284,10 +326,10 @@ const BookingConfirmation = () => {
                     <dd className="font-medium text-gray-800">{currency}{booking.taxAmount}</dd>
                   </div>
                 )}
-                {booking.discountAmount > 0 && (
+                {(booking.discountAmount > 0 || booking.fareBreakdown?.discount > 0) && (
                   <div className="flex justify-between text-green-600 font-medium">
-                    <dt>Coupon Discount ({booking.couponCode}):</dt>
-                    <dd>- {currency}{booking.discountAmount}</dd>
+                    <dt>Coupon Discount ({booking.couponCode || 'PROMO'}):</dt>
+                    <dd>- {currency}{booking.discountAmount || booking.fareBreakdown?.discount}</dd>
                   </div>
                 )}
                 <div className="border-t border-borderColor pt-3">
@@ -295,6 +337,11 @@ const BookingConfirmation = () => {
                     <dt className="font-bold text-gray-900 text-sm">Total Paid / Due:</dt>
                     <dd className="text-xl font-extrabold text-primary">{currency}{booking.price}</dd>
                   </div>
+                  {booking.serviceType === 'airport_transfer' && (
+                    <p className="text-[11px] text-emerald-600 font-medium mt-1">
+                      ✓ All-inclusive: Terminal pickup, FastTag toll, parking & wait buffer included.
+                    </p>
+                  )}
                 </div>
               </dl>
             </section>

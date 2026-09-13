@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, HelpCircle, Sparkles, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 
 const homeFaqs = [
   {
@@ -37,7 +38,7 @@ const homeFaqs = [
 ];
 
 const HomeFaqSection = () => {
-  const [openIndex, setOpenIndex] = useState(0); // First FAQ open by default for immediate engagement
+  const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFaq = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);
@@ -54,7 +55,7 @@ const HomeFaqSection = () => {
 
       <div className="relative px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 max-w-5xl mx-auto z-10">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <ScrollBlurReveal className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3.5 shadow-2xs">
             <HelpCircle size={13} className="text-blue-500" />
             Got Questions? We Have Answers
@@ -65,15 +66,17 @@ const HomeFaqSection = () => {
           <p className="text-slate-500 text-sm sm:text-base mt-3 leading-relaxed">
             Everything you need to know about pricing, airport flight tracking, vehicle hygiene, and outstation trips.
           </p>
-        </div>
+        </ScrollBlurReveal>
 
         {/* Accordion List */}
         <div className="space-y-4">
           {homeFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
+              <BlurRevealItem
                 key={idx}
+                index={idx}
+                stagger={0.05}
                 className={`rounded-2xl transition-all duration-300 border overflow-hidden ${
                   isOpen
                     ? 'bg-white border-blue-300/80 shadow-[0_8px_30px_-6px_rgba(37,99,235,0.1)] ring-1 ring-blue-500/10'
@@ -131,13 +134,13 @@ const HomeFaqSection = () => {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </BlurRevealItem>
             );
           })}
         </div>
 
         {/* Footer Support Link */}
-        <div className="mt-10 sm:mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-3 text-xs sm:text-sm text-slate-500">
+        <ScrollBlurReveal yOffset={16} blur="8px" className="mt-10 sm:mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-3 text-xs sm:text-sm text-slate-500">
           <span>Have a different question or custom route requirement?</span>
           <Link
             to="/faq"
@@ -146,7 +149,7 @@ const HomeFaqSection = () => {
             <span>Visit Full FAQ Center</span>
             <ArrowRight size={14} />
           </Link>
-        </div>
+        </ScrollBlurReveal>
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
+import fs from "fs";
 import PricingRule from "../models/PricingRule.js";
 import Coupon from "../models/Coupon.js";
 import Car from "../models/Car.js";
+import Airport from "../models/Airport.js";
 
 // Helper function to calculate fare breakdown
 export const computeFareBreakdown = async ({
@@ -213,12 +215,51 @@ export const computeAirportFareBreakdown = async ({
         throw new Error("Vehicle not found for fare calculation");
     }
 
-    const baseFare = Number(car.airport_base_price) || Number(car.pricePerDay) || 3870;
-    const airportEntryFee = 150;
-    const airportToll = 170;
-    const extraKmRate = Number(car.extra_km_rate) || 23;
-    const extraHourRate = Number(car.extra_hour_rate) || 230;
-    const waitingPerHour = Number(car.waiting_per_hour) || 230;
+    // Lookup Airport dynamically from database
+    let airportDoc = null;
+    if (airportName) {
+        const cleanName = airportName.trim();
+        const iataMatch = cleanName.match(/\b([A-Z]{3})\b/);
+        const queryOr = [
+            { name: new RegExp(cleanName, "i") },
+            { city: new RegExp(cleanName, "i") }
+        ];
+        if (iataMatch) {
+            queryOr.unshift({ iata_code: iataMatch[1].toUpperCase() });
+        }
+        airportDoc = await Airport.findOne({ $or: queryOr, isActive: true });
+        if (!airportDoc) {
+            const firstWord = cleanName.split(/\s+/)[0];
+            if (firstWord && firstWord.length > 2) {
+                airportDoc = await Airport.findOne({
+                    $or: [
+                        { name: new RegExp(firstWord, "i") },
+                        { city: new RegExp(firstWord, "i") }
+                    ],
+                    isActive: true
+                });
+            }
+        }
+    }
+
+    const baseFare = Number(car.airport_base_price) || Number(car.starting_from) || Number(car.pricePerDay) || 2985;
+    
+    // Check if vehicle is bus or large van
+    const catLower = (car.category || "").toLowerCase();
+    const isBusOrLargeVan = catLower.includes("bus") || catLower.includes("coach") || (car.seating_capacity || 4) > 10;
+
+    // Use DB airport fee or standard fallback
+    const airportEntryFee = airportDoc ? Number(airportDoc.entry_fee) : 150;
+    const airportToll = airportDoc
+        ? (isBusOrLargeVan ? Number(airportDoc.toll_bus_30m) || 250 : Number(airportDoc.toll_car) || 170)
+        : 170;
+    const freeWaitMins = airportDoc ? Number(airportDoc.free_wait) || 30 : 30;
+    const parkingCharge30 = airportDoc ? Number(airportDoc.parking_charge_30) || 0 : 0;
+    const overstayPenalty = airportDoc?.overstay_penalty || "0";
+
+    const extraKmRate = Number(car.extra_km_rate) || 18;
+    const extraHourRate = Number(car.extra_hour_rate) || 240;
+    const waitingPerHour = Number(car.waiting_per_hour) || 240;
 
     const includedKm = Number(car.airport_included_km) || 50;
     const includedHours = Number(car.airport_included_hours) || 2;
@@ -254,6 +295,14 @@ export const computeAirportFareBreakdown = async ({
 
     const totalPayable = Math.max(0, Math.round(subtotal - discountAmount));
 
+    const standardInclusions = [
+        `${freeWaitMins} mins complimentary airport wait`,
+        "Verified Chauffeur Charges",
+        "Fuel & Standard Baggage Assistance"
+    ];
+    if (airportEntryFee > 0) standardInclusions.push(`Airport Authority Entry Fee (₹${airportEntryFee})`);
+    if (airportToll > 0) standardInclusions.push(`Expressway Toll (₹${airportToll})`);
+
     return {
         car: {
             _id: car._id,
@@ -266,6 +315,18 @@ export const computeAirportFareBreakdown = async ({
             image: car.image,
             images: car.images
         },
+        airport: airportDoc ? {
+            _id: airportDoc._id,
+            name: airportDoc.name,
+            city: airportDoc.city,
+            iata_code: airportDoc.iata_code,
+            terminal: airportDoc.terminal,
+            entry_fee: airportEntryFee,
+            toll: airportToll,
+            free_wait: freeWaitMins,
+            parking_charge_30: parkingCharge30,
+            overstay_penalty: overstayPenalty
+        } : null,
         packageLimits: {
             includedKm,
             includedHours
@@ -285,11 +346,12 @@ export const computeAirportFareBreakdown = async ({
             addonAmount,
             subtotal,
             discount: Math.round(discountAmount),
-            totalPayable
+            totalPayable,
+            parkingChargeEstimate: parkingCharge30
         },
         appliedCoupon,
-        inclusions: car.includes?.length ? car.includes : ["30 mins waiting", "Driver Charges", "Fuel"],
-        exclusions: car.excludes?.length ? car.excludes : ["Toll", "Parking Charges", "State Permit", "Taxes"]
+        inclusions: car.includes?.length ? car.includes : standardInclusions,
+        exclusions: car.excludes?.length ? car.excludes : ["Parking Charges (after free wait)", "State Permit (Inter-state)", "GST Taxes"]
     };
 };
 
@@ -473,3 +535,343 @@ export const getMonthlyPromos = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+
+// Helper to parse CSV string with quotes support
+const parseCsvString = (csvText) => {
+    const lines = csvText.trim().split("\n");
+    let headers = null;
+    const rows = [];
+
+    for (let i = 0; i < lines.length; i++) {
+        const rawLine = lines[i].trim();
+        if (!rawLine) continue;
+
+        const values = [];
+        let current = "";
+        let inQuotes = false;
+
+        for (let j = 0; j < rawLine.length; j++) {
+            const char = rawLine[j];
+            if (char === '"') {
+                inQuotes = !inQuotes;
+            } else if (char === ',' && !inQuotes) {
+                values.push(current.trim());
+                current = "";
+            } else {
+                current += char;
+            }
+        }
+        values.push(current.trim());
+
+        if (values[0] === "id" && values[1] === "name") {
+            headers = values.map(h => h.trim());
+            continue;
+        }
+
+        if (!headers) continue;
+        if (!values[0] || isNaN(values[0]) || !values[1]) continue;
+
+        const row = {};
+        headers.forEach((h, idx) => {
+            if (h) row[h] = values[idx] || "";
+        });
+        rows.push(row);
+    }
+    return rows;
+};
+
+const parseNumSafe = (val, defaultVal = 0) => {
+    if (!val || val === "#REF!" || val === "null" || isNaN(val)) return defaultVal;
+    const cleaned = String(val).replace(/[^0-9.]/g, '');
+    const parsed = parseFloat(cleaned);
+    return isNaN(parsed) ? defaultVal : parsed;
+};
+
+// API: Admin Upload & Import Fleet Pricing CSV
+export const uploadFleetCsv = async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({ success: false, message: "Please select a .csv file to upload" });
+        }
+
+        const csvContent = fs.readFileSync(req.file.path, "utf-8");
+        // Remove temp file
+        try { fs.unlinkSync(req.file.path); } catch (_) {}
+
+        const rows = parseCsvString(csvContent);
+        if (rows.length === 0) {
+            return res.status(400).json({ success: false, message: "Uploaded CSV contains no valid vehicle data" });
+        }
+
+        const mode = req.body.mode || "upsert"; // "replace" or "upsert"
+
+        if (mode === "replace") {
+            await Car.deleteMany({});
+        }
+
+        let processedCount = 0;
+        for (const item of rows) {
+            const fullName = item.name ? item.name.trim() : "";
+            if (!fullName) continue;
+
+            const brand = item.brand ? item.brand.trim() : "GoRido";
+            let model = fullName;
+            if (brand && fullName.toLowerCase().startsWith(brand.toLowerCase())) {
+                model = fullName.slice(brand.length).trim();
+            }
+            if (!model) model = fullName;
+
+            const category = item.category ? item.category.trim() : "Sedan";
+            const seatingStr = item.seating ? String(item.seating).trim() : "4";
+            let seatingCapacity = 4;
+            const seatMatches = seatingStr.match(/\d+/g);
+            if (seatMatches && seatMatches.length > 0) {
+                seatingCapacity = parseInt(seatMatches[seatMatches.length - 1], 10);
+            }
+
+            const airportBasePrice = parseNumSafe(item.airport, 2985);
+            const cityBasePrice1 = parseNumSafe(item['city_8/80'], 2800);
+            const cityBasePrice2 = parseNumSafe(item['city_10/100'], 3640);
+            const cityBasePrice3 = parseNumSafe(item['city_12/120'], 4480);
+            const cityFullDayPrice = parseNumSafe(item.city_FD, 5400);
+            const outstationBasePrice = parseNumSafe(item.outstation, 5400);
+
+            const driverAllowanceDay = parseNumSafe(item['Day DA'], 500);
+            const driverAllowanceNight = parseNumSafe(item['Night DA'], 500);
+            const extraHourRate = parseNumSafe(item['extra/hr'], 240);
+            const extraKmRate = parseNumSafe(item['extra/km'], 18);
+            const waitingPerHour = parseNumSafe(item.waiting_per_hour, 240);
+
+            const airportIncludedKm = parseNumSafe(item.airport_included_km, 50);
+            const airportIncludedHours = parseNumSafe(item.airport_included_hours, 2);
+            const cityIncludedKm1 = parseNumSafe(item.city_included_km_1, 80);
+            const cityIncludedHours1 = parseNumSafe(item.city_included_hours_1, 8);
+            const cityIncludedKm2 = parseNumSafe(item.city_included_km_2, 100);
+            const cityIncludedHours2 = parseNumSafe(item.city_included_hours_2, 10);
+            const cityIncludedKm3 = parseNumSafe(item.city_included_km_3, 120);
+            const cityIncludedHours3 = parseNumSafe(item.city_included_hours_3, 12);
+            const cityFullDayKm = parseNumSafe(item.city_full_day_km, 300);
+            const outstationIncludedKm = parseNumSafe(item.outstation_included_km, 300);
+            const outstationIncludedHours = parseNumSafe(item.outstation_included_hours, 24);
+
+            const startingFrom = Math.min(airportBasePrice, cityBasePrice1) || airportBasePrice;
+            const pricePerDay = cityFullDayPrice || outstationBasePrice || startingFrom;
+
+            const includes = item.includes ? item.includes.split(",").map(f => f.replace(/"/g, '').trim()).filter(Boolean) : ["Driver Charges", "Fuel"];
+            const excludes = item.excludes ? item.excludes.split(",").map(f => f.replace(/"/g, '').trim()).filter(Boolean) : ["Toll", "Parking Charges", "State Permit", "Taxes"];
+
+            const updateDoc = {
+                brand,
+                model,
+                name: fullName,
+                category,
+                seating: seatingStr,
+                seating_capacity: seatingCapacity,
+                pricePerDay,
+                pricePerKm: extraKmRate,
+                baseFare: airportBasePrice,
+                starting_from: startingFrom,
+                airport_base_price: airportBasePrice,
+                city_base_price_1: cityBasePrice1,
+                city_base_price_2: cityBasePrice2,
+                city_base_price_3: cityBasePrice3,
+                city_full_day_price: cityFullDayPrice,
+                outstation_base_price: outstationBasePrice,
+                extra_km_rate: extraKmRate,
+                extra_hour_rate: extraHourRate,
+                waiting_per_hour: waitingPerHour,
+                driver_allowance_day: driverAllowanceDay,
+                driver_allowance_night: driverAllowanceNight,
+                airport_included_km: airportIncludedKm,
+                airport_included_hours: airportIncludedHours,
+                city_included_km_1: cityIncludedKm1,
+                city_included_hours_1: cityIncludedHours1,
+                city_included_km_2: cityIncludedKm2,
+                city_included_hours_2: cityIncludedHours2,
+                city_included_km_3: cityIncludedKm3,
+                city_included_hours_3: cityIncludedHours3,
+                city_full_day_km: cityFullDayKm,
+                outstation_included_km: outstationIncludedKm,
+                outstation_included_hours: outstationIncludedHours,
+                includes,
+                excludes,
+                isAvailable: true,
+                isAvaliable: true
+            };
+
+            await Car.findOneAndUpdate(
+                { name: new RegExp(`^${fullName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, "i") },
+                { $set: updateDoc },
+                { upsert: true, new: true, setDefaultsOnInsert: true }
+            );
+            processedCount++;
+        }
+
+        res.json({
+            success: true,
+            count: processedCount,
+            message: `Successfully processed and synced ${processedCount} vehicles in GoRido fleet!`
+        });
+    } catch (error) {
+        console.error("uploadFleetCsv error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Admin Upload & Import Airports Pricing CSV
+export const uploadAirportsCsv = async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({ success: false, message: "Please select a .csv file to upload" });
+        }
+
+        const csvContent = fs.readFileSync(req.file.path, "utf-8");
+        try { fs.unlinkSync(req.file.path); } catch (_) {}
+
+        const lines = csvContent.trim().split("\n");
+        const headers = lines[0].split(",").map(h => h.trim());
+        let count = 0;
+
+        for (let i = 1; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line) continue;
+            const values = line.split(",").map(v => v.trim());
+            const row = {};
+            headers.forEach((h, idx) => {
+                row[h] = values[idx] !== undefined ? values[idx] : "";
+            });
+
+            if (!row.name || !row.city) continue;
+
+            const doc = {
+                csvId: parseInt(row.id, 10) || undefined,
+                name: row.name,
+                city: row.city,
+                state: row.state,
+                terminal: row.terminal || "Main",
+                parking_charge_30: parseFloat(row.parking_charge_30) || 0,
+                parking_charge_1: parseFloat(row.parking_charge_1) || 0,
+                parking_charge_2: parseFloat(row.parking_charge_2) || 0,
+                parking_charge_4: parseFloat(row.parking_charge_4) || 0,
+                entry_fee: parseFloat(row.entry_fee) || 0,
+                free_wait: parseInt(row.free_wait, 10) || 30,
+                overstay_penalty: row.overstay_penalty ? String(row.overstay_penalty).trim() : "0",
+                toll_bus_30m: parseFloat(row.toll_bus_30m) || 0,
+                toll_car: parseFloat(row.toll_car) || 0,
+                isActive: true
+            };
+
+            await Airport.findOneAndUpdate(
+                { name: doc.name },
+                { $set: doc },
+                { upsert: true, new: true }
+            );
+            count++;
+        }
+
+        res.json({
+            success: true,
+            count,
+            message: `Successfully synced ${count} airports with live pricing!`
+        });
+    } catch (error) {
+        console.error("uploadAirportsCsv error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Export Fleet Pricing CSV
+export const exportFleetCsv = async (req, res) => {
+    try {
+        const cars = await Car.find({}).sort({ category: 1, name: 1 });
+        const headers = [
+            "id", "name", "category", "brand", "seating", "airport",
+            "city_8/80", "city_10/100", "city_12/120", "city_FD", "outstation",
+            "Day DA", "Night DA", "extra/hr", "extra/km", "waiting_per_hour",
+            "airport_included_km", "airport_included_hours",
+            "city_included_km_1", "city_included_hours_1",
+            "city_included_km_2", "city_included_hours_2",
+            "city_included_km_3", "city_included_hours_3",
+            "city_full_day_km", "outstation_included_km", "outstation_included_hours",
+            "includes", "excludes"
+        ];
+
+        const rows = cars.map((c, idx) => [
+            idx + 1,
+            `"${(c.name || '').replace(/"/g, '""')}"`,
+            `"${c.category || 'Sedan'}"`,
+            `"${c.brand || ''}"`,
+            `"${c.seating || c.seating_capacity || 4}"`,
+            c.airport_base_price || 0,
+            c.city_base_price_1 || 0,
+            c.city_base_price_2 || 0,
+            c.city_base_price_3 || 0,
+            c.city_full_day_price || 0,
+            c.outstation_base_price || 0,
+            c.driver_allowance_day || 0,
+            c.driver_allowance_night || 0,
+            c.extra_hour_rate || 0,
+            c.extra_km_rate || 0,
+            c.waiting_per_hour || 0,
+            c.airport_included_km || 50,
+            c.airport_included_hours || 2,
+            c.city_included_km_1 || 80,
+            c.city_included_hours_1 || 8,
+            c.city_included_km_2 || 100,
+            c.city_included_hours_2 || 10,
+            c.city_included_km_3 || 120,
+            c.city_included_hours_3 || 12,
+            c.city_full_day_km || 300,
+            c.outstation_included_km || 300,
+            c.outstation_included_hours || 24,
+            `"${(c.includes || []).join(', ')}"`,
+            `"${(c.excludes || []).join(', ')}"`
+        ].join(','));
+
+        const csvData = [headers.join(','), ...rows].join('\n');
+        res.setHeader("Content-Type", "text/csv");
+        res.setHeader("Content-Disposition", 'attachment; filename="GoRido-Fleet-Pricing.csv"');
+        res.send(csvData);
+    } catch (error) {
+        console.error("exportFleetCsv error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// API: Export Airport Pricing CSV
+export const exportAirportsCsv = async (req, res) => {
+    try {
+        const airports = await Airport.find({}).sort({ city: 1, name: 1 });
+        const headers = [
+            "id", "name", "city", "state", "terminal",
+            "parking_charge_30", "parking_charge_1", "parking_charge_2", "parking_charge_4",
+            "entry_fee", "free_wait", "overstay_penalty", "toll_bus_30m", "toll_car"
+        ];
+
+        const rows = airports.map((a, idx) => [
+            a.csvId || (idx + 1),
+            `"${(a.name || '').replace(/"/g, '""')}"`,
+            `"${(a.city || '').replace(/"/g, '""')}"`,
+            `"${(a.state || '').replace(/"/g, '""')}"`,
+            `"${(a.terminal || 'Main').replace(/"/g, '""')}"`,
+            a.parking_charge_30 || 0,
+            a.parking_charge_1 || 0,
+            a.parking_charge_2 || 0,
+            a.parking_charge_4 || 0,
+            a.entry_fee || 0,
+            a.free_wait || 30,
+            `"${(a.overstay_penalty || '0').replace(/"/g, '""')}"`,
+            a.toll_bus_30m || 0,
+            a.toll_car || 0
+        ].join(','));
+
+        const csvData = [headers.join(','), ...rows].join('\n');
+        res.setHeader("Content-Type", "text/csv");
+        res.setHeader("Content-Disposition", 'attachment; filename="GoRido-Airports-Pricing.csv"');
+        res.send(csvData);
+    } catch (error) {
+        console.error("exportAirportsCsv error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+

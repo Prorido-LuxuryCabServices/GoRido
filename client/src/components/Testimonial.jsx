@@ -1,5 +1,6 @@
 import React from "react";
 import { Star, ShieldCheck, Car, MapPin, Quote } from "lucide-react";
+import { ScrollBlurReveal, BlurRevealItem } from "./animations/ScrollBlurReveal";
 
 const testimonials = [
   {
@@ -205,7 +206,7 @@ const Testimonial = () => {
 
       <div className="relative px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <ScrollBlurReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1D61F2] text-xs font-bold uppercase tracking-wider mb-3.5 shadow-2xs">
             <Star size={13} className="text-amber-500 fill-amber-500" />
             Happy Riders Across India
@@ -216,13 +217,15 @@ const Testimonial = () => {
           <p className="text-slate-500 text-xs sm:text-sm md:text-base mt-2.5 leading-relaxed">
             Real stories from people who travel with GoRido every day for comfortable and on-time rides.
           </p>
-        </div>
+        </ScrollBlurReveal>
 
         {/* 10 Testimonials Grid: 5 top row + 5 bottom row on desktop; 1-2 on mobile */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-4">
           {testimonials.map((item, idx) => (
-            <div
+            <BlurRevealItem
               key={idx}
+              index={idx}
+              stagger={0.04}
               className="bg-white/95 backdrop-blur-xs rounded-xl sm:rounded-2xl p-4 sm:p-4.5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 flex flex-col justify-between group"
             >
               <div>
@@ -290,12 +293,12 @@ const Testimonial = () => {
                 <MapPin size={11} className="text-blue-500 shrink-0" />
                 <span className="font-semibold text-slate-700 truncate">{item.route}</span>
               </div>
-            </div>
+            </BlurRevealItem>
           ))}
         </div>
 
         {/* Trust Footer Bar */}
-        <div className="mt-10 pt-6 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-600 font-medium text-center">
+        <ScrollBlurReveal yOffset={16} blur="8px" className="mt-10 pt-6 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-600 font-medium text-center">
           <div className="flex items-center gap-1.5">
             <ShieldCheck size={16} className="text-emerald-600" />
             <span>100% Verified Rides</span>
@@ -308,7 +311,7 @@ const Testimonial = () => {
             <Car size={16} className="text-blue-600" />
             <span>Cabs in 500+ Indian Cities</span>
           </div>
-        </div>
+        </ScrollBlurReveal>
       </div>
     </section>
   );
