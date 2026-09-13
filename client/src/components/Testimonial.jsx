@@ -1,6 +1,7 @@
 import React from "react";
 import { Star, ShieldCheck, Car, MapPin, Quote } from "lucide-react";
 import { ScrollBlurReveal, BlurRevealItem } from "./animations/ScrollBlurReveal";
+import { getCloudinaryUrl } from "../utils/cloudinary";
 
 const testimonials = [
   {
@@ -234,7 +235,7 @@ const Testimonial = () => {
                   <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-sm ring-1 ring-slate-200 group-hover:ring-blue-400 group-hover:scale-105 transition-all">
                     {item.image ? (
                       <img
-                        src={item.image}
+                        src={getCloudinaryUrl(item.image)}
                         alt={item.name}
                         className="w-full h-full object-cover object-center"
                         onError={(e) => {

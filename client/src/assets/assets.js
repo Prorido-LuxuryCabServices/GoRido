@@ -54,6 +54,7 @@ import blog_airport_transfer from "./blogs/blog_airport_transfer.jpg"
 import blog_chauffeur_city from "./blogs/blog_chauffeur_city.jpg"
 import blog_pricing_tech from "./blogs/blog_pricing_tech.jpg"
 import blog_scenic_getaway from "./blogs/blog_scenic_getaway.jpg"
+import { getCloudinaryUrl } from "../utils/cloudinary";
 
 export const airportList = [
     "Delhi IGI T1",
@@ -164,28 +165,28 @@ export const assets = {
     filter_icon,
     testimonial_image_1,
     testimonial_image_2,
-    main_car,
-    banner_car_image,
-    banner_promo,
-    banner_promo_card,
-    hero_car_banner,
+    main_car: getCloudinaryUrl("assets/main_car.png", main_car),
+    banner_car_image: getCloudinaryUrl("assets/banner_car_image.png", banner_car_image),
+    banner_promo: getCloudinaryUrl("assets/banner_promo.png", banner_promo),
+    banner_promo_card: getCloudinaryUrl("assets/banner_promo_card_clean.png", banner_promo_card),
+    hero_car_banner: getCloudinaryUrl("assets/hero_car_banner.png", hero_car_banner),
     car_image1,
     upload_icon,
     user_profile,
     car_image2,
     car_image3,
     car_image4,
-    hero_luxury_sedan,
+    hero_luxury_sedan: getCloudinaryUrl("assets/hero_luxury_sedan.jpg", hero_luxury_sedan),
     fleet_uniform_sedan,
     fleet_uniform_suv,
     fleet_uniform_hycross,
     fleet_uniform_luxury,
-    blog_family_roadtrip,
-    blog_oneway_intercity,
-    blog_airport_transfer,
-    blog_chauffeur_city,
-    blog_pricing_tech,
-    blog_scenic_getaway
+    blog_family_roadtrip: getCloudinaryUrl("blogs/blog_family_roadtrip.jpg", blog_family_roadtrip),
+    blog_oneway_intercity: getCloudinaryUrl("blogs/blog_oneway_intercity.jpg", blog_oneway_intercity),
+    blog_airport_transfer: getCloudinaryUrl("blogs/blog_airport_transfer.jpg", blog_airport_transfer),
+    blog_chauffeur_city: getCloudinaryUrl("blogs/blog_chauffeur_city.jpg", blog_chauffeur_city),
+    blog_pricing_tech: getCloudinaryUrl("blogs/blog_pricing_tech.jpg", blog_pricing_tech),
+    blog_scenic_getaway: getCloudinaryUrl("blogs/blog_scenic_getaway.jpg", blog_scenic_getaway)
 }
 
 export const menuLinks = [

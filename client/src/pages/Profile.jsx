@@ -30,14 +30,15 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { TravelLogPattern } from '../components/ContextualBgPatterns';
+import { getCloudinaryUrl } from '../utils/cloudinary';
 
 const PRESET_AVATARS = [
-  { id: 'aarav', name: 'Aarav', url: '/testimonials/customer_aarav.jpg' },
-  { id: 'priya', name: 'Priya', url: '/testimonials/customer_priya.jpg' },
-  { id: 'rohit', name: 'Rohit', url: '/testimonials/customer_rohit.jpg' },
-  { id: 'ananya', name: 'Ananya', url: '/testimonials/customer_ananya.jpg' },
-  { id: 'vikram', name: 'Vikram', url: '/testimonials/customer_vikram.jpg' },
-  { id: 'sneha', name: 'Sneha', url: '/testimonials/customer_sneha.jpg' },
+  { id: 'aarav', name: 'Aarav', url: getCloudinaryUrl('/testimonials/customer_aarav.jpg') },
+  { id: 'priya', name: 'Priya', url: getCloudinaryUrl('/testimonials/customer_priya.jpg') },
+  { id: 'rohit', name: 'Rohit', url: getCloudinaryUrl('/testimonials/customer_rohit.jpg') },
+  { id: 'ananya', name: 'Ananya', url: getCloudinaryUrl('/testimonials/customer_ananya.jpg') },
+  { id: 'vikram', name: 'Vikram', url: getCloudinaryUrl('/testimonials/customer_vikram.jpg') },
+  { id: 'sneha', name: 'Sneha', url: getCloudinaryUrl('/testimonials/customer_sneha.jpg') },
 ];
 
 const Profile = () => {

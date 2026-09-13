@@ -1,3 +1,5 @@
+import cloudinaryAssets from './data/cloudinaryAssets.json';
+
 const imageFiles = import.meta.glob('./CarImages/*.webp', {
   eager: true,
   import: 'default',
@@ -6,8 +8,9 @@ const imageFiles = import.meta.glob('./CarImages/*.webp', {
 
 const normalize = (value = '') => value.toLowerCase().replace(/[^a-z0-9]/g, '')
 
-const imageGroups = Object.entries(imageFiles).reduce((groups, [path, image]) => {
-  const fileName = path.split('/').pop().replace(/\.webp$/i, '')
+const imageGroups = Object.entries(imageFiles).reduce((groups, [path, localFallback]) => {
+  const fileNameWithExt = path.split('/').pop()
+  const fileName = fileNameWithExt.replace(/\.webp$/i, '')
   const normalizedName = normalize(fileName)
   const matches = [
     ['f3qv', /(f3qv|f3vq)$/],
@@ -20,8 +23,12 @@ const imageGroups = Object.entries(imageFiles).reduce((groups, [path, image]) =>
 
   if (!view) return groups
 
+  // Prefer Cloudinary CDN URL, fallback to local Vite asset
+  const cdnUrl = cloudinaryAssets[`CarImages/${fileNameWithExt}`] || cloudinaryAssets[fileNameWithExt]
+  const resolvedImage = cdnUrl || localFallback
+
   const carKey = normalizedName.replace(suffix, '')
-  groups[carKey] = { ...groups[carKey], [view]: image }
+  groups[carKey] = { ...groups[carKey], [view]: resolvedImage }
   return groups
 }, {})
 

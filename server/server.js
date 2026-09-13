@@ -48,8 +48,14 @@ const allowedOrigins = [
 app.use(
     cors({
         origin: function (origin, callback) {
-            // Allow requests with no origin (like mobile apps, curl, server-to-server) or listed origins
-            if (!origin || allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV !== "production") {
+            // Allow requests with no origin (mobile apps, curl, server-to-server)
+            if (!origin) return callback(null, true);
+
+            // Allow defined origins, any .vercel.app preview/production deployment, or non-production mode
+            const isVercel = origin.endsWith(".vercel.app");
+            const isAllowed = allowedOrigins.includes(origin);
+
+            if (isAllowed || isVercel || process.env.NODE_ENV !== "production") {
                 callback(null, true);
             } else {
                 callback(new Error("CORS not allowed for this origin"));

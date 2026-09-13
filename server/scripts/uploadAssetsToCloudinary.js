@@ -239,6 +239,42 @@ async function runUpload() {
     }
   }
 
+  // 5. Upload Car Fleet Multi-Angle Images
+  const carImagesDir = path.resolve(__dirname, '../../client/src/CarImages');
+  if (fs.existsSync(carImagesDir)) {
+    const carFiles = fs.readdirSync(carImagesDir).filter(f => /\.(webp|png|jpg|jpeg)$/i.test(f));
+    console.log(`\n🚗 Checking ${carFiles.length} vehicle images from client/src/CarImages:`);
+
+    let newUploads = 0;
+    for (let i = 0; i < carFiles.length; i++) {
+      const file = carFiles[i];
+      const filePath = path.join(carImagesDir, file);
+      const mapKey = `CarImages/${file}`;
+
+      if (assetMap[mapKey] || assetMap[file]) {
+        continue;
+      }
+
+      console.log(`  [${i + 1}/${carFiles.length}] ⏳ Uploading car image ${file}...`);
+      try {
+        const publicId = path.parse(file).name;
+        const result = await uploadImageFile(filePath, 'gorido/cars', publicId);
+        const optimized = optimizeImageUrl(result.secure_url);
+        assetMap[mapKey] = optimized;
+        assetMap[file] = optimized;
+        newUploads++;
+        console.log(`  ✅ Uploaded: ${optimized}`);
+
+        if (newUploads % 10 === 0) {
+          fs.writeFileSync(outputJson, JSON.stringify(assetMap, null, 2));
+        }
+      } catch (err) {
+        console.error(`  ❌ Failed to upload ${file}:`, err.message || err);
+      }
+    }
+    fs.writeFileSync(outputJson, JSON.stringify(assetMap, null, 2));
+  }
+
   console.log('\n==========================================');
   console.log('🎉 ALL ASSETS PROCESSED SUCCESSFULLY!');
   console.log(`Total mapped assets: ${Object.keys(assetMap).length}`);
