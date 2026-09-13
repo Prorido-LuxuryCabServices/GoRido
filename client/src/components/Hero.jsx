@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { airportList } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
+import { getCloudinaryUrl } from '../utils/cloudinary';
 
 const MotionDiv = motion.div;
 
@@ -221,7 +222,7 @@ const Hero = () => {
           preload="auto"
           className="w-full h-full object-cover object-center lg:object-right-center opacity-40 sm:opacity-80 lg:opacity-95"
         >
-          <source src="/videos/hero_background.mp4" type="video/mp4" />
+          <source src={getCloudinaryUrl('/videos/hero_background.mp4')} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 via-25% to-transparent hidden lg:block" />
         <div className="absolute inset-0 bg-gradient-to-b from-white via-white/90 to-white lg:hidden" />

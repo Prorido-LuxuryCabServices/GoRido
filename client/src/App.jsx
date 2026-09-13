@@ -53,7 +53,19 @@ const App = () => {
   const { showLogin, setShowLogin, token, user } = useAppContext();
   const location = useLocation();
   const isOwnerPath = location.pathname.startsWith('/owner');
-  const [isLoading, setIsLoading] = useState(true);
+
+  // Show preloader on opening or refreshing the website (root route '/'), not on other routes
+  const [isLoading, setIsLoading] = useState(() => {
+    try {
+      return window.location.pathname === '/' || window.location.pathname === '';
+    } catch {
+      return false;
+    }
+  });
+
+  const handlePreloaderFinish = () => {
+    setIsLoading(false);
+  };
 
   const isLoggedIn = Boolean(token || user || localStorage.getItem('token'));
 
@@ -70,70 +82,80 @@ const App = () => {
 
   return (
     <>
-      {isLoading && <Preloader onFinish={() => setIsLoading(false)} />}
-      <ScrollToAnchor />
-      <Toaster position="top-right" />
-      {showLogin && !isLoggedIn && <Login />}
+      {isLoading && <Preloader onFinish={handlePreloaderFinish} />}
 
-      {!isOwnerPath && <Navbar />}
+      <div
+        style={{
+          opacity: isLoading ? 0 : 1,
+          pointerEvents: isLoading ? 'none' : 'auto',
+          visibility: isLoading ? 'hidden' : 'visible',
+          transition: 'opacity 0.3s ease-in-out',
+        }}
+      >
+        <ScrollToAnchor />
+        <Toaster position="top-right" />
+        {showLogin && !isLoggedIn && <Login />}
 
-      <Routes>
-        {/* Core Public Pages */}
-        <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
-        <Route path="/airports" element={<AirportTransferPage />} />
-        <Route path="/airport-cabs" element={<AirportTransferPage />} />
-        <Route path="/our-presence" element={<OurPresence />} />
-        <Route path="/presence" element={<OurPresence />} />
-        <Route path="/cities" element={<OurPresence />} />
-        <Route path="/cars" element={<Cars />} />
-        <Route path="/fleet" element={<Cars />} />
-        <Route path="/booking" element={<Booking />} />
-        <Route path="/car-details/:id" element={<CarDetails />} />
-        <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
-        <Route path="/my-bookings" element={<MyBookings />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/business-enquiry" element={<BusinessEnquiry />} />
-        <Route path="/corporate-enquiry" element={<BusinessEnquiry />} />
-        <Route path="/attach-cab" element={<PartnerWithUs />} />
-        <Route path="/partner-with-us" element={<PartnerWithUs />} />
-        <Route path="/partner" element={<PartnerWithUs />} />
-        <Route path="/influencer-program" element={<Influencers />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/faq" element={<Faq />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
-        <Route path="/thank-you" element={<ThankYou />} />
-        <Route path="/route/:slug" element={<RouteLandingPage />} />
+        {!isOwnerPath && <Navbar />}
 
-        {/* Legal Pages */}
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
-        <Route path="/cancellation-refund" element={<CancellationRefund />} />
+        <Routes>
+          {/* Core Public Pages */}
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+          <Route path="/airports" element={<AirportTransferPage />} />
+          <Route path="/airport-cabs" element={<AirportTransferPage />} />
+          <Route path="/our-presence" element={<OurPresence />} />
+          <Route path="/presence" element={<OurPresence />} />
+          <Route path="/cities" element={<OurPresence />} />
+          <Route path="/cars" element={<Cars />} />
+          <Route path="/fleet" element={<Cars />} />
+          <Route path="/booking" element={<Booking />} />
+          <Route path="/car-details/:id" element={<CarDetails />} />
+          <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
+          <Route path="/my-bookings" element={<MyBookings />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/business-enquiry" element={<BusinessEnquiry />} />
+          <Route path="/corporate-enquiry" element={<BusinessEnquiry />} />
+          <Route path="/attach-cab" element={<PartnerWithUs />} />
+          <Route path="/partner-with-us" element={<PartnerWithUs />} />
+          <Route path="/partner" element={<PartnerWithUs />} />
+          <Route path="/influencer-program" element={<Influencers />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/faq" element={<Faq />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
+          <Route path="/thank-you" element={<ThankYou />} />
+          <Route path="/route/:slug" element={<RouteLandingPage />} />
 
-        {/* Admin Panel Nested Routes */}
-        <Route path="/owner" element={<Layout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="manage-bookings" element={<ManageBookings />} />
-          <Route path="manage-cars" element={<ManageCars />} />
-          <Route path="add-car" element={<AddCar />} />
-          <Route path="manage-services" element={<ManageServices />} />
-          <Route path="manage-pricing" element={<ManagePricing />} />
-          <Route path="manage-coupons" element={<ManageCoupons />} />
-          <Route path="manage-blog" element={<ManageBlog />} />
-          <Route path="manage-customers" element={<ManageCustomers />} />
-          <Route path="manage-enquiries" element={<ManageEnquiries />} />
-          <Route path="manage-payments" element={<ManagePayments />} />
-        </Route>
+          {/* Legal Pages */}
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/cancellation-refund" element={<CancellationRefund />} />
 
-        {/* 404 Catch-All */}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          {/* Admin Panel Nested Routes */}
+          <Route path="/owner" element={<Layout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="manage-bookings" element={<ManageBookings />} />
+            <Route path="manage-cars" element={<ManageCars />} />
+            <Route path="add-car" element={<AddCar />} />
+            <Route path="manage-services" element={<ManageServices />} />
+            <Route path="manage-pricing" element={<ManagePricing />} />
+            <Route path="manage-coupons" element={<ManageCoupons />} />
+            <Route path="manage-blog" element={<ManageBlog />} />
+            <Route path="manage-customers" element={<ManageCustomers />} />
+            <Route path="manage-enquiries" element={<ManageEnquiries />} />
+            <Route path="manage-payments" element={<ManagePayments />} />
+          </Route>
 
-      {!isOwnerPath && <AIChatBooking />}
-      {!isOwnerPath && <Footer />}
+          {/* 404 Catch-All */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+
+        {!isOwnerPath && <AIChatBooking />}
+        {!isOwnerPath && <Footer />}
+      </div>
     </>
   );
 };

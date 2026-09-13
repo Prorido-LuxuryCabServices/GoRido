@@ -7,3 +7,7 @@ dist/
 /*.mp4
 /videos/
 /scratch/
+
+# Cloudinary-hosted local video binaries
+/client/public/videos/*.mp4
+/client/public/videos/*.webm

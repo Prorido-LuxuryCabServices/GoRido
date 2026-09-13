@@ -23,6 +23,7 @@ import PageFaqSection from '../components/PageFaqSection';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
+import { getCloudinaryUrl } from '../utils/cloudinary';
 
 import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
 import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.jpg';
@@ -83,7 +84,7 @@ const fallbackServices = [
       { name: "Premium SUV (Innova Crysta)", price: "₹20 - ₹24 / km", seats: "7 Seats", luggage: "5 Bags" }
     ],
     image: "https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg",
-    video: "/videos/highway_journey.mp4"
+    video: getCloudinaryUrl("/videos/highway_journey.mp4")
   },
   {
     id: "hourly-cabs",
@@ -131,7 +132,7 @@ const fallbackServices = [
       { name: "Corporate SUV (Ertiga / Innova)", price: "On-demand dispatch", seats: "6-7 Seats", luggage: "4 Bags" }
     ],
     image: "https://i.pinimg.com/originals/50/dc/41/50dc41445c4c29fff46084b4a1c00cf3.jpg",
-    video: "/videos/executive_commercial.mp4"
+    video: getCloudinaryUrl("/videos/executive_commercial.mp4")
   },
   {
     id: "private-group-van-rental",

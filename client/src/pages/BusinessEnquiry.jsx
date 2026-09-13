@@ -23,6 +23,7 @@ import ContactBgPattern from '../components/ContactBgPattern';
 import { CorporateFleetPattern, HotlineCardPattern, CorporateFaqPattern } from '../components/ContextualBgPatterns';
 import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+import { getCloudinaryUrl } from '../utils/cloudinary';
 
 const corporatePillars = [
   {
@@ -347,7 +348,7 @@ const BusinessEnquiry = () => {
                 preload="auto"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               >
-                <source src="/videos/executive_commercial.mp4" type="video/mp4" />
+                <source src={getCloudinaryUrl('/videos/executive_commercial.mp4')} type="video/mp4" />
               </video>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 text-white">

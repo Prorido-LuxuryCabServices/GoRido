@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
+import { getCloudinaryUrl } from '../utils/cloudinary';
 import {
   Sparkles,
   Car,
@@ -71,7 +72,7 @@ const About = () => {
             preload="auto"
             className="w-full h-full object-cover object-center"
           >
-            <source src="/videos/scenic_roadtrip.mp4" type="video/mp4" />
+            <source src={getCloudinaryUrl('/videos/scenic_roadtrip.mp4')} type="video/mp4" />
           </video>
         </div>
 

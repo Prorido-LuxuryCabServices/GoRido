@@ -11,6 +11,7 @@ import fleetDzire from '../assets/fleet_uniform_sedan.png';
 import fleetErtiga from '../assets/fleet_uniform_suv.png';
 import fleetHycross from '../assets/fleet_uniform_hycross.png';
 import fleetLuxury from '../assets/fleet_uniform_luxury.png';
+import { getCloudinaryUrl } from '../utils/cloudinary';
 
 export const servicePageList = [
   {
@@ -39,7 +40,7 @@ export const servicePageList = [
       accentGlow: "rgba(37,99,235,0.15)",
     },
     heroImage: airportCabImg,
-    heroVideo: "/videos/airport_cab_transfer.mp4",
+    heroVideo: getCloudinaryUrl("/videos/airport_cab_transfer.mp4"),
     heroStats: [
       { label: "On-Time Rate", value: "99.8%" },
       { label: "Complimentary Wait", value: "15 Mins" },
@@ -176,7 +177,7 @@ export const servicePageList = [
       accentGlow: "rgba(139,92,246,0.15)",
     },
     heroImage: outstationImg,
-    heroVideo: "/videos/intercity_outstation.mp4",
+    heroVideo: getCloudinaryUrl("/videos/intercity_outstation.mp4"),
     heroStats: [
       { label: "Cities Connected", value: "150+ Hubs" },
       { label: "One-Way Savings", value: "Up to 45%" },
@@ -309,7 +310,7 @@ export const servicePageList = [
       accentGlow: "rgba(245,158,11,0.15)",
     },
     heroImage: hourlyCabImg,
-    heroVideo: "/videos/hourly_city_cabs.mp4",
+    heroVideo: getCloudinaryUrl("/videos/hourly_city_cabs.mp4"),
     heroStats: [
       { label: "Starting Package", value: "4h / 40km" },
       { label: "Extended Packages", value: "8h & 12h" },
@@ -442,7 +443,7 @@ export const servicePageList = [
       accentGlow: "rgba(147,51,234,0.15)",
     },
     heroImage: corporateImg,
-    heroVideo: "/videos/executive_commercial.mp4",
+    heroVideo: getCloudinaryUrl("/videos/executive_commercial.mp4"),
     heroStats: [
       { label: "Corporate Clients", value: "250+ Firms" },
       { label: "GST Compliant", value: "100% Digital" },
@@ -575,7 +576,7 @@ export const servicePageList = [
       accentGlow: "rgba(13,148,136,0.15)",
     },
     heroImage: vanRentalImg,
-    heroVideo: "/videos/private_group_van.mp4",
+    heroVideo: getCloudinaryUrl("/videos/private_group_van.mp4"),
     heroStats: [
       { label: "Van Capacities", value: "9 to 26 Seats" },
       { label: "Reclining Comfort", value: "Pushback 2x1" },
@@ -708,7 +709,7 @@ export const servicePageList = [
       accentGlow: "rgba(244,63,94,0.15)",
     },
     heroImage: weddingCarImg,
-    heroVideo: "/videos/wedding_car_rental.mp4",
+    heroVideo: getCloudinaryUrl("/videos/wedding_car_rental.mp4"),
     heroStats: [
       { label: "Weddings Managed", value: "3,500+" },
       { label: "Floral Styling", value: "Custom Fresh" },
@@ -841,7 +842,7 @@ export const servicePageList = [
       accentGlow: "rgba(99,102,241,0.15)",
     },
     heroImage: luxuryCarImg,
-    heroVideo: "/videos/chauffeur_driving.mp4",
+    heroVideo: getCloudinaryUrl("/videos/chauffeur_driving.mp4"),
     heroStats: [
       { label: "Luxury Fleet", value: "Mercedes / BMW / Audi" },
       { label: "Chauffeur Vetting", value: "Police Verified" },
@@ -974,7 +975,7 @@ export const servicePageList = [
       accentGlow: "rgba(2,132,199,0.15)",
     },
     heroImage: charterCoachImg,
-    heroVideo: "/videos/group_charter_coach.mp4",
+    heroVideo: getCloudinaryUrl("/videos/group_charter_coach.mp4"),
     heroStats: [
       { label: "Coach Seating", value: "30 to 55 Seats" },
       { label: "Air Suspension", value: "Glide Comfort" },
