@@ -2067,7 +2067,7 @@ export const executivePromiseList = [
   {
     "icon": "ShieldCheck",
     "title": "Uniformed Verified Chauffeurs",
-    "desc": "Police-verified, English-fluent drivers in executive attire with personalized name signboards."
+    "desc": "100% background-checked, English-fluent drivers in executive attire with personalized name signboards."
   },
   {
     "icon": "FileText",

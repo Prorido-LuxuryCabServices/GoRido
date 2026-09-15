@@ -197,18 +197,6 @@ export const seedInitialData = async () => {
                     nightCharge: 200,
                     gstPercentage: 5,
                     description: "Airport pickup / drop standard package"
-                },
-                {
-                    serviceType: "daily_rental",
-                    vehicleCategory: "All",
-                    title: "Daily Self-Drive Rental",
-                    baseFare: 1499,
-                    includedKm: 250,
-                    perKmRate: 10,
-                    driverAllowance: 0,
-                    nightCharge: 0,
-                    gstPercentage: 5,
-                    description: "Standard daily rental rule"
                 }
             ];
             await PricingRule.insertMany(initialRules);

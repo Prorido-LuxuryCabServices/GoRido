@@ -186,7 +186,7 @@ const Testimonial = () => {
  {/* Milestone Badge Pill */}
  <g transform="translate(210, 410)">
  <circle cx="0" cy="0" r="3.5" fill="currentColor" fillOpacity="0.35" />
- <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.35" fontSize="10" fontWeight="bold" fontFamily="sans-serif">HAPPY RIDERS</text>
+ <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.35" fontSize="10" fontWeight="bold" fontFamily="sans-serif">HAPPY CUSTOMERS</text>
  </g>
 
  {/* Grid Dots */}
@@ -210,7 +210,7 @@ const Testimonial = () => {
  <ScrollBlurReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1D61F2] text-xs font-bold uppercase tracking-wider mb-3.5 shadow-2xs">
  <Star size={13} className="text-amber-500 fill-amber-500" />
- Happy Riders Across India
+ Happy Customers Across India
  </span>
  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
  What Our <span className="text-[#1D61F2] ">Customers</span> Say

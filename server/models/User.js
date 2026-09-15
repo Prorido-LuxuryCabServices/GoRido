@@ -10,6 +10,7 @@ const userSchema = new mongoose.Schema({
     image: { type: String, default: '' },
     resetOtp: { type: String, default: "" },
     resetOtpExpiry: { type: Date, default: null },
+    resetOtpAttempts: { type: Number, default: 0 },
 
     // Loyalty & Referral System
     loyaltyPoints: { type: Number, default: 100 }, // 100 welcome bonus points

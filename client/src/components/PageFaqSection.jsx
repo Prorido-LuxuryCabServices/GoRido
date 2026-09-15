@@ -91,7 +91,7 @@ const PageFaqSection = ({
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href="tel:+919876543210"
+            href="tel:+919873041678"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50 hover:border-blue-300 transition shadow-2xs"
           >
             <Phone className="w-3.5 h-3.5 text-blue-600" />

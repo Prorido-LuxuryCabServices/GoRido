@@ -465,7 +465,7 @@ const About = () => {
                   Sanitized & Maintained Fleet
                 </h3>
                 <p className="text-sm text-[#434655] mb-6 leading-relaxed">
-                  Every vehicle undergoes mandatory mechanical inspections before heading on highway assignments, ensuring a rattle-free, spotless sanctuary.
+                  Every vehicle is inspected before every trip, so you always get a clean, safe, and well-maintained cab.
                 </p>
               </div>
               <ul className="space-y-2.5 border-t border-slate-200 pt-4 text-[#131b2e]">

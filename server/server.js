@@ -30,10 +30,11 @@ await seedInitialData();
 startMonthlyPromotionScheduler();
 
 // Security Headers via Helmet
+// This server only ever returns JSON (no HTML/static files are served), so the
+// default CSP has no functional effect on API consumers and is safe to keep on.
 app.use(
     helmet({
-        crossOriginResourcePolicy: { policy: "cross-origin" },
-        contentSecurityPolicy: false // Allow external CDNs / ImageKit
+        crossOriginResourcePolicy: { policy: "cross-origin" }
     })
 );
 
@@ -45,17 +46,22 @@ const allowedOrigins = [
     "http://127.0.0.1:5173"
 ].filter(Boolean);
 
+// Restrict *.vercel.app allowance to this project's own preview deployments
+// instead of any Vercel-hosted app. Set VERCEL_PROJECT_PREFIX to the project
+// name Vercel uses for preview URLs (e.g. "gorido" matches gorido-*.vercel.app).
+const vercelProjectPrefix = process.env.VERCEL_PROJECT_PREFIX || "gorido";
+const vercelPreviewPattern = new RegExp(`^https:\\/\\/${vercelProjectPrefix}[a-z0-9-]*\\.vercel\\.app$`, "i");
+
 app.use(
     cors({
         origin: function (origin, callback) {
             // Allow requests with no origin (mobile apps, curl, server-to-server)
             if (!origin) return callback(null, true);
 
-            // Allow defined origins, any .vercel.app preview/production deployment, or non-production mode
-            const isVercel = origin.endsWith(".vercel.app");
+            const isVercelPreview = vercelPreviewPattern.test(origin);
             const isAllowed = allowedOrigins.includes(origin);
 
-            if (isAllowed || isVercel || process.env.NODE_ENV !== "production") {
+            if (isAllowed || isVercelPreview || process.env.NODE_ENV !== "production") {
                 callback(null, true);
             } else {
                 callback(new Error("CORS not allowed for this origin"));

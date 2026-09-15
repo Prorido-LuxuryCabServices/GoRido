@@ -18,7 +18,7 @@ const TermsOfService = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">1. Acceptance of Terms</h2>
             <p>
-              By accessing the GoRido web application, booking an outstation cab, airport taxi, or daily self-drive car, you agree to be bound by these Terms of Service and all applicable national and local transportation laws.
+              By accessing the GoRido web application, booking an outstation cab, airport taxi, or hourly city rental, you agree to be bound by these Terms of Service and all applicable national and local transportation laws.
             </p>
           </section>
 

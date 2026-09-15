@@ -1,16 +1,18 @@
 import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
-import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.jpg';
+import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
 import luxuryCarImg from '../ourservices/chaeuffer  driven luxury car/ozghtg5pfz.webp';
-import vanRentalImg from '../ourservices/sd_6976b246170e6.jpg';
-import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.jpg';
-import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.jpg';
+import vanRentalImg from '../ourservices/sd_6976b246170e6.webp';
+import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
+import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.webp';
 import outstationImg from '../ourservices/ooty-2.webp';
-import corporateImg from '../ourservices/daily hour cabs/Banner-with-ProRido-Logo_Opt-scaled.webp';
+// NOTE: previously pointed at an image containing ProRido's logo (Banner-with-ProRido-Logo_Opt-scaled.webp).
+// Swapped to the existing neutral stock photo until a dedicated GoRido corporate-travel hero image is supplied.
+import corporateImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
 
-import fleetDzire from '../assets/fleet_uniform_sedan.png';
-import fleetErtiga from '../assets/fleet_uniform_suv.png';
-import fleetHycross from '../assets/fleet_uniform_hycross.png';
-import fleetLuxury from '../assets/fleet_uniform_luxury.png';
+import fleetDzire from '../assets/fleet_uniform_sedan.webp';
+import fleetErtiga from '../assets/fleet_uniform_suv.webp';
+import fleetHycross from '../assets/fleet_uniform_hycross.webp';
+import fleetLuxury from '../assets/fleet_uniform_luxury.webp';
 import { getCloudinaryUrl } from '../utils/cloudinary';
 
 export const servicePageList = [
@@ -142,7 +144,7 @@ export const servicePageList = [
       },
       {
         q: "Can I book an airport drop-off cab for 3:00 AM?",
-        a: "Yes, our airport transfer operations run 24 hours a day, 365 days a year. For late night or early morning flights, your driver will arrive at your doorstep 10-15 minutes prior to scheduled departure."
+        a: "Yes, our airport transfer operations run 24 hours a day, 365 days a year, including late night or early morning flights. We guarantee on-time pickup for every booking."
       },
       {
         q: "How many bags can fit in the Airport Sedan vs SUV?",
@@ -845,7 +847,7 @@ export const servicePageList = [
     heroVideo: getCloudinaryUrl("/videos/chauffeur_driving.mp4"),
     heroStats: [
       { label: "Luxury Fleet", value: "Mercedes / BMW / Audi" },
-      { label: "Chauffeur Vetting", value: "Police Verified" },
+      { label: "Chauffeur Vetting", value: "100% Background-Checked" },
       { label: "Cabin Experience", value: "Silent & Sanitized" },
       { label: "VIP Confidentiality", value: "100% Guaranteed" },
     ],
@@ -920,7 +922,7 @@ export const servicePageList = [
       },
       {
         title: "VIP Meet & Greet Included",
-        desc: "Chauffeurs arrive 20 minutes prior to scheduled departure time, standing by with an umbrella and curbside luggage assistance.",
+        desc: "Guaranteed on-time pickup, with your chauffeur standing by with an umbrella and curbside luggage assistance.",
         icon: "userCheck"
       },
       {

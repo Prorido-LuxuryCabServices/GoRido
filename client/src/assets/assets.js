@@ -30,30 +30,30 @@ import filter_icon from "./filter_icon.svg"
 import edit_icon from "./edit_icon.svg"
 import calendar_icon_colored from "./calendar_icon_colored.svg"
 import location_icon_colored from "./location_icon_colored.svg"
-import testimonial_image_1 from "./testimonial_image_1.png"
-import testimonial_image_2 from "./testimonial_image_2.png"
-import main_car from "./main_car.png"
-import banner_car_image from "./banner_car_image.png"
-import banner_promo from "./banner_promo.png"
-import banner_promo_card from "./banner_promo_card_clean.png"
-import hero_car_banner from "./hero_car_banner.png"
-import user_profile from "./user_profile.png"
+import testimonial_image_1 from "./testimonial_image_1.webp"
+import testimonial_image_2 from "./testimonial_image_2.webp"
+import main_car from "./main_car.webp"
+import banner_car_image from "./banner_car_image.webp"
+import banner_promo from "./banner_promo.webp"
+import banner_promo_card from "./banner_promo_card_clean.webp"
+import hero_car_banner from "./hero_car_banner.webp"
+import user_profile from "./user_profile.webp"
 import upload_icon from "./upload_icon.svg"
-import car_image1 from "./car_image1.png"
-import car_image2 from "./car_image2.png"
-import car_image3 from "./car_image3.png"
-import car_image4 from "./car_image4.png"
-import hero_luxury_sedan from "./hero_luxury_sedan.jpg"
-import fleet_uniform_sedan from "./fleet_uniform_sedan.png"
-import fleet_uniform_suv from "./fleet_uniform_suv.png"
-import fleet_uniform_hycross from "./fleet_uniform_hycross.png"
-import fleet_uniform_luxury from "./fleet_uniform_luxury.png"
-import blog_family_roadtrip from "./blogs/blog_family_roadtrip.jpg"
-import blog_oneway_intercity from "./blogs/blog_oneway_intercity.jpg"
-import blog_airport_transfer from "./blogs/blog_airport_transfer.jpg"
-import blog_chauffeur_city from "./blogs/blog_chauffeur_city.jpg"
-import blog_pricing_tech from "./blogs/blog_pricing_tech.jpg"
-import blog_scenic_getaway from "./blogs/blog_scenic_getaway.jpg"
+import car_image1 from "./car_image1.webp"
+import car_image2 from "./car_image2.webp"
+import car_image3 from "./car_image3.webp"
+import car_image4 from "./car_image4.webp"
+import hero_luxury_sedan from "./hero_luxury_sedan.webp"
+import fleet_uniform_sedan from "./fleet_uniform_sedan.webp"
+import fleet_uniform_suv from "./fleet_uniform_suv.webp"
+import fleet_uniform_hycross from "./fleet_uniform_hycross.webp"
+import fleet_uniform_luxury from "./fleet_uniform_luxury.webp"
+import blog_family_roadtrip from "./blogs/blog_family_roadtrip.webp"
+import blog_oneway_intercity from "./blogs/blog_oneway_intercity.webp"
+import blog_airport_transfer from "./blogs/blog_airport_transfer.webp"
+import blog_chauffeur_city from "./blogs/blog_chauffeur_city.webp"
+import blog_pricing_tech from "./blogs/blog_pricing_tech.webp"
+import blog_scenic_getaway from "./blogs/blog_scenic_getaway.webp"
 import { getCloudinaryUrl } from "../utils/cloudinary";
 
 export const airportList = [
@@ -165,28 +165,28 @@ export const assets = {
     filter_icon,
     testimonial_image_1,
     testimonial_image_2,
-    main_car: getCloudinaryUrl("assets/main_car.png", main_car),
-    banner_car_image: getCloudinaryUrl("assets/banner_car_image.png", banner_car_image),
-    banner_promo: getCloudinaryUrl("assets/banner_promo.png", banner_promo),
-    banner_promo_card: getCloudinaryUrl("assets/banner_promo_card_clean.png", banner_promo_card),
-    hero_car_banner: getCloudinaryUrl("assets/hero_car_banner.png", hero_car_banner),
+    main_car: getCloudinaryUrl("assets/main_car.webp", main_car),
+    banner_car_image: getCloudinaryUrl("assets/banner_car_image.webp", banner_car_image),
+    banner_promo: getCloudinaryUrl("assets/banner_promo.webp", banner_promo),
+    banner_promo_card: getCloudinaryUrl("assets/banner_promo_card_clean.webp", banner_promo_card),
+    hero_car_banner: getCloudinaryUrl("assets/hero_car_banner.webp", hero_car_banner),
     car_image1,
     upload_icon,
     user_profile,
     car_image2,
     car_image3,
     car_image4,
-    hero_luxury_sedan: getCloudinaryUrl("assets/hero_luxury_sedan.jpg", hero_luxury_sedan),
+    hero_luxury_sedan: getCloudinaryUrl("assets/hero_luxury_sedan.webp", hero_luxury_sedan),
     fleet_uniform_sedan,
     fleet_uniform_suv,
     fleet_uniform_hycross,
     fleet_uniform_luxury,
-    blog_family_roadtrip: getCloudinaryUrl("blogs/blog_family_roadtrip.jpg", blog_family_roadtrip),
-    blog_oneway_intercity: getCloudinaryUrl("blogs/blog_oneway_intercity.jpg", blog_oneway_intercity),
-    blog_airport_transfer: getCloudinaryUrl("blogs/blog_airport_transfer.jpg", blog_airport_transfer),
-    blog_chauffeur_city: getCloudinaryUrl("blogs/blog_chauffeur_city.jpg", blog_chauffeur_city),
-    blog_pricing_tech: getCloudinaryUrl("blogs/blog_pricing_tech.jpg", blog_pricing_tech),
-    blog_scenic_getaway: getCloudinaryUrl("blogs/blog_scenic_getaway.jpg", blog_scenic_getaway)
+    blog_family_roadtrip: getCloudinaryUrl("blogs/blog_family_roadtrip.webp", blog_family_roadtrip),
+    blog_oneway_intercity: getCloudinaryUrl("blogs/blog_oneway_intercity.webp", blog_oneway_intercity),
+    blog_airport_transfer: getCloudinaryUrl("blogs/blog_airport_transfer.webp", blog_airport_transfer),
+    blog_chauffeur_city: getCloudinaryUrl("blogs/blog_chauffeur_city.webp", blog_chauffeur_city),
+    blog_pricing_tech: getCloudinaryUrl("blogs/blog_pricing_tech.webp", blog_pricing_tech),
+    blog_scenic_getaway: getCloudinaryUrl("blogs/blog_scenic_getaway.webp", blog_scenic_getaway)
 }
 
 export const menuLinks = [

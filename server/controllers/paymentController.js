@@ -158,16 +158,21 @@ export const handleRazorpayWebhook = async (req, res) => {
         const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_KEY_SECRET;
         const signature = req.headers["x-razorpay-signature"];
 
-        if (webhookSecret && signature && req.rawBody) {
-            const expectedSignature = crypto
-                .createHmac("sha256", webhookSecret)
-                .update(req.rawBody)
-                .digest("hex");
+        // Reject outright if we can't verify authenticity - never process an
+        // unsigned or unverifiable event as if it came from Razorpay.
+        if (!webhookSecret || !signature || !req.rawBody) {
+            console.warn("Razorpay Webhook: Rejected - missing signature, secret, or raw body");
+            return res.status(400).json({ success: false, message: "Invalid webhook signature" });
+        }
 
-            if (expectedSignature !== signature) {
-                console.warn("Razorpay Webhook: Invalid signature received");
-                return res.status(400).json({ success: false, message: "Invalid webhook signature" });
-            }
+        const expectedSignature = crypto
+            .createHmac("sha256", webhookSecret)
+            .update(req.rawBody)
+            .digest("hex");
+
+        if (expectedSignature !== signature) {
+            console.warn("Razorpay Webhook: Invalid signature received");
+            return res.status(400).json({ success: false, message: "Invalid webhook signature" });
         }
 
         const event = req.body;

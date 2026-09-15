@@ -18,12 +18,12 @@ import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal'
 
 // High quality service photography from ourservices assets
 import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
-import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.jpg';
+import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
 import luxuryCarImg from '../ourservices/chaeuffer  driven luxury car/ozghtg5pfz.webp';
-import vanRentalImg from '../ourservices/sd_6976b246170e6.jpg';
-import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.jpg';
+import vanRentalImg from '../ourservices/sd_6976b246170e6.webp';
+import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
 
-import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.jpg';
+import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.webp';
 
 /* ─────────────────────────────────────────────
  The 8 Real GoRido Services (Synced with Services Page)

@@ -277,7 +277,7 @@ const ServiceDetailPage = () => {
               </a>
 
               <a
-                href="tel:+919876543210"
+                href="tel:+919873041678"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 hover:border-slate-300 transition shadow-sm"
               >
                 <Phone className="w-4 h-4 text-blue-600" />
@@ -396,7 +396,7 @@ const ServiceDetailPage = () => {
 
             <div className="flex items-center gap-3">
               <a
-                href="tel:+919876543210"
+                href="tel:+919873041678"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition"
               >
                 <Phone className="w-4 h-4 text-emerald-600" />
@@ -960,7 +960,7 @@ const ServiceDetailPage = () => {
               Book Online Now
             </a>
             <a
-              href="tel:+919876543210"
+              href="tel:+919873041678"
               className="px-5 py-3.5 rounded-xl bg-blue-800/60 border border-white/20 text-white font-semibold text-sm hover:bg-blue-800 transition"
             >
               Call +91 98765 43210

@@ -62,7 +62,7 @@ export const loginUser = async (req, res)=>{
         const {email, password} = req.body
         const user = await User.findOne({email: email.toLowerCase().trim()})
         if(!user){
-            return res.json({success: false, message: "No account found with this email" })
+            return res.json({success: false, message: "Invalid email or password" })
         }
         const isMatch = await bcrypt.compare(password, user.password)
         if(!isMatch){
@@ -84,15 +84,22 @@ export const sendPasswordResetOtp = async (req, res) => {
             return res.json({ success: false, message: "Please enter your email address" });
         }
 
+        const genericResponse = {
+            success: true,
+            message: "If an account exists with that email, a verification code has been sent."
+        };
+
         const user = await User.findOne({ email: email.toLowerCase().trim() });
         if (!user) {
-            return res.json({ success: false, message: "No GoRido account found with this email" });
+            // Same response as the success path - don't reveal whether the email is registered.
+            return res.json(genericResponse);
         }
 
         // Generate 6-digit OTP
         const otp = Math.floor(100000 + Math.random() * 900000).toString();
         user.resetOtp = otp;
         user.resetOtpExpiry = new Date(Date.now() + 10 * 60 * 1000); // 10 mins expiry
+        user.resetOtpAttempts = 0;
         await user.save();
 
         // Dispatch Email
@@ -102,10 +109,7 @@ export const sendPasswordResetOtp = async (req, res) => {
             name: user.name
         });
 
-        res.json({
-            success: true,
-            message: `A 6-digit verification code has been sent to ${user.email}`
-        });
+        res.json(genericResponse);
     } catch (error) {
         console.error("Forgot password OTP error:", error);
         res.status(500).json({ success: false, message: error.message });
@@ -125,17 +129,29 @@ export const resetPasswordWithOtp = async (req, res) => {
             return res.json({ success: false, message: "Password must be at least 8 characters" });
         }
 
+        const invalidMessage = { success: false, message: "Invalid or expired verification code. Please check and try again." };
+
         const user = await User.findOne({ email: email.toLowerCase().trim() });
         if (!user) {
-            return res.json({ success: false, message: "User not found" });
-        }
-
-        if (!user.resetOtp || user.resetOtp !== otp.trim()) {
-            return res.json({ success: false, message: "Invalid verification code. Please check and try again." });
+            return res.json(invalidMessage);
         }
 
         if (!user.resetOtpExpiry || new Date(user.resetOtpExpiry) < new Date()) {
-            return res.json({ success: false, message: "Verification code has expired. Please request a new one." });
+            return res.json(invalidMessage);
+        }
+
+        if ((user.resetOtpAttempts || 0) >= 5) {
+            user.resetOtp = "";
+            user.resetOtpExpiry = null;
+            user.resetOtpAttempts = 0;
+            await user.save();
+            return res.json({ success: false, message: "Too many incorrect attempts. Please request a new verification code." });
+        }
+
+        if (!user.resetOtp || user.resetOtp !== otp.trim()) {
+            user.resetOtpAttempts = (user.resetOtpAttempts || 0) + 1;
+            await user.save();
+            return res.json(invalidMessage);
         }
 
         // Update password and clear OTP
@@ -143,6 +159,7 @@ export const resetPasswordWithOtp = async (req, res) => {
         user.password = hashedPassword;
         user.resetOtp = "";
         user.resetOtpExpiry = null;
+        user.resetOtpAttempts = 0;
         await user.save();
 
         const token = generateToken(user._id.toString());

@@ -27,11 +27,11 @@ import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getCloudinaryUrl } from '../utils/cloudinary';
 
 import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
-import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.jpg';
+import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
 import luxuryCarImg from '../ourservices/chaeuffer  driven luxury car/ozghtg5pfz.webp';
-import vanRentalImg from '../ourservices/sd_6976b246170e6.jpg';
-import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.jpg';
-import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.jpg';
+import vanRentalImg from '../ourservices/sd_6976b246170e6.webp';
+import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
+import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.webp';
 
 const MotionMain = motion.main;
 const MotionSection = motion.section;

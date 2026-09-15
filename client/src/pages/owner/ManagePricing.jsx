@@ -933,7 +933,6 @@ const ManagePricing = () => {
                     <option value="outstation_roundtrip">Outstation Round-Trip</option>
                     <option value="local_hourly">Local Hourly Rental</option>
                     <option value="airport_transfer">Airport Transfer</option>
-                    <option value="daily_rental">Daily Self-Drive</option>
                   </select>
                 </div>
 

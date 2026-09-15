@@ -31,12 +31,12 @@ import {
 
 
 const servicesList = [
- { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
- { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
- { name: 'Hourly City Rental', desc: 'Chauffeur on standby for 4h, 8h, or 12h', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
- { name: 'Wedding & Bridal Cars', desc: 'Showstopping bridal cars & guest convoys', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
- { name: 'Private Van Rental', desc: 'Force Urbania & tempo travellers 9-26 seats', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
- { name: 'Group Charter Coach', desc: 'Volvo & BharatBenz buses 35-55 seats', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
+ { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-[#1D61F2] bg-blue-50' },
+ { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-[#1D61F2] bg-blue-50' },
+ { name: 'Hourly City Rental', desc: 'Chauffeur on standby for 4h, 8h, or 12h', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-slate-700 bg-slate-100' },
+ { name: 'Wedding & Bridal Cars', desc: 'Showstopping bridal cars & guest convoys', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-slate-700 bg-slate-100' },
+ { name: 'Private Van Rental', desc: 'Force Urbania & tempo travellers 9-26 seats', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-[#1D61F2] bg-blue-50' },
+ { name: 'Group Charter Coach', desc: 'Volvo & BharatBenz buses 35-55 seats', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-slate-700 bg-slate-100' },
 ];
 
 const Navbar = () => {
@@ -692,7 +692,7 @@ const Navbar = () => {
  </div>
  <div>
  <div className="flex items-center gap-1.5">
- <span className="block text-xs font-bold text-slate-900 ">Business Enquiry</span>
+ <span className="block text-xs font-bold text-slate-900 ">Corporate Bookings</span>
  <span className="text-[9px] font-extrabold px-1.5 py-0.2 bg-blue-600 text-white rounded">B2B</span>
  </div>
  <span className="block text-[10px] text-slate-500 ">Corporate Fleet &amp; Travel</span>

@@ -659,7 +659,7 @@ const OurPresence = () => {
  <div>
  <h4 className="text-sm font-bold text-slate-900 ">Uniformed Chauffeurs</h4>
  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
- Police-verified, English-fluent drivers in executive attire with signboards.
+ 100% background-checked, English-fluent drivers in executive attire with signboards.
  </p>
  </div>
  </BlurRevealItem>
@@ -711,7 +711,7 @@ const OurPresence = () => {
 
  <div className="space-y-3 pt-2">
  <a
- href="https://wa.me/919108670001?text=Hello%20GoRido%20Concierge,%20I%20would%20like%20to%20inquire%20about%20a%20luxury%20chauffeur%20inquiry"
+ href="https://wa.me/919873041678?text=Hello%20GoRido%20Concierge,%20I%20would%20like%20to%20inquire%20about%20a%20luxury%20chauffeur%20inquiry"
  target="_blank"
  rel="noopener noreferrer"
  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-all shadow-md active:scale-98"
@@ -731,10 +731,10 @@ const OurPresence = () => {
  <p className="text-center text-xs text-slate-400 pt-1">
  Direct concierge phone:{' '}
  <a
- href="tel:+919108670001"
+ href="tel:+919873041678"
  className="text-blue-400 hover:underline font-semibold"
  >
- +91 9108670001
+ +91 9873041678
  </a>
  </p>
  </div>
