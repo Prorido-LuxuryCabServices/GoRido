@@ -23,6 +23,7 @@ import { assets } from '../assets/assets';
 import Title from '../components/Title';
 import SEO from '../components/SEO';
 import { TravelLogPattern } from '../components/ContextualBgPatterns';
+import { getCarDisplayImage } from '../carViewImages';
 import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 
@@ -191,7 +192,7 @@ const MyBookings = () => {
   };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-[#F3F6FF]/60 via-light/20 to-white min-h-screen py-8 sm:py-12 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32">
+    <div className="relative overflow-hidden bg-gradient-to-b from-[#F3F6FF]/60 via-light/20 to-white min-h-screen pt-8 sm:pt-12 pb-24 sm:pb-16 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32">
       <TravelLogPattern />
       <SEO
         title="My Bookings & Travel History - GoRido"
@@ -277,11 +278,13 @@ const MyBookings = () => {
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     {/* Car Image + Details (Col 4) */}
                     <div className="md:col-span-4 flex items-center gap-4">
-                      <img
-                        src={booking.car?.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
-                        alt=""
-                        className="w-24 h-20 sm:w-28 sm:h-24 aspect-video rounded-2xl object-cover bg-light border border-borderColor shrink-0"
-                      />
+                      <div className="w-24 h-20 sm:w-28 sm:h-24 aspect-video rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/60 p-2 border border-borderColor flex items-center justify-center shrink-0 overflow-hidden">
+                        <img
+                          src={getCarDisplayImage(booking.car)}
+                          alt=""
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      </div>
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-light text-primary">
@@ -371,8 +374,8 @@ const MyBookings = () => {
                     </div>
 
                     {/* Price & Primary Actions (Col 3) */}
-                    <div className="md:col-span-3 text-right flex flex-col justify-between items-end gap-3 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
-                      <div>
+                    <div className="md:col-span-3 flex flex-row md:flex-col justify-between items-center md:items-end gap-3 border-t md:border-t-0 md:border-l border-borderColor/60 pt-4 md:pt-0 md:pl-6">
+                      <div className="text-left md:text-right">
                         <span className="text-[11px] text-gray-400 block uppercase font-medium">Total Fare</span>
                         <span className="text-2xl font-black text-primary">
                           {currency}{booking.price?.toLocaleString('en-IN')}

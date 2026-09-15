@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { assets} from '../../assets/assets'
 import Title from '../../components/owner/Title'
 import { useAppContext } from '../../context/AppContext'
+import { getCarDisplayImage } from '../../carViewImages'
 import toast from 'react-hot-toast'
 
 const ManageCars = () => {
@@ -82,7 +83,9 @@ const ManageCars = () => {
               <tr key={index} className='border-t border-borderColor'>
 
                 <td className='p-3 flex items-center gap-3'>
-                  <img src={car.image} alt="" className="h-12 w-12 aspect-square rounded-md object-cover"/>
+                  <div className="h-12 w-12 aspect-square rounded-md bg-gradient-to-b from-slate-50 to-slate-100/60 p-1 border border-slate-200 flex items-center justify-center shrink-0">
+                    <img src={getCarDisplayImage(car)} alt="" className="max-h-full max-w-full object-contain"/>
+                  </div>
                   <div className='max-md:hidden'>
                     <p className='font-medium'>{car.brand} {car.model}</p>
                     <p className='text-xs text-gray-500'>{car.seating_capacity} • {car.transmission}</p>

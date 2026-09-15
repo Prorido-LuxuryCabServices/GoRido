@@ -9,7 +9,8 @@
     "start": "node server.js",
     "seed:fleet": "node seedFleet.js",
     "seed:airports": "node seedAirports.js",
-    "seed:all": "node seedAirports.js && node seedFleet.js"
+    "seed:all": "node seedAirports.js && node seedFleet.js",
+    "backup:cloudinary": "node scripts/downloadCloudinaryBackup.js"
   },
   "keywords": [],
   "author": "",

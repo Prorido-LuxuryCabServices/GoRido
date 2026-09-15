@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Title from '../../components/owner/Title';
 import { useAppContext } from '../../context/AppContext';
+import { getCarDisplayImage } from '../../carViewImages';
 import toast from 'react-hot-toast';
 
 const ManageBookings = () => {
@@ -214,11 +215,13 @@ const ManageBookings = () => {
                   {/* Car & Service */}
                   <td className="p-4">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={booking.car?.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
-                        alt=""
-                        className="h-10 w-12 rounded-lg object-cover bg-light shrink-0"
-                      />
+                      <div className="h-10 w-12 rounded-lg bg-gradient-to-b from-slate-50 to-slate-100/60 p-1 border border-borderColor flex items-center justify-center shrink-0 overflow-hidden">
+                        <img
+                          src={getCarDisplayImage(booking.car)}
+                          alt=""
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      </div>
                       <div>
                         <p className="font-bold text-gray-900">
                           {booking.car ? `${booking.car.brand} ${booking.car.model}` : 'Vehicle'}

@@ -18,6 +18,16 @@ const bookingSchema = new mongoose.Schema({
     airportName: { type: String, default: "" },
     flightNumber: { type: String, default: "" },
     
+    // Category vs Individual Fleet Booking Mode
+    bookingMode: {
+        type: String,
+        enum: ["category", "individual"],
+        default: "category"
+    },
+    bookedSegment: { type: String, default: "standard" },
+    bookedTierName: { type: String, default: "" },
+    bookedModels: { type: String, default: "" },
+    
     // Address Details
     pickupLocation: { type: String, required: true },
     dropLocation: { type: String, default: "" },

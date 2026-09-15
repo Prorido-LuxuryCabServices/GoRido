@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Bot, MessageSquare, Send, X, Sparkles, User, ShieldCheck, Car as CarIcon, ArrowRight, PhoneCall } from 'lucide-react';
 import axios from 'axios';
+import { getCarDisplayImage } from '../carViewImages';
 
 const INITIAL_MESSAGE = {
   sender: 'ai',
@@ -261,17 +262,19 @@ const AIChatBooking = () => {
                               key={car._id}
                               className="bg-slate-50 hover:bg-blue-50/50 border border-slate-200 rounded-xl p-2.5 transition flex items-center gap-3"
                             >
-                              {car.image ? (
-                                <img
-                                  src={car.image}
-                                  alt={car.name || car.model}
-                                  className="w-14 h-11 object-cover rounded-lg shrink-0 border border-slate-200 bg-white"
-                                  onError={(e) => {
-                                    e.target.style.display = 'none';
-                                  }}
-                                />
+                              {getCarDisplayImage(car) ? (
+                                <div className="w-14 h-11 bg-gradient-to-b from-slate-50 to-slate-100/60 rounded-lg shrink-0 border border-slate-200 p-1 flex items-center justify-center overflow-hidden">
+                                  <img
+                                    src={getCarDisplayImage(car)}
+                                    alt={car.name || car.model}
+                                    className="max-h-full max-w-full object-contain"
+                                    onError={(e) => {
+                                      e.target.style.display = 'none';
+                                    }}
+                                  />
+                                </div>
                               ) : (
-                                <div className="w-14 h-11 bg-slate-200 rounded-lg flex items-center justify-center text-slate-400 shrink-0">
+                                <div className="w-14 h-11 bg-slate-100 rounded-lg flex items-center justify-center text-slate-400 shrink-0">
                                   <CarIcon size={16} />
                                 </div>
                               )}

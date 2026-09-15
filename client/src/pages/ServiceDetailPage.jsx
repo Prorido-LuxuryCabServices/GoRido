@@ -36,9 +36,11 @@ import {
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import ServiceBgPattern from '../components/ServiceBgPattern';
+import { PageFaqPattern, BlogEditorialPattern } from '../components/ContextualBgPatterns';
 import { getServiceBySlug, servicePageList } from '../data/servicePageData';
 import { cityList, airportList } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
+import { getCarDisplayImage } from '../carViewImages';
 import AirportTransferPage from './AirportTransferPage';
 
 const iconMap = {
@@ -187,7 +189,8 @@ const ServiceDetailPage = () => {
       }));
     }
 
-    window.open(`/booking?${params.toString()}`, '_blank', 'noopener,noreferrer');
+    navigate(`/booking?${params.toString()}`);
+    window.scrollTo(0, 0);
   };
 
   return (
@@ -651,9 +654,9 @@ const ServiceDetailPage = () => {
               </div>
 
               {/* Vehicle Image */}
-              <div className="relative h-44 flex items-center justify-center p-4 bg-gradient-to-b from-slate-50 to-white">
+              <div className="relative h-44 flex items-center justify-center p-4 bg-gradient-to-b from-slate-50 to-slate-100/60">
                 <img
-                  src={car.image}
+                  src={getCarDisplayImage(car) || car.image}
                   alt={car.name}
                   className="max-h-36 max-w-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-md"
                 />
@@ -802,7 +805,8 @@ const ServiceDetailPage = () => {
       {/* ============================================================ */}
       {/* 4. SERVICE SPECIFIC FAQS SECTION                             */}
       {/* ============================================================ */}
-      <section id="faqs" className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200/80">
+      <section id="faqs" className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200/80 overflow-hidden rounded-3xl">
+        <PageFaqPattern context="services" />
         <div className="text-center mb-10">
           <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">
             Got Questions?
@@ -860,8 +864,9 @@ const ServiceDetailPage = () => {
       {/* ============================================================ */}
       {/* 5. MOBILITY BLOGS & TRAVEL INSIGHTS SECTION                  */}
       {/* ============================================================ */}
-      <section id="blogs" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200/80">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <section id="blogs" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200/80 overflow-hidden">
+        <BlogEditorialPattern />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full mb-3">
               Mobility Insights

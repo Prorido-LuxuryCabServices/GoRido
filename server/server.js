@@ -74,10 +74,18 @@ app.use(
     })
 );
 
+// Helper to skip rate limiting for local development or loopback addresses
+const isLocalOrDev = (req) => {
+    if (process.env.NODE_ENV !== 'production') return true;
+    const ip = req.ip || req.connection?.remoteAddress || '';
+    return ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
+};
+
 // Rate Limiters
 const globalLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 500, // limit each IP to 500 requests per windowMs
+    skip: isLocalOrDev,
     standardHeaders: true,
     legacyHeaders: false,
     message: { success: false, message: "Too many requests from this IP, please try again later." }
@@ -86,6 +94,7 @@ const globalLimiter = rateLimit({
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 30, // 30 attempts per 15 minutes for auth endpoints
+    skip: isLocalOrDev,
     standardHeaders: true,
     legacyHeaders: false,
     message: { success: false, message: "Too many login/registration attempts. Please wait 15 minutes." }
@@ -94,6 +103,7 @@ const authLimiter = rateLimit({
 const aiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 60, // 60 chat queries per 15 minutes
+    skip: isLocalOrDev,
     standardHeaders: true,
     legacyHeaders: false,
     message: { success: false, message: "AI assistant limit reached. Please try again shortly." }

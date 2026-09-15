@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { assets } from '../assets/assets';
 
@@ -12,11 +12,16 @@ const statusMessages = [
 const Preloader = ({ onFinish }) => {
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const onFinishRef = useRef(onFinish);
 
   useEffect(() => {
-    // Smooth progress curve from 0 to 100 over ~2.1 seconds
-    const intervalTime = 30; // ms
-    const totalSteps = 70;
+    onFinishRef.current = onFinish;
+  });
+
+  useEffect(() => {
+    // Smooth progress curve from 0 to 100 over ~1.8 seconds
+    const intervalTime = 25; // ms
+    const totalSteps = 60;
     let step = 0;
 
     const timer = setInterval(() => {
@@ -30,21 +35,34 @@ const Preloader = ({ onFinish }) => {
         setTimeout(() => {
           setIsExiting(true);
           setTimeout(() => {
-            if (onFinish) onFinish();
-          }, 250);
-        }, 200);
+            onFinishRef.current?.();
+          }, 200);
+        }, 150);
       }
     }, intervalTime);
 
-    return () => clearInterval(timer);
-  }, [onFinish]);
+    // Hard fallback: guarantees preloader dismisses within 2.2s maximum
+    const fallback = setTimeout(() => {
+      clearInterval(timer);
+      setProgress(100);
+      setIsExiting(true);
+      setTimeout(() => {
+        onFinishRef.current?.();
+      }, 100);
+    }, 2200);
+
+    return () => {
+      clearInterval(timer);
+      clearTimeout(fallback);
+    };
+  }, []);
 
   const handleSkip = () => {
     setProgress(100);
     setIsExiting(true);
     setTimeout(() => {
-      if (onFinish) onFinish();
-    }, 150);
+      onFinishRef.current?.();
+    }, 100);
   };
 
   const currentStatus =

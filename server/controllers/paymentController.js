@@ -98,9 +98,11 @@ export const verifyRazorpayPayment = async (req, res) => {
                 .digest("hex");
 
             isSignatureValid = expectedSignature === razorpaySignature;
-        } else {
-            // Test mode verification
+        } else if (process.env.NODE_ENV !== 'production' && razorpayPaymentId && razorpayPaymentId.startsWith('pay_sim_')) {
+            // Simulated payment verification for local development only
             isSignatureValid = true;
+        } else {
+            isSignatureValid = false;
         }
 
         if (isSignatureValid) {

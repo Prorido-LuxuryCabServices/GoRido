@@ -11,16 +11,18 @@ const PageFaqSection = ({
   subtitle = "Everything you need to know about GoRido's booking policies, tariffs, and fleet.",
   faqs = [],
   ctaLink = "/faq",
-  ctaText = "Visit Complete Help Center"
+  ctaText = "Visit Complete Help Center",
+  patternContext = "general"
 }) => {
   const [openIdx, setOpenIdx] = useState(0);
 
   if (!faqs || faqs.length === 0) return null;
 
   return (
-    <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 overflow-hidden rounded-3xl">
-      <PageFaqPattern />
-      <ScrollBlurReveal className="text-center mb-10">
+    <section className="relative z-10 w-full py-16 sm:py-20 overflow-hidden">
+      <PageFaqPattern context={patternContext} />
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollBlurReveal className="text-center mb-10">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1D61F2] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200/60 mb-3 shadow-2xs">
           <HelpCircle className="w-3.5 h-3.5 text-[#1D61F2]" />
           <span>{badge}</span>
@@ -104,7 +106,8 @@ const PageFaqSection = ({
           </Link>
         </div>
       </ScrollBlurReveal>
-    </section>
+    </div>
+  </section>
   );
 };
 

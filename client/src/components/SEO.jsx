@@ -90,10 +90,6 @@ const SEO = ({
       priceRange: '₹',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'A202 Maxvel Residency, Sahastradhara Road',
-        addressLocality: 'Dehradun',
-        addressRegion: 'Uttarakhand',
-        postalCode: '248001',
         addressCountry: 'IN',
       },
       sameAs: [

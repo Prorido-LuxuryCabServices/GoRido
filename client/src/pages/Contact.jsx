@@ -18,6 +18,7 @@ import {
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+import { ContactHelpdeskPattern } from '../components/ContextualBgPatterns';
 
 const MotionMain = motion.main;
 const MotionSection = ({ children, className = '', style = {}, delay = 0, yOffset = 24, blur = '12px', as = 'section', ...props }) => (
@@ -39,8 +40,8 @@ const MotionArticle = ({ children, className = '', style = {}, delay = 0, yOffse
 const contactCards = [
   {
     icon: MapPin,
-    title: 'Headquarters',
-    lines: ['A202 Maxvel Residency, Sahastradhara Road', 'Dehradun, Uttarakhand 248001'],
+    title: 'Operations Network',
+    lines: ['Serving Pan-India', 'Operating Across 100+ Cities'],
     accent: 'from-blue-500/10 to-indigo-500/10 text-blue-600 border-blue-200',
     glow: 'from-blue-500/20 to-indigo-500/10'
   },
@@ -142,32 +143,8 @@ const Contact = () => {
         <div className="absolute -top-24 right-10 w-96 h-96 bg-primary/5 blur-3xl rounded-full pointer-events-none" />
         <div className="absolute -bottom-20 left-10 w-80 h-80 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none" />
 
-        {/* GPS Coordinate & Crosshair Navigation Grid Pattern */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.06]"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, #1D61F2 1px, transparent 1px),
-              linear-gradient(to bottom, #1D61F2 1px, transparent 1px)
-            `,
-            backgroundSize: '48px 48px',
-            maskImage: 'radial-gradient(ellipse 75% 65% at 50% 50%, black 30%, transparent 80%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 50%, black 30%, transparent 80%)'
-          }}
-        />
-
-        {/* Thematic Concentric Communication & Radar Signal Waves */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none opacity-[0.12]">
-          <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-            <circle cx="300" cy="300" r="100" stroke="#1D61F2" strokeWidth="1.2" strokeDasharray="4 4" />
-            <circle cx="300" cy="300" r="170" stroke="#1D61F2" strokeWidth="1" />
-            <circle cx="300" cy="300" r="240" stroke="#1D61F2" strokeWidth="1" strokeDasharray="6 6" />
-            <circle cx="300" cy="300" r="295" stroke="#1D61F2" strokeWidth="0.8" opacity="0.6" />
-            {/* Crosshair axis lines */}
-            <line x1="300" y1="20" x2="300" y2="580" stroke="#1D61F2" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.4" />
-            <line x1="20" y1="300" x2="580" y2="300" stroke="#1D61F2" strokeWidth="0.8" strokeDasharray="3 3" opacity="0.4" />
-          </svg>
-        </div>
+        {/* Dedicated Contact Helpdesk & Hotline Telematics Pattern */}
+        <ContactHelpdeskPattern />
 
         <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
           <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
@@ -501,18 +478,18 @@ const Contact = () => {
           <div className="p-6 sm:p-8 bg-slate-50/70 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-primary text-xs font-bold uppercase tracking-wider">
-                Visit Our Headquarters & Service Hubs
+                Pan-India Operations & Regional Hubs
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 mt-1">
-                GoRido Mobility Hub
+                GoRido Mobility Network
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">
-                A202 Maxvel Residency, Sahastradhara Road, Dehradun, Uttarakhand 248001
+                Operating Across 100+ Cities Pan-India | 24/7 Dispatch Operations
               </p>
             </div>
 
             <a
-              href="https://maps.google.com/?q=Sahastradhara+Road+Dehradun"
+              href="https://maps.google.com/?q=India"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md inline-flex items-center gap-1.5 self-start sm:self-auto"
@@ -524,14 +501,14 @@ const Contact = () => {
 
           <div className="w-full h-80 sm:h-96 relative bg-gray-100">
             <iframe
-              title="GoRido Headquarters Map"
+              title="GoRido Operations Map"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=Sahastradhara+Road+Dehradun&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=India&t=&z=5&ie=UTF8&iwloc=&output=embed"
             />
           </div>
         </MotionSection>

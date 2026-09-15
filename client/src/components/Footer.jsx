@@ -62,7 +62,7 @@ const Footer = () => {
                 <span>Pan-India Executive Mobility</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Ready for your next journey across 32+ cities?
+                Ready for your next journey across 100+ cities?
               </h3>
               <p className="text-sm text-slate-300 max-w-xl">
                 Book verified chauffeur-driven airport transfers, intercity outstation cabs, and hourly rentals with guaranteed upfront fares.
@@ -351,13 +351,6 @@ const Footer = () => {
             </h2>
 
             <div className="space-y-3 text-xs text-slate-300">
-              <div className="flex items-start gap-2.5">
-                <MapPin size={16} className="text-blue-400 shrink-0 mt-0.5" />
-                <span className="leading-relaxed text-slate-400">
-                  A202 Maxvel Residency, Sahastradhara Road, Dehradun, Uttarakhand 248001
-                </span>
-              </div>
-
               <div className="flex items-center gap-2.5">
                 <Phone size={15} className="text-emerald-400 shrink-0" />
                 <a
@@ -455,12 +448,12 @@ const Footer = () => {
           </ul>
 
           {/* Security & Payment Badges */}
-          <div className="flex items-center gap-3 text-[11px] text-slate-300">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] text-slate-300">
             <div className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">
               <Lock size={12} className="text-emerald-400" />
               <span>256-Bit SSL Encrypted</span>
             </div>
-            <div className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 font-semibold tracking-wider text-slate-300">
+            <div className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 font-semibold tracking-wider text-slate-300 text-center">
               UPI • CARDS • NETBANKING
             </div>
           </div>

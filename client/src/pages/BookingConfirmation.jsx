@@ -6,6 +6,7 @@ import SEO from '../components/SEO';
 import RouteMap from '../components/RouteMap';
 import { useAppContext } from '../context/AppContext';
 import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
+import { getCarDisplayImage } from '../carViewImages';
 import toast from 'react-hot-toast';
 
 const formatDate = (date) =>
@@ -41,8 +42,35 @@ const BookingConfirmation = () => {
     fetchBooking();
   }, [axios, bookingId]);
 
+  const [downloadingInvoice, setDownloadingInvoice] = useState(false);
+
   const handlePrintInvoice = () => {
     window.print();
+  };
+
+  const handleDownloadInvoice = async () => {
+    if (!booking?._id) return;
+    try {
+      setDownloadingInvoice(true);
+      const res = await axios.get(`/api/bookings/invoice/${booking._id}`, {
+        responseType: 'blob'
+      });
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `GoRido-Invoice-${booking._id.slice(-8).toUpperCase()}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      toast.success('Invoice downloaded successfully');
+    } catch (err) {
+      console.error('Invoice download failed:', err);
+      toast.error('Failed to download invoice PDF. You can also click Print Receipt to save as PDF.');
+    } finally {
+      setDownloadingInvoice(false);
+    }
   };
 
   if (!booking && !notFound) return <Loader />;
@@ -89,7 +117,7 @@ const BookingConfirmation = () => {
   const isPaid = booking.paymentStatus === 'paid';
 
   return (
-    <main className="relative overflow-hidden bg-light/40 px-6 py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 min-h-screen">
+    <main className="relative overflow-hidden bg-light/40 px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 min-h-screen">
       <DispatchBookingPattern variant="confirmation" />
       <SEO
         title={`Booking Confirmed #${confirmationCode}`}
@@ -98,27 +126,29 @@ const BookingConfirmation = () => {
 
       <div className="mx-auto max-w-5xl">
         {/* Printable Tax Invoice Container */}
-        <div className="rounded-3xl border border-borderColor/80 bg-white px-6 py-8 shadow-sm sm:px-10 print:border-none print:shadow-none">
+        <div className="rounded-2xl sm:rounded-3xl border border-borderColor/80 bg-white px-4 py-6 sm:px-10 sm:py-8 shadow-sm print:border-none print:shadow-none">
           {/* Top Actions (Hidden on Print) */}
-          <div className="flex items-center justify-between border-b border-borderColor/60 pb-6 print:hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderColor/60 pb-5 print:hidden">
             <Link
               to="/cars"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 transition hover:text-primary"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600 transition hover:text-primary self-start sm:self-auto"
             >
               <img src={assets.arrow_icon} alt="" className="h-3 rotate-180 opacity-70" />
               Browse More Cars
             </Link>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 onClick={handlePrintInvoice}
-                className="px-4 py-2 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
+                className="px-3.5 py-2 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
               >
-                <span>🖨️</span> Print Tax Invoice / Receipt
+                <span>🖨️</span>
+                <span className="hidden sm:inline">Print Tax Invoice / Receipt</span>
+                <span className="sm:hidden">Print Receipt</span>
               </button>
               <Link
                 to="/my-bookings"
-                className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition"
+                className="px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition"
               >
                 My Bookings
               </Link>
@@ -348,29 +378,46 @@ const BookingConfirmation = () => {
 
             {/* Vehicle Details (Full Span) */}
             <section className="rounded-2xl border border-borderColor p-6 lg:col-span-2">
-              <h3 className="font-bold text-gray-900 text-base mb-4">Assigned Vehicle Details</h3>
-              <div className="grid gap-6 sm:grid-cols-[14rem_1fr] sm:items-center">
-                <img
-                  src={car.image}
-                  alt={`${car.brand} ${car.model}`}
-                  className="aspect-video w-full rounded-2xl object-cover bg-light border border-borderColor"
-                />
+              <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+                <h3 className="font-bold text-gray-900 text-base">
+                  {booking.bookingMode === 'category' ? 'Guaranteed Fleet Category' : 'Assigned Vehicle Details'}
+                </h3>
+                {booking.bookingMode === 'category' && (
+                  <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                    ✓ Chauffeur & Vehicle Registration Dispatched 2 Hours Before Pickup
+                  </span>
+                )}
+              </div>
+              <div className="grid gap-6 sm:grid-cols-[16rem_1fr] sm:items-center">
+                <div className="aspect-video w-full rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/60 p-3.5 border border-borderColor flex items-center justify-center overflow-hidden">
+                  <img
+                    src={getCarDisplayImage(car)}
+                    alt={`${car.brand} ${car.model}`}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-primary/10 text-primary">
-                      {car.category}
+                      {booking.bookingMode === 'category' ? (booking.bookedTierName || `${car.category} Tier`) : car.category}
                     </span>
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
                       🎨 {booking.selectedColor || 'White'} Finish
                     </span>
-                    <span className="text-xs text-gray-500">• Model Year {car.year}</span>
+                    <span className="text-xs text-gray-500">• Model Year {car.year || 2024}</span>
                   </div>
                   <h4 className="text-xl font-bold text-gray-900 mt-1">
-                    {car.brand} {car.model}
+                    {booking.bookingMode === 'category'
+                      ? (booking.bookedTierName || `${car.brand} ${car.model} or equivalent`)
+                      : `${car.brand} ${car.model}`}
                   </h4>
-                  <p className="text-xs text-gray-500 mt-1">{car.description}</p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {booking.bookingMode === 'category' && booking.bookedModels
+                      ? `Guaranteed tier models: ${booking.bookedModels}`
+                      : car.description}
+                  </p>
                   <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-gray-700">
-                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">👥 {car.seating_capacity} Seats</div>
+                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">👥 {car.seating_capacity} Seats Guaranteed</div>
                     <div className="p-2.5 rounded-xl bg-light/60 font-semibold">⛽ {car.fuel_type}</div>
                     <div className="p-2.5 rounded-xl bg-light/60 font-semibold">⚙️ {car.transmission}</div>
                     <div className="p-2.5 rounded-xl bg-light/60 font-semibold">📍 {car.location}</div>
@@ -419,15 +466,14 @@ const BookingConfirmation = () => {
             >
               <span>WhatsApp Updates</span>
             </a>
-            <a
-              href={`/api/bookings/invoice/${booking._id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              className="rounded-xl bg-primary hover:bg-primary-dull px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            <button
+              type="button"
+              onClick={handleDownloadInvoice}
+              disabled={downloadingInvoice}
+              className="rounded-xl bg-primary hover:bg-primary-dull disabled:opacity-60 px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span>Download Official Invoice (PDF)</span>
-            </a>
+              <span>{downloadingInvoice ? 'Generating PDF...' : 'Download Official Invoice (PDF)'}</span>
+            </button>
             <button
               type="button"
               onClick={handlePrintInvoice}
@@ -435,6 +481,222 @@ const BookingConfirmation = () => {
             >
               Print Receipt
             </button>
+          </div>
+        </div>
+      </div>
+
+      {/* DEDICATED PRINT-ONLY INVOICE TEMPLATE (Visible ONLY when printing or saving as PDF) */}
+      <div id="gorido-print-invoice" className="hidden print:block text-slate-900 bg-white">
+        {/* Invoice Header Banner */}
+        <div className="flex items-start justify-between border-b-2 border-primary pb-4 mb-5">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="w-3.5 h-3.5 rounded-full bg-primary inline-block"></span>
+              <span className="text-2xl font-black tracking-tight text-primary">GoRido</span>
+            </div>
+            <p className="text-[10px] font-bold tracking-wider uppercase text-slate-500">Premium Chauffeur & Airport Mobility</p>
+            <p className="text-xs text-slate-600 mt-0.5 font-medium">GoRido Mobility Solutions Private Limited</p>
+            <p className="text-[11px] text-slate-500">Level 4, Aerocity Tower B, IGI Airport, New Delhi - 110037</p>
+            <p className="text-[11px] text-slate-500">GSTIN: 07AABCG1234F1Z5 • SAC: 9966 • PAN: AABCG1234F</p>
+          </div>
+
+          <div className="text-right">
+            <span className="inline-block px-3 py-1 rounded-md bg-blue-50 text-primary text-xs font-black tracking-wider uppercase border border-blue-200 mb-2">
+              TAX INVOICE
+            </span>
+            <p className="text-xs font-bold text-slate-800">
+              Invoice No: <span className="font-mono">INV-{booking._id.slice(-8).toUpperCase()}</span>
+            </p>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Booking Ref: <span className="font-mono">{booking._id}</span>
+            </p>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Date: {formatDate(booking.createdAt || booking.pickupDate)}
+            </p>
+            <div className="mt-2">
+              <span className={`inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider ${
+                booking.paymentStatus === 'paid'
+                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                  : 'bg-amber-100 text-amber-800 border border-amber-300'
+              }`}>
+                {booking.paymentStatus === 'paid' ? '● PAYMENT CONFIRMED' : '○ PENDING (PAY ON PICKUP)'}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 2-Column Grid: Service Provider & Billed To */}
+        <div className="grid grid-cols-2 gap-4 border border-slate-200 rounded-xl p-4 mb-5 bg-slate-50/50">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">SERVICE PROVIDER</p>
+            <p className="text-xs font-bold text-slate-900">GoRido Mobility Solutions Pvt. Ltd.</p>
+            <p className="text-xs text-slate-600 mt-0.5">IGI Airport Zone, Aerocity, New Delhi - 110037</p>
+            <p className="text-xs text-slate-600">Helpline: +91 9873041678 • Email: cs@gorido.in</p>
+            <p className="text-xs text-slate-600">Website: www.gorido.in</p>
+          </div>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">BILLED TO (PASSENGER)</p>
+            <p className="text-xs font-bold text-slate-900">{booking.customerName || user?.name || 'Valued Passenger'}</p>
+            <p className="text-xs text-slate-600 mt-0.5">Phone: {booking.customerPhone || 'N/A'}</p>
+            <p className="text-xs text-slate-600">Email: {booking.customerEmail || user?.email || 'N/A'}</p>
+            {booking.customerGstin ? (
+              <p className="text-xs font-semibold text-primary mt-0.5">GSTIN: {booking.customerGstin}</p>
+            ) : (
+              <p className="text-xs text-slate-500">Place of Supply: Inter-City / Airport Zone (Delhi-NCR)</p>
+            )}
+          </div>
+        </div>
+
+        {/* Journey Details Banner */}
+        <div className="border border-slate-200 rounded-xl p-4 mb-5 bg-blue-50/30">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-primary mb-2">RESERVATION & ROUTE DETAILS</p>
+          <div className="grid grid-cols-3 gap-3 text-xs">
+            <div>
+              <p className="text-slate-500 text-[11px]">Vehicle Assigned</p>
+              <p className="font-bold text-slate-900 mt-0.5">{car ? `${car.brand} ${car.model}` : 'Chauffeur Vehicle'}</p>
+              <p className="text-[11px] text-slate-500 capitalize">{booking.serviceType ? booking.serviceType.replace(/_/g, ' ') : 'Outstation'} Transfer</p>
+            </div>
+            <div>
+              <p className="text-slate-500 text-[11px]">Pickup Schedule</p>
+              <p className="font-bold text-slate-900 mt-0.5">{formatDate(booking.pickupDate)}</p>
+              <p className="text-[11px] text-slate-600">{booking.pickupTime || 'As per schedule'}</p>
+            </div>
+            <div>
+              <p className="text-slate-500 text-[11px]">Chauffeur & Status</p>
+              <p className="font-bold text-emerald-700 mt-0.5">{booking.driverName || 'Commercial Chauffeur Assigned'}</p>
+              <p className="text-[11px] text-slate-500">Cab: DL Commercial Tourist Cab</p>
+            </div>
+          </div>
+
+          <div className="mt-3 pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <span className="font-bold text-slate-700">Pickup: </span>
+              <span className="text-slate-600">{booking.pickupLocation}</span>
+            </div>
+            {booking.dropLocation && (
+              <div>
+                <span className="font-bold text-slate-700">Drop-off: </span>
+                <span className="text-slate-600">{booking.dropLocation}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Itemized Fare Breakdown Table */}
+        <div className="border border-slate-200 rounded-xl overflow-hidden mb-5">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="bg-slate-800 text-white font-semibold">
+                <th className="py-2.5 px-3 w-10">#</th>
+                <th className="py-2.5 px-3">Service Description</th>
+                <th className="py-2.5 px-3 w-20">SAC</th>
+                <th className="py-2.5 px-3 w-16 text-center">Qty</th>
+                <th className="py-2.5 px-3 text-right w-28">Amount</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr>
+                <td className="py-2 px-3 text-slate-500">1</td>
+                <td className="py-2 px-3 font-medium text-slate-800">
+                  Chauffeur Tariff ({car ? `${car.brand} ${car.model}` : 'Cab'} - {booking.serviceType ? booking.serviceType.replace(/_/g, ' ') : 'Trip'})
+                </td>
+                <td className="py-2 px-3 text-slate-600">9966</td>
+                <td className="py-2 px-3 text-center text-slate-600">1</td>
+                <td className="py-2 px-3 text-right font-semibold text-slate-800">
+                  {currency} {Math.round(Number(booking.price) / 1.05).toLocaleString('en-IN')}
+                </td>
+              </tr>
+              {booking.fareBreakdown?.extraKmAmount > 0 && (
+                <tr>
+                  <td className="py-2 px-3 text-slate-500">2</td>
+                  <td className="py-2 px-3 text-slate-800">
+                    Extra Distance Allowance ({booking.fareBreakdown.extraKm} km @ {currency}{booking.fareBreakdown.extraKmRate}/km)
+                  </td>
+                  <td className="py-2 px-3 text-slate-600">9966</td>
+                  <td className="py-2 px-3 text-center text-slate-600">1</td>
+                  <td className="py-2 px-3 text-right text-slate-800">
+                    {currency} {Math.round(booking.fareBreakdown.extraKmAmount * 0.952).toLocaleString('en-IN')}
+                  </td>
+                </tr>
+              )}
+              {booking.fareBreakdown?.airportEntryFee > 0 && (
+                <tr>
+                  <td className="py-2 px-3 text-slate-500">3</td>
+                  <td className="py-2 px-3 text-slate-800">Airport Authority Access & Parking Toll</td>
+                  <td className="py-2 px-3 text-slate-600">9966</td>
+                  <td className="py-2 px-3 text-center text-slate-600">1</td>
+                  <td className="py-2 px-3 text-right text-slate-800">
+                    {currency} {Math.round(booking.fareBreakdown.airportEntryFee * 0.952).toLocaleString('en-IN')}
+                  </td>
+                </tr>
+              )}
+              {booking.fareBreakdown?.addonAmount > 0 && (
+                <tr>
+                  <td className="py-2 px-3 text-slate-500">4</td>
+                  <td className="py-2 px-3 text-slate-800">Amenities & Special Add-ons</td>
+                  <td className="py-2 px-3 text-slate-600">9966</td>
+                  <td className="py-2 px-3 text-center text-slate-600">1</td>
+                  <td className="py-2 px-3 text-right text-slate-800">
+                    {currency} {Math.round(booking.fareBreakdown.addonAmount * 0.952).toLocaleString('en-IN')}
+                  </td>
+                </tr>
+              )}
+              {(booking.fareBreakdown?.discount > 0 || booking.discountAmount > 0) && (
+                <tr className="bg-emerald-50/60 text-emerald-800">
+                  <td className="py-2 px-3">★</td>
+                  <td className="py-2 px-3 font-semibold">Special Promotional Discount ({booking.couponCode || 'APPLIED'})</td>
+                  <td className="py-2 px-3">9966</td>
+                  <td className="py-2 px-3 text-center">1</td>
+                  <td className="py-2 px-3 text-right font-bold">
+                    - {currency} {Number(booking.fareBreakdown?.discount || booking.discountAmount).toLocaleString('en-IN')}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Totals & Tax Calculation Grid */}
+        <div className="flex justify-between items-start mb-6">
+          <div className="w-1/2 pr-4 text-xs">
+            <p className="font-bold text-slate-700 uppercase tracking-wider text-[10px] mb-1">PAYMENT & BANK INFO</p>
+            <p className="text-slate-600">Account: GoRido Mobility Solutions Pvt Ltd</p>
+            <p className="text-slate-600">Bank: HDFC Bank Ltd. (Aerocity Branch)</p>
+            <p className="text-slate-600">A/C: 50200084920192 • IFSC: HDFC0000240</p>
+            <p className="text-slate-500 text-[11px] mt-2">
+              Payment Method: {booking.paymentMethod ? booking.paymentMethod.toUpperCase() : 'ONLINE / CASH'}
+            </p>
+          </div>
+
+          <div className="w-1/2 border border-slate-200 rounded-xl p-3 bg-slate-50/80 text-xs">
+            <div className="flex justify-between py-1 text-slate-600">
+              <span>Taxable Subtotal:</span>
+              <span className="font-semibold">{currency} {Math.round(Number(booking.price) / 1.05).toLocaleString('en-IN')}</span>
+            </div>
+            <div className="flex justify-between py-1 text-slate-600">
+              <span>CGST @ 2.5%:</span>
+              <span>{currency} {Math.round((Number(booking.price) - (Number(booking.price) / 1.05)) / 2).toLocaleString('en-IN')}</span>
+            </div>
+            <div className="flex justify-between py-1 text-slate-600">
+              <span>SGST @ 2.5%:</span>
+              <span>{currency} {Math.round((Number(booking.price) - (Number(booking.price) / 1.05)) / 2).toLocaleString('en-IN')}</span>
+            </div>
+            <div className="flex justify-between py-2 border-t border-slate-300 font-black text-sm text-slate-900 mt-1">
+              <span>TOTAL AMOUNT:</span>
+              <span className="text-primary">{currency} {Number(booking.price).toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Terms & Conditions */}
+        <div className="border-t border-slate-200 pt-3 text-[10px] text-slate-500 leading-relaxed">
+          <p className="font-bold text-slate-700 mb-0.5">Terms & Instructions:</p>
+          <p>1. All rides include sanitized commercial vehicles, verified chauffeurs, passenger insurance, and fuel.</p>
+          <p>2. Free cancellation up to 2 hours prior to scheduled departure. Beyond 2 hours, standard nominal cancellation fees apply.</p>
+          <p>3. Parking beyond complimentary airport waiting and inter-state permit charges are payable as per actual receipts.</p>
+          <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 text-slate-400">
+            <span>Computer generated digital invoice in compliance with CGST Rules, 2017.</span>
+            <span className="font-semibold text-slate-600">Authorized Signatory: GoRido Mobility</span>
           </div>
         </div>
       </div>

@@ -345,20 +345,20 @@ const Login = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[860px] max-h-[92vh] flex flex-col md:flex-row bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden border border-white/20"
+        className="relative w-full max-w-[860px] max-h-[92vh] flex flex-col md:flex-row bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-y-auto md:overflow-hidden border border-white/20"
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close modal"
-          className="absolute top-3 right-3 md:top-4 md:right-4 z-30 w-8 h-8 flex items-center justify-center rounded-full bg-black/10 md:bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          className="absolute top-3 right-3 md:top-4 md:right-4 z-30 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer shadow-xs"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* LEFT COLUMN: Visual Carousel (MakeMyTrip Style) */}
-        <div className="relative w-full md:w-[46%] min-h-[220px] md:min-h-[530px] bg-slate-900 text-white overflow-hidden flex flex-col justify-between p-6 md:p-8">
+        {/* LEFT COLUMN: Visual Carousel (MakeMyTrip Style) - Visible on tablet/desktop */}
+        <div className="hidden md:flex relative md:w-[46%] md:min-h-[530px] bg-slate-900 text-white overflow-hidden flex-col justify-between p-6 md:p-8">
           {/* Background Images */}
           {slides.map((s, idx) => (
             <div
@@ -381,9 +381,6 @@ const Login = () => {
             <span className="text-lg font-black tracking-tight text-white flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
               GoRido
-            </span>
-            <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md bg-white/20 text-white/90 backdrop-blur-xs">
-              Prime Mobility
             </span>
           </div>
 
@@ -512,10 +509,18 @@ const Login = () => {
         </div>
 
         {/* RIGHT COLUMN: Authentication Form */}
-        <div className="w-full md:w-[54%] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[75vh] md:max-h-[580px]">
+        <div className="w-full md:w-[54%] p-5 sm:p-7 md:p-8 flex flex-col justify-between overflow-y-auto max-h-[85vh] md:max-h-[580px]">
           <div>
+            {/* Mobile Header with GoRido Brand */}
+            <div className="flex md:hidden items-center justify-between pb-3 mb-4 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1D61F2] animate-pulse"></span>
+                <span className="text-lg font-black tracking-tight text-slate-900">GoRido</span>
+              </div>
+            </div>
+
             {/* Account Badge: Customer Account */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-[#1D61F2] rounded-full mb-5 border border-blue-100 text-xs font-bold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-[#1D61F2] rounded-full mb-4 border border-blue-100 text-xs font-bold tracking-wide uppercase">
               <Sparkles className="w-3.5 h-3.5 text-[#1D61F2]" />
               <span>Customer Account</span>
             </div>

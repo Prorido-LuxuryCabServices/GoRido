@@ -55,3 +55,15 @@ export const protectOptional = async (req, res, next) => {
     }
     next();
 };
+
+export const authorizeRoles = (...roles) => {
+    return (req, res, next) => {
+        if (!req.user || !roles.includes(req.user.role)) {
+            return res.status(403).json({
+                success: false,
+                message: `Access denied. Role '${req.user?.role || 'guest'}' is not authorized.`
+            });
+        }
+        next();
+    };
+};

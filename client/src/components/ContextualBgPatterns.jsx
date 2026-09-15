@@ -497,34 +497,124 @@ export const TravelLogPattern = () => (
 );
 
 // 11. REUSABLE PAGE FAQ SECTION PATTERN: Knowledge Concentric Arcs & Soft Amber/Blue Ambient Glow
-export const PageFaqPattern = () => (
-  <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
-    <div className="absolute top-10 left-1/3 -translate-x-1/2 w-[480px] h-[320px] bg-blue-500/6 blur-3xl rounded-full pointer-events-none" />
-    <div className="absolute bottom-6 right-1/4 w-[360px] h-[280px] bg-amber-400/5 blur-3xl rounded-full pointer-events-none" />
+// 11. REUSABLE PAGE FAQ SECTION PATTERN: Context-Aware (Services Blueprint, Cars Automotive, Booking Telematics, Airport, Home, General)
+export const PageFaqPattern = ({ context = 'general' }) => {
+  if (context === 'services') {
+    return (
+      <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden w-full h-full" aria-hidden="true">
+        <div className="absolute top-10 left-1/4 w-[480px] h-[320px] bg-blue-500/8 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute bottom-6 right-1/4 w-[360px] h-[280px] bg-sky-400/8 blur-3xl rounded-full pointer-events-none" />
+        <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <pattern id="faq-blueprint-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="40" stroke="#93c5fd" strokeWidth="0.85" strokeDasharray="3 3" opacity="0.22" />
+              <line x1="0" y1="0" x2="40" y2="0" stroke="#93c5fd" strokeWidth="0.85" strokeDasharray="3 3" opacity="0.22" />
+              <path d="M -3 0 L 3 0 M 0 -3 L 0 3" stroke="#2563eb" strokeWidth="1" opacity="0.40" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#faq-blueprint-grid)" />
+          {/* Subtle Services Trajectory Arc */}
+          <path d="M -50 120 C 200 40, 500 200, 900 100" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="6 6" opacity="0.20" />
+        </svg>
+      </div>
+    );
+  }
 
-    <svg className="absolute inset-0 w-full h-full text-[#1D61F2]" xmlns="http://www.w3.org/2000/svg" fill="none">
-      <defs>
-        <pattern id="page-faq-dots" width="36" height="36" patternUnits="userSpaceOnUse">
-          <circle cx="18" cy="18" r="0.85" fill="currentColor" opacity="0.12" />
-        </pattern>
-        <linearGradient id="page-faq-arc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1D61F2" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.03" />
-        </linearGradient>
-      </defs>
+  if (context === 'cars') {
+    return (
+      <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-10 left-1/3 w-[460px] h-[300px] bg-blue-500/6 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute bottom-6 right-1/4 w-[400px] h-[260px] bg-indigo-500/6 blur-3xl rounded-full pointer-events-none" />
+        <svg className="absolute inset-0 w-full h-full text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <pattern id="faq-cars-mesh" width="38" height="38" patternUnits="userSpaceOnUse">
+              <circle cx="19" cy="19" r="0.8" fill="currentColor" opacity="0.12" />
+              <path d="M 38 0 L 0 0 0 38" stroke="currentColor" strokeWidth="0.4" opacity="0.06" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#faq-cars-mesh)" />
+          {/* Automotive Dimension Spline */}
+          <path d="M -30 180 C 250 110, 600 260, 950 160" stroke="currentColor" strokeWidth="1.8" strokeDasharray="8 6" opacity="0.15" />
+          <g transform="translate(180, 80)" opacity="0.3">
+            <circle cx="0" cy="0" r="14" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+            <circle cx="0" cy="0" r="4" fill="currentColor" />
+            <text x="20" y="4" fill="currentColor" stroke="none" fontSize="8" fontWeight="bold" letterSpacing="0.06em">FLEET SPECIFICATIONS</text>
+          </g>
+        </svg>
+      </div>
+    );
+  }
 
-      <rect width="100%" height="100%" fill="url(#page-faq-dots)" />
+  if (context === 'booking') {
+    return (
+      <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-8 left-10 w-[420px] h-[320px] bg-blue-500/6 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute bottom-6 right-10 w-[380px] h-[280px] bg-emerald-500/6 blur-3xl rounded-full pointer-events-none" />
+        <svg className="absolute inset-0 w-full h-full text-[#1D61F2]" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <pattern id="faq-booking-matrix" width="36" height="36" patternUnits="userSpaceOnUse">
+              <circle cx="18" cy="18" r="0.8" fill="currentColor" opacity="0.12" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#faq-booking-matrix)" />
+          {/* Dispatch Telemetry Curve */}
+          <path d="M -20 140 C 200 90, 480 220, 850 130" stroke="currentColor" strokeWidth="1.6" strokeDasharray="6 6" opacity="0.18" />
+          <circle cx="85%" cy="30%" r="70" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" opacity="0.15" />
+        </svg>
+      </div>
+    );
+  }
 
-      {/* Sweeping Concentric Help / FAQ Arcs */}
-      <circle cx="50" cy="80" r="80" stroke="url(#page-faq-arc-grad)" strokeWidth="1" strokeDasharray="4 6" />
-      <circle cx="50" cy="80" r="140" stroke="url(#page-faq-arc-grad)" strokeWidth="1.2" strokeDasharray="6 8" />
+  if (context === 'home') {
+    return (
+      <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-1/4 right-1/4 w-[500px] h-[350px] bg-blue-500/6 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[350px] bg-indigo-500/6 blur-3xl rounded-full pointer-events-none" />
+        <svg className="absolute inset-0 w-full h-full text-[#1D61F2]" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <pattern id="faq-home-matrix" width="40" height="40" patternUnits="userSpaceOnUse">
+              <circle cx="20" cy="20" r="0.9" fill="currentColor" opacity="0.11" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#faq-home-matrix)" />
+          {/* National Corridor Horizon Splines */}
+          <path d="M -40 180 C 240 100, 560 260, 920 140 C 1200 60, 1500 200, 1850 110" stroke="currentColor" strokeWidth="1.8" strokeDasharray="8 6" opacity="0.14" />
+          <circle cx="10%" cy="40%" r="60" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.15" />
+        </svg>
+      </div>
+    );
+  }
 
-      {/* Query Ripple Wave (Bottom Right) */}
-      <circle cx="880" cy="380" r="110" stroke="url(#page-faq-arc-grad)" strokeWidth="1" strokeDasharray="5 7" />
-      <circle cx="880" cy="380" r="190" stroke="url(#page-faq-arc-grad)" strokeWidth="0.8" strokeDasharray="8 10" opacity="0.6" />
-    </svg>
-  </div>
-);
+  // General fallback pattern
+  return (
+    <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+      <div className="absolute top-10 left-1/3 -translate-x-1/2 w-[480px] h-[320px] bg-blue-500/6 blur-3xl rounded-full pointer-events-none" />
+      <div className="absolute bottom-6 right-1/4 w-[360px] h-[280px] bg-amber-400/5 blur-3xl rounded-full pointer-events-none" />
+
+      <svg className="absolute inset-0 w-full h-full text-[#1D61F2]" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <defs>
+          <pattern id="page-faq-dots" width="36" height="36" patternUnits="userSpaceOnUse">
+            <circle cx="18" cy="18" r="0.85" fill="currentColor" opacity="0.12" />
+          </pattern>
+          <linearGradient id="page-faq-arc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1D61F2" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.03" />
+          </linearGradient>
+        </defs>
+
+        <rect width="100%" height="100%" fill="url(#page-faq-dots)" />
+
+        {/* Sweeping Concentric Help / FAQ Arcs */}
+        <circle cx="50" cy="80" r="80" stroke="url(#page-faq-arc-grad)" strokeWidth="1" strokeDasharray="4 6" />
+        <circle cx="50" cy="80" r="140" stroke="url(#page-faq-arc-grad)" strokeWidth="1.2" strokeDasharray="6 8" />
+
+        {/* Query Ripple Wave (Bottom Right) */}
+        <circle cx="880" cy="380" r="110" stroke="url(#page-faq-arc-grad)" strokeWidth="1" strokeDasharray="5 7" />
+        <circle cx="880" cy="380" r="190" stroke="url(#page-faq-arc-grad)" strokeWidth="0.8" strokeDasharray="8 10" opacity="0.6" />
+      </svg>
+    </div>
+  );
+};
 
 // 12. STATS COUNTER & TRUST METRICS PATTERN: Data Telemetry Matrix & Milestone Accents
 export const StatsCounterPattern = () => (
@@ -837,6 +927,161 @@ export const RouteCorridorPattern = () => (
         <circle cx="0" cy="0" r="14" strokeWidth="1" strokeDasharray="3 3" />
         <circle cx="0" cy="0" r="4" fill="currentColor" />
         <text x="20" y="4" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">FASTAG TOLL CORRIDOR</text>
+      </g>
+    </svg>
+  </div>
+);
+
+// 23. BLUEPRINT DASHED GRID PATTERN (From Reference Image 1)
+// Precision sky-blue gradient base with dashed architectural grid and intersection crosshair '+' markers
+export const BlueprintGridPattern = ({
+  className = '',
+  gridSize = 44,
+  opacity = 0.22,
+  withGlow = true,
+  patternId = 'blueprint-dashed-grid'
+}) => (
+  <div className={`absolute inset-0 pointer-events-none select-none z-0 overflow-hidden w-full h-full ${className}`} aria-hidden="true">
+    {/* Soft sky-blue to crisp white background gradient from img 1 */}
+    <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-[#EFF6FF]/85 via-[#F6FAFF]/65 to-white/95" />
+
+    {withGlow && (
+      <>
+        <div className="absolute -top-24 left-1/4 w-[540px] h-[380px] bg-blue-400/10 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 -right-20 w-[480px] h-[480px] bg-sky-300/8 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute bottom-10 left-1/3 w-[420px] h-[320px] bg-indigo-300/8 blur-3xl rounded-full pointer-events-none" />
+      </>
+    )}
+
+    <svg
+      className="absolute inset-0 w-full h-full"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+    >
+      <defs>
+        <pattern
+          id={patternId}
+          width={gridSize}
+          height={gridSize}
+          patternUnits="userSpaceOnUse"
+        >
+          {/* Dashed vertical grid line */}
+          <line
+            x1="0"
+            y1="0"
+            x2="0"
+            y2={gridSize}
+            stroke="#93c5fd"
+            strokeWidth="0.85"
+            strokeDasharray="3 3"
+            opacity={opacity}
+          />
+          {/* Dashed horizontal grid line */}
+          <line
+            x1="0"
+            y1="0"
+            x2={gridSize}
+            y2="0"
+            stroke="#93c5fd"
+            strokeWidth="0.85"
+            strokeDasharray="3 3"
+            opacity={opacity}
+          />
+          {/* Intersection crosshair / plus '+' tick marks matching img 1 */}
+          <path
+            d="M -3 0 L 3 0 M 0 -3 L 0 3"
+            stroke="#2563eb"
+            strokeWidth="0.95"
+            strokeLinecap="round"
+            opacity={Math.min(opacity * 1.8, 0.42)}
+          />
+        </pattern>
+      </defs>
+
+      <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+    </svg>
+  </div>
+);
+
+// 24. CONTACT HELPDESK PATTERN: 24/7 Hotline Signal Waves & Telematics Support Nodes (Contact.jsx)
+export const ContactHelpdeskPattern = () => (
+  <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+    <div className="absolute top-10 left-1/4 w-[500px] h-[380px] bg-blue-500/8 blur-3xl rounded-full pointer-events-none" />
+    <div className="absolute bottom-10 right-1/4 w-[460px] h-[340px] bg-emerald-500/6 blur-3xl rounded-full pointer-events-none" />
+
+    <svg className="absolute inset-0 w-full h-full text-[#1D61F2]" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <defs>
+        <pattern id="contact-support-matrix" width="40" height="40" patternUnits="userSpaceOnUse">
+          <circle cx="20" cy="20" r="0.85" fill="currentColor" opacity="0.12" />
+          <path d="M 40 0 L 0 0 0 40" stroke="currentColor" strokeWidth="0.4" opacity="0.06" />
+        </pattern>
+        <linearGradient id="contact-wave-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#1D61F2" stopOpacity="0.22" />
+          <stop offset="60%" stopColor="#059669" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.02" />
+        </linearGradient>
+      </defs>
+
+      <rect width="100%" height="100%" fill="url(#contact-support-matrix)" />
+
+      {/* 24/7 Helpline Signal Frequency Wave (Left to Right) */}
+      <path
+        d="M -30 180 C 220 120, 480 260, 800 160 C 1120 70, 1420 220, 1800 140"
+        stroke="url(#contact-wave-grad)"
+        strokeWidth="2"
+        strokeDasharray="6 6"
+      />
+
+      {/* Dispatch Hotline Concourse Node */}
+      <g transform="translate(180, 120)" opacity="0.35">
+        <circle cx="0" cy="0" r="18" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+        <circle cx="0" cy="0" r="5" fill="currentColor" />
+        <text x="24" y="4" fill="currentColor" fontSize="9" fontWeight="bold" letterSpacing="0.08em">24/7 PRIORITY CONCIERGE</text>
+      </g>
+
+      {/* Dedicated Support Communication Arc (Top Right) */}
+      <circle cx="88%" cy="20%" r="80" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" opacity="0.16" />
+      <circle cx="88%" cy="20%" r="140" stroke="currentColor" strokeWidth="1.2" strokeDasharray="6 6" opacity="0.1" />
+    </svg>
+  </div>
+);
+
+// 25. WORKFLOW STEPS PATTERN: Sequential 4-Step Milestone Connector Spline (HowItWorks.jsx)
+export const WorkflowStepsPattern = () => (
+  <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+    <div className="absolute top-1/3 left-1/3 w-[520px] h-[340px] bg-blue-500/6 blur-3xl rounded-full pointer-events-none" />
+    <div className="absolute bottom-10 right-10 w-[400px] h-[300px] bg-emerald-500/6 blur-3xl rounded-full pointer-events-none" />
+
+    <svg className="absolute inset-0 w-full h-full text-[#1D61F2]" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <defs>
+        <pattern id="workflow-dots" width="38" height="38" patternUnits="userSpaceOnUse">
+          <circle cx="19" cy="19" r="0.85" fill="currentColor" opacity="0.11" />
+        </pattern>
+        <linearGradient id="workflow-spline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
+          <stop offset="50%" stopColor="#1D61F2" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.15" />
+        </linearGradient>
+      </defs>
+
+      <rect width="100%" height="100%" fill="url(#workflow-dots)" />
+
+      {/* Sequential 4-Stage Booking Journey Spline */}
+      <path
+        d="M 0 160 C 350 90, 700 240, 1100 140 C 1450 60, 1750 180, 2000 120"
+        stroke="url(#workflow-spline-grad)"
+        strokeWidth="2.2"
+        strokeDasharray="8 6"
+      />
+
+      {/* Milestone Waypoint Beacons */}
+      <g transform="translate(320, 115)" opacity="0.35">
+        <circle cx="0" cy="0" r="12" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+        <circle cx="0" cy="0" r="3.5" fill="#10b981" />
+      </g>
+      <g transform="translate(1100, 140)" opacity="0.35">
+        <circle cx="0" cy="0" r="14" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+        <circle cx="0" cy="0" r="4" fill="#1D61F2" />
       </g>
     </svg>
   </div>

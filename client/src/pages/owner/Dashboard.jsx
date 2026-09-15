@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { assets } from '../../assets/assets';
 import Title from '../../components/owner/Title';
 import { useAppContext } from '../../context/AppContext';
+import { getCarDisplayImage } from '../../carViewImages';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 
@@ -107,11 +108,13 @@ const Dashboard = () => {
                 {data.recentBookings.map((b) => (
                   <tr key={b._id} className="text-gray-700">
                     <td className="py-3 font-semibold text-gray-900 flex items-center gap-2">
-                      <img
-                        src={b.car?.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
-                        alt=""
-                        className="w-10 h-8 rounded-lg object-cover bg-light"
-                      />
+                      <div className="w-10 h-8 rounded-lg bg-gradient-to-b from-slate-50 to-slate-100/60 p-0.5 border border-borderColor flex items-center justify-center shrink-0 overflow-hidden">
+                        <img
+                          src={getCarDisplayImage(b.car)}
+                          alt=""
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      </div>
                       <span>{b.car?.brand} {b.car?.model}</span>
                     </td>
                     <td className="py-3">

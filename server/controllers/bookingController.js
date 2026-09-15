@@ -78,7 +78,11 @@ export const createBooking = async (req, res) => {
             distanceKm = 50,
             packageHours = 2,
             couponCode = "",
-            paymentMethod = "pay_on_pickup"
+            paymentMethod = "pay_on_pickup",
+            bookingMode = "category",
+            bookedSegment = "standard",
+            bookedTierName = "",
+            bookedModels = ""
         } = req.body;
 
         if (!carId || !pickupDate || (!pickupLocation && !dropLocation)) {
@@ -147,6 +151,10 @@ export const createBooking = async (req, res) => {
             car: carId,
             owner: ownerId,
             user: userId,
+            bookingMode,
+            bookedSegment,
+            bookedTierName,
+            bookedModels,
             serviceType,
             tripSubtype,
             airportName,

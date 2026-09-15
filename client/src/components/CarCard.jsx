@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { assets } from '../assets/assets';
 import { useNavigate } from 'react-router-dom';
-import { getCarViewImages } from '../carViewImages';
+import { getCarViewImages, getCarDisplayImage } from '../carViewImages';
 import { useAppContext } from '../context/AppContext';
 import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle, Crown, Gem, BusFront, Bus, Briefcase, Star, Car as CarIcon, Zap, Layers } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -23,8 +23,7 @@ const SEGMENT_ICONS = {
 const CarCard = ({ car, index = 0 }) => {
   const { currency = '₹', setBookingDraft } = useAppContext() || {};
   const navigate = useNavigate();
-  const viewImages = getCarViewImages(car);
-  const cardImage = viewImages?.f3qv || viewImages?.front || car?.image;
+  const cardImage = getCarDisplayImage(car);
 
   const segment = getSegmentForCar(car);
 
@@ -54,7 +53,7 @@ const CarCard = ({ car, index = 0 }) => {
         pickupLocation: car.location || 'Delhi'
       }));
     }
-    navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&pickupLocation=${car.location || 'Delhi'}`);
+    navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
     window.scrollTo(0, 0);
   };
 
@@ -79,11 +78,11 @@ const CarCard = ({ car, index = 0 }) => {
 
         <div>
           {/* Card Header / Image */}
-          <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+          <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100/60 p-4 flex items-center justify-center">
             <img
               src={cardImage}
               alt={`${car.brand} ${car.model}`}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
             />
 
             {(() => {
@@ -133,7 +132,7 @@ const CarCard = ({ car, index = 0 }) => {
             </div>
 
             {/* Service Availability Badges with Rich Pastel Colors */}
-            <div className="flex items-center gap-1.5 mt-4 text-[11px] font-semibold">
+            <div className="flex flex-wrap items-center gap-1.5 mt-4 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-100/80">
                 <PlaneTakeoff size={12} className="text-blue-600" /> Airport
               </span>
@@ -160,21 +159,21 @@ const CarCard = ({ car, index = 0 }) => {
         </div>
 
         {/* Action Buttons */}
-        <div className="p-5 pt-0 flex items-center gap-2">
+        <div className="p-4 sm:p-5 pt-0 flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => {
               navigate(`/car-details/${car._id}`);
               window.scrollTo(0, 0);
             }}
-            className="flex-1 py-2.5 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer text-center"
+            className="flex-1 py-2.5 px-1.5 sm:px-3 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer text-center whitespace-nowrap"
           >
             View Details
           </button>
           <button
             type="button"
             onClick={handleBookNow}
-            className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-xs hover:shadow cursor-pointer text-center inline-flex items-center justify-center gap-1"
+            className="flex-1 py-2.5 px-1.5 sm:px-3 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-xs hover:shadow cursor-pointer text-center inline-flex items-center justify-center gap-1 whitespace-nowrap"
           >
             <span>Book Cab</span>
             <ArrowRight size={13} />

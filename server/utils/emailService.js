@@ -188,7 +188,7 @@ export const sendBookingConfirmationEmail = async ({ booking, customerEmail }) =
                         </div>
                     </div>
                     <div class="footer">
-                        GoRido Mobility Services • Sahastradhara Road, Dehradun, Uttarakhand • +91 9873041678
+                        GoRido Mobility Services • Pan-India Executive Chauffeur Services • +91 9873041678
                     </div>
                 </div>
             </body>

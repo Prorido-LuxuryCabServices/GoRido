@@ -20,6 +20,7 @@ import {
 import SEO from '../components/SEO';
 import RouteHubs from '../components/RouteHubs';
 import PageFaqSection from '../components/PageFaqSection';
+import { BlueprintGridPattern } from '../components/ContextualBgPatterns';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
@@ -387,7 +388,8 @@ const Services = () => {
   const handleBookService = (service) => {
     const serviceType = service.serviceType || "outstation_oneway";
     setBookingDraft(prev => ({ ...prev, serviceType }));
-    window.open(`/booking?serviceType=${serviceType}`, '_blank', 'noopener,noreferrer');
+    navigate(`/booking?serviceType=${serviceType}`);
+    window.scrollTo(0, 0);
   };
 
   const schema = {
@@ -404,32 +406,18 @@ const Services = () => {
   };
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-slate-50/50">
+    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative w-full min-h-screen overflow-hidden bg-slate-50/50 pb-20 sm:pb-8">
       <SEO
         title="Mobility Services & Transparent Pricing"
         description="Explore GoRido's full range of car rental services: Premium Airport Transfers, Chauffeur-Driven Luxury, Wedding Car Rentals, Intercity Outstation Cabs, Corporate Cabs, Hourly Cabs, Private Group Vans, and Luxury Charter Coaches."
         schema={schema}
       />
 
+      {/* Continuous Full-Screen Blueprint Grid Lattice & Crosshairs (from img 1) */}
+      <BlueprintGridPattern patternId="services-page-blueprint" opacity={0.22} />
+
       {/* Hero Header - Clean Light Edition */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-18 md:py-24 border-b border-borderColor/60">
-        <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[320px] bg-blue-500/10 blur-3xl rounded-full pointer-events-none" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-indigo-500/5 blur-3xl rounded-full pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-sky-500/5 blur-3xl rounded-full pointer-events-none" />
-
-        {/* Decorative Trajectory Navigation Arcs */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-          <svg className="absolute w-full h-full text-blue-500/[0.08]" viewBox="0 0 1200 400" fill="none" preserveAspectRatio="none">
-            <path d="M -50 350 C 300 350, 450 80, 850 60 C 1050 50, 1150 150, 1250 120" stroke="currentColor" strokeWidth="2" strokeDasharray="8 6" />
-            <path d="M -50 380 C 280 380, 430 110, 830 90 C 1030 80, 1130 180, 1250 150" stroke="currentColor" strokeWidth="1" strokeOpacity="0.5" />
-            <circle cx="850" cy="60" r="5" fill="#2563EB" fillOpacity="0.4" />
-            <circle cx="450" cy="80" r="4" fill="#38BDF8" fillOpacity="0.4" />
-          </svg>
-          <div className="absolute top-12 left-1/4 w-3 h-3 rounded-full border border-blue-400/40" />
-          <div className="absolute bottom-16 right-1/4 w-4 h-4 rounded-full border border-indigo-400/40" />
-        </div>
-
+      <section className="relative overflow-hidden py-18 md:py-24 border-b border-borderColor/40">
         <div className="relative z-10 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto text-center">
           <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
@@ -460,10 +448,9 @@ const Services = () => {
       </section>
 
       {/* Services List Section with Directional Animations */}
-      <section className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-14 md:py-20 overflow-x-clip">
+      <section className="relative w-full py-14 md:py-20 overflow-visible">
         {/* Page-Level Background Motifs & Ambient Auras */}
         <div className="absolute inset-0 pointer-events-none select-none z-0">
-          <div className="absolute inset-0 bg-dot-matrix-subtle opacity-25" />
           {/* Ambient Glows along the stream */}
           <div className="absolute top-20 -left-48 w-96 h-96 bg-blue-500/[0.04] rounded-full blur-3xl" />
           <div className="absolute top-[35%] -right-48 w-[450px] h-[450px] bg-emerald-500/[0.04] rounded-full blur-3xl" />
@@ -477,7 +464,7 @@ const Services = () => {
           </svg>
         </div>
 
-        <div className="relative z-10 space-y-14 sm:space-y-18">
+        <div className="relative z-10 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto space-y-14 sm:space-y-18">
           {displayServices.map((service, index) => {
             const isReversed = index % 2 === 1;
             const features = service.features || [
@@ -718,6 +705,7 @@ const Services = () => {
 
       {/* Services & Fares FAQs Section */}
       <PageFaqSection
+        patternContext="services"
         badge="Services & Fares FAQs"
         title="Frequently Asked Questions on Services & Tariffs"
         subtitle="Clear answers on one-way distance billing, hourly city packages, airport flight wait times, and corporate invoicing."

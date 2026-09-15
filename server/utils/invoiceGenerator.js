@@ -24,20 +24,21 @@ export const generateInvoicePDF = (booking, stream) => {
     const borderColor = "#E2E8F0";  // Slate 200
 
     const companyGstin = process.env.COMPANY_GSTIN || "07AABCG1234F1Z5";
-    const companyPan = companyGstin.slice(2, 12);
+    const companyPan = companyGstin.length >= 12 ? companyGstin.slice(2, 12) : "AABCG1234F";
     const sacCode = "9966";
 
     // 1. Header Card Banner
-    doc.rect(36, 36, 523, 74).fill("#F0F6FF");
+    doc.rect(36, 36, 523, 72).fill("#F0F6FF");
 
     // Brand Logo & Subtitle
     doc.fillColor(primaryColor).fontSize(24).font("Helvetica-Bold").text("GoRido", 52, 48);
-    doc.fillColor(mutedColor).fontSize(8.5).font("Helvetica").text("PREMIUM CHAUFFEUR & AIRPORT MOBILITY", 52, 75);
-    doc.fillColor(darkColor).fontSize(7.5).font("Helvetica").text("GoRido Mobility Solutions Private Limited", 52, 87);
+    doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text("PREMIUM CHAUFFEUR & AIRPORT MOBILITY", 52, 74);
+    doc.fillColor(darkColor).fontSize(7.5).font("Helvetica").text("GoRido Mobility Solutions Private Limited", 52, 85);
 
     // Invoice Meta (Top Right)
     doc.fillColor(darkColor).fontSize(13).font("Helvetica-Bold").text("TAX INVOICE", 380, 48, { align: "right" });
-    const invoiceNum = `INV-${booking._id.toString().slice(-8).toUpperCase()}`;
+    const bookingIdStr = booking._id ? booking._id.toString() : "00000000";
+    const invoiceNum = `INV-${bookingIdStr.slice(-8).toUpperCase()}`;
     const invoiceDate = new Date(booking.createdAt || Date.now()).toLocaleDateString("en-IN", {
         day: "2-digit",
         month: "short",
@@ -45,70 +46,73 @@ export const generateInvoicePDF = (booking, stream) => {
     });
 
     doc.fillColor(mutedColor).fontSize(8.5).font("Helvetica");
-    doc.text(`Invoice No: ${invoiceNum}`, 380, 66, { align: "right" });
-    doc.text(`Date of Issue: ${invoiceDate}`, 380, 78, { align: "right" });
-    doc.fillColor(primaryColor).font("Helvetica-Bold").text(`GSTIN: ${companyGstin}`, 380, 90, { align: "right" });
+    doc.text(`Invoice No: ${invoiceNum}`, 380, 65, { align: "right" });
+    doc.text(`Date of Issue: ${invoiceDate}`, 380, 77, { align: "right" });
+    doc.fillColor(primaryColor).font("Helvetica-Bold").text(`GSTIN: ${companyGstin}`, 380, 89, { align: "right" });
 
     // 2. Company & Billed-To Grid
-    let y = 120;
-    doc.rect(36, y, 523, 86).strokeColor(borderColor).lineWidth(1).stroke();
+    let y = 116;
+    doc.rect(36, y, 523, 80).strokeColor(borderColor).lineWidth(1).stroke();
 
     // Left Column: Service Provider Info
-    doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica-Bold").text("SERVICE PROVIDER (SUPPLIER)", 48, y + 8);
-    doc.fillColor(darkColor).fontSize(9).font("Helvetica-Bold").text("GoRido Mobility Solutions Pvt. Ltd.", 48, y + 20);
-    doc.fillColor(mutedColor).fontSize(8).font("Helvetica");
-    doc.text("Headquarters: Level 4, Aerocity Tower B, IGI Airport", 48, y + 32);
-    doc.text("New Delhi, Delhi - 110037, India", 48, y + 43);
-    doc.text(`PAN: ${companyPan} • SAC Code: ${sacCode}`, 48, y + 54);
-    doc.text("Support: +91 9873041678 • cs@gorido.in", 48, y + 65);
+    doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("SERVICE PROVIDER (SUPPLIER)", 48, y + 8);
+    doc.fillColor(darkColor).fontSize(9).font("Helvetica-Bold").text("GoRido Mobility Solutions Pvt. Ltd.", 48, y + 19);
+    doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica");
+    doc.text("Headquarters: Level 4, Aerocity Tower B, IGI Airport", 48, y + 30);
+    doc.text("New Delhi, Delhi - 110037, India", 48, y + 40);
+    doc.text(`PAN: ${companyPan} • SAC Code: ${sacCode}`, 48, y + 50);
+    doc.text("Support: +91 9873041678 • cs@gorido.in", 48, y + 60);
 
     // Right Column: Customer / Passenger Details
-    doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica-Bold").text("BILLED TO (RECIPIENT)", 310, y + 8);
-    doc.fillColor(darkColor).fontSize(9.5).font("Helvetica-Bold").text(booking.customerName || booking.user?.name || "Valued Customer", 310, y + 20);
-    doc.fillColor(mutedColor).fontSize(8).font("Helvetica");
-    doc.text(`Phone: ${booking.customerPhone || "N/A"}`, 310, y + 32);
-    doc.text(`Email: ${booking.customerEmail || "N/A"}`, 310, y + 43);
+    doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("BILLED TO (PASSENGER / RECIPIENT)", 310, y + 8);
+    const custName = booking.customerName || (booking.user && booking.user.name) || "Valued Customer";
+    doc.fillColor(darkColor).fontSize(9.5).font("Helvetica-Bold").text(custName, 310, y + 19);
+    doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica");
+    doc.text(`Phone: ${booking.customerPhone || "N/A"}`, 310, y + 30);
+    doc.text(`Email: ${booking.customerEmail || (booking.user && booking.user.email) || "N/A"}`, 310, y + 40);
     if (booking.customerGstin) {
-        doc.fillColor(primaryColor).font("Helvetica-Bold").text(`Customer GSTIN: ${booking.customerGstin}`, 310, y + 54);
+        doc.fillColor(primaryColor).font("Helvetica-Bold").text(`Customer GSTIN: ${booking.customerGstin}`, 310, y + 50);
         doc.font("Helvetica");
     } else {
-        doc.text("Place of Supply: Inter-City / Airport Zone", 310, y + 54);
+        doc.text("Place of Supply: Inter-City / Airport Zone", 310, y + 50);
     }
-    doc.text("Reverse Charge Applicable: NO", 310, y + 65);
+    doc.text("Reverse Charge Applicable: NO", 310, y + 60);
 
     // 3. Journey Details Section
-    y = 216;
-    doc.rect(36, y, 523, 44).fill(lightBg);
-    doc.rect(36, y, 523, 44).strokeColor(borderColor).stroke();
+    y = 204;
+    doc.rect(36, y, 523, 42).fill(lightBg);
+    doc.rect(36, y, 523, 42).strokeColor(borderColor).stroke();
 
     const carName = booking.car ? `${booking.car.brand} ${booking.car.model}` : "Chauffeur Vehicle";
     const srvType = booking.serviceType ? booking.serviceType.replace(/_/g, " ").toUpperCase() : "CAB TRANSFER";
     const pickupDateStr = booking.pickupDate ? new Date(booking.pickupDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "N/A";
 
-    doc.fillColor(darkColor).fontSize(8.5).font("Helvetica-Bold");
-    doc.text(`Vehicle: ${carName}`, 48, y + 8);
-    doc.text(`Service: ${srvType}`, 220, y + 8);
-    doc.text(`Pickup: ${pickupDateStr} (${booking.pickupTime || "10:00 AM"})`, 380, y + 8);
+    doc.fillColor(darkColor).fontSize(8).font("Helvetica-Bold");
+    doc.text(`Vehicle: ${carName}`, 48, y + 7);
+    doc.text(`Service: ${srvType}`, 220, y + 7);
+    doc.text(`Pickup: ${pickupDateStr} (${booking.pickupTime || "10:00 AM"})`, 380, y + 7);
 
-    doc.fillColor(mutedColor).fontSize(8).font("Helvetica");
-    doc.text(`From: ${(booking.pickupLocation || "N/A").slice(0, 36)}`, 48, y + 24);
+    doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica");
+    const pickLoc = (booking.pickupLocation || "N/A").slice(0, 36);
+    const dropLoc = (booking.dropLocation || "N/A").slice(0, 36);
+    doc.text(`From: ${pickLoc}`, 48, y + 22);
     if (booking.dropLocation) {
-        doc.text(`To: ${booking.dropLocation.slice(0, 36)}`, 220, y + 24);
+        doc.text(`To: ${dropLoc}`, 220, y + 22);
     }
     if (booking.driverName) {
-        doc.fillColor("#059669").font("Helvetica-Bold").text(`Chauffeur: ${booking.driverName}`, 380, y + 24);
+        doc.fillColor("#059669").font("Helvetica-Bold").text(`Chauffeur: ${booking.driverName}`, 380, y + 22);
     }
 
     // 4. Line Items Table Header
-    y = 270;
-    doc.rect(36, y, 523, 22).fill(primaryColor);
-    doc.fillColor("#FFFFFF").fontSize(8.5).font("Helvetica-Bold");
-    doc.text("#", 46, y + 6);
-    doc.text("SERVICE DESCRIPTION", 70, y + 6);
-    doc.text("SAC", 280, y + 6);
-    doc.text("QTY", 330, y + 6, { align: "center" });
-    doc.text("TAXABLE (INR)", 400, y + 6, { align: "right" });
-    doc.text("TOTAL (INR)", 500, y + 6, { align: "right" });
+    y = 254;
+    doc.rect(36, y, 523, 20).fill(primaryColor);
+    doc.fillColor("#FFFFFF").fontSize(8).font("Helvetica-Bold");
+    doc.text("#", 36, y + 6, { width: 28, align: "center" });
+    doc.text("SERVICE DESCRIPTION", 68, y + 6, { width: 250 });
+    doc.text("SAC", 320, y + 6, { width: 40, align: "center" });
+    doc.text("QTY", 362, y + 6, { width: 30, align: "center" });
+    doc.text("TAXABLE (INR)", 394, y + 6, { width: 75, align: "right" });
+    doc.text("TOTAL (INR)", 471, y + 6, { width: 80, align: "right" });
 
     // Calculate itemized pricing breakdown
     const totalPrice = Number(booking.price) || 0;
@@ -119,21 +123,21 @@ export const generateInvoicePDF = (booking, stream) => {
     const sgstAmount = Math.round((totalGst - cgstAmount) * 100) / 100;
 
     let rowIdx = 1;
-    y += 22;
+    y += 20;
 
     const addTableRow = (desc, taxableVal) => {
-        doc.rect(36, y, 523, 20).fill(rowIdx % 2 === 0 ? "#FAFAFA" : "#FFFFFF");
-        doc.rect(36, y, 523, 20).strokeColor(borderColor).stroke();
+        doc.rect(36, y, 523, 19).fill(rowIdx % 2 === 0 ? "#FAFAFA" : "#FFFFFF");
+        doc.rect(36, y, 523, 19).strokeColor(borderColor).stroke();
 
-        doc.fillColor(darkColor).fontSize(8).font("Helvetica");
-        doc.text(String(rowIdx), 46, y + 6);
-        doc.text(desc, 70, y + 6);
-        doc.text(sacCode, 280, y + 6);
-        doc.text("1", 330, y + 6, { align: "center" });
-        doc.text(`Rs. ${formatINR(taxableVal)}`, 400, y + 6, { align: "right" });
-        doc.font("Helvetica-Bold").text(`Rs. ${formatINR(taxableVal)}`, 500, y + 6, { align: "right" });
+        doc.fillColor(darkColor).fontSize(7.5).font("Helvetica");
+        doc.text(String(rowIdx), 36, y + 5, { width: 28, align: "center" });
+        doc.text(desc, 68, y + 5, { width: 250 });
+        doc.text(sacCode, 320, y + 5, { width: 40, align: "center" });
+        doc.text("1", 362, y + 5, { width: 30, align: "center" });
+        doc.text(`Rs. ${formatINR(taxableVal)}`, 394, y + 5, { width: 75, align: "right" });
+        doc.font("Helvetica-Bold").text(`Rs. ${formatINR(taxableVal)}`, 471, y + 5, { width: 80, align: "right" });
 
-        y += 20;
+        y += 19;
         rowIdx++;
     };
 
@@ -159,63 +163,64 @@ export const generateInvoicePDF = (booking, stream) => {
     if (booking.fareBreakdown?.discount > 0 || booking.discountAmount > 0) {
         const disc = booking.fareBreakdown?.discount || booking.discountAmount;
         doc.rect(36, y, 523, 18).fill("#ECFDF5");
-        doc.fillColor("#059669").fontSize(8).font("Helvetica-Bold");
-        doc.text(`Promo Coupon Discount (${booking.couponCode || "COUPON"})`, 70, y + 5);
-        doc.text(`- Rs. ${formatINR(disc)}`, 500, y + 5, { align: "right" });
+        doc.fillColor("#059669").fontSize(7.5).font("Helvetica-Bold");
+        doc.text(`Promo Coupon Discount (${booking.couponCode || "COUPON"})`, 68, y + 4, { width: 250 });
+        doc.text(`- Rs. ${formatINR(disc)}`, 471, y + 4, { width: 80, align: "right" });
         y += 18;
     }
 
-    // 5. Tax Summary Box
-    y += 10;
+    // 5. Tax Summary Box & Payment Info
+    y += 8;
     const taxBoxY = y;
-    doc.rect(290, taxBoxY, 269, 110).fill(lightBg);
-    doc.rect(290, taxBoxY, 269, 110).strokeColor(borderColor).stroke();
+    doc.rect(290, taxBoxY, 269, 96).fill(lightBg);
+    doc.rect(290, taxBoxY, 269, 96).strokeColor(borderColor).stroke();
 
-    doc.fillColor(darkColor).fontSize(8.5).font("Helvetica");
-    doc.text("Taxable Value (Subtotal):", 305, taxBoxY + 10);
-    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(taxableTotal)}`, 545, taxBoxY + 10, { align: "right" });
+    doc.fillColor(darkColor).fontSize(8).font("Helvetica");
+    doc.text("Taxable Value (Subtotal):", 302, taxBoxY + 8, { width: 140 });
+    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(taxableTotal)}`, 445, taxBoxY + 8, { width: 104, align: "right" });
 
-    doc.font("Helvetica").text("CGST @ 2.50%:", 305, taxBoxY + 26);
-    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(cgstAmount)}`, 545, taxBoxY + 26, { align: "right" });
+    doc.font("Helvetica").text("CGST @ 2.50%:", 302, taxBoxY + 22, { width: 140 });
+    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(cgstAmount)}`, 445, taxBoxY + 22, { width: 104, align: "right" });
 
-    doc.font("Helvetica").text("SGST / UTGST @ 2.50%:", 305, taxBoxY + 42);
-    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(sgstAmount)}`, 545, taxBoxY + 42, { align: "right" });
+    doc.font("Helvetica").text("SGST / UTGST @ 2.50%:", 302, taxBoxY + 36, { width: 140 });
+    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(sgstAmount)}`, 445, taxBoxY + 36, { width: 104, align: "right" });
 
-    doc.moveTo(305, taxBoxY + 60).lineTo(545, taxBoxY + 60).strokeColor(borderColor).stroke();
+    doc.moveTo(302, taxBoxY + 52).lineTo(549, taxBoxY + 52).strokeColor(borderColor).stroke();
 
-    doc.fillColor(darkColor).fontSize(10.5).font("Helvetica-Bold").text("TOTAL INVOICE VALUE:", 305, taxBoxY + 70);
-    doc.fillColor(primaryColor).fontSize(12).text(`Rs. ${formatINR(totalPrice)}`, 545, taxBoxY + 68, { align: "right" });
+    doc.fillColor(darkColor).fontSize(9.5).font("Helvetica-Bold").text("TOTAL INVOICE VALUE:", 302, taxBoxY + 60, { width: 145 });
+    doc.fillColor(primaryColor).fontSize(11).text(`Rs. ${formatINR(totalPrice)}`, 445, taxBoxY + 59, { width: 104, align: "right" });
 
     const isPaid = booking.paymentStatus === "paid";
-    doc.fillColor(isPaid ? "#059669" : "#D97706").fontSize(8).font("Helvetica-Bold")
-        .text(`Payment: ${isPaid ? "PAID (Razorpay Confirmed)" : "PENDING (Pay Chauffeur on Pickup)"}`, 305, taxBoxY + 92);
+    doc.fillColor(isPaid ? "#059669" : "#D97706").fontSize(7.5).font("Helvetica-Bold")
+        .text(`Payment: ${isPaid ? "PAID (Confirmed Online)" : "PENDING (Pay Chauffeur on Pickup)"}`, 302, taxBoxY + 79, { width: 247 });
 
     // Left side: Bank & Verification Info
-    doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica-Bold").text("PAYMENT & BANK DETAILS", 36, taxBoxY + 10);
-    doc.fillColor(darkColor).fontSize(8).font("Helvetica");
-    doc.text("Bank: HDFC Bank Ltd.", 36, taxBoxY + 22);
-    doc.text("Account Name: GoRido Mobility Solutions Pvt Ltd", 36, taxBoxY + 34);
-    doc.text("Account No: 50200084920192", 36, taxBoxY + 46);
-    doc.text("IFSC: HDFC0000240 • Aerocity Branch", 36, taxBoxY + 58);
-    doc.text(`Booking Reference: ${booking._id}`, 36, taxBoxY + 70);
+    doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("PAYMENT & BANK DETAILS", 36, taxBoxY + 8);
+    doc.fillColor(darkColor).fontSize(7.5).font("Helvetica");
+    doc.text("Bank: HDFC Bank Ltd.", 36, taxBoxY + 20);
+    doc.text("Account Name: GoRido Mobility Solutions Pvt Ltd", 36, taxBoxY + 31);
+    doc.text("Account No: 50200084920192", 36, taxBoxY + 42);
+    doc.text("IFSC: HDFC0000240 • Aerocity Branch", 36, taxBoxY + 53);
+    doc.text(`Booking Reference: ${booking._id}`, 36, taxBoxY + 64);
 
-    // 6. Signature & Seal
-    y = taxBoxY + 125;
-    doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica").text("This is a computer-generated digital tax invoice in accordance with Rule 46 of the CGST Rules, 2017.", 36, y);
+    // 6. Signatory & Compliance Note
+    y = taxBoxY + 106;
+    doc.fillColor(mutedColor).fontSize(7).font("Helvetica").text("This is a computer-generated digital tax invoice in accordance with Rule 46 of the CGST Rules, 2017.", 36, y);
     doc.text("Authorized Signatory: GoRido Mobility Solutions Pvt. Ltd.", 380, y, { align: "right" });
 
-    // 7. Footer
-    y = 740;
+    // 7. Footer Terms (Dynamically positioned, guaranteed safe on 1 page)
+    y += 18;
     doc.rect(36, y, 523, 1).fill(borderColor);
-    y += 10;
+    y += 8;
     doc.fillColor(darkColor).fontSize(7.5).font("Helvetica-Bold").text("Terms & Conditions:", 36, y);
-    y += 11;
-    doc.fillColor(mutedColor).fontSize(7).font("Helvetica");
+    y += 10;
+    doc.fillColor(mutedColor).fontSize(6.8).font("Helvetica");
     doc.text("1. All tariffs include professional verified chauffeur charges, commercial vehicle insurance, and fuel.", 36, y);
     doc.text("2. Parking beyond complimentary airport waiting time and inter-state permits are billed per official receipts.", 36, y + 9);
-    doc.text("3. Free cancellation up to 2 hours prior to scheduled departure. Inquiries: support@gorido.in", 36, y + 18);
+    doc.text("3. Free cancellation up to 2 hours prior to scheduled departure. Support: support@gorido.in • +91 9873041678", 36, y + 18);
 
-    doc.fillColor(primaryColor).fontSize(8).font("Helvetica-Bold").text("GoRido • 24x7 Airport & City Chauffeur Services • www.gorido.in", 36, y + 34, { align: "center" });
+    y += 30;
+    doc.fillColor(primaryColor).fontSize(7.5).font("Helvetica-Bold").text("GoRido • 24x7 Airport & City Chauffeur Services • www.gorido.in", 36, y, { align: "center" });
 
     doc.end();
 };

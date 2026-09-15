@@ -356,7 +356,7 @@ const Profile = () => {
   }
 
   return (
-    <main className="relative overflow-hidden min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/30 py-8 px-4 sm:px-6 md:px-12 lg:px-24">
+    <main className="relative overflow-hidden min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/30 pt-8 pb-24 sm:pb-12 px-4 sm:px-6 md:px-12 lg:px-24">
       <TravelLogPattern />
       <SEO
         title="My Profile & Loyalty Rewards - GoRido"

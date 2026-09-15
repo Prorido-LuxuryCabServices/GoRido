@@ -47,12 +47,12 @@ export const computeFareBreakdown = async ({
         rule = await PricingRule.findOne({ serviceType, vehicleCategory: "All", isActive: true });
     }
 
-    // Default fallback values if no rule in DB yet
-    const baseFare = rule ? rule.baseFare : (car ? car.baseFare || 500 : 500);
-    const perKmRate = rule ? rule.perKmRate : (car ? car.pricePerKm || 12 : 12);
-    const includedKm = rule ? rule.includedKm : 0;
-    const perHourRate = rule ? rule.perHourRate : 100;
-    const driverAllowance = rule ? rule.driverAllowance : 300;
+    let baseFare = rule ? rule.baseFare : (car ? car.baseFare || 500 : 500);
+    let perKmRate = rule ? rule.perKmRate : (car ? car.extra_km_rate || car.pricePerKm || 12 : 12);
+    let includedKm = rule ? rule.includedKm : 0;
+    let includedHours = 8;
+    let perHourRate = rule ? rule.perHourRate : (car ? car.extra_hour_rate || 100 : 100);
+    let driverAllowance = rule ? rule.driverAllowance : (car ? car.driver_allowance_day || 300 : 300);
     const nightChargeAmount = rule ? rule.nightCharge : 250;
     const gstPercentage = rule ? rule.gstPercentage : 5;
 
@@ -70,47 +70,131 @@ export const computeFareBreakdown = async ({
         totalDays = Math.max(1, diffDays);
     }
 
-    switch (serviceType) {
-        case "daily_rental": {
-            const dailyRate = car ? car.pricePerDay : 1500;
-            basePrice = dailyRate * totalDays;
-            break;
-        }
-        case "outstation_oneway": {
-            basePrice = baseFare;
-            const billableKm = Math.max(0, Number(distanceKm) - includedKm);
-            extraKmCharges = billableKm * perKmRate;
-            allowance = driverAllowance;
-            break;
-        }
-        case "outstation_roundtrip": {
-            basePrice = baseFare * totalDays;
-            // Minimum 250 km per day for outstation round trip
-            const minKm = totalDays * 250;
-            const effectiveKm = Math.max(Number(distanceKm), minKm);
-            extraKmCharges = effectiveKm * perKmRate;
-            allowance = driverAllowance * totalDays;
-            break;
-        }
-        case "local_hourly": {
-            basePrice = baseFare;
-            const billableKm = Math.max(0, Number(distanceKm) - includedKm);
-            extraKmCharges = billableKm * perKmRate;
-            if (packageHours > 8) {
-                durationCharges = (packageHours - 8) * perHourRate;
+    if (car) {
+        // EXACT INDIVIDUAL FLEET PRICING FROM CSV
+        switch (serviceType) {
+            case "daily_rental": {
+                const dailyRate = car.pricePerDay || car.city_full_day_price || 4999;
+                basePrice = dailyRate * totalDays;
+                perKmRate = car.extra_km_rate || 18;
+                perHourRate = car.extra_hour_rate || 240;
+                break;
             }
-            break;
+            case "outstation_oneway": {
+                basePrice = car.outstation_base_price || 5400;
+                includedKm = car.outstation_included_km || 300;
+                perKmRate = car.extra_km_rate || 18;
+                driverAllowance = car.driver_allowance_day || 500;
+                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
+                extraKmCharges = billableKm * perKmRate;
+                allowance = driverAllowance;
+                break;
+            }
+            case "outstation_roundtrip": {
+                const dailyKm = car.outstation_included_km || 300;
+                includedKm = dailyKm * totalDays;
+                basePrice = (car.outstation_base_price || 5400) * totalDays;
+                perKmRate = car.extra_km_rate || 18;
+                driverAllowance = car.driver_allowance_day || 500;
+                allowance = driverAllowance * totalDays;
+                const totalDist = Number(distanceKm) * 2;
+                const effectiveKm = Math.max(totalDist, includedKm);
+                extraKmCharges = Math.max(0, effectiveKm - includedKm) * perKmRate;
+                break;
+            }
+            case "local_hourly": {
+                const pkgHours = Number(packageHours) || 8;
+                perKmRate = car.extra_km_rate || 18;
+                perHourRate = car.extra_hour_rate || 240;
+
+                if (pkgHours <= 4) {
+                    basePrice = Math.round((car.city_base_price_1 || 2800) * 0.65);
+                    includedKm = 40;
+                    includedHours = 4;
+                } else if (pkgHours <= 8) {
+                    basePrice = car.city_base_price_1 || 2800;
+                    includedKm = car.city_included_km_1 || 80;
+                    includedHours = car.city_included_hours_1 || 8;
+                } else if (pkgHours <= 10) {
+                    basePrice = car.city_base_price_2 || 3640;
+                    includedKm = car.city_included_km_2 || 100;
+                    includedHours = car.city_included_hours_2 || 10;
+                } else if (pkgHours <= 12) {
+                    basePrice = car.city_base_price_3 || 4480;
+                    includedKm = car.city_included_km_3 || 120;
+                    includedHours = car.city_included_hours_3 || 12;
+                } else {
+                    basePrice = car.city_full_day_price || 5400;
+                    includedKm = car.city_full_day_km || 300;
+                    includedHours = 24;
+                }
+
+                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
+                extraKmCharges = billableKm * perKmRate;
+                if (pkgHours > includedHours) {
+                    durationCharges = (pkgHours - includedHours) * perHourRate;
+                }
+                break;
+            }
+            case "airport_transfer": {
+                basePrice = car.airport_base_price || 2985;
+                includedKm = car.airport_included_km || 50;
+                includedHours = car.airport_included_hours || 2;
+                perKmRate = car.extra_km_rate || 18;
+                perHourRate = car.extra_hour_rate || 240;
+                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
+                extraKmCharges = billableKm * perKmRate;
+                break;
+            }
+            default: {
+                const dailyRate = car.pricePerDay || car.city_full_day_price || 4999;
+                basePrice = dailyRate * totalDays;
+                perKmRate = car.extra_km_rate || 18;
+                perHourRate = car.extra_hour_rate || 240;
+                break;
+            }
         }
-        case "airport_transfer": {
-            basePrice = baseFare;
-            const billableKm = Math.max(0, Number(distanceKm) - includedKm);
-            extraKmCharges = billableKm * perKmRate;
-            break;
-        }
-        default: {
-            const dailyRate = car ? car.pricePerDay : 1500;
-            basePrice = dailyRate * totalDays;
-            break;
+    } else {
+        // CATEGORY / RULE-BASED FALLBACK
+        switch (serviceType) {
+            case "daily_rental": {
+                basePrice = 1500 * totalDays;
+                break;
+            }
+            case "outstation_oneway": {
+                basePrice = baseFare;
+                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
+                extraKmCharges = billableKm * perKmRate;
+                allowance = driverAllowance;
+                break;
+            }
+            case "outstation_roundtrip": {
+                basePrice = baseFare * totalDays;
+                const minKm = totalDays * 250;
+                const effectiveKm = Math.max(Number(distanceKm), minKm);
+                extraKmCharges = effectiveKm * perKmRate;
+                allowance = driverAllowance * totalDays;
+                break;
+            }
+            case "local_hourly": {
+                basePrice = baseFare;
+                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
+                extraKmCharges = billableKm * perKmRate;
+                if (packageHours > 8) {
+                    durationCharges = (packageHours - 8) * perHourRate;
+                }
+                break;
+            }
+            case "airport_transfer": {
+                basePrice = baseFare;
+                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
+                extraKmCharges = billableKm * perKmRate;
+                break;
+            }
+            default: {
+                basePrice = 1500 * totalDays;
+                break;
+            }
         }
     }
 
@@ -181,6 +265,7 @@ export const computeFareBreakdown = async ({
         extraKmCharges: Math.round(extraKmCharges),
         perKmRate,
         includedKm,
+        includedHours,
         durationCharges: Math.round(durationCharges),
         driverAllowance: Math.round(allowance),
         nightCharges: Math.round(nightCharges),
@@ -193,7 +278,28 @@ export const computeFareBreakdown = async ({
         gstPercentage,
         totalPrice,
         totalDays,
-        appliedCoupon
+        appliedCoupon,
+        car: car ? {
+            _id: car._id,
+            brand: car.brand,
+            model: car.model,
+            name: car.name || `${car.brand} ${car.model}`,
+            category: car.category,
+            seating: car.seating || car.seating_capacity,
+            image: car.image,
+            images: car.images
+        } : null,
+        packageLimits: {
+            includedKm,
+            includedHours
+        },
+        extraRates: {
+            extraKmRate: perKmRate,
+            extraHourRate: perHourRate,
+            waitingPerHour: car ? car.waiting_per_hour || perHourRate : perHourRate
+        },
+        inclusions: car?.includes?.length ? car.includes : ["Chauffeur Allowance", "Fuel Charges"],
+        exclusions: car?.excludes?.length ? car.excludes : ["Toll & State Taxes", "Parking Charges"]
     };
 };
 

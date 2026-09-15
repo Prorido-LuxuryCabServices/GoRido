@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
@@ -63,9 +63,19 @@ const App = () => {
     }
   });
 
-  const handlePreloaderFinish = () => {
+  const handlePreloaderFinish = useCallback(() => {
     setIsLoading(false);
-  };
+  }, []);
+
+  // Hard safety: Preloader can never block the screen for more than 2.5 seconds
+  useEffect(() => {
+    if (isLoading) {
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 2500);
+      return () => clearTimeout(timer);
+    }
+  }, [isLoading]);
 
   const isLoggedIn = Boolean(token || user || localStorage.getItem('token'));
 
@@ -84,14 +94,7 @@ const App = () => {
     <>
       {isLoading && <Preloader onFinish={handlePreloaderFinish} />}
 
-      <div
-        style={{
-          opacity: isLoading ? 0 : 1,
-          pointerEvents: isLoading ? 'none' : 'auto',
-          visibility: isLoading ? 'hidden' : 'visible',
-          transition: 'opacity 0.3s ease-in-out',
-        }}
-      >
+      <div className="relative w-full max-w-full overflow-x-hidden min-h-screen">
         <ScrollToAnchor />
         <Toaster position="top-right" />
         {showLogin && !isLoggedIn && <Login />}

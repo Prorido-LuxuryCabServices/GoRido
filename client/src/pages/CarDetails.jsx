@@ -27,7 +27,7 @@ import Loader from '../components/Loader';
 import SEO from '../components/SEO';
 import CarCard from '../components/CarCard';
 import { useAppContext } from '../context/AppContext';
-import { getCarViewImages } from '../carViewImages';
+import { getCarViewImages, getCarDisplayImage } from '../carViewImages';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';
@@ -49,13 +49,13 @@ const CarDetails = () => {
   const navigate = useNavigate();
   const { cars, currency, setBookingDraft } = useAppContext();
   const [car, setCar] = useState(null);
-  const [activeView, setActiveView] = useState('f3qv');
+  const [activeView, setActiveView] = useState('front');
   const [selectedService, setSelectedService] = useState('airport_transfer');
   const [bookedRanges, setBookedRanges] = useState([]);
 
   useEffect(() => {
     setCar(cars.find((item) => item._id === id) || null);
-    setActiveView('f3qv');
+    setActiveView('front');
     if (id) {
       axios.get(`/api/bookings/booked-dates/${id}`)
         .then(({ data }) => {
@@ -99,7 +99,7 @@ const CarDetails = () => {
     { key: 'side', label: 'Side' },
     { key: 'rear', label: 'Rear' },
   ];
-  const mainImage = viewImages[activeView] || viewImages.f3qv || car.image;
+  const mainImage = (activeView === 'front' ? getCarDisplayImage(car) : (viewImages[activeView] || getCarDisplayImage(car))) || getCarDisplayImage(car);
 
   const handleProceedToBooking = () => {
     setBookingDraft((prev) => ({
@@ -108,7 +108,7 @@ const CarDetails = () => {
       serviceType: selectedService,
       pickupLocation: car.location || 'Delhi'
     }));
-    navigate(`/booking?carId=${car._id}&serviceType=${selectedService}&pickupLocation=${car.location || 'Delhi'}`);
+    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
     window.scrollTo(0, 0);
   };
 
@@ -130,12 +130,12 @@ const CarDetails = () => {
     <main className="relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
       <CarDetailsPattern />
       <SEO
-        title={`${car.brand} ${car.model} (${car.year}) - Rent from ${currency}${car.pricePerDay}/day`}
-        description={`Rent ${car.brand} ${car.model} (${car.year}) in ${car.location}. ${car.seating_capacity} seats, ${car.transmission}, ${car.fuel_type}. Available for outstation and city hire.`}
+        title={`${car.brand} ${car.model} Rental | GoRido Mobility`}
+        description={`Rent ${car.brand} ${car.model} in ${car.location}. Chauffeur-driven luxury car rental with transparent per-km pricing, instant confirmation & airport transfer.`}
+        canonical={`https://gorido.in/car-details/${car._id}`}
         schema={schema}
       />
-
-      <div className="mx-auto max-w-7xl">
+      <div className="max-w-7xl mx-auto">
         <Link
           to="/cars"
           className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-primary cursor-pointer"
@@ -147,12 +147,12 @@ const CarDetails = () => {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
           {/* Left Column: Photos & Details */}
           <ScrollBlurReveal as="section">
-            <div className="overflow-hidden rounded-3xl border border-borderColor bg-white shadow-sm">
-              <div className="aspect-[16/9] w-full">
+            <div className="overflow-hidden rounded-3xl border border-borderColor bg-gradient-to-b from-slate-50 to-slate-100/60 shadow-sm flex items-center justify-center p-4">
+              <div className="aspect-[16/9] w-full flex items-center justify-center">
                 <img
                   src={mainImage}
                   alt={`${car.brand} ${car.model} ${activeView} view`}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </div>
@@ -161,7 +161,7 @@ const CarDetails = () => {
             <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
               {carViews.map(({ key, label }) => {
                 const isActive = activeView === key;
-                const image = viewImages[key];
+                const image = key === 'front' ? getCarDisplayImage(car) : viewImages[key];
 
                 return (
                   <button
@@ -180,13 +180,15 @@ const CarDetails = () => {
                   >
                     {image ? (
                       <>
-                        <img
-                          src={image}
-                          alt={`${car.brand} ${car.model} ${label} view`}
-                          className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105"
-                        />
+                        <div className="absolute inset-0 bg-gradient-to-b from-slate-50 to-slate-100/60 p-1 flex items-center justify-center">
+                          <img
+                            src={image}
+                            alt={`${car.brand} ${car.model} ${label} view`}
+                            className={`h-full w-full ${key === 'front' ? 'object-contain' : 'object-cover'} transition group-hover:scale-105`}
+                          />
+                        </div>
                         <span
-                          className={`absolute inset-x-0 bottom-0 bg-white/90 py-1 text-center font-bold ${
+                          className={`absolute inset-x-0 bottom-0 bg-white/90 py-0.5 text-center text-[10px] font-bold ${
                             isActive ? 'text-primary' : 'text-gray-700'
                           }`}
                         >
@@ -276,7 +278,7 @@ const CarDetails = () => {
           </ScrollBlurReveal>
 
           {/* Right Column: Pricing Card & Direct Booking */}
-          <ScrollBlurReveal delay={0.15} className="rounded-3xl border border-borderColor bg-white p-6 shadow-xl lg:sticky lg:top-24">
+          <ScrollBlurReveal delay={0.15} className="rounded-3xl border border-borderColor bg-white p-5 sm:p-6 shadow-xl lg:sticky lg:top-24">
             <div className="border-b border-borderColor pb-5">
               <span className="text-xs font-bold text-gray-400 uppercase">Fixed & Transparent Cab Tariff</span>
               <div className="flex items-baseline justify-between mt-2">
@@ -335,7 +337,8 @@ const CarDetails = () => {
                   </span>
                   <span className="text-[10px] text-gray-400">Live Status</span>
                 </div>
-                <div className="grid grid-cols-7 gap-1">
+                <div className="overflow-x-auto scroller-thin pb-1">
+                  <div className="grid grid-cols-7 gap-1 min-w-[260px]">
                   {next14Days.map((d, idx) => {
                     const booked = isDateBooked(d);
                     const dayName = d.toLocaleDateString('en-US', { weekday: 'narrow' });
@@ -357,7 +360,8 @@ const CarDetails = () => {
                     );
                   })}
                 </div>
-                <div className="mt-2 flex items-center justify-center gap-4 text-[10px] text-gray-500">
+              </div>
+              <div className="mt-2 flex items-center justify-center gap-4 text-[10px] text-gray-500">
                   <span className="flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" /> Available
                   </span>
