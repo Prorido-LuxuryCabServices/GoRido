@@ -15,3 +15,4 @@ dist/
 # Local Cloudinary Backup
 cloudinary_backup/
 cloudinary_backup.zip
+*.zip
