@@ -101,7 +101,8 @@ const App = () => {
 
         {!isOwnerPath && <Navbar />}
 
-        <Routes>
+        <div className={!isOwnerPath ? "pt-[52px] sm:pt-[58px] lg:pt-[62px]" : ""}>
+          <Routes>
           {/* Core Public Pages */}
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
@@ -158,6 +159,7 @@ const App = () => {
 
         {!isOwnerPath && <AIChatBooking />}
         {!isOwnerPath && <Footer />}
+        </div>
       </div>
     </>
   );

@@ -93,26 +93,22 @@ const Navbar = () => {
 
  const handleOwnerClick = () => {
  setMoreOpen(false);
- if (isOwner) {
- navigate('/owner');
- } else {
- navigate('/owner-access-request');
- }
+ window.open(isOwner ? '/owner' : '/owner-access-request', '_blank', 'noopener,noreferrer');
  };
 
  return (
  <>
- {/* Top Sticky Header */}
- <header className="sticky top-0 z-50 px-4 sm:px-6 lg:px-8 xl:px-12 py-2.5 sm:py-3 text-slate-700 border-b border-blue-200/60 bg-gradient-to-r from-[#EEF4FF]/95 via-[#F8FAFC]/95 to-[#EEF4FF]/95 backdrop-blur-md transition-all shadow-[0_2px_15px_-3px_rgba(37,99,235,0.07)]">
- <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
- {/* Brand Logo */}
- <Link to="/" className="flex items-center gap-2 shrink-0 select-none py-1 mr-2" onClick={() => handleNavClick('/')}>
- <img
- src={assets.logo}
- alt="GoRido Car Rental"
- className="h-7 sm:h-8 lg:h-9 w-auto object-contain"
- />
- </Link>
+      {/* Top Fixed Header */}
+      <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 xl:px-12 py-2.5 sm:py-3 text-slate-700 border-b border-blue-200/60 bg-gradient-to-r from-[#EEF4FF]/95 via-[#F8FAFC]/95 to-[#EEF4FF]/95 backdrop-blur-md transition-all shadow-[0_2px_15px_-3px_rgba(37,99,235,0.07)]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
+          {/* Brand Logo */}
+          <Link to="/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 shrink-0 select-none py-1 mr-2" onClick={() => handleNavClick('/')}>
+            <img
+              src={assets.logo}
+              alt="GoRido Car Rental"
+              className="h-7 sm:h-8 lg:h-9 w-auto object-contain"
+            />
+          </Link>
 
  {/* Tablet & Desktop Navigation Links */}
  <nav className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 text-xs lg:text-sm font-semibold text-slate-600 ">
@@ -319,6 +315,8 @@ const Navbar = () => {
  {isOwner && (
  <Link
  to="/owner"
+ target="_blank"
+ rel="noopener noreferrer"
  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 hover:bg-amber-500/20 transition text-xs font-bold"
  >
  <ShieldCheck size={14} className="text-amber-600" />
@@ -395,6 +393,8 @@ const Navbar = () => {
  <div className="py-1.5 px-2 space-y-0.5">
  <Link
  to="/profile"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setUserMenuOpen(false)}
  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-primary/5 hover:text-primary transition"
  >
@@ -407,6 +407,8 @@ const Navbar = () => {
 
  <Link
  to="/my-bookings"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setUserMenuOpen(false)}
  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-primary/5 hover:text-primary transition"
  >
@@ -420,6 +422,8 @@ const Navbar = () => {
  {isOwner && (
  <Link
  to="/owner"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setUserMenuOpen(false)}
  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-amber-800 bg-amber-50/70 hover:bg-amber-100/70 transition"
  >
@@ -454,6 +458,8 @@ const Navbar = () => {
  <div className="flex items-center gap-2">
  <Link
  to="/booking"
+ target="_blank"
+ rel="noopener noreferrer"
  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-primary hover:bg-slate-100/80 rounded-xl transition"
  >
  <Zap size={14} className="text-primary " />
@@ -479,6 +485,8 @@ const Navbar = () => {
  {/* Tab 1: Home */}
  <Link
  to="/"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => handleNavClick('/')}
  className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition ${
  location.pathname === '/' ? 'text-primary font-bold' : 'text-slate-500 hover:text-slate-800 '
@@ -491,6 +499,8 @@ const Navbar = () => {
  {/* Tab 2: Book Cab (Primary Action CTA) */}
  <Link
  to="/booking"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => handleNavClick('/booking')}
  className="flex items-center gap-1.5 py-2 px-4 bg-primary hover:bg-primary-dull text-white rounded-xl text-xs font-bold shadow-sm transition active:scale-95"
  >
@@ -504,11 +514,7 @@ const Navbar = () => {
  onClick={() => {
  setMoreOpen(false);
  if (user) {
- if (location.pathname === '/my-bookings') {
- window.scrollTo({ top: 0, behavior: 'smooth' });
- } else {
- navigate('/my-bookings');
- }
+ window.open('/my-bookings', '_blank', 'noopener,noreferrer');
  } else {
  setShowLogin(true);
  }
@@ -628,6 +634,8 @@ const Navbar = () => {
  <div className="grid grid-cols-2 gap-2">
  <Link
  to="/our-presence"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
  >
@@ -642,6 +650,8 @@ const Navbar = () => {
 
  <Link
  to="/airports"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
  >
@@ -656,6 +666,8 @@ const Navbar = () => {
 
  <Link
  to="/cars"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
  >
@@ -670,6 +682,8 @@ const Navbar = () => {
 
  <Link
  to="/about"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
  >
@@ -684,6 +698,8 @@ const Navbar = () => {
 
  <Link
  to="/business-enquiry"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50/40 border border-blue-200/70 hover:border-primary transition"
  >
@@ -701,6 +717,8 @@ const Navbar = () => {
 
  <Link
  to="/contact"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
  >
@@ -715,6 +733,8 @@ const Navbar = () => {
 
  <Link
  to="/faq"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
  >
@@ -729,6 +749,8 @@ const Navbar = () => {
 
  <Link
  to="/blog"
+ target="_blank"
+ rel="noopener noreferrer"
  onClick={() => setMoreOpen(false)}
  className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition col-span-2"
  >
