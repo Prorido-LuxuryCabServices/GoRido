@@ -20,12 +20,14 @@ import {
  Target,
  ArrowLeftRight
 } from 'lucide-react';
-import { airportList } from '../assets/assets';
+import { allAirportsData } from '../data/airportsData';
 import { useAppContext } from '../context/AppContext';
 import { getCloudinaryUrl } from '../utils/cloudinary';
 import { toast } from 'react-hot-toast';
 
 const MotionDiv = motion.div;
+
+const airportList = allAirportsData.map((a) => `${a.city} (${a.code}) — ${a.name}`);
 
 const tabOptions = [
   { id: 'outstation_oneway', label: 'Intercity (1-Way)', Icon: Car },

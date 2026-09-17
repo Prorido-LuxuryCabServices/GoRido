@@ -4,13 +4,13 @@ import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
 import { Search, LocateFixed, Plane as LucidePlane, ChevronDown } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
-import { airportList } from '../assets/assets';
+import { allAirportsData } from '../data/airportsData';
 import SEO from '../components/SEO';
 import PageFaqSection from '../components/PageFaqSection';
 import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
 import { getEstimatedDistance } from '../data/cityDistances';
 import { FLEET_SEGMENTS } from '../data/fleetSegmentsData';
-import { getCarDisplayImage } from '../carViewImages';
+import { getCarDisplayImage } from '../data/carViewImages';
 
 const MotionDiv = motion.div;
 
@@ -108,6 +108,8 @@ const SERVICE_TOOLTIPS = {
  outstation_roundtrip: 'Go and come back to the same city. The driver stays with you for the entire trip duration.',
  local_hourly: 'Book a car + driver by the hour for shopping, meetings, or errands within your city. Driver stays on standby.',
 };
+
+const airportList = allAirportsData.map((a) => `${a.city} (${a.code}) — ${a.name}`);
 
 const commonAirports = [
  "Delhi IGI (DEL) - T1/T2/T3",

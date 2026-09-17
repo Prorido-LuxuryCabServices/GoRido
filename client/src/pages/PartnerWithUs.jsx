@@ -189,7 +189,7 @@ const PartnerWithUs = () => {
               <span className="text-xs text-slate-500 font-medium">Direct Bank Payouts</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-blue-600">32+</span>
+              <span className="block text-2xl font-black text-blue-600">100+</span>
               <span className="text-xs text-slate-500 font-medium">Active Operating Hubs</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">

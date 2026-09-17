@@ -6,7 +6,7 @@ import SEO from '../components/SEO';
 import RouteMap from '../components/RouteMap';
 import { useAppContext } from '../context/AppContext';
 import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
-import { getCarDisplayImage } from '../carViewImages';
+import { getCarDisplayImage } from '../data/carViewImages';
 import toast from 'react-hot-toast';
 
 const formatDate = (date) =>

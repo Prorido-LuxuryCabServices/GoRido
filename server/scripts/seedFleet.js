@@ -3,8 +3,8 @@ import "dotenv/config";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import connectDB from "./configs/db.js";
-import Car from "./models/Car.js";
+import connectDB from "../configs/db.js";
+import Car from "../models/Car.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

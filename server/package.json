@@ -7,9 +7,9 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "seed:fleet": "node seedFleet.js",
-    "seed:airports": "node seedAirports.js",
-    "seed:all": "node seedAirports.js && node seedFleet.js",
+    "seed:fleet": "node scripts/seedFleet.js",
+    "seed:airports": "node scripts/seedAirports.js",
+    "seed:all": "node scripts/seedAirports.js && node scripts/seedFleet.js",
     "backup:cloudinary": "node scripts/downloadCloudinaryBackup.js"
   },
   "keywords": [],

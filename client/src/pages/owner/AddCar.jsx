@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Title from '../../components/owner/Title';
-import { assets, cityList } from '../../assets/assets';
+import { assets } from '../../assets/assets';
+import { allCitiesData } from '../../data/citiesData';
 import { useAppContext } from '../../context/AppContext';
 import toast from 'react-hot-toast';
 
@@ -16,7 +17,7 @@ const emptyCar = {
   fuel_type: 'Petrol',
   seating_capacity: 4,
   baggage_capacity: 3,
-  location: 'New York',
+  location: 'Delhi NCR',
   description: '',
   image: '',
 };
@@ -272,8 +273,8 @@ const AddCar = () => {
               onChange={(event) => setCar({ ...car, location: event.target.value })}
               className="w-full rounded-xl border border-borderColor px-3.5 py-2.5 text-xs outline-none focus:border-primary bg-white"
             >
-              {cityList.map((c) => (
-                <option key={c} value={c}>{c}</option>
+              {allCitiesData.map((c) => (
+                <option key={c.id || c.name} value={c.name}>{c.name}</option>
               ))}
             </select>
           </div>

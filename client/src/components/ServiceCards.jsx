@@ -16,14 +16,14 @@ import {
 } from 'lucide-react';
 import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 
-// High quality service photography from ourservices assets
-import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
-import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
-import luxuryCarImg from '../ourservices/chaeuffer  driven luxury car/ozghtg5pfz.webp';
-import vanRentalImg from '../ourservices/sd_6976b246170e6.webp';
-import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
+// High quality service photography from services-media assets
+import hourlyCabImg from '../services-media/daily-hour-cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
+import weddingCarImg from '../services-media/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
+import luxuryCarImg from '../services-media/chauffeur-luxury/ozghtg5pfz.webp';
+import vanRentalImg from '../services-media/sd_6976b246170e6.webp';
+import charterCoachImg from '../services-media/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
 
-import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.webp';
+import airportCabImg from '../services-media/airport-transfer/airport_cab_transfer_clean.webp';
 
 /* ─────────────────────────────────────────────
  The 8 Real GoRido Services (Synced with Services Page)
@@ -45,7 +45,7 @@ const services = [
  title: 'Intercity Outstation Cabs',
  badge: 'Zero Return Tolls',
  price: 'From ₹12/km',
- subtitle: 'Affordable one-way & round-trip highway journeys across 150+ cities.',
+ subtitle: 'Affordable one-way & round-trip highway journeys across 100+ cities.',
  highlights: ['Pay one-way drop only', 'Verified interstate captains'],
  image: 'https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg',
  icon: MapPin,

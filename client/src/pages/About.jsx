@@ -89,7 +89,7 @@ const About = () => {
                 {/* Floating Live Status Badge */}
                 <div className="absolute -top-3.5 right-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md text-[#065f46] text-xs font-semibold shadow-md border border-emerald-200">
                   <span className="w-2 h-2 rounded-full bg-[#006c49] animate-pulse"></span>
-                  <span>Available in <AnimatedCounter end={150} suffix="+ Cities" duration={1800} /></span>
+                  <span>Available in <AnimatedCounter end={100} suffix="+ Cities" duration={1800} /></span>
                 </div>
 
                 {/* Executive Trust Feature Box */}
@@ -182,7 +182,7 @@ const About = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
                   <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>150+ Connected City Corridors</span>
+                    <span>100+ Connected City Corridors</span>
                   </div>
                   <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
                     <CheckCircle2 className="w-4 h-4 text-[#2563eb] shrink-0" />
@@ -524,7 +524,7 @@ const About = () => {
                     <Globe className="w-5 h-5" />
                   </div>
                   <h4 className="text-lg font-bold text-[#131b2e] mb-1 font-['Plus_Jakarta_Sans',sans-serif]">
-                    150+ Cities Covered
+                    100+ Cities Covered
                   </h4>
                   <p className="text-sm text-[#434655]">
                     Pan-India coverage across all metro belts, tier-2 hubs, and major tourist circuits.
@@ -605,7 +605,7 @@ const About = () => {
                       </div>
                       <div>
                         <span className="text-xl sm:text-2xl font-black text-[#131b2e] block leading-none font-['Plus_Jakarta_Sans',sans-serif]">
-                          <CountUpNumber value="150+" duration={1.8} />
+                          <CountUpNumber value="100+" duration={1.8} />
                         </span>
                         <span className="text-xs text-[#434655]">Cities Covered</span>
                       </div>

@@ -21,10 +21,7 @@ import {
 import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 
-// User provided scenic travel images
-import ooty2 from '../ourservices/ooty-2.webp';
-import ooty3 from '../ourservices/ooty-3.webp';
-import ooty4 from '../ourservices/ooty-4.webp';
+
 
 const Login = () => {
   const { setShowLogin, axios, setToken, setUser, user, token, navigate } = useAppContext();
@@ -312,7 +309,7 @@ const Login = () => {
       type: "social_proof",
       title: "Sign up now to join the club of",
       stat: "10 Lakh+ Happy Travellers",
-      desc: "Serving 500+ Cities & Hill Stations across India with verified commercial drivers"
+      desc: "Serving 100+ Cities & Hill Stations across India with verified commercial drivers"
     },
     {
       img: ooty4,

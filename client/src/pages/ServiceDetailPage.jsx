@@ -38,9 +38,10 @@ import SEO from '../components/SEO';
 import ServiceBgPattern from '../components/ServiceBgPattern';
 import { PageFaqPattern, BlogEditorialPattern } from '../components/ContextualBgPatterns';
 import { getServiceBySlug, servicePageList } from '../data/servicePageData';
-import { cityList, airportList } from '../assets/assets';
+import { allCitiesData } from '../data/citiesData';
+import { allAirportsData } from '../data/airportsData';
 import { useAppContext } from '../context/AppContext';
-import { getCarDisplayImage } from '../carViewImages';
+import { getCarDisplayImage } from '../data/carViewImages';
 import AirportTransferPage from './AirportTransferPage';
 
 const iconMap = {
@@ -114,7 +115,7 @@ const ServiceDetailPage = () => {
   // Quick Booking Form State
   const [pickupCity, setPickupCity] = useState('Delhi NCR');
   const [dropCity, setDropCity] = useState('Jaipur');
-  const [selectedAirport, setSelectedAirport] = useState('Delhi IGI T3');
+  const [selectedAirport, setSelectedAirport] = useState(allAirportsData[0] ? `${allAirportsData[0].city} (${allAirportsData[0].code}) — ${allAirportsData[0].name}` : 'Delhi IGI T3');
   const [airportType, setAirportType] = useState('drop'); // 'drop' or 'pickup'
   const [airportAddress, setAirportAddress] = useState('');
   const [hourlyHours, setHourlyHours] = useState('8hr80km');
@@ -451,11 +452,14 @@ const ServiceDetailPage = () => {
                     onChange={(e) => setSelectedAirport(e.target.value)}
                     className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
                   >
-                    {airportList.map((apt) => (
-                      <option key={apt} value={apt}>
-                        ✈️ {apt}
-                      </option>
-                    ))}
+                    {allAirportsData.map((apt) => {
+                      const label = `${apt.city} (${apt.code}) — ${apt.name}`;
+                      return (
+                        <option key={apt.id || apt.code} value={label}>
+                          ✈️ {label}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
 
@@ -484,9 +488,9 @@ const ServiceDetailPage = () => {
                     onChange={(e) => setPickupCity(e.target.value)}
                     className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
                   >
-                    {cityList.map((c) => (
-                      <option key={c} value={c}>
-                        📍 {c}
+                    {allCitiesData.map((c) => (
+                      <option key={c.id || c.name} value={c.name}>
+                        📍 {c.name}
                       </option>
                     ))}
                   </select>

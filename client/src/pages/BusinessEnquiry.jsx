@@ -59,7 +59,7 @@ const corporateFaqs = [
   },
   {
     q: 'Can we book multi-city cabs under a single corporate agreement?',
-    a: 'Yes! GoRido operates across 32+ major metropolitan hubs and tier-1/2 industrial corridors nationwide. Your account manager handles intercity transfers seamlessly under one national master contract.'
+    a: 'Yes! GoRido operates across 100+ cities and tier-1/2 industrial corridors nationwide. Your account manager handles intercity transfers seamlessly under one national master contract.'
   },
   {
     q: 'What chauffeur safety standards and compliance do you adhere to?',
@@ -154,7 +154,7 @@ const BusinessEnquiry = () => {
           </h1>
 
           <p className="mt-4 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
-            Elevate your enterprise mobility with verified chauffeurs, flight-tracked airport transfers, dedicated account managers, and transparent GST e-invoicing across 32+ cities.
+            Elevate your enterprise mobility with verified chauffeurs, flight-tracked airport transfers, dedicated account managers, and transparent GST e-invoicing across 100+ cities.
           </p>
 
           {/* Quick Metrics Bar */}

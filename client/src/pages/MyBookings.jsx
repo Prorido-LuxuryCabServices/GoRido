@@ -23,7 +23,7 @@ import { assets } from '../assets/assets';
 import Title from '../components/Title';
 import SEO from '../components/SEO';
 import { TravelLogPattern } from '../components/ContextualBgPatterns';
-import { getCarDisplayImage } from '../carViewImages';
+import { getCarDisplayImage } from '../data/carViewImages';
 import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 

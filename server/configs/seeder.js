@@ -3,8 +3,8 @@ import PricingRule from "../models/PricingRule.js";
 import Coupon from "../models/Coupon.js";
 import Car from "../models/Car.js";
 import Airport from "../models/Airport.js";
-import { seedAllAirports } from "../seedAirports.js";
-import { seedAllFleet } from "../seedFleet.js";
+import { seedAllAirports } from "../scripts/seedAirports.js";
+import { seedAllFleet } from "../scripts/seedFleet.js";
 
 export const seedInitialData = async () => {
     try {

@@ -1,6 +1,6 @@
-import cloudinaryAssets from './data/cloudinaryAssets.json';
+import cloudinaryAssets from './cloudinaryAssets.json';
 
-const imageFiles = import.meta.glob('./CarImages/*.webp', {
+const imageFiles = import.meta.glob('../CarImages/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',

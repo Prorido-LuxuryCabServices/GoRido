@@ -13,7 +13,7 @@ const homeFaqs = [
  },
  {
  question: "Can I book a one-way outstation cab without paying return fare?",
- answer: "Absolutely! GoRido specializes in dedicated one-way intercity cabs across 120+ cities. You pay only for the exact distance travelled one-way with zero dead-mileage or return fare penalty.",
+ answer: "Absolutely! GoRido specializes in dedicated one-way intercity cabs across 100+ cities. You pay only for the exact distance travelled one-way with zero dead-mileage or return fare penalty.",
  category: "One-Way Outstation",
  },
  {

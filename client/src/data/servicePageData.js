@@ -1,13 +1,13 @@
-import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
-import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
-import luxuryCarImg from '../ourservices/chaeuffer  driven luxury car/ozghtg5pfz.webp';
-import vanRentalImg from '../ourservices/sd_6976b246170e6.webp';
-import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
-import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.webp';
-import outstationImg from '../ourservices/ooty-2.webp';
+import hourlyCabImg from '../services-media/daily-hour-cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
+import weddingCarImg from '../services-media/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
+import luxuryCarImg from '../services-media/chauffeur-luxury/ozghtg5pfz.webp';
+import vanRentalImg from '../services-media/sd_6976b246170e6.webp';
+import charterCoachImg from '../services-media/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
+import airportCabImg from '../services-media/airport-transfer/airport_cab_transfer_clean.webp';
+import outstationImg from '../services-media/ooty-2.webp';
 // NOTE: previously pointed at an image containing ProRido's logo (Banner-with-ProRido-Logo_Opt-scaled.webp).
 // Swapped to the existing neutral stock photo until a dedicated GoRido corporate-travel hero image is supplied.
-import corporateImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
+import corporateImg from '../services-media/daily-hour-cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
 
 import fleetDzire from '../assets/fleet_uniform_sedan.webp';
 import fleetErtiga from '../assets/fleet_uniform_suv.webp';
@@ -46,7 +46,7 @@ export const servicePageList = [
     heroStats: [
       { label: "On-Time Rate", value: "99.8%" },
       { label: "Complimentary Wait", value: "15 Mins" },
-      { label: "Airports Served", value: "35+ Hubs" },
+      { label: "Airports Served", value: "33 Hubs" },
       { label: "Driver Rating", value: "4.92 ★" },
     ],
     features: [
@@ -160,7 +160,7 @@ export const servicePageList = [
     serviceType: "outstation_oneway",
     name: "Intercity Outstation Cabs",
     categoryBadge: "Pan-India Outstation Cabs",
-    tagline: "Affordable intercity one-way and round-trip journeys across 150+ Indian cities",
+    tagline: "Affordable intercity one-way and round-trip journeys across 100+ Indian cities",
     heroTitle: "Reliable Intercity One-Way & Roundtrip Cabs",
     heroDescription:
       "Travel between cities in complete serenity. Pay only for the one-way distance with zero return fare charges, or book multi-day round-trips with vetted highway chauffeurs who know every hill station turn, expressway shortcut, and clean food stop.",
@@ -181,7 +181,7 @@ export const servicePageList = [
     heroImage: outstationImg,
     heroVideo: getCloudinaryUrl("/videos/intercity_outstation.mp4"),
     heroStats: [
-      { label: "Cities Connected", value: "150+ Hubs" },
+      { label: "Cities Connected", value: "100+ Hubs" },
       { label: "One-Way Savings", value: "Up to 45%" },
       { label: "Verified Drivers", value: "10,000+" },
       { label: "Intercity Trips", value: "250K+" },

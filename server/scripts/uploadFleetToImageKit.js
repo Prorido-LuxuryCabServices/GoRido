@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const tempFleetDir = path.join(__dirname, '.temp_fleet');
-const seedFleetPath = path.join(__dirname, '../seedFleet.js');
+const seedFleetPath = path.join(__dirname, 'seedFleet.js');
 const mapOutputPath = path.join(__dirname, 'fleetImageKitMap.json');
 
 const imagekit = new ImageKit({
@@ -88,7 +88,7 @@ async function main() {
     console.log('\nConnecting to MongoDB to update Car documents...');
     await mongoose.connect(process.env.MONGODB_URI);
 
-    const { vehicleAssets } = await import(`../seedFleet.js?updateTime=${Date.now()}`);
+    const { vehicleAssets } = await import(`./seedFleet.js?updateTime=${Date.now()}`);
     const cars = await Car.find({});
     console.log(`Found ${cars.length} cars in MongoDB.`);
 

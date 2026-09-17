@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { assets } from '../assets/assets';
 import { useNavigate } from 'react-router-dom';
-import { getCarViewImages, getCarDisplayImage } from '../carViewImages';
+import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import { useAppContext } from '../context/AppContext';
 import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle, Crown, Gem, BusFront, Bus, Briefcase, Star, Car as CarIcon, Zap, Layers } from 'lucide-react';
 import { motion } from 'motion/react';

@@ -16,3 +16,8 @@ dist/
 cloudinary_backup/
 cloudinary_backup.zip
 *.zip
+
+car brand icons/
+
+# Unused and archived assets/files
+_archive/

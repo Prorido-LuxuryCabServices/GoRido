@@ -26,12 +26,12 @@ import { assets } from '../assets/assets';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getCloudinaryUrl } from '../utils/cloudinary';
 
-import hourlyCabImg from '../ourservices/daily hour cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
-import weddingCarImg from '../ourservices/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
-import luxuryCarImg from '../ourservices/chaeuffer  driven luxury car/ozghtg5pfz.webp';
-import vanRentalImg from '../ourservices/sd_6976b246170e6.webp';
-import charterCoachImg from '../ourservices/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
-import airportCabImg from '../ourservices/airport transfer/airport_cab_transfer_clean.webp';
+import hourlyCabImg from '../services-media/daily-hour-cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
+import weddingCarImg from '../services-media/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
+import luxuryCarImg from '../services-media/chauffeur-luxury/ozghtg5pfz.webp';
+import vanRentalImg from '../services-media/sd_6976b246170e6.webp';
+import charterCoachImg from '../services-media/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
+import airportCabImg from '../services-media/airport-transfer/airport_cab_transfer_clean.webp';
 
 const MotionMain = motion.main;
 const MotionSection = motion.section;
@@ -69,13 +69,13 @@ const fallbackServices = [
     name: "Intercity Outstation Cabs",
     icon: MapPin,
     badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-    tagline: "Affordable intercity one-way and round-trip journeys across 150+ cities",
-    description: "Enjoy verified, polite chauffeurs for your outstation travel. Pay only for one-way distance with zero return fare charges or plan multi-day scenic road trips across 150+ cities.",
+    tagline: "Affordable intercity one-way and round-trip journeys across 100+ cities",
+    description: "Enjoy verified, polite chauffeurs for your outstation travel. Pay only for one-way distance with zero return fare charges or plan multi-day scenic road trips across 100+ cities.",
     startingPrice: 12,
     pricingUnit: "per km",
     features: [
       "Zero return fare on one-way journeys",
-      "Doorstep pickup & drop in 150+ Indian cities",
+      "Doorstep pickup & drop in 100+ Indian cities",
       "GPS tracking & emergency SOS enabled",
       "Included driver allowance & toll transparency"
     ],

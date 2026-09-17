@@ -44,7 +44,7 @@ import ManagePayments from './pages/owner/ManagePayments';
 import ManageProfile from './pages/owner/ManageProfile';
 import Analytics from './pages/owner/Analytics';
 
-import Login from './components/Login';
+import Login from './pages/Login';
 import AIChatBooking from './components/AIChatBooking';
 import ScrollToAnchor from './components/ScrollToAnchor';
 import Preloader from './components/Preloader';

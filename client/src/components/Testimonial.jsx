@@ -310,7 +310,7 @@ const Testimonial = () => {
  </div>
  <div className="flex items-center gap-1.5">
  <Car size={16} className="text-blue-600" />
- <span>Cabs in 500+ Indian Cities</span>
+ <span>Cabs in 100+ Indian Cities</span>
  </div>
  </ScrollBlurReveal>
  </div>

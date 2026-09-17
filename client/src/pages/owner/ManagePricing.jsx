@@ -509,7 +509,7 @@ const ManagePricing = () => {
       )}
 
       {/* ========================================================================= */}
-      {/* TAB 2: AIRPORT TARIFFS TABLE (37 AIRPORTS) */}
+      {/* TAB 2: AIRPORT TARIFFS TABLE */}
       {/* ========================================================================= */}
       {activeTab === 'airports' && (
         <div className="mt-6 space-y-4">
@@ -788,7 +788,7 @@ const ManagePricing = () => {
                     </div>
                     <div>
                       <h4 className="text-base font-bold text-gray-900">Airport Tariffs & Tolls Master</h4>
-                      <p className="text-xs text-gray-500">37 Commercial Indian Airports in MongoDB</p>
+                      <p className="text-xs text-gray-500">{airportsList.length} Commercial Indian Airports in Database</p>
                     </div>
                   </div>
 
@@ -796,7 +796,7 @@ const ManagePricing = () => {
                     type="button"
                     onClick={handleExportAirportsCsv}
                     className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center gap-1 cursor-pointer"
-                    title="Export all 37 airports and parking slabs as CSV"
+                    title={`Export all ${airportsList.length} airports and parking slabs as CSV`}
                   >
                     <span>⬇️ Export CSV</span>
                   </button>

@@ -56,6 +56,7 @@ import blog_pricing_tech from "./blogs/blog_pricing_tech.webp"
 import blog_scenic_getaway from "./blogs/blog_scenic_getaway.webp"
 import { getCloudinaryUrl } from "../utils/cloudinary";
 
+/** @deprecated Use allAirportsData from client/src/data/airportsData.js instead */
 export const airportList = [
     "Delhi IGI T1",
     "Delhi IGI T2",
@@ -96,6 +97,7 @@ export const airportList = [
     "Bhubaneswar BBI"
 ];
 
+/** @deprecated Use allCitiesData from client/src/data/citiesData.js instead */
 export const cityList = [
     "Mumbai",
     "Delhi NCR",

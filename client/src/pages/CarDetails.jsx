@@ -27,7 +27,7 @@ import Loader from '../components/Loader';
 import SEO from '../components/SEO';
 import CarCard from '../components/CarCard';
 import { useAppContext } from '../context/AppContext';
-import { getCarViewImages, getCarDisplayImage } from '../carViewImages';
+import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';

@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react'
 import { assets} from '../../assets/assets'
 import Title from '../../components/owner/Title'
 import { useAppContext } from '../../context/AppContext'
-import { getCarDisplayImage } from '../../carViewImages'
+import { getCarDisplayImage } from '../../data/carViewImages'
 import toast from 'react-hot-toast'
 
 const ManageCars = () => {

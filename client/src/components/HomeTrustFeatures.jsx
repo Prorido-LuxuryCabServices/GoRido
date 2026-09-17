@@ -136,7 +136,7 @@ const HomeTrustFeatures = () => {
  { end: 99.4, decimals: 1, suffix: "%", label: "On-time pickup rate" },
  { end: 4.9, decimals: 1, suffix: "/5", label: "Customer satisfaction" },
  { end: 50000, suffix: "+", label: "Successful trips", duration: 2000 },
- { end: 120, suffix: "+", label: "Cities covered" }
+ { end: 100, suffix: "+", label: "Cities covered" }
  ].map((stat, i) => (
  <BlurRevealItem
  key={i}

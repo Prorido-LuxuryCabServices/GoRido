@@ -52,7 +52,7 @@ export const AboutPagePattern = () => (
       <g transform="translate(180, 110)" opacity="0.4">
         <circle cx="0" cy="0" r="16" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
         <circle cx="0" cy="0" r="6" fill="currentColor" fillOpacity="0.3" />
-        <text x="24" y="4" fill="currentColor" fontSize="10" fontWeight="bold" letterSpacing="0.08em">CORRIDOR-01 • 150+ CITIES</text>
+        <text x="24" y="4" fill="currentColor" fontSize="10" fontWeight="bold" letterSpacing="0.08em">CORRIDOR-01 • 100+ CITIES</text>
       </g>
 
       {/* Highway Corridor Node 2 (Center Right) */}

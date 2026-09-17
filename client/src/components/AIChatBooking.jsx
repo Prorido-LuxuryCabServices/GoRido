@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Bot, MessageSquare, Send, X, Sparkles, User, ShieldCheck, Car as CarIcon, ArrowRight, PhoneCall } from 'lucide-react';
 import axios from 'axios';
-import { getCarDisplayImage } from '../carViewImages';
+import { getCarDisplayImage } from '../data/carViewImages';
 
 const INITIAL_MESSAGE = {
   sender: 'ai',

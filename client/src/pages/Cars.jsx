@@ -11,7 +11,7 @@ import Title from '../components/Title';
 import SEO from '../components/SEO';
 import { assets } from '../assets/assets';
 import { useAppContext } from '../context/AppContext';
-import { getCarViewImages, getCarDisplayImage } from '../carViewImages';
+import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import PageFaqSection from '../components/PageFaqSection';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 import TiltCard from '../components/animations/TiltCard';

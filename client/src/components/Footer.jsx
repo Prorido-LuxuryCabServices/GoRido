@@ -262,7 +262,7 @@ const Footer = () => {
               <li>
                 <Link to="/our-presence" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Cities (32 Metros)</span>
+                  <span>Cities (100 Hubs)</span>
                 </Link>
               </li>
               <li>

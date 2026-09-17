@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { assets } from '../../assets/assets';
 import Title from '../../components/owner/Title';
 import { useAppContext } from '../../context/AppContext';
-import { getCarDisplayImage } from '../../carViewImages';
+import { getCarDisplayImage } from '../../data/carViewImages';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 
