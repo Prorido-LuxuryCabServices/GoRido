@@ -1138,7 +1138,7 @@ const Booking = () => {
  <span>Select Route & Cab</span>
  </div>
  <span className="text-slate-300 "><Icons.ArrowRight className="w-3 h-3 text-slate-300 " /></span>
- <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full ${step === 2 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-400 '}`}>
+ <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full ${step === 2 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-500 '}`}>
  <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">2</span>
  <span>Fast Confirmation</span>
  </div>
@@ -1381,7 +1381,7 @@ const Booking = () => {
  {apt}
  </li>
  )) : (
- <li className="px-4 py-3 text-xs text-slate-400 text-center">No airports found</li>
+ <li className="px-4 py-3 text-xs text-slate-500 text-center">No airports found</li>
  )}
  </ul>
  </div>
