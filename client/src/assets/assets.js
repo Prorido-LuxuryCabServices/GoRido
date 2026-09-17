@@ -200,9 +200,9 @@ export const menuLinks = [
 
 export const ownerMenuLinks = [
     { name: "Dashboard", path: "/owner", icon: dashboardIcon, coloredIcon: dashboardIconColored },
+    { name: "Analytics & Trends", path: "/owner/analytics", icon: dashboardIcon, coloredIcon: dashboardIconColored },
     { name: "Manage Bookings", path: "/owner/manage-bookings", icon: listIcon, coloredIcon: listIconColored },
     { name: "Manage Cars", path: "/owner/manage-cars", icon: carIcon, coloredIcon: carIconColored },
-    { name: "Add Car", path: "/owner/add-car", icon: addIcon, coloredIcon: addIconColored },
     { name: "Services", path: "/owner/manage-services", icon: dashboardIcon, coloredIcon: dashboardIconColored },
     { name: "Pricing Engine", path: "/owner/manage-pricing", icon: listIcon, coloredIcon: listIconColored },
     { name: "Coupons & Promos", path: "/owner/manage-coupons", icon: check_icon, coloredIcon: check_icon },
@@ -210,6 +210,7 @@ export const ownerMenuLinks = [
     { name: "Customers", path: "/owner/manage-customers", icon: users_icon, coloredIcon: users_icon },
     { name: "Enquiries", path: "/owner/manage-enquiries", icon: listIcon, coloredIcon: listIconColored },
     { name: "Payments", path: "/owner/manage-payments", icon: tick_icon, coloredIcon: tick_icon },
+    { name: "Profile & Settings", path: "/owner/profile", icon: users_icon, coloredIcon: users_icon },
 ]
 
 export const dummyUserData = {
