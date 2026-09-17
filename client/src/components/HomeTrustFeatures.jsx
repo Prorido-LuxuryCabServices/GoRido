@@ -29,94 +29,54 @@ import {
 } from 'lucide-react';
 
 const BrandLogos = [
- {
- name: 'Maruti Suzuki',
- svg: (
- <div className="flex items-center gap-1.5 font-bold tracking-tight text-sm font-sans text-slate-700">
- <svg className="h-5 w-5 text-[#E4022C]" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
- <path d="M12 1.5c-1.1 3-2.6 4.9-5.4 6.2 2.8-.4 4.6.2 6.4 2.1-1.9-.4-3.5.1-4.9 1.6 1.9-.6 3.3-.1 4.5 1.3-1.6 0-2.7.7-3.5 2.1 1.4-.9 2.6-.9 3.9-.1-1.1.6-1.7 1.6-1.7 3 .8-1.1 1.7-1.6 2.9-1.6-.5 1.2-.3 2.3.6 3.3.1-1.3.6-2.2 1.6-2.9.4 1.3 1.2 2.1 2.5 2.5-.5-1.3-.3-2.5.6-3.5 1 .5 1.8.4 2.6-.3-1.2-.2-1.9-.9-2.2-2.1 1.1.2 1.9-.1 2.6-1-1.2.1-2-.4-2.5-1.5 1.1.3 2-.1 2.6-1.1-1.2.3-2.1-.1-2.7-1.2 2 .3 3.5-.4 4.6-2.1-2.8.6-4.7-.2-6.2-2.3 1.9.6 3.5.1 4.7-1.5-2 .8-3.6.3-4.8-1.3 1.6.3 2.9-.2 3.8-1.6C15.2 5 13.4 5 12 4c-.5-1-.9-1.8-1-2.5C10.9 2.2 10.5 3 10 4c-1.4 1-3.2 1-4.9-.2.9 1.4 2.2 1.9 3.8 1.6C7.7 6.9 6.1 7.4 4.1 6.6c1.2 1.6 2.8 2.1 4.7 1.5C7.3 10.2 5.4 11 2.6 10.4c1.9 1.6 4 2.1 6.4 1.4-.6 1.1-1.5 1.5-2.7 1.2.6 1 1.5 1.4 2.6 1.1-.5 1.1-1.3 1.6-2.5 1.5.7.9 1.5 1.2 2.6 1-.3 1.2-1 1.9-2.2 2.1.8.7 1.6.8 2.6.3.9 1 1.1 2.2.6 3.5 1.3-.4 2.1-1.2 2.5-2.5 1 .7 1.5 1.6 1.6 2.9.9-1 1.1-2.1.6-3.3 1.2 0 2.1.5 2.9 1.6 0-1.4-.6-2.4-1.7-3 1.3-.8 2.5-.8 3.9.1-.8-1.4-1.9-2.1-3.5-2.1 1.2-1.4 2.6-1.9 4.5-1.3-1.4-1.5-3-2-4.9-1.6 1.8-1.9 3.6-2.5 6.4-2.1C14.6 6.4 13.1 4.5 12 1.5z"/>
- </svg>
- <span>MARUTI SUZUKI</span>
- </div>
- )
- },
- {
- name: 'Hyundai',
- svg: (
- <div className="flex items-center gap-1.5 font-extrabold text-sm font-sans text-slate-700">
- <svg className="h-6 w-9" viewBox="0 0 60 34" xmlns="http://www.w3.org/2000/svg">
- <ellipse cx="30" cy="17" rx="28" ry="15.5" fill="none" stroke="#002C5F" strokeWidth="2.4" />
- <path d="M13 22 C20 10, 26 10, 30 17 C34 24, 40 24, 47 12" fill="none" stroke="#002C5F" strokeWidth="3" strokeLinecap="round" />
- </svg>
- <span className="text-[#002C5F]">HYUNDAI</span>
- </div>
- )
- },
- {
- name: 'Tata Motors',
- svg: (
- <div className="flex items-center gap-1.5 font-sans">
- <svg className="h-6 w-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
- <path d="M12 2 L14 8 L12 11 L10 8 Z" fill="#0F3577" />
- <path d="M2 6 C6 4, 9 5, 12 8 C15 5, 18 4, 22 6 C18 7, 15 9, 12 13 C9 9, 6 7, 2 6 Z" fill="#E31E24" />
- </svg>
- <span className="font-extrabold tracking-wide text-sm uppercase text-[#0F3577]">TATA</span>
- </div>
- )
- },
- {
- name: 'Toyota',
- svg: (
- <div className="flex items-center gap-1.5 font-sans">
- <svg className="h-7 w-9" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
- <ellipse cx="30" cy="20" rx="27" ry="17" stroke="#EB0A1E" strokeWidth="2.6" />
- <ellipse cx="30" cy="20" rx="10.5" ry="17" stroke="#EB0A1E" strokeWidth="2.3" />
- <ellipse cx="30" cy="20" rx="27" ry="6.5" stroke="#EB0A1E" strokeWidth="2.3" />
- </svg>
- <span className="font-bold text-sm text-[#EB0A1E]">TOYOTA</span>
- </div>
- )
- },
- {
- name: 'Honda',
- svg: (
- <div className="flex items-center gap-1.5 font-sans">
- <svg className="h-6 w-8" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
- <rect x="2" y="4" width="56" height="32" rx="4" fill="none" stroke="#E4022C" strokeWidth="2.5" />
- <path d="M16 12 V28 M16 20 H30 M30 12 V28" stroke="#E4022C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
- </svg>
- <span className="font-bold text-sm text-[#E4022C]">HONDA</span>
- </div>
- )
- },
- {
- name: 'Kia',
- svg: (
- <div className="flex items-center justify-center px-2.5 py-1 rounded-sm bg-[#05141F]">
- <span className="font-black text-sm tracking-wider text-white italic">KIA</span>
- </div>
- )
- },
- {
- name: 'Mahindra',
- svg: (
- <div className="flex items-center gap-1.5 font-sans">
- <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
- <path d="M4 18 L4 8 L8 8 L8 14 L12 8 L16 8 L16 18 L12.5 18 L12.5 12 L9 18 Z" fill="#D71920" />
- <path d="M17 8 L20 8 L20 18 L17 18 Z" fill="#D71920" />
- </svg>
- <span className="font-extrabold tracking-tight text-sm text-[#D71920]">MAHINDRA</span>
- </div>
- )
- },
- {
- name: 'MG Motor',
- svg: (
- <div className="flex items-center justify-center w-9 h-9 rounded-full border-[2.5px] border-[#EF1C24] font-black text-xs text-[#EF1C24] font-sans">
- MG
- </div>
- )
- }
+  {
+    name: 'Maruti Suzuki',
+    svg: (
+      <img src="/brand-logos/suzuki-logo.png" alt="Maruti Suzuki" className="h-8 w-auto object-contain" />
+    )
+  },
+  {
+    name: 'Hyundai',
+    svg: (
+      <img src="/brand-logos/hyundai-logo.png" alt="Hyundai" className="h-8 w-auto object-contain" />
+    )
+  },
+  {
+    name: 'Tata Motors',
+    svg: (
+      <img src="/brand-logos/tata-logo.png" alt="Tata Motors" className="h-8 w-auto object-contain" />
+    )
+  },
+  {
+    name: 'Toyota',
+    svg: (
+      <img src="/brand-logos/toyota-logo.png" alt="Toyota" className="h-8 w-auto object-contain" />
+    )
+  },
+  {
+    name: 'Honda',
+    svg: (
+      <img src="/brand-logos/honda-logo.png" alt="Honda" className="h-8 w-auto object-contain" />
+    )
+  },
+  {
+    name: 'Kia',
+    svg: (
+      <img src="/brand-logos/kia-logo.png" alt="Kia" className="h-8 w-auto object-contain" />
+    )
+  },
+  {
+    name: 'Mahindra',
+    svg: (
+      <img src="/brand-logos/mahindra-logo.png" alt="Mahindra" className="h-8 w-auto object-contain" />
+    )
+  },
+  {
+    name: 'MG Motor',
+    svg: (
+      <img src="/brand-logos/mg-logo.png" alt="MG Motor" className="h-8 w-auto object-contain" />
+    )
+  }
 ];
 
 const HomeTrustFeatures = () => {

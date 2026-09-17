@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Plus } from 'lucide-react'
 import { assets} from '../../assets/assets'
 import Title from '../../components/owner/Title'
 import { useAppContext } from '../../context/AppContext'
@@ -64,7 +66,16 @@ const ManageCars = () => {
   return (
     <div className='px-4 pt-10 md:px-10 w-full'>
       
-      <Title title="Manage Cars" subTitle="View all listed cars, update their details, or remove them from the booking platform."/>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-w-3xl">
+        <Title title="Manage Cars" subTitle="View all listed cars, update their details, or remove them from the booking platform."/>
+        <Link
+          to="/owner/add-car"
+          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dull text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition hover:shadow active:scale-95 shrink-0 self-start sm:self-center"
+        >
+          <Plus size={16} strokeWidth={2.5} />
+          <span>Add New Car</span>
+        </Link>
+      </div>
 
       <div className='max-w-3xl w-full rounded-md overflow-hidden border border-borderColor mt-6'>
 
