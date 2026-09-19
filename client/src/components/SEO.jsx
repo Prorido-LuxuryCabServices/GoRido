@@ -46,7 +46,7 @@ const SEO = ({
       link.setAttribute('href', href);
     };
 
-    const currentUrl = canonical || (typeof window !== 'undefined' ? window.location.href.split('?')[0] : 'https://gorido.com');
+    const currentUrl = canonical || (typeof window !== 'undefined' ? window.location.href.split('?')[0] : 'https://gorido.in');
 
     // 2. Standard Meta Tags
     updateMetaTag('description', description);
@@ -84,8 +84,8 @@ const SEO = ({
       '@context': 'https://schema.org',
       '@type': 'AutoRental',
       name: 'GoRido Car Rental & Mobility',
-      url: 'https://gorido.com',
-      logo: 'https://gorido.com/assets/logo.svg',
+      url: 'https://gorido.in',
+      logo: 'https://gorido.in/assets/logo.svg',
       telephone: '+919873041678',
       priceRange: '₹',
       address: {
@@ -109,7 +109,7 @@ const SEO = ({
           '@type': 'ListItem',
           position: idx + 1,
           name: item.name,
-          item: item.url.startsWith('http') ? item.url : `https://gorido.com${item.url}`,
+          item: item.url.startsWith('http') ? item.url : `https://gorido.in${item.url}`,
         })),
       };
       schemasToInject.push(breadcrumbSchema);

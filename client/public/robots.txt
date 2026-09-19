@@ -11,4 +11,4 @@ Disallow: /thank-you
 Crawl-delay: 1
 
 # Sitemap Location
-Sitemap: https://gorido.com/sitemap.xml
+Sitemap: https://gorido.in/sitemap.xml

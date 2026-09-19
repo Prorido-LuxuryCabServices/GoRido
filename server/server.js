@@ -41,16 +41,21 @@ app.use(
 // CORS Policy Configuration
 const allowedOrigins = [
     process.env.CLIENT_URL,
+    "https://gorido.in",
+    "https://www.gorido.in",
+    "http://gorido.in",
+    "http://www.gorido.in",
+    "https://gorido.com",
+    "https://www.gorido.com",
     "http://localhost:5173",
     "http://localhost:5174",
     "http://127.0.0.1:5173"
 ].filter(Boolean);
 
 // Restrict *.vercel.app allowance to this project's own preview deployments
-// instead of any Vercel-hosted app. Set VERCEL_PROJECT_PREFIX to the project
-// name Vercel uses for preview URLs (e.g. "gorido" matches gorido-*.vercel.app).
 const vercelProjectPrefix = process.env.VERCEL_PROJECT_PREFIX || "gorido";
 const vercelPreviewPattern = new RegExp(`^https:\\/\\/${vercelProjectPrefix}[a-z0-9-]*\\.vercel\\.app$`, "i");
+const goridoDomainPattern = /^https?:\/\/(www\.)?gorido\.(in|com)$/i;
 
 app.use(
     cors({
@@ -59,12 +64,13 @@ app.use(
             if (!origin) return callback(null, true);
 
             const isVercelPreview = vercelPreviewPattern.test(origin);
+            const isGoridoDomain = goridoDomainPattern.test(origin);
             const isAllowed = allowedOrigins.includes(origin);
 
-            if (isAllowed || isVercelPreview || process.env.NODE_ENV !== "production") {
+            if (isAllowed || isGoridoDomain || isVercelPreview || process.env.NODE_ENV !== "production") {
                 callback(null, true);
             } else {
-                callback(new Error("CORS not allowed for this origin"));
+                callback(null, false);
             }
         },
         credentials: true

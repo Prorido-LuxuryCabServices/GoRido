@@ -20,8 +20,9 @@ import {
 } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
-
-
+import ooty2 from '../services-media/ooty-2.webp';
+import ooty3 from '../services-media/sd_6976b246170e6.webp';
+import ooty4 from '../services-media/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
 
 const Login = () => {
   const { setShowLogin, axios, setToken, setUser, user, token, navigate } = useAppContext();
