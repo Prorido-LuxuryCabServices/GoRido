@@ -65,24 +65,24 @@ const fallbackServices = [
   {
     id: "intercity-outstation-cabs",
     aliases: ["outstation-cabs", "outstation", "oneway-cabs"],
-    serviceType: "outstation_oneway",
-    name: "Intercity Outstation Cabs",
+    serviceType: "outstation_roundtrip",
+    name: "Outstation Round-Trip Cabs",
     icon: MapPin,
     badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-    tagline: "Affordable intercity one-way and round-trip journeys across 100+ cities",
-    description: "Enjoy verified, polite drivers for your outstation travel. Pay only for one-way distance with zero return fare charges or plan multi-day scenic road trips across 100+ cities.",
-    startingPrice: 12,
+    tagline: "Dedicated round-trip road trips and interstate travel across 100+ cities",
+    description: "Enjoy verified, polite drivers for your outstation travel. Fixed daily 300 km packages, vetted highway drivers, and transparent billing.",
+    startingPrice: 18,
     pricingUnit: "per km",
     features: [
-      "Zero return fare on one-way journeys",
+      "Fixed 300 km/day round-trip packages",
       "Doorstep pickup & drop in 100+ Indian cities",
       "GPS tracking & emergency SOS enabled",
-      "Included driver allowance & toll transparency"
+      "Transparent driver allowance itemization"
     ],
     vehicleTiers: [
-      { name: "Sedan (Dzire / Etios / Aura)", price: "₹12 - ₹14 / km", seats: "4 Seats", luggage: "2 Bags" },
-      { name: "SUV (Ertiga / Carens)", price: "₹16 - ₹18 / km", seats: "6 Seats", luggage: "4 Bags" },
-      { name: "Premium SUV (Innova Crysta)", price: "₹20 - ₹24 / km", seats: "7 Seats", luggage: "5 Bags" }
+      { name: "Sedan (Dzire / Etios / Aura)", price: "₹18 / km (₹5,400 base)", seats: "4 Seats", luggage: "2 Bags" },
+      { name: "SUV (Ertiga / Carens)", price: "₹24 / km (₹7,200 base)", seats: "6 Seats", luggage: "4 Bags" },
+      { name: "Premium MPV (Innova Crysta)", price: "₹27 / km (₹8,100 base)", seats: "7 Seats", luggage: "5 Bags" }
     ],
     image: "https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg",
     video: getCloudinaryUrl("/videos/highway_journey.mp4")
@@ -618,7 +618,7 @@ const Services = () => {
               </div>
               <h3 className="text-lg font-bold text-gray-900">Per-KM Distance Rate</h3>
               <p className="text-gray-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Clear per-kilometer rates starting from ₹18/km for sedans, ₹24/km for SUVs, and ₹30/km for premium SUVs. Zero return fare on one-way trips.
+                Clear per-kilometer rates starting from ₹18/km for sedans, ₹24/km for SUVs, and ₹27/km for premium MPVs with fixed 300 km/day round-trip coverage.
               </p>
             </div>
 

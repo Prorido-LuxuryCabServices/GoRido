@@ -57,7 +57,7 @@ const CarCard = ({ car, index = 0 }) => {
         pickupLocation: car.location || 'Delhi'
       }));
     }
-    navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
+    navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&serviceType=outstation_roundtrip&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
     window.scrollTo(0, 0);
   };
 
@@ -133,9 +133,9 @@ const CarCard = ({ car, index = 0 }) => {
                 <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-lg">
                   {currency}{tierInfo.perKm}/km
                 </span>
-                <span className="block text-[10px] text-slate-400 mt-1">Outstation rate</span>
+                <span className="block text-[10px] font-semibold text-slate-600 mt-1">Round-Trip Rate</span>
                 <span className="block text-[9.5px] font-medium text-slate-500 mt-0.5">
-                  Day DA: {currency}{tierInfo.dayDA} • Night DA: {currency}{tierInfo.nightDA}
+                  Min 300 km/day • Day DA: +{currency}{tierInfo.dayDA}
                 </span>
               </div>
             </div>

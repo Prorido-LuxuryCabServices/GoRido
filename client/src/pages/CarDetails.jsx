@@ -50,7 +50,7 @@ const CarDetails = () => {
   const { cars, currency, setBookingDraft } = useAppContext();
   const [car, setCar] = useState(null);
   const [activeView, setActiveView] = useState('front');
-  const [selectedService, setSelectedService] = useState('airport_transfer');
+  const [selectedService, setSelectedService] = useState('outstation_roundtrip');
   const [bookedRanges, setBookedRanges] = useState([]);
 
   useEffect(() => {
@@ -292,13 +292,17 @@ const CarDetails = () => {
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">All-Inclusive</span>
               </div>
               <div className="mt-2.5 text-xs text-primary font-semibold flex items-center justify-between">
-                <span>Outstation Rate:</span>
+                <span>Round-Trip Outstation:</span>
                 <span className="font-bold">{currency}{car.extra_km_rate || car.pricePerKm || (car.category === 'Sedan' ? 18 : car.category === 'SUV' ? 24 : 30)} / km</span>
+              </div>
+              <div className="mt-1.5 text-[11px] text-slate-500 flex items-center justify-between">
+                <span>Base Package (300 km/day):</span>
+                <span className="font-semibold text-slate-700">{currency}{car.outstation_base_price || (car.pricePerDay || 5400)} / day</span>
               </div>
               <div className="mt-2 text-[11px] text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
                 <span>Driver Allowance:</span>
                 <span className="font-semibold text-slate-700">
-                  Day DA: {currency}{car.driver_allowance_day || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)} • Night DA: {currency}{car.driver_allowance_night || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)}
+                  Day DA: +{currency}{car.driver_allowance_day || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)} • Night DA: +{currency}{car.driver_allowance_night || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)}
                 </span>
               </div>
             </div>
@@ -313,9 +317,8 @@ const CarDetails = () => {
                   onChange={(e) => setSelectedService(e.target.value)}
                   className="w-full rounded-xl border border-borderColor bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary font-medium"
                 >
+                  <option value="outstation_roundtrip">🔄 Outstation Round-Trip (Min 300 km/day)</option>
                   <option value="airport_transfer">✈️ Airport Transfer (Flat Fixed Fare)</option>
-                  <option value="outstation_oneway">🛣️ Outstation One-Way (Zero Dead-Mileage)</option>
-                  <option value="outstation_roundtrip">🔄 Outstation Round-Trip</option>
                   <option value="local_hourly">⏱️ Hourly City Rental (4h/8h/12h)</option>
                 </select>
               </div>

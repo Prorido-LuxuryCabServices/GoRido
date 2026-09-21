@@ -37,8 +37,8 @@ const faqGroups = [
     accent: 'border-blue-500 text-blue-600 bg-blue-50',
     tag: 'Reservations',
     questions: [
-      ['How do I book an outstation cab or rental with GoRido?', 'Simply select your desired service (Outstation One-Way/Round-Trip, Hourly City Rental, or Airport Transfer), enter your pickup location and dates, choose your preferred vehicle category, and complete your reservation with instant confirmation.'],
-      ['Can I book a one-way outstation cab without paying return fare?', 'Yes! GoRido specializes in dedicated one-way intercity cabs. You pay only for the one-way distance travelled with zero dead-mileage or return fare charges.'],
+      ['How do I book an outstation cab or rental with GoRido?', 'Simply select your desired service (Outstation Round-Trip, Hourly City Rental, or Airport Transfer), enter your pickup location and dates, choose your preferred vehicle category, and complete your reservation with instant confirmation.'],
+      ['How does GoRido calculate outstation road trip pricing?', 'Outstation trips are calculated on a transparent round-trip basis with a standard 300 km daily minimum allowance plus 30 km operational garage-to-garage buffer. Driver allowance is transparently itemized upfront with zero hidden surcharges.'],
       ['Are the vehicles sanitized and air-conditioned?', 'All GoRido vehicles undergo a comprehensive 40-point safety check, regular mechanical servicing, and sanitization before every trip. Working air conditioning is guaranteed.'],
       ['Can I choose a specific car model like Innova Crysta or Honda City?', 'Yes, during Step 3 of our booking wizard, you can select the exact car model and view its seating capacity, baggage allowance, fuel type, and photos.'],
     ],

@@ -189,7 +189,7 @@ const Cars = () => {
       ...prev,
       selectedCarId: car._id
     }));
-    navigate(`/booking?carId=${car._id}&mode=individual`);
+    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=outstation_roundtrip`);
     window.scrollTo(0, 0);
   };
 
@@ -583,9 +583,10 @@ const Cars = () => {
  <span>{car.monthlyPromo.badge || 'Monthly Special'}</span>
  </div>
  )}
- <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right">
- <span className="font-bold text-base">{currency}{car.pricePerDay}</span>
+ <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right shadow-sm">
+ <span className="font-bold text-base">{currency}{car.pricePerDay || 5400}</span>
  <span className="text-[10px] text-gray-300"> / day</span>
+ <span className="block text-[9px] text-slate-300 font-medium">Round-Trip Base (300 km)</span>
  </div>
  </div>
 
@@ -605,10 +606,13 @@ const Cars = () => {
  <p className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md inline-block mt-1">✓ Clean &amp; Sanitized AC Cab</p>
  </div>
  <div className="text-right">
- <span className="text-xs font-bold text-gray-700 ">
+ <span className="text-xs font-bold text-gray-800 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md inline-block">
  {currency}{car.extra_km_rate || car.pricePerKm || 18}/km
  </span>
- <span className="block text-[10px] text-gray-400">Outstation rate</span>
+ <span className="block text-[10px] font-semibold text-slate-600 mt-1">Round-Trip Rate</span>
+ <span className="block text-[9.5px] text-slate-500 font-medium">
+ Day DA: +{currency}{car.driver_allowance_day || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)}
+ </span>
  </div>
  </div>
 
