@@ -9,12 +9,12 @@ export const cityRoutes = [
     tollEstimate: '₹415 (Yamuna Expressway one-way)',
     overview:
       'Book a reliable and comfortable Delhi to Agra one-way or round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with zero dead-mileage charges, verified chauffeurs, and instant confirmation.',
-    startingPrice: 2499,
+    startingPrice: 5400,
     tariffs: [
-      { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', fare: 2499, perKm: '₹12/km', features: 'AC, Fastag, 45L Boot' },
-      { category: 'Prime SUV (Ertiga / Creta)', capacity: '6 Passengers', fare: 3499, perKm: '₹16/km', features: 'Extra Legroom, Dual AC' },
-      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 4499, perKm: '₹20/km', features: 'Captain Seats, Highway Comfort' },
-      { category: 'Executive Luxury (BMW / E-Class)', capacity: '4 Passengers', fare: 7999, perKm: '₹35/km', features: 'VIP Chauffeur, Leather Trim' },
+      { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
+      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', fare: 7200, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'Extra Legroom, Dual AC, Day DA: ₹600, Night DA: ₹600' },
+      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 7800, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Captain Seats, Highway Comfort, Day DA: ₹750, Night DA: ₹750' },
+      { category: 'Executive Luxury (BMW / E-Class)', capacity: '4 Passengers', fare: 39000, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'VIP Chauffeur, Leather Trim, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Mathura Vrindavan Temples',
@@ -25,15 +25,15 @@ export const cityRoutes = [
     faqs: [
       {
         q: 'How much does a one-way cab from Delhi to Agra cost?',
-        a: 'GoRido one-way cabs from Delhi to Agra start at ₹2,499 for a comfortable AC Sedan with all taxes included.',
+        a: 'GoRido outstation packages from Delhi to Agra start at ₹5,400 for a comfortable AC Sedan including 300 KM package distance and driver allowance.',
       },
       {
         q: 'Is toll tax included in the fare?',
-        a: 'Base fares cover the vehicle and driver allowance. Yamuna Expressway and state entrance tolls are itemized transparently during booking.',
+        a: 'Base fares cover the vehicle, included package kilometers, and driver allowance. Yamuna Expressway and state entrance tolls are itemized transparently during booking.',
       },
       {
         q: 'Can I request a pickup directly from Delhi Airport (DEL)?',
-        a: 'Yes, GoRido provides 24/7 doorstep pickup from all Indira Gandhi International Airport terminals (T1, T2, T3) with complimentary 15 min flight delay waiting time.',
+        a: 'Yes, GoRido provides 24/7 doorstep pickup from all Indira Gandhi International Airport terminals (T1, T2, T3) with complimentary flight delay waiting time.',
       },
     ],
   },
@@ -47,12 +47,12 @@ export const cityRoutes = [
     tollEstimate: '₹550',
     overview:
       'Experience royal Rajasthan with GoRido’s private intercity cab service from Delhi to Jaipur. Cruise on the new Delhi-Mumbai Expressway with door-to-door pickup and drop-off.',
-    startingPrice: 2999,
+    startingPrice: 5400,
     tariffs: [
-      { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', fare: 2999, perKm: '₹12/km', features: 'AC, Fastag, 45L Boot' },
-      { category: 'Prime SUV (Ertiga / Creta)', capacity: '6 Passengers', fare: 4199, perKm: '₹16/km', features: 'High Ground Clearance, Dual AC' },
-      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 5299, perKm: '₹20/km', features: 'Executive Captain Seats' },
-      { category: 'Executive Luxury (Mercedes / Audi)', capacity: '4 Passengers', fare: 8999, perKm: '₹35/km', features: 'Luxury Chauffeur' },
+      { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
+      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', fare: 7200, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'High Ground Clearance, Dual AC, Day DA: ₹600, Night DA: ₹600' },
+      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 7800, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Executive Captain Seats, Day DA: ₹750, Night DA: ₹750' },
+      { category: 'Executive Luxury (Mercedes / Audi)', capacity: '4 Passengers', fare: 39000, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'Luxury Chauffeur, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Neemrana Fort Palace',
@@ -81,12 +81,12 @@ export const cityRoutes = [
     tollEstimate: '₹320',
     overview:
       'Book the fastest, most reliable Mumbai to Pune one-way and return cab service with GoRido. Enjoy scenic Western Ghats views across the Mumbai-Pune Expressway.',
-    startingPrice: 1999,
+    startingPrice: 5400,
     tariffs: [
-      { category: 'Sedan (Dzire / Amaze)', capacity: '4 Passengers', fare: 1999, perKm: '₹12/km', features: 'AC, Clean Interiors' },
-      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', fare: 2899, perKm: '₹16/km', features: 'Spacious Luggage Trunk' },
-      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 3799, perKm: '₹20/km', features: 'Plush Reclining Seats' },
-      { category: 'Executive Luxury (BMW 5 Series)', capacity: '4 Passengers', fare: 6999, perKm: '₹35/km', features: 'VIP Comfort' },
+      { category: 'Sedan (Dzire / Amaze)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Clean Interiors, Day DA: ₹500, Night DA: ₹500' },
+      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', fare: 7200, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'Spacious Luggage Trunk, Day DA: ₹600, Night DA: ₹600' },
+      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 7800, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Plush Reclining Seats, Day DA: ₹750, Night DA: ₹750' },
+      { category: 'Executive Luxury (BMW 5 Series)', capacity: '4 Passengers', fare: 39000, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'VIP Comfort, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Lonavala & Khandala Ghats',
@@ -96,8 +96,8 @@ export const cityRoutes = [
     ],
     faqs: [
       {
-        q: 'How much is a Mumbai to Pune one-way taxi fare?',
-        a: 'One-way cab fares start at ₹1,999 for an AC Sedan with zero return charge.',
+        q: 'How much is a Mumbai to Pune taxi fare?',
+        a: 'Outstation packages start at ₹5,400 for an AC Sedan with 300 KM package distance and driver allowance included.',
       },
       {
         q: 'Do you offer pickup from Mumbai Airport (BOM)?',
@@ -115,11 +115,11 @@ export const cityRoutes = [
     tollEstimate: '₹320',
     overview:
       'Zip between Bengaluru and the heritage city of Mysuru in under 2.5 hours on the 10-lane expressway with GoRido outstation cabs.',
-    startingPrice: 1899,
+    startingPrice: 5400,
     tariffs: [
-      { category: 'Sedan (Etios / Dzire)', capacity: '4 Passengers', fare: 1899, perKm: '₹12/km', features: 'AC, Reliable Driver' },
-      { category: 'Prime SUV (Ertiga)', capacity: '6 Passengers', fare: 2799, perKm: '₹16/km', features: 'Ideal for Group Travel' },
-      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 3699, perKm: '₹20/km', features: 'Superior Suspension' },
+      { category: 'Sedan (Etios / Dzire)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Reliable Driver, Day DA: ₹500, Night DA: ₹500' },
+      { category: 'Prime SUV (Ertiga)', capacity: '6 Passengers', fare: 7200, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'Ideal for Group Travel, Day DA: ₹600, Night DA: ₹600' },
+      { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 7800, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Superior Suspension, Day DA: ₹750, Night DA: ₹750' },
     ],
     popularStops: [
       'Channapatna Toy Village',

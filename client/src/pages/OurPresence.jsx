@@ -179,14 +179,14 @@ const OurPresence = () => {
  >
  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
  <span className="text-xs font-bold uppercase tracking-wider">
- PAN-INDIA CHAUFFEUR NETWORK
+ PAN-INDIA CAB &amp; DRIVER NETWORK
  </span>
  </motion.div>
 
  <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
- 100+ Powerful Cities. <br />
+ 100+ Connected Cities. <br />
  <ShimmerText gradient="from-primary via-blue-600 to-indigo-600">
- One Flawless Standard of Luxury Mobility.
+ One Transparent Standard of Cab Travel.
  </ShimmerText>
  </h1>
 
@@ -195,8 +195,8 @@ const OurPresence = () => {
  className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed"
  >
  From Delhi NCR to Mumbai, Bengaluru to Ahmedabad, experience punctual, verified,
- white-glove chauffeur-driven travel for airport transfers, corporate delegations,
- and bespoke outstation journeys across 100 Indian cities.
+ cab travel with commercial drivers for airport transfers, business trips,
+ and outstation journeys across 100 Indian cities.
  </motion.p>
  </div>
 
@@ -272,7 +272,7 @@ const OurPresence = () => {
  <ArrowRight size={14} />
  </a>
  <span className="text-xs text-slate-500 ">
- Uniform tariffs &amp; flight delay protection nationwide
+ Uniform fixed rates &amp; flight delay protection nationwide
  </span>
  </motion.div>
  </div>
@@ -399,7 +399,7 @@ const OurPresence = () => {
  All 100 Cities &amp; Regional Hubs
  </h2>
  <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
- Guaranteed uniform tariffs, chauffeur background checks, and flight delay protection nationwide.
+ Guaranteed transparent fares, verified driver background checks, and flight delay protection nationwide.
  </p>
  </div>
 
@@ -534,7 +534,7 @@ const OurPresence = () => {
  {/* Tariff and Direct Booking CTA */}
  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
  <div>
- <span className="text-[10px] text-slate-400 block font-medium">Fixed Tariff</span>
+ <span className="text-[10px] text-slate-400 block font-medium">Fixed Fare</span>
  <span className="text-sm font-extrabold text-slate-900 ">
  From ₹{city.startingFare.toLocaleString('en-IN')}
  </span>
@@ -586,7 +586,7 @@ const OurPresence = () => {
  <ShieldCheck className="w-6 h-6 text-blue-400" />
  </div>
  <div>
- <h4 className="font-bold text-base text-white">Uniform Nationwide Tariffs</h4>
+ <h4 className="font-bold text-base text-white">Uniform Nationwide Fares</h4>
  <p className="text-xs text-slate-300 mt-1">Zero peak surges. Fixed corporate and airport transit fares in all 100 connected cities.</p>
  </div>
  </div>

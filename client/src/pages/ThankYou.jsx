@@ -34,8 +34,8 @@ const ThankYou = () => {
             'Our dispatch desk is assigning the nearest sanitized cab and driver. You will receive booking confirmation and driver details shortly via SMS and WhatsApp.',
           badge: 'Reservation Desk',
           steps: [
-            { title: 'Tariff & Route Locking', desc: 'Fare locked with zero surge guarantee.' },
-            { title: 'Chauffeur Dispatch', desc: 'Driver & car number shared 2 hours before pickup.' },
+            { title: 'Fare & Route Locking', desc: 'Fare locked with zero surge guarantee.' },
+            { title: 'Driver Dispatch', desc: 'Driver & car number shared 2 hours before pickup.' },
             { title: 'Doorstep Pickup', desc: 'Driver arrives promptly at your scheduled time.' },
           ],
         };

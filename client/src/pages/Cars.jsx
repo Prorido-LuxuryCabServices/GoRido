@@ -54,7 +54,9 @@ const Cars = () => {
  const [maxPrice, setMaxPrice] = useState(0);
  const [sortBy, setSortBy] = useState('price-low');
  const [filteredCars, setFilteredCars] = useState([]);
- const [carColors, setCarColors] = useState({});
+
+  const PAGE_SIZE = 12;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const tabsContainerRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -179,19 +181,17 @@ const Cars = () => {
  }
 
  setFilteredCars(result);
+ setVisibleCount(PAGE_SIZE);
  }, [input, selectedSegment, selectedFuel, selectedSeats, selectedTransmission, maxPrice, sortBy, cars]);
 
- const handleBookNow = (car) => {
- const chosenColor = carColors[car._id] || 'White';
- setBookingDraft((prev) => ({
- ...prev,
- selectedCarId: car._id,
- pickupLocation: car.location || 'Delhi',
- selectedColor: chosenColor
- }));
- navigate(`/booking?carId=${car._id}&mode=individual&pickupLocation=${car.location || 'Delhi'}&color=${chosenColor}`);
- window.scrollTo(0, 0);
- };
+  const handleBookNow = (car) => {
+    setBookingDraft((prev) => ({
+      ...prev,
+      selectedCarId: car._id
+    }));
+    navigate(`/booking?carId=${car._id}&mode=individual`);
+    window.scrollTo(0, 0);
+  };
 
  const schema = {
  "@context": "https://schema.org",
@@ -211,7 +211,7 @@ const Cars = () => {
  <CarsCatalogPattern />
  <SEO
  title="Explore Vehicle Fleet & Transparent Pricing"
- description="Browse GoRido's premium fleet of sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day tariffs with verified chauffeurs."
+ description="Browse GoRido's premium fleet of sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day fares with verified professional drivers."
  schema={schema}
  />
 
@@ -400,7 +400,7 @@ const Cars = () => {
  </span>
  </div>
  <p className="text-xs text-slate-300 mt-1 max-w-2xl font-normal">
- {currentSeg.tagline} • <span className="text-amber-200 font-medium">{currentSeg.sampleModels}</span>
+              {currentSeg.tagline} • <span className="text-amber-200 font-medium">{currentSeg.fleetModels || currentSeg.sampleModels}</span>
  </p>
  </div>
  <div className="flex flex-wrap items-center gap-1.5">
@@ -523,10 +523,11 @@ const Cars = () => {
  ))}
  </div>
  ) : (
- /* Cars Grid */
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
- {filteredCars.map((car, index) => {
- const carSeg = getSegmentForCar(car);
+  <>
+  {/* Cars Grid */}
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+  {filteredCars.map((car, index) => {
+  const carSeg = getSegmentForCar(car);
  return (
  <BlurRevealItem
  key={car._id || index}
@@ -551,6 +552,8 @@ const Cars = () => {
  <img
  src={getCarDisplayImage(car)}
  alt={`${car.brand} ${car.model}`}
+ loading="lazy"
+ decoding="async"
  className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
  />
 
@@ -599,98 +602,64 @@ const Cars = () => {
  >
  {car.brand} {car.model}
  </h3>
- <p className="text-xs text-gray-400 mt-0.5">
- {car.year} • {car.location}
- </p>
+ <p className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md inline-block mt-1">✓ Clean &amp; Sanitized AC Cab</p>
  </div>
  <div className="text-right">
  <span className="text-xs font-bold text-gray-700 ">
- {currency}{car.pricePerKm || 13}/km
+ {currency}{car.extra_km_rate || car.pricePerKm || 18}/km
  </span>
  <span className="block text-[10px] text-gray-400">Outstation rate</span>
  </div>
  </div>
 
- {/* Specs Grid */}
- <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-borderColor/60 text-xs text-gray-600 ">
- <div className="flex items-center gap-1.5">
- <Users size={14} className="text-slate-500" />
- <span>{car.seating_capacity} Seats</span>
- </div>
- <div className="flex items-center gap-1.5">
- <Fuel size={14} className="text-slate-500" />
- <span>{car.fuel_type}</span>
- </div>
- <div className="flex items-center gap-1.5">
- <Gauge size={14} className="text-slate-500" />
- <span>{car.transmission}</span>
- </div>
- <div className="flex items-center gap-1.5">
- <MapPin size={14} className="text-slate-500" />
- <span className="truncate">{car.location || 'Delhi NCR'}</span>
- </div>
- </div>
+                  {/* Specs Grid: Seats, Luggage, Verified Driver, Clean AC */}
+                  <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-borderColor/60 text-xs text-gray-600 ">
+                    <div className="flex items-center gap-1.5">
+                      <Users size={14} className="text-slate-500" />
+                      <span>{car.seating_capacity || 4} Passengers</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Briefcase size={14} className="text-slate-500" />
+                      <span>{car.luggage_capacity || 2} Luggage Bags</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <ShieldCheck size={14} className="text-emerald-600" />
+                      <span className="truncate">Verified Driver</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <CheckCircle2 size={14} className="text-emerald-600" />
+                      <span className="truncate">Clean AC Fleet</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
- {/* 3-Color Swatch Selector (Black, White, Silver) */}
- <div className="mt-3 pt-3 border-t border-borderColor/60 flex items-center justify-between">
- <span className="text-[11px] font-semibold text-slate-500 ">Color choice:</span>
- <div className="flex items-center gap-1.5">
- {[
- { id: 'White', name: 'White', bg: 'bg-white', border: 'border-slate-300' },
- { id: 'Silver', name: 'Silver', bg: 'bg-slate-300', border: 'border-slate-400' },
- { id: 'Black', name: 'Black', bg: 'bg-slate-900', border: 'border-slate-700' },
- ].map((color) => {
- const isSelected = (carColors[car._id] || 'White') === color.id;
- return (
- <button
- key={color.id}
- type="button"
- title={`Select ${color.name} finish`}
- onClick={(e) => {
- e.stopPropagation();
- setCarColors(prev => ({ ...prev, [car._id]: color.id }));
- }}
- className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-medium transition cursor-pointer border ${
- isSelected 
- ? 'bg-slate-100 text-slate-900 border-primary font-semibold shadow-2xs' 
- : 'text-slate-500 border-transparent hover:bg-slate-50 '
- }`}
- >
- <span className={`w-2.5 h-2.5 rounded-full ${color.bg} border ${color.border} inline-block`} />
- <span>{color.name}</span>
- </button>
- );
- })}
- </div>
- </div>
- </div>
- </div>
-
- {/* Action Buttons */}
- <div className="p-5 pt-0 flex items-center gap-2">
- <button
- onClick={() => {
- navigate(`/car-details/${car._id}`);
- window.scrollTo(0, 0);
- }}
- className="flex-1 py-2.5 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer"
- >
- View Details
- </button>
- <button
- onClick={() => handleBookNow(car)}
- className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer inline-flex items-center justify-center gap-1"
- >
- <span>Book Trip</span>
- <ArrowRight size={13} />
- </button>
- </div>
- </TiltCard>
- </BlurRevealItem>
- );
- })}
- </div>
- )}
+              {/* Action Buttons */}
+              <div className="p-5 pt-0 flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    navigate(`/car-details/${car._id}`);
+                    window.scrollTo(0, 0);
+                  }}
+                  className="flex-1 py-2.5 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer"
+                >
+                  View Details
+                </button>
+                <button
+                  onClick={() => handleBookNow(car)}
+                  className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer inline-flex items-center justify-center gap-1"
+                >
+                  <span>Book Now</span>
+                  <ArrowRight size={13} />
+                </button>
+              </div>
+            </TiltCard>
+          </BlurRevealItem>
+        );
+      })}
+    </div>
+  </>
+  )}
 
  {cars.length > 0 && filteredCars.length === 0 && (
  <div className="text-center py-20 bg-white rounded-3xl border border-borderColor mt-6 p-8">

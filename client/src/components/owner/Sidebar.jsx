@@ -33,7 +33,7 @@ const Sidebar = () => {
       {/* Brand & User Profile Box */}
       <div className="w-full px-4 mb-4 pb-4 border-b border-borderColor/60 text-center">
         <Link to="/" className="inline-block mb-3">
-          <img src={assets.logo} alt="GoRido" className="h-7 w-auto mx-auto hidden md:block" />
+          <img src={assets.logo} alt="GoRido" className="h-7 w-auto mx-auto hidden md:block object-contain rounded-md" />
         </Link>
 
         <div className="group relative w-12 h-12 md:w-16 md:h-16 mx-auto">

@@ -1,5 +1,5 @@
-// Comprehensive structured directory of all 33 Indian Airports served by GoRido
-// Includes verified IATA codes, cities, active terminals, regions, curbside pickup bays, express routing, and authentic Pinterest airport terminal landscape imagery.
+// Comprehensive structured directory of all Indian Airports served by GoRido (CSV Mapped)
+// Mapped with Pricing Details GoRido_Final v1_11092026_Printable-airports.csv
 
 export const allAirportsData = [
   {
@@ -14,13 +14,16 @@ export const allAirportsData = [
     "pickupBay": "Curbside Pillar 10 VIP Bay & MLCP Staging",
     "insideEscort": "Gate 4 Concourse Exit Placard Meet & Greet",
     "expressRouting": "Aerocity Tunnel & Dwarka Expressway to Gurugram / Central Delhi",
-    "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 3600,
+    "entry_fee": "₹150",
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹270",
+    "toll_car": "₹170",
+    "startingFare": 3305,
     "featured": true,
-    "image": "https://i.pinimg.com/originals/85/16/99/8516997802450d043cc16f72ff6f88e0.jpg"
+    "image": "https://i.pinimg.com/originals/85/16/99/8516997802450d043cc16f72ff6f88e0.jpg",
+    "entry_fee_num": 150,
+    "toll_car_num": 170,
+    "parking_charge_30_num": 270
   },
   {
     "id": "mumbai-csmia",
@@ -35,12 +38,15 @@ export const allAirportsData = [
     "insideEscort": "Customs Exit Pillar 4 Electronic Name Board",
     "expressRouting": "Direct bypass to Bandra-Worli Sea Link & Western Express Highway",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 3400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹300",
+    "toll_car": "₹310",
+    "startingFare": 3295,
     "featured": true,
-    "image": "https://i.pinimg.com/originals/fd/1d/db/fd1ddbbd517827b9884f7cce335dcdf8.jpg"
+    "image": "https://i.pinimg.com/originals/fd/1d/db/fd1ddbbd517827b9884f7cce335dcdf8.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 310,
+    "parking_charge_30_num": 300
   },
   {
     "id": "bengaluru-kia",
@@ -55,12 +61,16 @@ export const allAirportsData = [
     "insideEscort": "T2 Garden Concourse Exit 2 Curbside Valet Escort",
     "expressRouting": "Priority Trumpet Flyover Fastag corridor to Manyata & ORR",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
+    "free_wait": "30 Mins",
     "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 3200,
+    "toll_car": "₹120",
+    "startingFare": 3105,
     "featured": true,
-    "image": "https://i.pinimg.com/originals/ce/6a/3b/ce6a3b21a12d0ca83e2e58ce01ea8edc.jpg"
+    "image": "https://i.pinimg.com/originals/ce/6a/3b/ce6a3b21a12d0ca83e2e58ce01ea8edc.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 120,
+    "parking_charge_30_num": 0,
+    "overstay_penalty": "₹150-300"
   },
   {
     "id": "hyderabad-rgia",
@@ -75,12 +85,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Concourse Gate B Name Board",
     "expressRouting": "PVNR Elevated Expressway straight to HITEC City & Gachibowli",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 2800,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹200",
+    "toll_car": "₹200",
+    "startingFare": 3185,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/2e/f4/67/2ef4679fc37738d5cc3a6cbda9506de2.jpg"
+    "image": "https://i.pinimg.com/originals/2e/f4/67/2ef4679fc37738d5cc3a6cbda9506de2.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 200,
+    "parking_charge_30_num": 200
   },
   {
     "id": "chennai-maa",
@@ -95,12 +108,15 @@ export const allAirportsData = [
     "insideEscort": "International Arrivals Exit Concierge",
     "expressRouting": "Aerohub multi-level bypass into GST Road & OMR Tech Hub",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 2400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹150",
+    "toll_car": "₹110",
+    "startingFare": 3095,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/8b/9f/3a/8b9f3a152124d3681c64ff96bcce3700.jpg"
+    "image": "https://i.pinimg.com/originals/8b/9f/3a/8b9f3a152124d3681c64ff96bcce3700.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 110,
+    "parking_charge_30_num": 150
   },
   {
     "id": "kolkata-ccu",
@@ -115,12 +131,15 @@ export const allAirportsData = [
     "insideEscort": "Baggage Exit Counter 3 Personalized Name Placard",
     "expressRouting": "Major Arterial Road express linkage straight to New Town & Park Street",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 2200,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹100",
+    "toll_car": "₹150",
+    "startingFare": 3135,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/ea/1a/84/ea1a84c1b7a89751bbcc02084be60197.jpg"
+    "image": "https://i.pinimg.com/originals/ea/1a/84/ea1a84c1b7a89751bbcc02084be60197.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 150,
+    "parking_charge_30_num": 100
   },
   {
     "id": "pune-pnq",
@@ -135,12 +154,15 @@ export const allAirportsData = [
     "insideEscort": "Domestic Arrivals Concourse Exit Gate",
     "expressRouting": "Express linkage to Viman Nagar, Hinjewadi Tech Park & Magarpatta",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1800,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹140",
+    "startingFare": 3125,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/5a/08/03/5a0803d5ef673b4f76a0bcb002811b5d.jpg"
+    "image": "https://i.pinimg.com/originals/5a/08/03/5a0803d5ef673b4f76a0bcb002811b5d.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 140,
+    "parking_charge_30_num": 90
   },
   {
     "id": "ahmedabad-amd",
@@ -155,12 +177,15 @@ export const allAirportsData = [
     "insideEscort": "T2 Concourse Gate 1 Escort Board",
     "expressRouting": "High-speed corridor to GIFT City, Gandhinagar & SG Highway",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1900,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹130",
+    "startingFare": 3115,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/ba/2c/2b/ba2c2b5dbffb1ef97dcbe98d1287046a.jpg"
+    "image": "https://i.pinimg.com/originals/ba/2c/2b/ba2c2b5dbffb1ef97dcbe98d1287046a.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 130,
+    "parking_charge_30_num": 90
   },
   {
     "id": "jaipur-jai",
@@ -175,12 +200,15 @@ export const allAirportsData = [
     "insideEscort": "Heritage Gate Arrivals Nameboard",
     "expressRouting": "JLN Marg to Tonk Road, C-Scheme & Heritage Palaces",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1600,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹150",
+    "startingFare": 3135,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/32/c4/eb/32c4ebc15f8c64aef7eddff2eae4ddc1.jpg"
+    "image": "https://i.pinimg.com/originals/32/c4/eb/32c4ebc15f8c64aef7eddff2eae4ddc1.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 150,
+    "parking_charge_30_num": 90
   },
   {
     "id": "chandigarh-ixc",
@@ -195,12 +223,15 @@ export const allAirportsData = [
     "insideEscort": "Terminal Exit Gate A Name Card",
     "expressRouting": "Airport Road corridor to Sector 17, Panchkula & Mohali IT City",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1500,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹100",
+    "toll_car": "₹135",
+    "startingFare": 3120,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/82/bd/c9/82bdc971525e4cf5167769b21e52881a.jpg"
+    "image": "https://i.pinimg.com/originals/82/bd/c9/82bdc971525e4cf5167769b21e52881a.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 135,
+    "parking_charge_30_num": 100
   },
   {
     "id": "lucknow-lko",
@@ -215,12 +246,15 @@ export const allAirportsData = [
     "insideEscort": "Pillar 5 Inside Concourse Greeting",
     "expressRouting": "Kanpur Road VIP Corridor to Gomti Nagar & Hazratganj",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1600,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹175",
+    "startingFare": 3160,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/e0/b7/32/e0b732ef53c080a0ab200accc00ce409.jpg"
+    "image": "https://i.pinimg.com/originals/e0/b7/32/e0b732ef53c080a0ab200accc00ce409.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 175,
+    "parking_charge_30_num": 90
   },
   {
     "id": "indore-idr",
@@ -235,12 +269,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Concourse Gate Exit",
     "expressRouting": "Super Corridor fast route to Vijay Nagar & Pithampur",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹145",
+    "startingFare": 3130,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/5a/4e/ab/5a4eab0106bb8ff1b664fbfb9dbc54d2.jpg"
+    "image": "https://i.pinimg.com/originals/5a/4e/ab/5a4eab0106bb8ff1b664fbfb9dbc54d2.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 145,
+    "parking_charge_30_num": 80
   },
   {
     "id": "nagpur-nag",
@@ -255,12 +292,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Terminal Gate 2 Nameboard",
     "expressRouting": "Wardha Road express bypass to MIHAN & Sitabuldi",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹155",
+    "startingFare": 3140,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/a8/15/4b/a8154b7a47934680aa5d1f58b28e5e65.jpg"
+    "image": "https://i.pinimg.com/originals/a8/15/4b/a8154b7a47934680aa5d1f58b28e5e65.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 155,
+    "parking_charge_30_num": 90
   },
   {
     "id": "surat-stv",
@@ -275,12 +315,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Lounge Concierge",
     "expressRouting": "Gaurav Path express corridor to Diamond Bourse & Ring Road",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹140",
+    "startingFare": 3125,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/df/8e/e0/df8ee0e52546078af29a51100d06b234.jpg"
+    "image": "https://i.pinimg.com/originals/df/8e/e0/df8ee0e52546078af29a51100d06b234.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 140,
+    "parking_charge_30_num": 80
   },
   {
     "id": "vadodara-bdq",
@@ -295,12 +338,15 @@ export const allAirportsData = [
     "insideEscort": "Domestic Arrivals Exit Gate",
     "expressRouting": "VIP Road to Alkapuri & Makarpura Industrial Area",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1300,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹135",
+    "startingFare": 3120,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/c0/66/d2/c066d2c531832d97105684ab755efdff.jpg"
+    "image": "https://i.pinimg.com/originals/c0/66/d2/c066d2c531832d97105684ab755efdff.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 135,
+    "parking_charge_30_num": 80
   },
   {
     "id": "coimbatore-cjb",
@@ -315,12 +361,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Exit Gate Nameboard",
     "expressRouting": "Avinashi Road Corridor to TIDEL Park & Gandhipuram",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹110",
+    "startingFare": 3095,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/41/5a/ef/415aeff5ad40aefd071a0cb1aaefaf4f.jpg"
+    "image": "https://i.pinimg.com/originals/41/5a/ef/415aeff5ad40aefd071a0cb1aaefaf4f.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 110,
+    "parking_charge_30_num": 90
   },
   {
     "id": "visakhapatnam-vtz",
@@ -335,12 +384,15 @@ export const allAirportsData = [
     "insideEscort": "Luggage Exit Gate Nameboard",
     "expressRouting": "NH16 to Beach Road, Gajuwaka & Rushikonda IT Hill",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1500,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹145",
+    "startingFare": 3130,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/6f/51/1c/6f511c4e9c8dfa3d709888c4af7605e9.jpg"
+    "image": "https://i.pinimg.com/originals/6f/51/1c/6f511c4e9c8dfa3d709888c4af7605e9.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 145,
+    "parking_charge_30_num": 90
   },
   {
     "id": "patna-pat",
@@ -355,12 +407,15 @@ export const allAirportsData = [
     "insideEscort": "Terminal Exit Gate 1",
     "expressRouting": "Bailey Road to Boring Road, Kankarbagh & Danapur",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1300,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹140",
+    "startingFare": 3125,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/7d/77/61/7d7761bf55a592ce673410d2a4266ff5.jpg"
+    "image": "https://i.pinimg.com/originals/7d/77/61/7d7761bf55a592ce673410d2a4266ff5.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 140,
+    "parking_charge_30_num": 80
   },
   {
     "id": "ranchi-ixr",
@@ -375,12 +430,15 @@ export const allAirportsData = [
     "insideEscort": "Baggage Claim Exit Chauffeur Board",
     "expressRouting": "Airport Road to Main Road, Doranda & Morabadi",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1300,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹145",
+    "startingFare": 3130,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/1b/06/64/1b06642cb7629c4d5a65ce086204547a.jpg"
+    "image": "https://i.pinimg.com/originals/1b/06/64/1b06642cb7629c4d5a65ce086204547a.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 145,
+    "parking_charge_30_num": 90
   },
   {
     "id": "goa-dabolim-goi",
@@ -435,12 +493,15 @@ export const allAirportsData = [
     "insideEscort": "Civil Enclave Exit Placard",
     "expressRouting": "Fatehabad Road luxury hotel corridor to Taj Mahal & Yamuna Expressway",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹130",
+    "startingFare": 3115,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/4c/43/bd/4c43bd529ca7b47a212b1049e7ce03c5.jpg"
+    "image": "https://i.pinimg.com/originals/4c/43/bd/4c43bd529ca7b47a212b1049e7ce03c5.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 130,
+    "parking_charge_30_num": 80
   },
   {
     "id": "kochi-cok",
@@ -455,12 +516,15 @@ export const allAirportsData = [
     "insideEscort": "Canopy Arrivals Concourse Name Board",
     "expressRouting": "Seaport-Airport Road corridor to Kakkanad Infopark & Marine Drive",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 2200,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹145",
+    "startingFare": 3130,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/bf/c4/e6/bfc4e6cf0df941848d5b49db7bd72c30.jpg"
+    "image": "https://i.pinimg.com/originals/bf/c4/e6/bfc4e6cf0df941848d5b49db7bd72c30.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 145,
+    "parking_charge_30_num": 90
   },
   {
     "id": "udaipur-udr",
@@ -475,12 +539,15 @@ export const allAirportsData = [
     "insideEscort": "Terminal Exit Royal Chauffeur Board",
     "expressRouting": "NH48 direct highway into Lake Pichola & City Palace",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1600,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹130",
+    "startingFare": 3115,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/b2/f2/d4/b2f2d43a11990a8fc96ee8c3e46514ec.jpg"
+    "image": "https://i.pinimg.com/originals/b2/f2/d4/b2f2d43a11990a8fc96ee8c3e46514ec.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 130,
+    "parking_charge_30_num": 80
   },
   {
     "id": "varanasi-vns",
@@ -495,12 +562,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Hall Gate 1 Placard",
     "expressRouting": "Varanasi Ring Road straight to Dashashwamedh Ghat & Cantt",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1500,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹145",
+    "startingFare": 3130,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/d1/d4/21/d1d4219911e5a9a5064329cdee56c4f6.jpg"
+    "image": "https://i.pinimg.com/originals/d1/d4/21/d1d4219911e5a9a5064329cdee56c4f6.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 145,
+    "parking_charge_30_num": 80
   },
   {
     "id": "bhopal-bho",
@@ -515,12 +585,15 @@ export const allAirportsData = [
     "insideEscort": "Arrivals Concourse Exit",
     "expressRouting": "Airport Road to VIP Road & Arera Colony",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1300,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹150",
+    "startingFare": 3135,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/57/d5/93/57d593088ef56070feaa47bb617d9499.jpg"
+    "image": "https://i.pinimg.com/originals/57/d5/93/57d593088ef56070feaa47bb617d9499.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 150,
+    "parking_charge_30_num": 90
   },
   {
     "id": "kanpur-knu",
@@ -535,12 +608,15 @@ export const allAirportsData = [
     "insideEscort": "New Terminal Exit Board",
     "expressRouting": "GT Road to Mall Road, Civil Lines & Swaroop Nagar",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹155",
+    "startingFare": 3140,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/b4/c4/95/b4c4950ff643db42e0d6f3e225914fe7.jpg"
+    "image": "https://i.pinimg.com/originals/b4/c4/95/b4c4950ff643db42e0d6f3e225914fe7.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 155,
+    "parking_charge_30_num": 80
   },
   {
     "id": "mysore-myq",
@@ -555,12 +631,15 @@ export const allAirportsData = [
     "insideEscort": "Passenger Gate Name Placard",
     "expressRouting": "NH766 Ooty Road straight to Mysore Palace & Gokulam",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1200,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹80",
+    "toll_car": "₹125",
+    "startingFare": 3110,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/00/88/0c/00880c37d9a7948250ae7b258af6bbd0.jpg"
+    "image": "https://i.pinimg.com/originals/00/88/0c/00880c37d9a7948250ae7b258af6bbd0.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 125,
+    "parking_charge_30_num": 80
   },
   {
     "id": "thiruvananthapuram-trv",
@@ -575,12 +654,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Concourse Gate 3 Board",
     "expressRouting": "NH66 bypass to Technopark, Kovalam Beach & Secretariat",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1700,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹140",
+    "startingFare": 3125,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/6d/db/6e/6ddb6ed4d525d0eaff382697ebf1449b.jpg"
+    "image": "https://i.pinimg.com/originals/6d/db/6e/6ddb6ed4d525d0eaff382697ebf1449b.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 140,
+    "parking_charge_30_num": 90
   },
   {
     "id": "puducherry-pny",
@@ -595,12 +677,15 @@ export const allAirportsData = [
     "insideEscort": "Arrival Gate Placard",
     "expressRouting": "East Coast Road (ECR) to White Town & Auroville",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1200,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹75",
+    "toll_car": "₹115",
+    "startingFare": 3100,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/72/1a/8a/721a8a7ea0c339e50b674b2db40e125a.jpg"
+    "image": "https://i.pinimg.com/originals/72/1a/8a/721a8a7ea0c339e50b674b2db40e125a.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 115,
+    "parking_charge_30_num": 75
   },
   {
     "id": "dehradun-ded",
@@ -615,12 +700,16 @@ export const allAirportsData = [
     "insideEscort": "Arrival Concourse Exit Gate",
     "expressRouting": "Dehradun-Rishikesh Highway to Mussoorie, Haridwar & Rajpur",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1600,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹35",
+    "toll_car": "₹145",
+    "startingFare": 3130,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/c5/c7/76/c5c776f3fcd94747b1964465e991897d.jpg"
+    "image": "https://i.pinimg.com/originals/c5/c7/76/c5c776f3fcd94747b1964465e991897d.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 145,
+    "parking_charge_30_num": 35,
+    "overstay_penalty": "₹500"
   },
   {
     "id": "guwahati-gau",
@@ -635,12 +724,15 @@ export const allAirportsData = [
     "insideEscort": "Arrivals Exit Gate Nameboard",
     "expressRouting": "VIP Road corridor to Dispur, GS Road & Kamakhya",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1600,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹155",
+    "startingFare": 3140,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/d8/9d/fb/d89dfb87523ffee1bfb1227e36c6a5d2.jpg"
+    "image": "https://i.pinimg.com/originals/d8/9d/fb/d89dfb87523ffee1bfb1227e36c6a5d2.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 155,
+    "parking_charge_30_num": 90
   },
   {
     "id": "bhubaneswar-bbi",
@@ -655,23 +747,26 @@ export const allAirportsData = [
     "insideEscort": "Baggage Claim Exit Gate Board",
     "expressRouting": "Janpath & Jayadev Vihar route to Infocity & Puri corridor",
     "entry_fee": "Included",
-    "free_wait": "60 Mins",
-    "parking_charge_30": "Included",
-    "toll_car": "Included",
-    "startingFare": 1400,
+    "free_wait": "30 Mins",
+    "parking_charge_30": "₹90",
+    "toll_car": "₹150",
+    "startingFare": 3135,
     "featured": false,
-    "image": "https://i.pinimg.com/originals/a0/76/c6/a076c6baf2a1f0b59fcb5858ec9ba997.jpg"
+    "image": "https://i.pinimg.com/originals/a0/76/c6/a076c6baf2a1f0b59fcb5858ec9ba997.jpg",
+    "entry_fee_num": 0,
+    "toll_car_num": 150,
+    "parking_charge_30_num": 90
   }
 ];
 
 // Helper to filter airports by region or search query
 export const getAirportsByRegion = (region) => {
-  if (!region || region === "All") return allAirportsData;
+  if (!region || region === 'All') return allAirportsData;
   return allAirportsData.filter((a) => a.region.toLowerCase() === region.toLowerCase());
 };
 
 export const searchAirports = (query) => {
-  if (!query || query.trim() === "") return allAirportsData;
+  if (!query || query.trim() === '') return allAirportsData;
   const q = query.toLowerCase().trim();
   return allAirportsData.filter(
     (a) =>
@@ -700,14 +795,14 @@ export const mergeAirportsWithDb = (staticAirports = allAirportsData, dbAirports
       ...staticApt,
       dbId: matched._id,
       entry_fee_num: matched.entry_fee,
-      entry_fee: matched.entry_fee > 0 ? `₹${matched.entry_fee}` : "Included",
+      entry_fee: matched.entry_fee > 0 ? `₹${matched.entry_fee}` : 'Included',
       toll_car_num: matched.toll_car,
-      toll_car: matched.toll_car > 0 ? `₹${matched.toll_car}` : "Included",
+      toll_car: matched.toll_car > 0 ? `₹${matched.toll_car}` : 'Included',
       toll_bus_30m: matched.toll_bus_30m,
       parking_charge_30_num: matched.parking_charge_30,
-      parking_charge_30: matched.parking_charge_30 > 0 ? `₹${matched.parking_charge_30}` : "Included",
+      parking_charge_30: matched.parking_charge_30 > 0 ? `₹${matched.parking_charge_30}` : 'Included',
       free_wait: matched.free_wait ? `${matched.free_wait} Mins` : staticApt.free_wait,
-      overstay_penalty: matched.overstay_penalty && matched.overstay_penalty !== "0" ? `₹${matched.overstay_penalty}` : "Standard"
+      overstay_penalty: matched.overstay_penalty && matched.overstay_penalty !== '0' ? `₹${matched.overstay_penalty}` : 'Standard'
     };
   });
 };

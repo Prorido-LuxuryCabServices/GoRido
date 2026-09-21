@@ -111,33 +111,15 @@ const Footer = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 group"
             >
-              {/* Crisp SVG Logo adapted for dark theme */}
-              <svg width="180" height="42" viewBox="0 0 200 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Crown Icon */}
-                <circle cx="9" cy="8" r="2.2" fill="#60A5FA"/>
-                <circle cx="21" cy="4.5" r="2.5" fill="#60A5FA"/>
-                <circle cx="33" cy="8" r="2.2" fill="#60A5FA"/>
-                <path d="M9 10L14 17L21 6.5L28 17L33 10L31 18.5H11L9 10Z" fill="#60A5FA"/>
-                <rect x="9" y="19.5" width="24" height="3.5" rx="0.8" fill="#FFFFFF"/>
-                <circle cx="14" cy="21.2" r="0.9" fill="#1E293B"/>
-                <circle cx="21" cy="21.2" r="0.9" fill="#1E293B"/>
-                <circle cx="28" cy="21.2" r="0.9" fill="#1E293B"/>
-                {/* Faceted Diamond Icon */}
-                <polygon points="9,24.5 15.5,24.5 21,41.5 9,24.5" fill="#94A3B8"/>
-                <polygon points="17,24.5 25,24.5 21,41.5 17,24.5" fill="#FFFFFF"/>
-                <polygon points="26.5,24.5 33,24.5 21,41.5 26.5,24.5" fill="#94A3B8"/>
-                {/* Brand Typography */}
-                <text x="46" y="24" fontFamily="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" fontSize="21" fontWeight="900" letterSpacing="1.5" fill="#FFFFFF">
-                  GORIDO
-                </text>
-                <text x="47" y="37" fontFamily="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" fontSize="8.5" fontWeight="800" letterSpacing="3.8" fill="#60A5FA">
-                  PREMIUM CABS
-                </text>
-              </svg>
+              <img
+                src={assets.logoWhite || assets.logo}
+                alt="GoRido Premium Cabs"
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
             </Link>
 
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              India&apos;s trusted chauffeur-driven cab platform for intercity travel, airport transfers, and local hourly rentals across major cities with honesty, integrity, and on-time service.
+              India&apos;s trusted cab platform with verified drivers for intercity travel, airport transfers, and local hourly rentals across major cities with honesty, integrity, and on-time service.
             </p>
 
             {/* Trust Micro-Badges */}

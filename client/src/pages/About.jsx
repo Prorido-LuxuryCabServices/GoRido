@@ -48,15 +48,15 @@ const About = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About GoRido Mobility",
-    "description": "GoRido was founded to make outstation and city travel reliable, comfortable, and 100% transparent. No hidden surge fees, no dead-mileage markups."
+    "name": "About GoRido Premium Cabs",
+    "description": "GoRido Premium Cabs was founded to make outstation and city travel reliable, comfortable, and 100% transparent. No hidden surge fees, no dead-mileage markups."
   };
 
   return (
     <main className="bg-[#F8FAFC] text-[#131b2e] antialiased selection:bg-[#2563eb] selection:text-white min-h-screen">
       <SEO
-        title="About Us & Our Mission | GoRido Mobility"
-        description="Learn about GoRido: India's premier intercity car rental and mobility platform offering transparent dynamic pricing, verified drivers, and 24/7 support."
+        title="About Us & Our Mission | GoRido Premium Cabs"
+        description="Learn about GoRido Premium Cabs: India's premier intercity car rental and cab platform offering transparent dynamic pricing, verified drivers, and 24/7 support."
         schema={schema}
       />
 
@@ -102,7 +102,7 @@ const About = () => {
                     Designed for Travelers Who Value Comfort &amp; Time.
                   </h3>
                   <p className="text-xs sm:text-sm text-[#334155] font-medium mt-2 leading-relaxed">
-                    Every GoRido trip is backed by certified professional highway chauffeurs, sanitized vehicles, live GPS monitoring, and round-the-clock concierge support.
+                    Every GoRido trip is backed by certified professional highway drivers, sanitized vehicles, live GPS monitoring, and round-the-clock concierge support.
                   </p>
                 </div>
 
@@ -164,7 +164,7 @@ const About = () => {
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-blue-200 shadow-sm mb-3">
                   <Sparkles className="text-[#2563eb] w-3.5 h-3.5" />
                   <span className="text-[11px] font-bold text-[#2563eb] tracking-widest uppercase font-['Plus_Jakarta_Sans',sans-serif]">
-                    About GoRido Mobility
+                    About GoRido Premium Cabs
                   </span>
                 </div>
 
@@ -300,7 +300,7 @@ const About = () => {
                   <Clock className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#131b2e] mb-2 font-['Plus_Jakarta_Sans',sans-serif]">
-                  Guaranteed Chauffeur Arrival
+                  Guaranteed Driver Arrival
                 </h3>
                 <p className="text-sm text-[#434655] leading-relaxed mb-6">
                   Once confirmed, your ride is locked. In the rare event of an operational anomaly, our automated backup allocation dispatches an immediate upgraded replacement with ₹500 credit.
@@ -319,10 +319,10 @@ const About = () => {
                   <UserCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#131b2e] mb-2 font-['Plus_Jakarta_Sans',sans-serif]">
-                  Verified Chauffeur Network
+                  Verified Driver Network
                 </h3>
                 <p className="text-sm text-[#434655] leading-relaxed mb-6">
-                  We operate an invite-only chauffeur ecosystem. Every professional undergoes complete biometric background verification and highway defense-driving certifications.
+                  We operate an invite-only driver ecosystem. Every professional undergoes complete biometric background verification and highway defense-driving certifications.
                 </p>
               </div>
               <div className="flex items-center gap-2 text-[#2563eb] text-xs font-semibold border-t border-slate-100 pt-4">
@@ -397,7 +397,7 @@ const About = () => {
                   Transparent Dynamic Pricing
                 </h3>
                 <p className="text-sm text-[#434655] mb-6 leading-relaxed">
-                  No hidden night fees or sudden mid-trip toll requests. We pioneered clean tariff calculators where you pay strictly for what you use.
+                  No hidden night fees or sudden mid-trip toll requests. We pioneered clean fare calculators where you pay strictly for what you use.
                 </p>
               </div>
               <ul className="space-y-2.5 border-t border-slate-200 pt-4 text-[#131b2e]">
@@ -428,10 +428,10 @@ const About = () => {
                   </div>
                 </div>
                 <h3 className="text-xl font-bold text-[#131b2e] mb-3 font-['Plus_Jakarta_Sans',sans-serif]">
-                  Verified Chauffeurs
+                  Verified Drivers
                 </h3>
                 <p className="text-sm text-[#434655] mb-6 leading-relaxed">
-                  More than ordinary cab operators. Our chauffeurs are hospitality ambassadors, trained specifically for comfortable long-distance driving and privacy discretion.
+                  More than ordinary cab operators. Our drivers are hospitality ambassadors, trained specifically for comfortable long-distance driving and privacy discretion.
                 </p>
               </div>
               <ul className="space-y-2.5 border-t border-slate-200 pt-4 text-[#131b2e]">
@@ -694,7 +694,7 @@ const About = () => {
                 Ready for a comfortable, surge-free journey?
               </h2>
               <p className="text-sm sm:text-base text-blue-100 max-w-xl">
-                Book your chauffeur in under 60 seconds with instant ride confirmation and flexible cancellation.
+                Book your driver in under 60 seconds with instant ride confirmation and flexible cancellation.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4">

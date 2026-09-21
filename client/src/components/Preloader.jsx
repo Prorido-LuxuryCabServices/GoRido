@@ -92,7 +92,7 @@ const Preloader = ({ onFinish }) => {
                 <img
                   src={assets.logo}
                   alt="GoRido Car Rental"
-                  className="h-8 sm:h-10 w-auto object-contain"
+                  className="h-8 sm:h-10 w-auto object-contain rounded-md"
                 />
               ) : (
                 <span className="text-2xl font-extrabold tracking-tight text-slate-900">
@@ -101,7 +101,7 @@ const Preloader = ({ onFinish }) => {
               )}
               <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                Premium Mobility
+                Premium Cabs
               </span>
             </div>
 
@@ -332,7 +332,7 @@ const Preloader = ({ onFinish }) => {
 
           {/* Bottom Footer */}
           <footer className="w-full text-center pb-6 sm:pb-8 text-xs text-slate-500 font-medium z-10">
-            <span>GoRido &bull; Premium Mobility &amp; Chauffeur Driven Car Rental Services</span>
+            <span>GoRido &bull; Premium Cabs &amp; Car Rental Services</span>
           </footer>
 
           {/* Embedded Custom CSS for Seamless Road & Wheel Animations */}

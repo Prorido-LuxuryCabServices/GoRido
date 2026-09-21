@@ -24,7 +24,7 @@ export const servicePageList = [
     name: "Airport Cab Transfer",
     categoryBadge: "Flight-Tracked Airport Transfers",
     tagline: "Guaranteed on-time airport pickup and drop-off with automated live flight tracking",
-    heroTitle: "Executive Airport Chauffeur & Cab Transfers",
+    heroTitle: "Executive Airport Cab & Cab Transfers",
     heroDescription:
       "Never miss a flight or wait at the arrivals terminal again. GoRido monitors your flight in real-time, adjusts pickup schedules for delays, provides complimentary 15 minutes of wait time, and offers personalized Meet & Greet at terminal gates.",
     startingPrice: "₹799",
@@ -61,61 +61,61 @@ export const servicePageList = [
       {
         name: "Prime Airport Sedan",
         models: "Dzire / Etios / Aura",
-        price: "₹799 flat (upto 25 km)",
-        perKm: "₹13 / extra km",
+        price: "₹2,985 flat (incl 50 km / 2 hrs)",
+        perKm: "₹18/extra km • ₹240/extra hr (Day DA ₹500, Night DA ₹500)",
         seats: "4 Passengers",
         luggage: "2 Large + 2 Small Bags",
         ac: "Dual AC Climate Control",
         tag: "Most Popular",
         image: fleetDzire,
-        features: ["Flight tracking", "Meet & Greet", "Phone charging"]
+        features: ["Flight tracking", "Meet & Greet", "Fastag Tolls Included"]
       },
       {
         name: "Airport Family SUV",
         models: "Ertiga / Carens / Triber",
-        price: "₹1,199 flat (upto 25 km)",
-        perKm: "₹17 / extra km",
+        price: "₹3,485 flat (incl 50 km / 2 hrs)",
+        perKm: "₹24/extra km • ₹300/extra hr (Day DA ₹600, Night DA ₹600)",
         seats: "6 Passengers",
         luggage: "4 Large Bags",
         ac: "Rear AC Vents",
         tag: "Best for Families",
         image: fleetErtiga,
-        features: ["Extra legroom", "Ample boot space", "Child-friendly"]
+        features: ["Extra legroom", "Ample boot space", "Fastag Tolls Included"]
       },
       {
         name: "Executive Innova Hycross",
         models: "Toyota Innova Crysta / Hycross",
-        price: "₹1,799 flat (upto 25 km)",
-        perKm: "₹22 / extra km",
+        price: "₹4,285 flat (incl 50 km / 2 hrs)",
+        perKm: "₹30/extra km • ₹350/extra hr (Day DA ₹750, Night DA ₹750)",
         seats: "7 Passengers",
         luggage: "5 Large Bags",
         ac: "Individual Captain Lounges",
         tag: "Executive Choice",
         image: fleetHycross,
-        features: ["Captain seats", "Water bottles & wipes", "Uniformed chauffeur"]
+        features: ["Captain seats", "Water bottles & wipes", "Uniformed Driver"]
       },
       {
-        name: "Chauffeur Luxury Sedan",
+        name: "Executive Premium Sedan",
         models: "Mercedes E-Class / BMW 5-Series",
-        price: "₹4,499 flat (upto 25 km)",
-        perKm: "₹65 / extra km",
+        price: "₹13,185 flat (incl 50 km / 2 hrs)",
+        perKm: "₹130/extra km • ₹1,300/extra hr (Day DA ₹1,000, Night DA ₹1,000)",
         seats: "4 Passengers",
         luggage: "3 Large Bags",
         ac: "Four-Zone Climate Control",
         tag: "VIP & Dignitary",
         image: fleetLuxury,
-        features: ["White-glove chauffeur", "Premium refreshments", "Curbside escort"]
+        features: ["Courteous & Verified Driver", "Premium refreshments", "Curbside escort"]
       }
     ],
     whyChooseUs: [
       {
         title: "Automated Flight Delay Tracking",
-        desc: "We auto-reschedule your chauffeur arrival if your inbound flight is delayed, with zero penalty fees.",
+        desc: "We auto-reschedule your driver arrival if your inbound flight is delayed, with zero penalty fees.",
         icon: "radar"
       },
       {
         title: "Meet & Greet at Arrivals",
-        desc: "Your chauffeur awaits at the arrival gate holding a digital or printed nameboard to escort you and your bags.",
+        desc: "Your driver awaits at the arrival gate holding a digital or printed nameboard to escort you and your bags.",
         icon: "userCheck"
       },
       {
@@ -132,11 +132,11 @@ export const servicePageList = [
     faqs: [
       {
         q: "What happens if my inbound flight lands late or gets rescheduled?",
-        a: "Our dispatch system continuously syncs with live airport flight radar data. We automatically adjust your chauffeur's pickup schedule, and your 15-minute complimentary wait time starts only from the actual wheel-touchdown time."
+        a: "Our dispatch system continuously syncs with live airport flight radar data. We automatically adjust your driver's pickup schedule, and your 15-minute complimentary wait time starts only from the actual wheel-touchdown time."
       },
       {
-        q: "Where will I meet my chauffeur at the airport?",
-        a: "For terminal arrivals, your chauffeur will await you right at the designated passenger exit gate with a personalized nameboard. You will also receive an SMS and WhatsApp with the driver's live GPS link and phone number 30 minutes before arrival."
+        q: "Where will I meet my driver at the airport?",
+        a: "For terminal arrivals, your driver will await you right at the designated passenger exit gate with a personalized nameboard. You will also receive an SMS and WhatsApp with the driver's live GPS link and phone number 30 minutes before arrival."
       },
       {
         q: "Are airport parking fees and expressway tolls included in the fare?",
@@ -163,8 +163,8 @@ export const servicePageList = [
     tagline: "Affordable intercity one-way and round-trip journeys across 100+ Indian cities",
     heroTitle: "Reliable Intercity One-Way & Roundtrip Cabs",
     heroDescription:
-      "Travel between cities in complete serenity. Pay only for the one-way distance with zero return fare charges, or book multi-day round-trips with vetted highway chauffeurs who know every hill station turn, expressway shortcut, and clean food stop.",
-    startingPrice: "₹12 / km",
+      "Travel between cities in complete serenity. Pay only for the one-way distance with zero return fare charges, or book multi-day round-trips with vetted highway drivers who know every hill station turn, expressway shortcut, and clean food stop.",
+    startingPrice: "₹18 / km",
     pricingUnit: "transparent per-km billing",
     bgPatternType: "outstation",
     theme: {
@@ -190,16 +190,16 @@ export const servicePageList = [
       "Zero return fare on all one-way intercity routes",
       "Doorstep pickup and drop to any destination address",
       "Live GPS tracking and SOS emergency response",
-      "Experienced highway chauffeurs with verified credentials",
+      "Experienced highway drivers with verified credentials",
       "Spacious air-conditioned vehicles with regular maintenance",
-      "Transparent toll, tax, and driver allowance breakdown"
+      "Transparent toll, tax, and driver allowance breakdown (Day DA & Night DA)"
     ],
     fleet: [
       {
         name: "Highway Sedan",
-        models: "Maruti Dzire / Honda Amaze",
-        price: "₹12 - ₹14 / km",
-        perKm: "Min 250 km / day",
+        models: "Maruti Dzire / Honda Amaze / Aura",
+        price: "₹18 / km",
+        perKm: "Min 300 km/day (Day DA: ₹500, Night DA: ₹500)",
         seats: "4 Passengers",
         luggage: "2 Large Bags",
         ac: "Efficient AC Cabin",
@@ -210,8 +210,8 @@ export const servicePageList = [
       {
         name: "Family Comfort SUV",
         models: "Maruti Ertiga / Kia Carens",
-        price: "₹16 - ₹18 / km",
-        perKm: "Min 300 km / day",
+        price: "₹24 / km",
+        perKm: "Min 300 km/day (Day DA: ₹600, Night DA: ₹600)",
         seats: "6 Passengers",
         luggage: "4 Large Bags",
         ac: "Roof-mounted AC",
@@ -222,8 +222,8 @@ export const servicePageList = [
       {
         name: "Grand Cruiser Innova",
         models: "Toyota Innova Crysta / Hycross",
-        price: "₹20 - ₹24 / km",
-        perKm: "Min 300 km / day",
+        price: "₹26 - ₹30 / km",
+        perKm: "Min 300 km/day (Day DA: ₹750, Night DA: ₹750)",
         seats: "7 Passengers",
         luggage: "5 Large Bags",
         ac: "Dual AC Climate Control",
@@ -233,15 +233,15 @@ export const servicePageList = [
       },
       {
         name: "Executive Luxury Tourer",
-        models: "Mercedes-Benz E-Class / Audi A6",
-        price: "₹55 - ₹75 / km",
-        perKm: "Min 300 km / day",
+        models: "Mercedes-Benz E-Class / BMW 5-Series",
+        price: "₹130 - ₹150 / km",
+        perKm: "Min 300 km/day (Day DA: ₹1,000, Night DA: ₹1,000)",
         seats: "4 Passengers",
         luggage: "3 Bags",
         ac: "Multi-Zone Climate Control",
         tag: "Elite Travel",
         image: fleetLuxury,
-        features: ["Bespoke chauffeur", "Executive privacy", "High-speed touring"]
+        features: ["Bespoke driver", "Executive privacy", "High-speed touring"]
       }
     ],
     whyChooseUs: [
@@ -251,13 +251,13 @@ export const servicePageList = [
         icon: "badgePercent"
       },
       {
-        title: "Highway-Trained Chauffeurs",
+        title: "Highway-Trained Drivers",
         desc: "All intercity drivers have a minimum of 5+ years interstate highway driving experience with zero-incident records.",
         icon: "shieldCheck"
       },
       {
         title: "Clean Highway Pitstops",
-        desc: "Chauffeurs know recommended, hygienic food courts with clean washrooms along all major national expressways.",
+        desc: "Drivers know recommended, hygienic food courts with clean washrooms along all major national expressways.",
         icon: "coffee"
       },
       {
@@ -293,7 +293,7 @@ export const servicePageList = [
     serviceType: "local_hourly",
     name: "Hourly City Cabs",
     categoryBadge: "Flexible Local Hourly Packages",
-    tagline: "Dedicated cab and chauffeur at your disposal for city travel, shopping & business errands",
+    tagline: "Dedicated cab and driver at your disposal for city travel, shopping & business errands",
     heroTitle: "Flexible City Hourly Cab Rentals",
     heroDescription:
       "Need a car on standby for back-to-back meetings, doctor visits, shopping runs, or visiting family? Book GoRido hourly packages with unlimited stops and complete flexibility inside city limits.",
@@ -317,12 +317,12 @@ export const servicePageList = [
       { label: "Starting Package", value: "4h / 40km" },
       { label: "Extended Packages", value: "8h & 12h" },
       { label: "Stops Allowed", value: "Unlimited" },
-      { label: "Chauffeur Wait", value: "Always On" },
+      { label: "Driver Wait", value: "Always On" },
     ],
     features: [
       "Unlimited stops anywhere within municipal city limits",
       "Available in 4hr/40km, 8hr/80km, and 12hr/120km packages",
-      "Dedicated chauffeur stays with you through all stops",
+      "Dedicated driver stays with you through all stops",
       "Clean air-conditioned car waiting while you attend meetings",
       "Affordable per-km and per-hour extension rates",
       "No surge pricing during rain, rush hour, or festival rush"
@@ -331,8 +331,8 @@ export const servicePageList = [
       {
         name: "City Commute Sedan",
         models: "Dzire / Etios / Aura",
-        price: "₹1,199 (4h/40km)",
-        perKm: "₹13/km • ₹150/extra hr",
+        price: "₹2,800 (8h/80km)",
+        perKm: "₹18/km • ₹240/extra hr",
         seats: "4 Passengers",
         luggage: "2 Bags",
         ac: "Chilled AC",
@@ -343,8 +343,8 @@ export const servicePageList = [
       {
         name: "City 8-Hour Workhorse",
         models: "Ertiga / Carens",
-        price: "₹2,199 (8h/80km)",
-        perKm: "₹16/km • ₹180/extra hr",
+        price: "₹3,300 (8h/80km)",
+        perKm: "₹24/km • ₹300/extra hr",
         seats: "6 Passengers",
         luggage: "4 Bags",
         ac: "Rear AC Blower",
@@ -355,26 +355,26 @@ export const servicePageList = [
       {
         name: "Executive 12-Hour Package",
         models: "Toyota Innova Crysta",
-        price: "₹3,499 (12h/120km)",
-        perKm: "₹21/km • ₹250/extra hr",
+        price: "₹5,820 (12h/120km)",
+        perKm: "₹26/km • ₹320/extra hr",
         seats: "7 Passengers",
         luggage: "5 Bags",
         ac: "Dual AC Climate Control",
         tag: "Executive Comfort",
         image: fleetHycross,
-        features: ["Captain seating", "Water bottles", "Impeccable chauffeur attire"]
+        features: ["Captain seating", "Water bottles", "Impeccable driver attire"]
       },
       {
         name: "VIP Luxury Hourly",
         models: "Mercedes E-Class / BMW 5-Series",
-        price: "₹7,999 (8h/80km)",
-        perKm: "₹65/km • ₹600/extra hr",
+        price: "₹13,000 (8h/80km)",
+        perKm: "₹130/km • ₹1,300/extra hr",
         seats: "4 Passengers",
         luggage: "3 Bags",
         ac: "Luxury Climate Control",
         tag: "CEO & Delegations",
         image: fleetLuxury,
-        features: ["Premium chauffeur", "Curbside protocol", "Executive silence"]
+        features: ["Premium driver", "Curbside protocol", "Executive silence"]
       }
     ],
     whyChooseUs: [
@@ -384,33 +384,32 @@ export const servicePageList = [
         icon: "mapPin"
       },
       {
-        title: "Dedicated Chauffeur On Standby",
-        desc: "Your chauffeur parks responsibly nearby and pulls up to the entrance as soon as you are ready to move.",
-        icon: "user"
+        title: "Deterministic Hourly Billing",
+        desc: "Zero surge multipliers regardless of rainfall, peak hour logjams, or local festivals.",
+        icon: "badgeCheck"
       },
       {
-        title: "Transparent Extension Slaps",
-        desc: "Need to stretch your meeting? Extra hours and extra kilometers are billed with transparent fixed rates.",
-        icon: "clock"
-      },
-      {
-        title: "Clean Sanitized Vehicles",
-        desc: "Every vehicle undergoes thorough interior detailing, vacuuming, and AC sanitization prior to every package.",
-        icon: "sparkles"
+        title: "Vetted Executive Drivers",
+        desc: "Professional drivers who wait patiently at every stop and handle navigation seamlessly.",
+        icon: "steering"
       }
     ],
     faqs: [
       {
-        q: "What packages are available for hourly city cabs?",
-        a: "We provide 4 Hours / 40 KM (ideal for quick errands or airport + meeting), 8 Hours / 80 KM (standard full business day), and 12 Hours / 120 KM (extended day or social wedding functions)."
+        q: "What packages are available for local hourly rental?",
+        a: "We offer standardized packages: 4 Hours / 40 KM, 8 Hours / 80 KM, 10 Hours / 100 KM, 12 Hours / 120 KM, and 24 Hours / 300 KM Full Day. Extensions are billed per extra km and extra hour."
       },
       {
-        q: "What happens if I exceed the package hours or kilometers?",
-        a: "Any extra kilometers or hours beyond your selected package are simply billed at transparent fixed rates (e.g. ₹13-₹16 per extra km and ₹150 per extra hour for sedans)."
+        q: "Can I take the car outside municipal city limits during an hourly booking?",
+        a: "Hourly packages are designated for travel within standard city and metropolitan zones. For intercity highway travel, please book under our Intercity Outstation service."
+      },
+      {
+        q: "How are extra hours and extra kilometers billed?",
+        a: "Any extra kilometers or hours beyond your selected package are simply billed at transparent fixed rates (e.g. ₹18 per extra km and ₹240 per extra hour for sedans)."
       },
       {
         q: "Does the driver wait while I attend meetings or appointments?",
-        a: "Yes, exactly! The car and chauffeur are exclusively reserved for you for the entire package duration. Whenever you step out, the driver remains on call to pick you up."
+        a: "Yes, exactly! The car and driver are exclusively reserved for you for the entire package duration. Whenever you step out, the driver remains on call to pick you up."
       },
       {
         q: "Are toll and parking charges included in hourly packages?",
@@ -458,7 +457,7 @@ export const servicePageList = [
       "Executive sedans, SUVs, and luxury fleets on instant call",
       "Roster management for employee daily pickup and drop shifts",
       "Full digital trip logging, OTP authorization, and route telemetry",
-      "Verified chauffeurs with background checks and NDA compliance"
+      "Verified drivers with background checks and NDA compliance"
     ],
     fleet: [
       {
@@ -495,7 +494,7 @@ export const servicePageList = [
         ac: "Executive Quiet Cabin",
         tag: "Board of Directors",
         image: fleetLuxury,
-        features: ["Trained protocol chauffeur", "Sanitized cabin", "Bottled Perrier"]
+        features: ["Trained protocol driver", "Sanitized cabin", "Bottled Perrier"]
       },
       {
         name: "Employee Commute Shuttle",
@@ -558,7 +557,7 @@ export const servicePageList = [
     aliases: ["van-rental", "tempo-traveller", "group-travel", "group-van-rental"],
     serviceType: "van_rental",
     name: "Private Group Van Rental",
-    categoryBadge: "Luxury Chauffeur-Driven Vans & Urbania",
+    categoryBadge: "Luxury Cab with Driver Vans & Urbania",
     tagline: "Spacious vans & tempo travellers for family vacations, pilgrimages, and group tours",
     heroTitle: "Luxury Group Van & Tempo Traveller Rentals",
     heroDescription:
@@ -591,7 +590,7 @@ export const servicePageList = [
       "Massive dedicated luggage boot space for group suitcases and gear",
       "Chilled multi-ducted air conditioning with roof blowers",
       "Senior-friendly low entry steps and spacious standing aisle height",
-      "Experienced highway chauffeurs certified for ghat and mountain routes"
+      "Experienced highway drivers certified for ghat and mountain routes"
     ],
     fleet: [
       {
@@ -695,7 +694,7 @@ export const servicePageList = [
     tagline: "Exquisite bridal luxury cars, decorated sedans, and coordinated wedding guest transit",
     heroTitle: "Grand Luxury Wedding Cars & Guest Convoys",
     heroDescription:
-      "Make your wedding entrance truly unforgettable. GoRido provides showstopping bridal cars—including Mercedes Maybach, BMW 7-Series, Audi, and classic convertibles—complete with custom floral decorations, uniformed chauffeurs, and coordinated fleets for your wedding guests.",
+      "Make your wedding entrance truly unforgettable. GoRido provides showstopping bridal cars—including Mercedes Maybach, BMW 7-Series, Audi, and classic convertibles—complete with custom floral decorations, uniformed drivers, and coordinated fleets for your wedding guests.",
     startingPrice: "₹7,999",
     pricingUnit: "per wedding event package",
     bgPatternType: "wedding",
@@ -715,12 +714,12 @@ export const servicePageList = [
     heroStats: [
       { label: "Weddings Managed", value: "3,500+" },
       { label: "Floral Styling", value: "Custom Fresh" },
-      { label: "Chauffeur Attire", value: "Full Suit & Cap" },
+      { label: "Driver Attire", value: "Full Suit & Cap" },
       { label: "Punctuality", value: "100% Guaranteed" },
     ],
     features: [
       "Custom fresh floral car decorations designed to match your wedding color palette",
-      "Impeccably dressed, uniformed chauffeurs with royal red-carpet manners",
+      "Impeccably dressed, uniformed drivers with royal red-carpet manners",
       "Rolls-Royce, Mercedes Maybach, BMW 7-Series, and vintage convertibles",
       "Coordinated guest convoys with fleets of Innova Crystas & luxury vans",
       "On-ground wedding transportation marshal for dispatch timing",
@@ -737,7 +736,7 @@ export const servicePageList = [
         ac: "Rear Vanity Climate",
         tag: "Classic Elegance",
         image: fleetLuxury,
-        features: ["Floral ribbon decor", "Uniformed chauffeur", "Complimentary refreshments"]
+        features: ["Floral ribbon decor", "Uniformed Driver", "Complimentary refreshments"]
       },
       {
         name: "Flagship Maybach / S-Class",
@@ -788,7 +787,7 @@ export const servicePageList = [
         icon: "sparkles"
       },
       {
-        title: "Uniformed & Vetted Chauffeurs",
+        title: "Uniformed & Vetted Drivers",
         desc: "Polite, soft-spoken drivers dressed in crisp formal suits, trained in ceremonial courtesies and door-holding etiquette.",
         icon: "award"
       },
@@ -819,16 +818,16 @@ export const servicePageList = [
   },
 
   {
-    id: "chauffeur-luxury-rental",
-    slug: "chauffeur-luxury-rental",
+    id: "driver-luxury-rental",
+    slug: "driver-luxury-rental",
     aliases: ["luxury-fleet", "luxury", "luxury-rental", "luxury-car-rental"],
     serviceType: "luxury",
-    name: "Chauffeur-Driven Luxury Car Rental",
+    name: "Cab with Driver Luxury Car Rental",
     categoryBadge: "Flagship Sedans & Ultra-Luxury SUVs",
-    tagline: "Premium chauffeur-driven luxury sedans and flagship SUVs for dignitaries and VIPs",
-    heroTitle: "Chauffeur-Driven Luxury Sedans & SUVs",
+    tagline: "Premium cab with driver luxury sedans and flagship SUVs for dignitaries and VIPs",
+    heroTitle: "Cab with Driver Luxury Sedans & SUVs",
     heroDescription:
-      "Experience premier comfort and status with GoRido's distinguished luxury fleet. Travel in immaculate Mercedes-Benz, BMW, Audi, and Toyota Fortuner vehicles piloted by certified, discreet professional chauffeurs.",
+      "Experience premier comfort and status with GoRido's distinguished luxury fleet. Travel in immaculate Mercedes-Benz, BMW, Audi, and Toyota Fortuner vehicles piloted by certified, discreet professional drivers.",
     startingPrice: "₹9,999",
     pricingUnit: "per luxury package",
     bgPatternType: "luxury",
@@ -844,15 +843,15 @@ export const servicePageList = [
       accentGlow: "rgba(99,102,241,0.15)",
     },
     heroImage: luxuryCarImg,
-    heroVideo: getCloudinaryUrl("/videos/chauffeur_driving.mp4"),
+    heroVideo: getCloudinaryUrl("/videos/driver_driving.mp4"),
     heroStats: [
       { label: "Luxury Fleet", value: "Mercedes / BMW / Audi" },
-      { label: "Chauffeur Vetting", value: "100% Background-Checked" },
+      { label: "Driver Vetting", value: "100% Background-Checked" },
       { label: "Cabin Experience", value: "Silent & Sanitized" },
       { label: "VIP Confidentiality", value: "100% Guaranteed" },
     ],
     features: [
-      "White-glove executive chauffeurs trained in diplomatic etiquette",
+      "White-glove executive drivers trained in diplomatic etiquette",
       "Mercedes-Benz E & S-Class, BMW 5 & 7 Series, Audi A6 & Fortuner",
       "Complimentary bottled water, daily mints, and sanitized warm wipes",
       "Total privacy with tinted windows and acoustic sound-dampened cabins",
@@ -870,7 +869,7 @@ export const servicePageList = [
         ac: "3-Zone Climate",
         tag: "Dynamic Executive",
         image: fleetLuxury,
-        features: ["Leather upholstery", "Smooth ride", "Discrete chauffeur"]
+        features: ["Leather upholstery", "Smooth ride", "Discrete driver"]
       },
       {
         name: "Prestige Business Sedan",
@@ -911,8 +910,8 @@ export const servicePageList = [
     ],
     whyChooseUs: [
       {
-        title: "Discreet, Protocol-Trained Chauffeurs",
-        desc: "Our chauffeurs sign non-disclosure agreements, understand privacy boundaries, and follow strict white-glove etiquette.",
+        title: "Discreet, Protocol-Trained Drivers",
+        desc: "Our drivers sign non-disclosure agreements, understand privacy boundaries, and follow strict white-glove etiquette.",
         icon: "shieldCheck"
       },
       {
@@ -922,7 +921,7 @@ export const servicePageList = [
       },
       {
         title: "VIP Meet & Greet Included",
-        desc: "Guaranteed on-time pickup, with your chauffeur standing by with an umbrella and curbside luggage assistance.",
+        desc: "Guaranteed on-time pickup, with your driver standing by with an umbrella and curbside luggage assistance.",
         icon: "userCheck"
       },
       {
@@ -933,8 +932,8 @@ export const servicePageList = [
     ],
     faqs: [
       {
-        q: "What training and background checks do your luxury chauffeurs undergo?",
-        a: "All luxury division chauffeurs undergo rigorous background screening, defensive driving certification, customer hospitality training, and language proficiency tests in English and Hindi."
+        q: "What training and background checks do your luxury drivers undergo?",
+        a: "All luxury division drivers undergo rigorous background screening, defensive driving certification, customer hospitality training, and language proficiency tests in English and Hindi."
       },
       {
         q: "Can I inspect the car before confirming the booking?",
@@ -1063,7 +1062,7 @@ export const servicePageList = [
       },
       {
         q: "Can the coach accommodate passengers with reduced mobility?",
-        a: "Yes, our coaches have gradual entryway steps, sturdy safety grab rails, and wide gangways. Chauffeur crews assist passengers with boarding and bags."
+        a: "Yes, our coaches have gradual entryway steps, sturdy safety grab rails, and wide gangways. Driver crews assist passengers with boarding and bags."
       },
       {
         q: "What happens in case of a mechanical breakdown during a multi-day tour?",

@@ -252,8 +252,8 @@ const AirportTransferPage = () => {
   return (
     <div className="min-h-screen bg-[#F8F9FF] text-[#0B1C30] relative overflow-hidden font-sans selection:bg-blue-100 selection:text-blue-900">
       <SEO
-        title="Executive Airport Cabs & Chauffeur Transfers | GoRido"
-        description="Luxury chauffeur-driven airport transfers across 33 major Indian hubs. Automated live flight delay tracking, 60-min free grace period, inside-terminal meet & greet, and transparent flat fares."
+        title="Executive Airport Cabs & Driver Transfers | GoRido"
+        description="Luxury cab with driver airport transfers across 33 major Indian hubs. Automated live flight delay tracking, 60-min free grace period, inside-terminal meet & greet, and transparent flat fares."
       />
 
       {/* Background Thematic Aviation Pattern & Glow */}
@@ -279,7 +279,7 @@ const AirportTransferPage = () => {
 
           <div className="flex items-center gap-2 text-slate-700">
             <Clock className="w-3.5 h-3.5 text-[#1D61F2]" />
-            <span className="font-medium">24x7 Airport Chauffeur Dispatch</span>
+            <span className="font-medium">24x7 Airport Cab Dispatch</span>
           </div>
 
           <div className="hidden lg:flex items-center gap-2 text-slate-700 font-semibold">
@@ -321,7 +321,7 @@ const AirportTransferPage = () => {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-800 tracking-tight leading-[1.2]">
-              Executive Chauffeur-Driven{' '}
+              Executive Cab with Driver{' '}
               <ShimmerText gradient="from-[#1D61F2] via-sky-500 to-[#1D61F2]">
                 Airport Transfers
               </ShimmerText>{' '}
@@ -410,7 +410,7 @@ const AirportTransferPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs font-normal text-slate-600">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Uniformed chauffeur with arrival terminal placard</span>
+                <span>Uniformed Driver with arrival terminal placard</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -615,7 +615,7 @@ const AirportTransferPage = () => {
                 onClick={() => handleBookingSubmit()}
                 className="w-full h-12 bg-[#1D61F2] hover:bg-blue-700 text-white font-semibold text-sm tracking-wider uppercase rounded-xl transition-all shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
-                <span>Check Airport Chauffeur Availability</span>
+                <span>Check Airport Cab Availability</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -654,7 +654,7 @@ const AirportTransferPage = () => {
                   Complimentary Flight Delay Shield
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Live radar telemetry monitors your incoming flight tail-number in real time. Chauffeur dispatch times automatically adjust if you touch down early or endure air traffic delays—with <strong className="text-slate-900 font-semibold">zero surcharge for delayed flights</strong> and an included 60-minute holding grace window.
+                  Live radar telemetry monitors your incoming flight tail-number in real time. Driver dispatch times automatically adjust if you touch down early or endure air traffic delays—with <strong className="text-slate-900 font-semibold">zero surcharge for delayed flights</strong> and an included 60-minute holding grace window.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
@@ -673,7 +673,7 @@ const AirportTransferPage = () => {
                   Inside Terminal Name-Placard Meet & Greet
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Step off the baggage carousel directly into dedicated care. Your vetted, uniform-clad chauffeur stands at the primary arrivals exit holding a personalized high-resolution name board, providing total porter luggage handling straight to the vehicle bay.
+                  Step off the baggage carousel directly into dedicated care. Your vetted, uniform-clad driver stands at the primary arrivals exit holding a personalized high-resolution name board, providing total porter luggage handling straight to the vehicle bay.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
@@ -717,7 +717,7 @@ const AirportTransferPage = () => {
               Serving 33 Flight Hubs & VIP Terminals Across India
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-3xl">
-              Precision terminal protocols, dedicated curbside chauffeur staging bays, and inside-terminal concourse escorts across all major international and domestic commercial airports.
+              Precision terminal protocols, dedicated curbside driver staging bays, and inside-terminal concourse escorts across all major international and domestic commercial airports.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -770,7 +770,7 @@ const AirportTransferPage = () => {
               <Sparkles className="w-5 h-5 text-[#1D61F2]" />
               <h3 className="text-xl font-extrabold text-slate-900">Featured Hub Spotlights & VIP Curbside Protocols</h3>
             </div>
-            <span className="text-xs font-bold text-slate-500 hidden sm:inline">Priority VIP Chauffeur Infrastructure</span>
+            <span className="text-xs font-bold text-slate-500 hidden sm:inline">Priority VIP Driver Infrastructure</span>
           </ScrollBlurReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -1110,7 +1110,7 @@ const AirportTransferPage = () => {
               </TiltCard>
             </BlurRevealItem>
 
-            {/* Tier 3: Luxury Chauffeur Sedan */}
+            {/* Tier 3: Luxury Driver Sedan */}
             <BlurRevealItem index={2} stagger={0.08} className="w-full h-full">
               <TiltCard
                 scale={1.025}
@@ -1121,14 +1121,14 @@ const AirportTransferPage = () => {
                   <div className="h-36 rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
                     <img
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTLBoTVY5m4KyflRVgkFqd51H7VMw8zd8i_bZeklDeT_aOMTUpGuOoeUlpKCdwwoSmkq0v-SxbJGvLPUD1laZCwqqVG7HS2RwPB5TB03vMgi_t-21BQsfBevITheoC5xXkexcwfK2mXpC1R8IuajxL8-WnclEEFIAuUVN5FnWR-C1HOTBOtCedWE-uSudq6HWBRDoLXLc2WK-52YlPMu7QJ2SXAKRrSjjeh6Ym8xIcjc-NEbYvBhFKZQ"
-                      alt="Luxury Chauffeur Sedan"
+                      alt="Luxury Driver Sedan"
                       className="w-full h-full object-cover"
                     />
                     <span className="absolute top-2 left-2 px-2 py-0.5 bg-slate-900 text-white rounded text-[10px] font-bold">
                       First Class
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">Luxury Chauffeur Sedan</h3>
+                  <h3 className="text-base font-bold text-slate-900">Luxury Driver Sedan</h3>
                   <p className="text-xs text-slate-500 mt-0.5">Mercedes-Benz E-Class, BMW 5, Audi A6</p>
                   <div className="mt-3 py-2 border-y border-slate-200/60 flex items-center justify-between text-xs text-slate-600 font-semibold">
                     <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5 text-[#1D61F2]" /> 3 Seats</span>
@@ -1137,7 +1137,7 @@ const AirportTransferPage = () => {
                   <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Quiet acoustic cabin</li>
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Onboard Wi-Fi & device chargers</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> NDA-certified senior chauffeur</li>
+                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> NDA-certified senior driver</li>
                   </ul>
                 </div>
                 <div className="mt-6 pt-3 border-t border-slate-100">
@@ -1233,7 +1233,7 @@ const AirportTransferPage = () => {
                 </div>
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
                   <span className="text-2xl font-black text-amber-300 block">SMS + WA</span>
-                  <span className="text-xs text-slate-300 mt-1 block">Direct chauffeur card upon deplaning</span>
+                  <span className="text-xs text-slate-300 mt-1 block">Direct driver card upon deplaning</span>
                 </div>
               </div>
             </div>
@@ -1258,7 +1258,7 @@ const AirportTransferPage = () => {
                   <span className="text-amber-300 font-bold">Delayed +38 mins • ETA 19:08</span>
                 </div>
                 <div className="flex justify-between items-center bg-white/5 p-3 rounded-xl">
-                  <span className="text-slate-400">Chauffeur Action:</span>
+                  <span className="text-slate-400">Driver Action:</span>
                   <span className="text-white font-medium">Staging held at T3 VIP Lane Bay C</span>
                 </div>
                 <div className="flex justify-between items-center bg-white/5 p-3 rounded-xl">
@@ -1358,7 +1358,7 @@ const AirportTransferPage = () => {
                 <div className="bg-white p-4 rounded-2xl border border-slate-200/60 flex items-center justify-between">
                   <div>
                     <span className="text-2xl font-black text-slate-900">15 Min</span>
-                    <span className="text-xs text-slate-500 block">Chauffeur Pre-Arrival Terminal Readiness</span>
+                    <span className="text-xs text-slate-500 block">Driver Pre-Arrival Terminal Readiness</span>
                   </div>
                   <Timer className="w-8 h-8 text-amber-500" />
                 </div>
@@ -1378,7 +1378,7 @@ const AirportTransferPage = () => {
             Frequently Asked Questions
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Everything you need to know about our airport chauffeur operations, waiting policies, and booking workflows.
+            Everything you need to know about our airport cab operations, waiting policies, and booking workflows.
           </p>
         </ScrollBlurReveal>
 
@@ -1386,15 +1386,15 @@ const AirportTransferPage = () => {
           {[
             {
               q: "What are your operational hours for airport transfers?",
-              a: "GoRido operates 24 hours a day, 7 days a week, 365 days a year across all 33 Indian hub airports. Our operations center and chauffeur dispatch units run continuous day and night shifts, ensuring reliable pickup even for red-eye flights arriving at 2:00 AM or 4:00 AM."
+              a: "GoRido operates 24 hours a day, 7 days a week, 365 days a year across all 33 Indian hub airports. Our operations center and driver dispatch units run continuous day and night shifts, ensuring reliable pickup even for red-eye flights arriving at 2:00 AM or 4:00 AM."
             },
             {
               q: "What happens if my flight is delayed or arrives early?",
-              a: "Our Automated Flight Delay Shield tracks your flight number in real time via direct radar telemetry. If your flight is delayed by 30 minutes, 2 hours, or even re-routed, your chauffeur's dispatch time is automatically synchronized to your new actual touchdown time. You incur zero penalty or waiting fees. Additionally, we include a 60-minute complimentary grace period starting from the actual moment of landing."
+              a: "Our Automated Flight Delay Shield tracks your flight number in real time via direct radar telemetry. If your flight is delayed by 30 minutes, 2 hours, or even re-routed, your driver's dispatch time is automatically synchronized to your new actual touchdown time. You incur zero penalty or waiting fees. Additionally, we include a 60-minute complimentary grace period starting from the actual moment of landing."
             },
             {
-              q: "How will I locate my chauffeur inside the arrival terminal?",
-              a: "For all airport pickups, your chauffeur will be waiting inside the arrival terminal right at the designated passenger exit gate holding a customized electronic or printed placard with your name or corporate logo. You will also receive an SMS and WhatsApp message with your chauffeur's photo, name, badge number, and direct contact details 45 minutes prior to landing."
+              q: "How will I locate my driver inside the arrival terminal?",
+              a: "For all airport pickups, your driver will be waiting inside the arrival terminal right at the designated passenger exit gate holding a customized electronic or printed placard with your name or corporate logo. You will also receive an SMS and WhatsApp message with your driver's photo, name, badge number, and direct contact details 45 minutes prior to landing."
             },
             {
               q: "What payment methods and corporate billing channels do you support?",
@@ -1402,7 +1402,7 @@ const AirportTransferPage = () => {
             },
             {
               q: "Are expressway tolls, airport access charges, and parking fees included in the price?",
-              a: "Yes, 100%. All quotes displayed on GoRido are fully all-inclusive. They include state automated Fastag tolls, designated airport parking and concession entry fees, chauffeur allowance, and GST. There are never any cash demands or hidden surprise add-ons."
+              a: "Yes, 100%. All quotes displayed on GoRido are fully all-inclusive. They include state automated Fastag tolls, designated airport parking and concession entry fees, driver allowance, and GST. There are never any cash demands or hidden surprise add-ons."
             }
           ].map((item, idx) => (
             <BlurRevealItem
@@ -1429,7 +1429,7 @@ const AirportTransferPage = () => {
       <ScrollBlurReveal as="section" className="relative z-10 pt-14 pb-24 md:pb-14 bg-blue-50/70 border-t border-blue-200/70">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-2xl sm:text-3xl font-semibold text-slate-800 mb-2">
-            Ready for Seamless Airport Chauffeur Mobility?
+            Ready for Seamless Airport Cab Mobility?
           </h2>
           <p className="text-slate-600 text-sm max-w-xl mx-auto mb-6">
             Reserve your executive transfer now or schedule custom delegation transport with our aviation dispatch desk.

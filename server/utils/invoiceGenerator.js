@@ -117,6 +117,9 @@ export const generateInvoicePDF = (booking, stream) => {
     // Calculate itemized pricing breakdown
     const totalPrice = Number(booking.price) || 0;
     // 5% GST on passenger transport: Taxable = Total / 1.05
+    const pickupLoc = ((booking.pickupLocation || "") + " " + (booking.fromCity || "")).toLowerCase();
+    const isUttarakhand = pickupLoc.includes("uttarakhand") || pickupLoc.includes("dehradun") || pickupLoc.includes("haridwar") || pickupLoc.includes("rishikesh") || pickupLoc.includes("mussoorie");
+
     const taxableTotal = Math.round((totalPrice / 1.05) * 100) / 100;
     const totalGst = Math.round((totalPrice - taxableTotal) * 100) / 100;
     const cgstAmount = Math.round((totalGst / 2) * 100) / 100;
@@ -142,7 +145,7 @@ export const generateInvoicePDF = (booking, stream) => {
     };
 
     const baseFare = booking.fareBreakdown?.baseFare || booking.basePrice || taxableTotal;
-    addTableRow(`Base Chauffeur Tariff (${carName} - ${srvType})`, Math.round(baseFare * (taxableTotal / (totalPrice || 1))));
+    addTableRow(`Base Driver Tariff (${carName} - ${srvType})`, Math.round(baseFare * (taxableTotal / (totalPrice || 1))));
 
     if (booking.fareBreakdown?.extraKmAmount > 0) {
         addTableRow(`Extra Distance Charges (${booking.fareBreakdown.extraKm} km @ Rs. ${booking.fareBreakdown.extraKmRate}/km)`, Math.round(booking.fareBreakdown.extraKmAmount * 0.952));
@@ -179,11 +182,19 @@ export const generateInvoicePDF = (booking, stream) => {
     doc.text("Taxable Value (Subtotal):", 302, taxBoxY + 8, { width: 140 });
     doc.font("Helvetica-Bold").text(`Rs. ${formatINR(taxableTotal)}`, 445, taxBoxY + 8, { width: 104, align: "right" });
 
-    doc.font("Helvetica").text("CGST @ 2.50%:", 302, taxBoxY + 22, { width: 140 });
-    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(cgstAmount)}`, 445, taxBoxY + 22, { width: 104, align: "right" });
+    if (isUttarakhand) {
+        doc.font("Helvetica").text("CGST @ 2.50%:", 302, taxBoxY + 22, { width: 140 });
+        doc.font("Helvetica-Bold").text(`Rs. ${formatINR(cgstAmount)}`, 445, taxBoxY + 22, { width: 104, align: "right" });
 
-    doc.font("Helvetica").text("SGST / UTGST @ 2.50%:", 302, taxBoxY + 36, { width: 140 });
-    doc.font("Helvetica-Bold").text(`Rs. ${formatINR(sgstAmount)}`, 445, taxBoxY + 36, { width: 104, align: "right" });
+        doc.font("Helvetica").text("SGST @ 2.50%:", 302, taxBoxY + 36, { width: 140 });
+        doc.font("Helvetica-Bold").text(`Rs. ${formatINR(sgstAmount)}`, 445, taxBoxY + 36, { width: 104, align: "right" });
+    } else {
+        doc.font("Helvetica").text("IGST @ 5.00% (Inter-State):", 302, taxBoxY + 22, { width: 140 });
+        doc.font("Helvetica-Bold").text(`Rs. ${formatINR(totalGst)}`, 445, taxBoxY + 22, { width: 104, align: "right" });
+
+        doc.font("Helvetica").text("CGST / SGST:", 302, taxBoxY + 36, { width: 140 });
+        doc.font("Helvetica-Bold").text("Rs. 0.00", 445, taxBoxY + 36, { width: 104, align: "right" });
+    }
 
     doc.moveTo(302, taxBoxY + 52).lineTo(549, taxBoxY + 52).strokeColor(borderColor).stroke();
 
@@ -192,7 +203,7 @@ export const generateInvoicePDF = (booking, stream) => {
 
     const isPaid = booking.paymentStatus === "paid";
     doc.fillColor(isPaid ? "#059669" : "#D97706").fontSize(7.5).font("Helvetica-Bold")
-        .text(`Payment: ${isPaid ? "PAID (Confirmed Online)" : "PENDING (Pay Chauffeur on Pickup)"}`, 302, taxBoxY + 79, { width: 247 });
+        .text(`Payment: ${isPaid ? "PAID (Confirmed Online)" : "PENDING (Pay Driver on Pickup)"}`, 302, taxBoxY + 79, { width: 247 });
 
     // Left side: Bank & Verification Info
     doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("PAYMENT & BANK DETAILS", 36, taxBoxY + 8);

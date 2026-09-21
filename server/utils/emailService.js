@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-const getAdminEmail = () => process.env.ADMIN_EMAIL || process.env.SMTP_USER || "rshekhar418@gmail.com";
+const getAdminEmail = () => process.env.ADMIN_EMAIL || process.env.SMTP_USER;
 
 const getTransporter = () => {
     const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";

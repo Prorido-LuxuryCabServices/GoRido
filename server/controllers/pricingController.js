@@ -47,13 +47,13 @@ export const computeFareBreakdown = async ({
         rule = await PricingRule.findOne({ serviceType, vehicleCategory: "All", isActive: true });
     }
 
-    let baseFare = rule ? rule.baseFare : (car ? car.baseFare || 500 : 500);
-    let perKmRate = rule ? rule.perKmRate : (car ? car.extra_km_rate || car.pricePerKm || 12 : 12);
+    let baseFare = rule ? rule.baseFare : (car ? car.baseFare || 5400 : 5400);
+    let perKmRate = rule ? rule.perKmRate : (car ? car.extra_km_rate || car.pricePerKm || 18 : 18);
     let includedKm = rule ? rule.includedKm : 0;
     let includedHours = 8;
-    let perHourRate = rule ? rule.perHourRate : (car ? car.extra_hour_rate || 100 : 100);
-    let driverAllowance = rule ? rule.driverAllowance : (car ? car.driver_allowance_day || 300 : 300);
-    const nightChargeAmount = rule ? rule.nightCharge : 250;
+    let perHourRate = rule ? rule.perHourRate : (car ? car.extra_hour_rate || 240 : 240);
+    let driverAllowance = rule ? rule.driverAllowance : (car ? car.driver_allowance_day || 500 : 500);
+    const nightChargeAmount = rule ? rule.nightCharge : (car ? car.driver_allowance_night || 500 : 500);
     const gstPercentage = rule ? rule.gstPercentage : 5;
 
     let basePrice = 0;
@@ -80,26 +80,24 @@ export const computeFareBreakdown = async ({
                 perHourRate = car.extra_hour_rate || 240;
                 break;
             }
-            case "outstation_oneway": {
-                basePrice = car.outstation_base_price || 5400;
-                includedKm = car.outstation_included_km || 300;
-                perKmRate = car.extra_km_rate || 18;
-                driverAllowance = car.driver_allowance_day || 500;
-                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
-                extraKmCharges = billableKm * perKmRate;
-                allowance = driverAllowance;
-                break;
-            }
+            case "outstation_oneway":
             case "outstation_roundtrip": {
+                // Outstation is strictly round-trip + 30 km garage buffer (15 km pickup + 15 km drop)
                 const dailyKm = car.outstation_included_km || 300;
                 includedKm = dailyKm * totalDays;
                 basePrice = (car.outstation_base_price || 5400) * totalDays;
-                perKmRate = car.extra_km_rate || 18;
+                perKmRate = car.extra_km_rate || car.pricePerKm || 18;
                 driverAllowance = car.driver_allowance_day || 500;
                 allowance = driverAllowance * totalDays;
-                const totalDist = Number(distanceKm) * 2;
-                const effectiveKm = Math.max(totalDist, includedKm);
+
+                const rawOneWayKm = Number(distanceKm) || 0;
+                const roundTripRoadKm = rawOneWayKm * 2;
+                const totalTravelWithGarageKm = roundTripRoadKm + 30; // 30 km operational garage-to-garage travel
+                const effectiveKm = Math.max(totalTravelWithGarageKm, includedKm);
                 extraKmCharges = Math.max(0, effectiveKm - includedKm) * perKmRate;
+
+                // 2-hour garage buffer added to standard operational package duration
+                includedHours = (totalDays * 12) + 2;
                 break;
             }
             case "local_hourly": {
@@ -161,18 +159,14 @@ export const computeFareBreakdown = async ({
                 basePrice = 1500 * totalDays;
                 break;
             }
-            case "outstation_oneway": {
-                basePrice = baseFare;
-                const billableKm = Math.max(0, Number(distanceKm) - includedKm);
-                extraKmCharges = billableKm * perKmRate;
-                allowance = driverAllowance;
-                break;
-            }
+            case "outstation_oneway":
             case "outstation_roundtrip": {
                 basePrice = baseFare * totalDays;
-                const minKm = totalDays * 250;
-                const effectiveKm = Math.max(Number(distanceKm), minKm);
-                extraKmCharges = effectiveKm * perKmRate;
+                const minKm = totalDays * 300;
+                const rawKm = Number(distanceKm) || 0;
+                const totalTravelWithGarageKm = (rawKm * 2) + 30;
+                const effectiveKm = Math.max(totalTravelWithGarageKm, minKm);
+                extraKmCharges = Math.max(0, effectiveKm - minKm) * perKmRate;
                 allowance = driverAllowance * totalDays;
                 break;
             }
@@ -257,6 +251,27 @@ export const computeFareBreakdown = async ({
     const taxAmount = Math.round((taxableAmount * gstPercentage) / 100);
     const totalPrice = Math.round(taxableAmount + taxAmount);
 
+    const locStr = (pickupLocation || matchedCity || "").toLowerCase();
+    const isUttarakhand = locStr.includes("uttarakhand") || locStr.includes("dehradun") || locStr.includes("haridwar") || locStr.includes("rishikesh") || locStr.includes("mussoorie");
+    const halfTax = Math.round((taxAmount / 2) * 100) / 100;
+    const taxBreakup = isUttarakhand ? {
+        taxType: "Intra-state (Uttarakhand)",
+        cgst: halfTax,
+        sgst: Math.round((taxAmount - halfTax) * 100) / 100,
+        igst: 0,
+        cgstRate: "2.5%",
+        sgstRate: "2.5%",
+        igstRate: "0%"
+    } : {
+        taxType: "Inter-state",
+        cgst: 0,
+        sgst: 0,
+        igst: taxAmount,
+        cgstRate: "0%",
+        sgstRate: "0%",
+        igstRate: "5.0%"
+    };
+
     return {
         serviceType,
         carCategory: category,
@@ -268,6 +283,8 @@ export const computeFareBreakdown = async ({
         includedHours,
         durationCharges: Math.round(durationCharges),
         driverAllowance: Math.round(allowance),
+        driverAllowanceDay: car?.driver_allowance_day || (rule ? rule.driverAllowance : 500),
+        driverAllowanceNight: car?.driver_allowance_night || (rule ? rule.nightCharge : 500),
         nightCharges: Math.round(nightCharges),
         isPeakDate,
         peakSeasonName,
@@ -276,6 +293,7 @@ export const computeFareBreakdown = async ({
         discountAmount: Math.round(discountAmount),
         taxAmount: Math.round(taxAmount),
         gstPercentage,
+        taxBreakup,
         totalPrice,
         totalDays,
         appliedCoupon,
@@ -298,7 +316,7 @@ export const computeFareBreakdown = async ({
             extraHourRate: perHourRate,
             waitingPerHour: car ? car.waiting_per_hour || perHourRate : perHourRate
         },
-        inclusions: car?.includes?.length ? car.includes : ["Chauffeur Allowance", "Fuel Charges"],
+        inclusions: car?.includes?.length ? car.includes : ["Driver Allowance", "Fuel Charges"],
         exclusions: car?.excludes?.length ? car.excludes : ["Toll & State Taxes", "Parking Charges"]
     };
 };

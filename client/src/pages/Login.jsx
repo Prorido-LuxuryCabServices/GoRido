@@ -318,11 +318,11 @@ const Login = () => {
       title: "Sign up now to get",
       items: [
         {
-          title: "FLAT 10% OFF",
+          title: "FLAT 5% OFF",
           desc: "On Your First Cab Booking*"
         },
         {
-          title: "FLAT 10% OFF*",
+          title: "FLAT 5% OFF*",
           desc: "On Airport Transfers & Hourly Rentals"
         },
         {
@@ -330,7 +330,7 @@ const Login = () => {
           desc: "No Hidden Charges at Checkout"
         }
       ],
-      coupon: "GORIDO10"
+      coupon: "GORIDO5"
     }
   ];
 

@@ -34,7 +34,7 @@ const influencerPerks = [
   {
     icon: Share2,
     title: 'Custom Follower Promo Codes',
-    desc: 'Offer your audience exclusive 10-15% discounts on intercity cabs with recurring affiliate earnings for every ride booked.',
+    desc: 'Offer your audience exclusive 5% discounts on intercity cabs with recurring affiliate earnings for every ride booked.',
     accent: 'text-violet-600 bg-violet-50 border-violet-100'
   },
   {

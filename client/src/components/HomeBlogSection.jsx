@@ -100,43 +100,43 @@ const HomeBlogSection = () => {
  <circle cx="390" cy="500" r="90" stroke="currentColor" strokeWidth="1" strokeOpacity="0.08" />
  <circle cx="390" cy="500" r="170" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" strokeOpacity="0.1" />
 
- {/* Milestone Tag */}
- <g transform="translate(200, 430)">
- <circle cx="0" cy="0" r="3.5" fill="currentColor" fillOpacity="0.35" />
- <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.32" fontSize="10" fontWeight="bold" fontFamily="sans-serif">TRAVEL HACKS</text>
- </g>
+  {/* Milestone Tag */}
+  <g transform="translate(200, 430)">
+    <circle cx="0" cy="0" r="3.5" fill="currentColor" fillOpacity="0.35" />
+    <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.32" fontSize="10" fontWeight="bold" fontFamily="sans-serif">TRAVEL GUIDES</text>
+  </g>
 
- {/* Matrix Dots */}
- {[0, 1, 2, 3].map((r) =>
- [0, 1, 2, 3].map((c) => (
- <circle
- key={`blog-dot-${r}-${c}`}
- cx={330 + c * 24}
- cy={240 + r * 22}
- r="1.5"
- fill="currentColor"
- fillOpacity={0.07 + (r + c) * 0.012}
- />
- ))
- )}
- </svg>
- </div>
+  {/* Matrix Dots */}
+  {[0, 1, 2, 3].map((r) =>
+    [0, 1, 2, 3].map((c) => (
+      <circle
+        key={`blog-dot-${r}-${c}`}
+        cx={330 + c * 24}
+        cy={240 + r * 22}
+        r="1.5"
+        fill="currentColor"
+        fillOpacity={0.07 + (r + c) * 0.012}
+      />
+    ))
+  )}
+  </svg>
+  </div>
 
- <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10">
- {/* Header */}
- <ScrollBlurReveal className="flex flex-col md:flex-row md:items-start justify-between gap-5 mb-10 sm:mb-12">
- <div className="max-w-2xl">
- <span className="inline-flex items-center gap-1.5 text-[#1D61F2] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 bg-[#1D61F2]/10 rounded-full border border-[#1D61F2]/20 mb-4 shadow-2xs">
- <BookOpen size={12} className="shrink-0" />
- Travel Tips &amp; Guides
- </span>
- <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-tight">
- Latest from the{' '}
- <span className="text-[#1D61F2] ">GoRido Blog</span>
- </h2>
- <p className="text-slate-500 text-sm sm:text-[15px] mt-3 leading-relaxed">
- Simple travel tips, road trip guides, and money-saving cab hacks for your next journey.
- </p>
+  <div className="relative px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto z-10">
+  {/* Header */}
+  <ScrollBlurReveal className="flex flex-col md:flex-row md:items-start justify-between gap-5 mb-10 sm:mb-12">
+    <div className="max-w-2xl">
+      <span className="inline-flex items-center gap-1.5 text-[#1D61F2] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 bg-[#1D61F2]/10 rounded-full border border-[#1D61F2]/20 mb-4 shadow-2xs">
+        <BookOpen size={12} className="shrink-0" />
+        Travel Tips &amp; Guides
+      </span>
+      <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-tight">
+        Latest from the{' '}
+        <span className="text-[#1D61F2] ">GoRido Blog</span>
+      </h2>
+      <p className="text-slate-500 text-sm sm:text-[15px] mt-3 leading-relaxed">
+        Simple travel tips, road trip guides, and route advice for your next journey.
+      </p>
  </div>
  <Link
  to="/blog"

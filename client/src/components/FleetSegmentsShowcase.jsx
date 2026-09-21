@@ -28,10 +28,10 @@ const FleetSegmentsShowcase = () => {
  // Exclude 'all' from the 8 showcase cards
  const displaySegments = FLEET_SEGMENTS.filter((s) => s.id !== 'all');
 
- const handleSegmentClick = (segmentId) => {
- navigate(`/cars?segment=${segmentId}#fleet-list`);
- window.scrollTo(0, 0);
- };
+  const handleSegmentClick = (segmentId) => {
+    navigate(`/booking?tier=${segmentId}`);
+    window.scrollTo(0, 0);
+  };
 
  return (
  <section className="relative py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-white via-slate-50/70 to-white border-b border-slate-100 transition-colors">
@@ -99,10 +99,10 @@ const FleetSegmentsShowcase = () => {
  {/* Representative Models */}
  <div className="mt-4 pt-3.5 border-t border-slate-100 ">
  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
- Sample Vehicles:
+ Featured Fleet:
  </span>
  <p className="text-xs font-semibold text-slate-800 mt-0.5 line-clamp-2">
- {segment.sampleModels}
+ {segment.fleetModels || segment.sampleModels}
  </p>
  </div>
 
@@ -121,41 +121,49 @@ const FleetSegmentsShowcase = () => {
  )}
  </div>
 
- {/* Footer: Starting Tariff & Action Link */}
- <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
- <div>
- <span className="text-[10px] text-slate-400 font-medium block">Tariff from</span>
- <span className="text-sm sm:text-base font-black text-emerald-700 ">
- ₹{segment.startingPerKm}
- <span className="text-xs text-slate-500 font-normal"> / km</span>
- </span>
- </div>
+              {/* Footer: Starting Fares & Action CTA */}
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider block">Fares from</span>
+                  <span className="text-sm sm:text-base font-black text-emerald-700 ">
+                    ₹{segment.startingPerKm}
+                    <span className="text-xs text-slate-500 font-normal"> / km</span>
+                  </span>
+                </div>
 
- <div className="flex items-center gap-1 text-xs font-bold text-primary group-hover:translate-x-1 transition-transform">
- <span>View Fleet</span>
- <ArrowRight size={13} />
- </div>
- </div>
- </TiltCard>
- </BlurRevealItem>
- );
- })}
- </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(`/booking?tier=${segment.id}`);
+                    window.scrollTo(0, 0);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-bold shadow-xs hover:shadow-md transition-all cursor-pointer group-hover:scale-105 active:scale-95"
+                >
+                  <span>Book Now</span>
+                  <ArrowRight size={13} />
+                </button>
+              </div>
+            </TiltCard>
+          </BlurRevealItem>
+        );
+      })}
+      </div>
 
- {/* Bottom CTA to Full Catalog */}
- <div className="text-center mt-12 sm:mt-16">
- <button
- type="button"
- onClick={() => {
- navigate('/cars');
- window.scrollTo(0, 0);
- }}
- className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-xl transition-all cursor-pointer"
- >
- <span>Explore All 78 Vehicles & Live Tariff Calculator</span>
- <ArrowRight size={15} className="text-blue-400 " />
- </button>
- </div>
+      {/* Bottom CTA to Full Catalog & Booking */}
+      <div className="text-center mt-12 sm:mt-16">
+        <button
+          type="button"
+          onClick={() => {
+            navigate('/booking');
+            window.scrollTo(0, 0);
+          }}
+          className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-xl transition-all cursor-pointer"
+        >
+          <span>Explore All 78 Vehicles &amp; Book Now</span>
+          <ArrowRight size={15} className="text-blue-400 " />
+        </button>
+      </div>
  </div>
  </section>
  );

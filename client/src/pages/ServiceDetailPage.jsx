@@ -70,7 +70,7 @@ const iconMap = {
 const serviceBlogs = [
   {
     id: 'outstation-road-trip-guide',
-    title: 'How to Choose the Perfect Chauffeur Cab for Interstate Trips',
+    title: 'How to Choose the Perfect driver Cab for Interstate Trips',
     category: 'Road Trips',
     date: 'Aug 18, 2024',
     readTime: '5 min read',
@@ -141,7 +141,7 @@ const ServiceDetailPage = () => {
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Service Not Found</h1>
         <p className="text-slate-600 max-w-md mb-6">
-          The requested service page does not exist or has been moved. Explore all our chauffeur services below.
+          The requested service page does not exist or has been moved. Explore all our driver services below.
         </p>
         <Link
           to="/services"
@@ -197,7 +197,7 @@ const ServiceDetailPage = () => {
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-800 overflow-hidden">
       <SEO
-        title={`${service.name} — Premium Chauffeur & Cab Service | GoRido`}
+        title={`${service.name} — Premium driver & Cab Service | GoRido`}
         description={service.heroDescription}
       />
 
@@ -331,7 +331,7 @@ const ServiceDetailPage = () => {
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
                     <div>
                       <span className="text-xs uppercase tracking-wider text-slate-300 font-semibold">
-                        Starting Tariff
+                        Starting Fare
                       </span>
                       <p className="text-2xl sm:text-3xl font-extrabold text-white">
                         {service.startingPrice}
@@ -391,7 +391,7 @@ const ServiceDetailPage = () => {
                 Book Your {service.name}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Transparent flat & per-km pricing • Instant SMS & chauffeur dispatch details
+                Transparent flat & per-km pricing • Instant SMS & driver dispatch details
               </p>
             </div>
 
@@ -649,12 +649,14 @@ const ServiceDetailPage = () => {
               key={idx}
               className="group bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden hover:-translate-y-1"
             >
-              {/* Badge Tag */}
-              <div className="p-4 pb-0 flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
+              {/* Badge Tag & Trust Mark */}
+              <div className="p-4 pb-2 flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
                   {car.tag}
                 </span>
-                <span className="text-xs text-slate-500 font-medium">{car.perKm}</span>
+                <span className="text-[10.5px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
+                  Cab with Driver
+                </span>
               </div>
 
               {/* Vehicle Image */}
@@ -668,18 +670,20 @@ const ServiceDetailPage = () => {
 
               {/* Vehicle Details */}
               <div className="p-5 flex-1 flex flex-col justify-between border-t border-slate-100 space-y-4">
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base">{car.name}</h3>
-                  <p className="text-xs text-slate-500 mb-3">{car.models}</p>
+                <div className="space-y-3">
+                  <div>
+                    <h3 className="font-bold text-slate-900 text-base">{car.name}</h3>
+                    <p className="text-xs text-slate-400 mt-0.5">{car.models}</p>
+                  </div>
 
                   {/* Quick specs pill */}
-                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50/80 p-2.5 rounded-xl border border-slate-100 font-medium">
                     <div className="flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-blue-600" />
+                      <Users className="w-3.5 h-3.5 text-primary" />
                       <span>{car.seats}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Briefcase className="w-3.5 h-3.5 text-blue-600" />
+                      <Briefcase className="w-3.5 h-3.5 text-primary" />
                       <span>{car.luggage}</span>
                     </div>
                   </div>
@@ -695,18 +699,39 @@ const ServiceDetailPage = () => {
                   </ul>
                 </div>
 
-                {/* Price & CTA */}
-                <div className="pt-3 border-t border-slate-100 space-y-2.5">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-xs text-slate-500">Tariff:</span>
-                    <span className="text-base sm:text-lg font-extrabold text-slate-900">
-                      {car.price}
-                    </span>
+                {/* Clean Tariff & Allowance Card */}
+                <div className="space-y-3 pt-2">
+                  <div className="bg-slate-50/90 rounded-xl p-3 border border-slate-100 space-y-2">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">Fixed Fare</span>
+                      <span className="text-base font-extrabold text-slate-900">
+                        {car.price}
+                      </span>
+                    </div>
+
+                    {car.perKm && (
+                      <div className="pt-2 border-t border-slate-200/60 text-[11px] text-slate-600 space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-400 font-normal">Beyond Package:</span>
+                          <span className="font-semibold text-slate-800">
+                            {car.perKm.split('(')[0]?.trim() || car.perKm}
+                          </span>
+                        </div>
+                        {car.perKm.includes('DA') && (
+                          <div className="flex items-center justify-between text-[10.5px]">
+                            <span className="text-slate-400 font-normal">Driver Allowance:</span>
+                            <span className="font-semibold text-emerald-700">
+                              {car.perKm.match(/\((.*?)\)/)?.[1] || ''}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <a
                     href={`/booking?serviceType=${service.serviceType}&vehicle=${encodeURIComponent(car.name)}`}
-                    className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-xs sm:text-sm hover:bg-blue-700 transition shadow-sm"
+                    className="w-full flex items-center justify-center gap-1.5 py-3 rounded-xl bg-primary hover:bg-primary-dull text-white font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
                   >
                     <span>Book {car.name.split(' ')[0]}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -730,7 +755,7 @@ const ServiceDetailPage = () => {
             Why Discerning Travelers Choose GoRido
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
-            Engineered for reliability, transparent billing, and executive chauffeur hospitality across India.
+            Engineered for reliability, transparent billing, and executive driver hospitality across India.
           </p>
         </div>
 
@@ -789,7 +814,7 @@ const ServiceDetailPage = () => {
               </div>
               <h3 className="text-lg font-bold">Instant Dispatch Confirmation</h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Receive instant booking voucher via SMS & WhatsApp with transparent tariff breakdown.
+                Receive instant booking voucher via SMS & WhatsApp with transparent fare breakdown.
               </p>
             </div>
 
@@ -797,9 +822,9 @@ const ServiceDetailPage = () => {
               <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center border border-blue-400/30">
                 03
               </div>
-              <h3 className="text-lg font-bold">VIP Doorstep Chauffeur</h3>
+              <h3 className="text-lg font-bold">Doorstep Cab Pickup</h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Your sanitized car arrives 15 minutes ahead of schedule with a verified, polite chauffeur.
+                Your sanitized car arrives 15 minutes ahead of schedule with a verified, polite driver.
               </p>
             </div>
           </div>
@@ -819,7 +844,7 @@ const ServiceDetailPage = () => {
             Frequently Asked Questions for {service.name}
           </h2>
           <p className="mt-2 text-slate-600 text-sm">
-            Everything you need to know about our {service.name} tariffs, wait policies, and inclusions.
+            Everything you need to know about our {service.name} fares, wait policies, and inclusions.
           </p>
         </div>
 
@@ -876,7 +901,7 @@ const ServiceDetailPage = () => {
               Mobility Insights
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Travel Guides & Chauffeur Advice
+              Travel Guides & Driver Advice
             </h2>
             <p className="mt-2 text-slate-600 text-sm sm:text-base">
               Tips on outstation travel, airport logistics, vehicle selection, and saving on intercity routes.

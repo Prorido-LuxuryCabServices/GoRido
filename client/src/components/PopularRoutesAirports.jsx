@@ -6,54 +6,70 @@ import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal'
 import TiltCard from './animations/TiltCard';
 
 const popularRoutes = [
- { from: 'Delhi NCR', to: 'Agra', price: '₹2,199', time: '3.5 hrs', distance: '210 km' },
- { from: 'Mumbai', to: 'Pune', price: '₹2,399', time: '3 hrs', distance: '150 km' },
- { from: 'Bengaluru', to: 'Mysore', price: '₹2,499', time: '3 hrs', distance: '145 km' },
- { from: 'Delhi NCR', to: 'Jaipur', price: '₹2,899', time: '4.5 hrs', distance: '280 km' },
- { from: 'Chennai', to: 'Pondicherry', price: '₹2,499', time: '3.5 hrs', distance: '155 km' },
- { from: 'Chandigarh', to: 'Shimla', price: '₹2,799', time: '3.5 hrs', distance: '115 km' },
- { from: 'Hyderabad', to: 'Vijayawada', price: '₹3,499', time: '5 hrs', distance: '275 km' },
- { from: 'Ahmedabad', to: 'Vadodara', price: '₹1,799', time: '2 hrs', distance: '110 km' },
- { from: 'Pune', to: 'Shirdi', price: '₹2,899', time: '4.5 hrs', distance: '190 km' },
- { from: 'Kolkata', to: 'Digha', price: '₹2,699', time: '4 hrs', distance: '185 km' },
+  { from: 'Delhi NCR', to: 'Agra', price: '₹2,199', time: '3.5 hrs', distance: '210 km' },
+  { from: 'Mumbai', to: 'Pune', price: '₹2,399', time: '3 hrs', distance: '150 km' },
+  { from: 'Bengaluru', to: 'Mysore', price: '₹2,499', time: '3 hrs', distance: '145 km' },
+  { from: 'Delhi NCR', to: 'Jaipur', price: '₹2,899', time: '4.5 hrs', distance: '280 km' },
+  { from: 'Chennai', to: 'Pondicherry', price: '₹2,499', time: '3.5 hrs', distance: '155 km' },
+  { from: 'Chandigarh', to: 'Shimla', price: '₹2,799', time: '3.5 hrs', distance: '115 km' },
+  { from: 'Hyderabad', to: 'Vijayawada', price: '₹3,499', time: '5 hrs', distance: '275 km' },
+  { from: 'Ahmedabad', to: 'Vadodara', price: '₹1,799', time: '2 hrs', distance: '110 km' },
+  { from: 'Pune', to: 'Shirdi', price: '₹2,899', time: '4.5 hrs', distance: '190 km' },
+  { from: 'Kolkata', to: 'Digha', price: '₹2,699', time: '4 hrs', distance: '185 km' },
+  { from: 'Delhi NCR', to: 'Dehradun', price: '₹2,999', time: '5 hrs', distance: '250 km' },
+  { from: 'Bengaluru', to: 'Coorg', price: '₹3,799', time: '5.5 hrs', distance: '260 km' },
+  { from: 'Mumbai', to: 'Nashik', price: '₹2,699', time: '3.5 hrs', distance: '165 km' },
+  { from: 'Jaipur', to: 'Udaipur', price: '₹4,199', time: '6 hrs', distance: '390 km' },
+  { from: 'Chandigarh', to: 'Manali', price: '₹4,999', time: '7.5 hrs', distance: '290 km' },
 ];
 
 const topAirports = [
- { name: 'Delhi IGI Airport (DEL)', code: 'DEL', terminals: 'T1, T2, T3', city: 'Delhi NCR' },
- { name: 'Mumbai Airport (BOM)', code: 'BOM', terminals: 'T1, T2', city: 'Mumbai' },
- { name: 'Bengaluru Airport (BLR)', code: 'BLR', terminals: 'T1, T2', city: 'Bengaluru' },
- { name: 'Hyderabad Airport (HYD)', code: 'HYD', terminals: 'Domestic & Intl', city: 'Hyderabad' },
- { name: 'Chennai Airport (MAA)', code: 'MAA', terminals: 'T1, T4', city: 'Chennai' },
- { name: 'Kolkata Airport (CCU)', code: 'CCU', terminals: 'Integrated Terminal', city: 'Kolkata' },
+  { name: 'Delhi IGI Airport (DEL)', code: 'DEL', terminals: 'T1, T2, T3', city: 'Delhi NCR' },
+  { name: 'Mumbai Airport (BOM)', code: 'BOM', terminals: 'T1, T2', city: 'Mumbai' },
+  { name: 'Bengaluru Airport (BLR)', code: 'BLR', terminals: 'T1, T2', city: 'Bengaluru' },
+  { name: 'Hyderabad Airport (HYD)', code: 'HYD', terminals: 'Domestic & Intl', city: 'Hyderabad' },
+  { name: 'Chennai Airport (MAA)', code: 'MAA', terminals: 'T1, T4', city: 'Chennai' },
+  { name: 'Kolkata Airport (CCU)', code: 'CCU', terminals: 'Integrated Terminal', city: 'Kolkata' },
+  { name: 'Goa Mopa Airport (GOX)', code: 'GOX', terminals: 'Domestic & Intl', city: 'Goa' },
+  { name: 'Ahmedabad Airport (AMD)', code: 'AMD', terminals: 'T1, T2', city: 'Ahmedabad' },
+  { name: 'Jaipur Airport (JAI)', code: 'JAI', terminals: 'T1, T2', city: 'Jaipur' },
+  { name: 'Kochi Airport (COK)', code: 'COK', terminals: 'T1, T3', city: 'Kochi' },
+  { name: 'Pune Airport (PNQ)', code: 'PNQ', terminals: 'New Terminal', city: 'Pune' },
+  { name: 'Lucknow Airport (LKO)', code: 'LKO', terminals: 'T2, T3', city: 'Lucknow' },
 ];
 
 const PopularRoutesAirports = () => {
  const navigate = useNavigate();
  const { setBookingDraft } = useAppContext();
 
- const handleRouteClick = (route) => {
- setBookingDraft((prev) => ({
- ...prev,
- serviceType: 'outstation_oneway',
- pickupLocation: route.from,
- dropLocation: route.to,
- pickupDate: new Date().toISOString().split('T')[0],
- date: new Date().toISOString().split('T')[0],
- pickupTime: '09:00 AM',
- }));
+  const handleRouteClick = (route) => {
+    const today = new Date().toISOString().split('T')[0];
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
 
- const query = new URLSearchParams({
- serviceType: 'outstation_oneway',
- pickupLocation: route.from,
- dropLocation: route.to,
- pickupDate: new Date().toISOString().split('T')[0],
- date: new Date().toISOString().split('T')[0],
- pickupTime: '09:00 AM',
- }).toString();
+    setBookingDraft((prev) => ({
+      ...prev,
+      serviceType: 'outstation_roundtrip',
+      pickupLocation: route.from,
+      dropLocation: route.to,
+      pickupDate: today,
+      date: today,
+      returnDate: tomorrow,
+      pickupTime: '09:00 AM',
+    }));
 
- navigate(`/booking?${query}`);
- window.scrollTo(0, 0);
- };
+    const query = new URLSearchParams({
+      serviceType: 'outstation_roundtrip',
+      pickupLocation: route.from,
+      dropLocation: route.to,
+      pickupDate: today,
+      date: today,
+      returnDate: tomorrow,
+      pickupTime: '09:00 AM',
+    }).toString();
+
+    navigate(`/booking?${query}`);
+    window.scrollTo(0, 0);
+  };
 
  const handleAirportClick = (airport) => {
  setBookingDraft((prev) => ({
@@ -188,7 +204,7 @@ const PopularRoutesAirports = () => {
  <span className="text-xs text-slate-500 font-medium hidden sm:inline">Easy 1-Click Booking</span>
  </ScrollBlurReveal>
 
- <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+ <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
  {popularRoutes.map((route, idx) => (
  <BlurRevealItem
  key={idx}
@@ -200,27 +216,27 @@ const PopularRoutesAirports = () => {
  scale={1.03}
  maxTilt={8}
  onClick={() => handleRouteClick(route)}
- innerClassName="bg-white rounded-xl sm:rounded-2xl p-4 border border-slate-200 hover:border-blue-300 hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between group h-full"
+ innerClassName="bg-white rounded-xl p-3 border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between group h-full"
  >
  <div>
- <div className="flex items-center justify-between text-xs text-slate-400 font-medium mb-2 pb-2 border-b border-slate-100 ">
+ <div className="flex items-center justify-between text-[11px] text-slate-400 font-medium mb-1.5 pb-1 border-b border-slate-100">
  <span>{route.time}</span>
  <span>{route.distance}</span>
  </div>
 
- <div className="text-sm font-extrabold text-slate-900 group-hover:text-[#1D61F2] transition-colors leading-snug mb-1">
+ <div className="text-xs sm:text-[13px] font-extrabold text-slate-900 group-hover:text-[#1D61F2] transition-colors leading-snug mb-0.5 truncate">
  {route.from} ➔ {route.to}
  </div>
- <div className="text-xs text-slate-500 ">AC Sedan / SUV</div>
+ <div className="text-[11px] text-slate-400">AC Sedan / SUV</div>
  </div>
 
- <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+ <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between">
  <div>
- <span className="text-[10px] text-slate-400 block leading-tight">Starting from</span>
- <span className="text-sm sm:text-base font-black text-[#1D61F2] ">{route.price}</span>
+ <span className="text-[9.5px] text-slate-400 block leading-tight">Starting from</span>
+ <span className="text-xs sm:text-sm font-black text-[#1D61F2]">{route.price}</span>
  </div>
- <span className="w-7 h-7 rounded-full bg-blue-50 text-[#1D61F2] group-hover:bg-[#1D61F2] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
- <ArrowRight size={13} />
+ <span className="w-6 h-6 rounded-full bg-blue-50 text-[#1D61F2] group-hover:bg-[#1D61F2] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+ <ArrowRight size={11} />
  </span>
  </div>
  </TiltCard>
@@ -229,17 +245,17 @@ const PopularRoutesAirports = () => {
  </div>
  </div>
 
- {/* Top 6 Airports Strip */}
+ {/* Top Indian Airports Strip */}
  <div>
  <ScrollBlurReveal yOffset={16} blur="8px" className="flex items-center justify-between mb-4">
  <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
- <Plane size={16} className="text-[#1D61F2] " />
+ <Plane size={16} className="text-[#1D61F2]" />
  <span>Top Indian Airports</span>
  </h3>
  <span className="text-xs text-slate-500 font-medium hidden sm:inline">15 Minutes Free Waiting</span>
  </ScrollBlurReveal>
 
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-3.5">
+ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3">
  {topAirports.map((airport, idx) => (
  <BlurRevealItem
  key={idx}
@@ -251,20 +267,20 @@ const PopularRoutesAirports = () => {
  scale={1.03}
  maxTilt={8}
  onClick={() => handleAirportClick(airport)}
- innerClassName="bg-white rounded-xl p-3.5 border border-slate-200 hover:border-blue-300 hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between group h-full"
+ innerClassName="bg-white rounded-xl p-2.5 sm:p-3 border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between group h-full"
  >
  <div>
- <div className="flex items-center justify-between mb-1.5">
- <span className="px-2 py-0.5 rounded bg-blue-50 text-[#1D61F2] font-black text-xs border border-blue-100 ">
+ <div className="flex items-center justify-between mb-1">
+ <span className="px-1.5 py-0.5 rounded bg-blue-50 text-[#1D61F2] font-black text-[10.5px] border border-blue-100">
  {airport.code}
  </span>
- <Plane size={14} className="text-slate-400 group-hover:text-[#1D61F2] transition-colors" />
+ <Plane size={13} className="text-slate-400 group-hover:text-[#1D61F2] transition-colors" />
  </div>
- <h4 className="font-bold text-xs sm:text-[13px] text-slate-900 line-clamp-2 leading-snug">
+ <h4 className="font-bold text-xs text-slate-900 line-clamp-1 leading-snug">
  {airport.name}
  </h4>
  </div>
- <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 ">
+ <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-400">
  <span className="truncate">{airport.terminals}</span>
  <ArrowRight size={11} className="text-slate-400 group-hover:text-[#1D61F2] shrink-0" />
  </div>

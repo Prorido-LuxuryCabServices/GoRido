@@ -28,13 +28,17 @@ const CarCard = ({ car, index = 0 }) => {
   const segment = getSegmentForCar(car);
 
   const getTierDetails = () => {
-    const startingAirport = car?.airport_base_price || (segment.startingPerKm * 40) || 1299;
-    const perKm = car?.pricePerKm || segment.startingPerKm || 14;
+    const startingAirport = car?.airport_base_price || (segment.startingPerKm * 40) || 2985;
+    const perKm = car?.pricePerKm || car?.extra_km_rate || segment.startingPerKm || 18;
+    const dayDA = car?.driver_allowance_day || (segment.id === 'standard' ? 500 : segment.id === 'premium' ? 750 : 600);
+    const nightDA = car?.driver_allowance_night || (segment.id === 'standard' ? 500 : segment.id === 'premium' ? 750 : 600);
 
     return {
       tier: segment.id,
       startingAirport,
       perKm,
+      dayDA,
+      nightDA,
       label: segment.shortName,
       badge: segment.badge,
       accentBg: segment.accentBg,
@@ -82,6 +86,8 @@ const CarCard = ({ car, index = 0 }) => {
             <img
               src={cardImage}
               alt={`${car.brand} ${car.model}`}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
             />
 
@@ -120,7 +126,7 @@ const CarCard = ({ car, index = 0 }) => {
                   {car.brand} {car.model}
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Chauffeur Driven • {car.location || 'Delhi NCR'}
+                  Cab with Driver
                 </p>
               </div>
               <div className="text-right">
@@ -128,6 +134,9 @@ const CarCard = ({ car, index = 0 }) => {
                   {currency}{tierInfo.perKm}/km
                 </span>
                 <span className="block text-[10px] text-slate-400 mt-1">Outstation rate</span>
+                <span className="block text-[9.5px] font-medium text-slate-500 mt-0.5">
+                  Day DA: {currency}{tierInfo.dayDA} • Night DA: {currency}{tierInfo.nightDA}
+                </span>
               </div>
             </div>
 
@@ -180,7 +189,7 @@ const CarCard = ({ car, index = 0 }) => {
           </button>
           <a
             href={`https://api.whatsapp.com/send?phone=919873041678&text=${encodeURIComponent(
-              `Hi GoRido, I am interested in renting the ${car.brand} ${car.model} (${car.year || 2024}). Could you share availability and fare details?`
+              `Hi GoRido, I am interested in renting the ${car.brand} ${car.model}. Could you share availability and fare details?`
             )}`}
             target="_blank"
             rel="noopener noreferrer"

@@ -4,27 +4,39 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { motion, AnimatePresence } from 'motion/react';
 import {
- ChevronDown,
- User,
- Home,
- Zap,
- CalendarCheck,
- Menu,
- X,
- ArrowRight,
- Sparkles,
- LogOut,
- ShieldCheck,
+  ChevronDown,
+  User,
+  Home,
+  Zap,
+  CalendarCheck,
+  Menu,
+  X,
+  ArrowRight,
+  Sparkles,
+  LogOut,
+  ShieldCheck,
+  PlaneTakeoff,
+  Route,
+  Clock,
+  Gem,
+  Users,
+  Car,
+  Building2,
+  BookOpen,
+  HelpCircle,
+  Phone,
+  MapPin,
+  Briefcase,
 } from 'lucide-react';
 
 
 const servicesList = [
- { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/services/airport-cab-transfer' },
- { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/services/intercity-outstation-cabs' },
- { name: 'Hourly City Rental', desc: 'Chauffeur on standby for 4h, 8h, or 12h', path: '/services/hourly-city-cabs' },
- { name: 'Wedding & Bridal Cars', desc: 'Showstopping bridal cars & guest convoys', path: '/services/wedding-car-rental' },
- { name: 'Private Van Rental', desc: 'Force Urbania & tempo travellers 9-26 seats', path: '/services/private-group-van-rental' },
- { name: 'Group Charter Coach', desc: 'Volvo & BharatBenz buses 35-55 seats', path: '/services/luxury-group-charter-coach' },
+  { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
+  { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
+  { name: 'Hourly City Rental', desc: 'Driver on standby for 4h, 8h, or 12h', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
+  { name: 'Wedding & Bridal Cars', desc: 'Showstopping bridal cars & guest convoys', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
+  { name: 'Private Van Rental', desc: 'Force Urbania & tempo travellers 9-26 seats', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
+  { name: 'Group Charter Coach', desc: 'Volvo & BharatBenz buses 35-55 seats', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
 ];
 
 const Navbar = () => {
@@ -121,23 +133,31 @@ const Navbar = () => {
   {/* Dropdown Menu */}
   {servicesDropdown && (
     <div className="absolute top-full left-0 w-80 bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-      {servicesList.map((srv, idx) => (
-        <Link
-          key={idx}
-          to={srv.path}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setServicesDropdown(false)}
-          className="block px-3 py-2 rounded-xl hover:bg-primary/5 transition group/item"
-        >
-          <span className="block text-xs font-bold text-gray-800 group-hover/item:text-primary transition">
-            {srv.name}
-          </span>
-          <span className="block text-[11px] text-gray-400 mt-0.5">
-            {srv.desc}
-          </span>
-        </Link>
-      ))}
+      {servicesList.map((srv, idx) => {
+        const SrvIcon = srv.icon;
+        return (
+          <Link
+            key={idx}
+            to={srv.path}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setServicesDropdown(false)}
+            className="flex items-start gap-3 px-3 py-2 rounded-xl hover:bg-primary/5 transition group/item"
+          >
+            <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${srv.iconColor}`}>
+              <SrvIcon size={16} strokeWidth={2} />
+            </div>
+            <div>
+              <span className="block text-xs font-bold text-gray-800 group-hover/item:text-primary transition">
+                {srv.name}
+              </span>
+              <span className="block text-[11px] text-gray-400 mt-0.5">
+                {srv.desc}
+              </span>
+            </div>
+          </Link>
+        );
+      })}
       <div className="border-t border-borderColor/60 mt-2 pt-2 px-2">
         <Link
           to="/services"
@@ -238,9 +258,10 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setContactDropdown(false)}
-            className="block px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
           >
-            About GoRido
+            <Building2 size={15} className="text-indigo-600 shrink-0" />
+            <span>About GoRido</span>
           </Link>
 
           <Link
@@ -248,9 +269,10 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setContactDropdown(false)}
-            className="block px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
           >
-            Blog &amp; Travel Guides
+            <BookOpen size={15} className="text-teal-600 shrink-0" />
+            <span>Blog &amp; Travel Guides</span>
           </Link>
 
           <Link
@@ -258,9 +280,10 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setContactDropdown(false)}
-            className="block px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
           >
-            FAQ &amp; Help
+            <HelpCircle size={15} className="text-purple-600 shrink-0" />
+            <span>FAQ &amp; Help</span>
           </Link>
 
           <div className="border-t border-borderColor/60 mt-1.5 pt-2 px-1">
@@ -271,7 +294,10 @@ const Navbar = () => {
               onClick={() => setContactDropdown(false)}
               className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-primary hover:bg-slate-50 transition"
             >
-              <span>Contact Support</span>
+              <span className="flex items-center gap-1.5">
+                <Phone size={13} className="text-rose-500" />
+                <span>Contact Support</span>
+              </span>
               <ArrowRight size={12} />
             </Link>
           </div>
@@ -607,180 +633,233 @@ const Navbar = () => {
  <ArrowRight size={11} />
  </Link>
  </div>
- <div className="grid grid-cols-2 gap-2">
- {servicesList.map((srv, idx) => (
- <Link
- key={idx}
- to={srv.path}
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-2.5 bg-white rounded-xl border border-slate-200/80 hover:border-primary/50 transition flex flex-col justify-between"
- >
- <span className="text-xs font-bold text-slate-900 leading-snug">{srv.name}</span>
- <span className="text-[10px] text-slate-400 mt-1 line-clamp-1">{srv.desc}</span>
- </Link>
- ))}
- </div>
- </div>
+          <div className="grid grid-cols-2 gap-2">
+            {servicesList.map((srv, idx) => {
+              const SrvIcon = srv.icon;
+              return (
+                <Link
+                  key={idx}
+                  to={srv.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMoreOpen(false)}
+                  className="p-2.5 bg-white rounded-xl border border-slate-200/80 hover:border-primary/50 transition flex items-start gap-2.5"
+                >
+                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${srv.iconColor}`}>
+                    <SrvIcon size={14} strokeWidth={2} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-slate-900 leading-snug block truncate">{srv.name}</span>
+                    <span className="text-[10px] text-slate-400 mt-0.5 line-clamp-1 block">{srv.desc}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
 
- {/* Secondary Quick Links Grid */}
- <div>
- <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1 mb-2">
- Quick Navigation
- </h4>
- <div className="grid grid-cols-2 gap-2">
- <Link
- to="/our-presence"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
- >
- <span className="block text-xs font-bold text-slate-800">Our Presence</span>
- <span className="block text-[10px] text-slate-400 mt-0.5">100+ Cities Served</span>
- </Link>
+        {/* Secondary Quick Links Grid */}
+        <div>
+          <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1 mb-2">
+            Quick Navigation
+          </h4>
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              to="/our-presence"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1D61F2] flex items-center justify-center shrink-0">
+                <MapPin size={16} />
+              </div>
+              <div>
+                <span className="block text-xs font-bold text-slate-800">Our Presence</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">100+ Cities Served</span>
+              </div>
+            </Link>
 
- <Link
- to="/airports"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
- >
- <span className="block text-xs font-bold text-slate-800">Airports Served</span>
- <span className="block text-[10px] text-slate-400 mt-0.5">37 Pan-India Hubs</span>
- </Link>
+            <Link
+              to="/airports"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <PlaneTakeoff size={16} />
+              </div>
+              <div>
+                <span className="block text-xs font-bold text-slate-800">Airports Served</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">37 Pan-India Hubs</span>
+              </div>
+            </Link>
 
- <Link
- to="/cars"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
- >
- <span className="block text-xs font-bold text-slate-800">Our Fleet</span>
- <span className="block text-[10px] text-slate-400 mt-0.5">Sedan, SUV, Luxury</span>
- </Link>
+            <Link
+              to="/cars"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <Car size={16} />
+              </div>
+              <div>
+                <span className="block text-xs font-bold text-slate-800">Our Fleet</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">Sedan, SUV, Luxury</span>
+              </div>
+            </Link>
 
- <Link
- to="/about"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
- >
- <span className="block text-xs font-bold text-slate-800">About Us</span>
- <span className="block text-[10px] text-slate-400 mt-0.5">Our Story &amp; Trust</span>
- </Link>
+            <Link
+              to="/about"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <Building2 size={16} />
+              </div>
+              <div>
+                <span className="block text-xs font-bold text-slate-800">About Us</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">Our Story &amp; Trust</span>
+              </div>
+            </Link>
 
- <Link
- to="/business-enquiry"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-blue-50/40 border border-blue-200/70 hover:border-primary transition"
- >
- <div className="flex items-center gap-1.5">
- <span className="block text-xs font-bold text-slate-900">Corporate Bookings</span>
- <span className="text-[9px] font-extrabold px-1.5 py-0.2 bg-blue-600 text-white rounded">B2B</span>
- </div>
- <span className="block text-[10px] text-slate-500 mt-0.5">Corporate Fleet &amp; Travel</span>
- </Link>
+            <Link
+              to="/business-enquiry"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50/40 border border-blue-200/70 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Briefcase size={16} />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="block text-xs font-bold text-slate-900">Corporate Bookings</span>
+                  <span className="text-[9px] font-extrabold px-1.5 py-0.2 bg-blue-600 text-white rounded">B2B</span>
+                </div>
+                <span className="block text-[10px] text-slate-500 mt-0.5">Corporate Fleet &amp; Travel</span>
+              </div>
+            </Link>
 
- <Link
- to="/contact"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
- >
- <span className="block text-xs font-bold text-slate-800">Contact Us</span>
- <span className="block text-[10px] text-slate-400 mt-0.5">24/7 Support Desk</span>
- </Link>
+            <Link
+              to="/contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                <Phone size={16} />
+              </div>
+              <div>
+                <span className="block text-xs font-bold text-slate-800">Contact Us</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">24/7 Support Desk</span>
+              </div>
+            </Link>
 
- <Link
- to="/faq"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
- >
- <span className="block text-xs font-bold text-slate-800">FAQ &amp; Help</span>
- <span className="block text-[10px] text-slate-400 mt-0.5">Instant Answers</span>
- </Link>
+            <Link
+              to="/faq"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                <HelpCircle size={16} />
+              </div>
+              <div>
+                <span className="block text-xs font-bold text-slate-800">FAQ &amp; Help</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">Instant Answers</span>
+              </div>
+            </Link>
 
- <Link
- to="/blog"
- target="_blank"
- rel="noopener noreferrer"
- onClick={() => setMoreOpen(false)}
- className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition col-span-2"
- >
- <span className="block text-xs font-bold text-slate-800">Blog &amp; Travel Guides</span>
- <span className="block text-[10px] text-slate-400 mt-0.5">Top routes, travel tips and itineraries</span>
- </Link>
- </div>
- </div>
+            <Link
+              to="/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 hover:border-primary transition col-span-2"
+            >
+              <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                <BookOpen size={16} />
+              </div>
+              <div>
+                <span className="block text-xs font-bold text-slate-800">Blog &amp; Travel Guides</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">Top routes, travel tips and itineraries</span>
+              </div>
+            </Link>
+          </div>
+        </div>
 
- {/* Partner / Admin Access */}
- <div className="pt-1">
- <button
- onClick={handleOwnerClick}
- className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 hover:border-primary text-slate-700 font-semibold text-xs cursor-pointer flex items-center justify-between bg-slate-50/60 transition"
- >
- <span>{isOwner ? 'Go to Admin / Owner Panel' : 'Become a Partner / Car Owner'}</span>
- <ArrowRight size={13} className="text-slate-400" />
- </button>
- </div>
+        {/* Partner / Admin Access */}
+        <div className="pt-1">
+          <button
+            onClick={handleOwnerClick}
+            className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 hover:border-primary text-slate-700 font-semibold text-xs cursor-pointer flex items-center justify-between bg-slate-50/60 transition"
+          >
+            <span className="flex items-center gap-2">
+              <Briefcase size={15} className="text-primary" />
+              <span>{isOwner ? 'Go to Admin / Owner Panel' : 'Become a Partner / Car Owner'}</span>
+            </span>
+            <ArrowRight size={13} className="text-slate-400" />
+          </button>
+        </div>
 
- {/* Auth Details / Logout */}
- {user ? (
- <div className="pt-2 border-t border-slate-100 space-y-2">
- <div className="flex items-center justify-between">
- <div className="text-xs text-slate-500">
- Signed in as <strong className="text-slate-900">{user.name || user.email}</strong>
- </div>
- <button
- onClick={() => {
- setMoreOpen(false);
- logout();
- }}
- className="px-3 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold cursor-pointer transition"
- >
- Logout
- </button>
- </div>
- <div className="flex items-center gap-2">
- <Link
- to="/profile"
- onClick={() => setMoreOpen(false)}
- className="flex-1 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold text-center transition"
- >
- My Profile &amp; Rewards
- </Link>
- <Link
- to="/my-bookings"
- onClick={() => setMoreOpen(false)}
- className="flex-1 py-2 px-3 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl text-xs font-bold text-center transition"
- >
- My Bookings
- </Link>
- </div>
- </div>
- ) : (
- <div className="pt-2">
- <button
- onClick={() => {
- setMoreOpen(false);
- setShowLogin(true);
- }}
- className="w-full py-2.5 bg-primary hover:bg-primary-dull text-white font-bold rounded-xl text-xs shadow-sm cursor-pointer transition"
- >
- Sign In / Register Account ➔
- </button>
- </div>
- )}
+        {/* Auth Details / Logout */}
+        {user ? (
+          <div className="pt-2 border-t border-slate-100 space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="text-xs text-slate-500">
+                Signed in as <strong className="text-slate-900">{user.name || user.email}</strong>
+              </div>
+              <button
+                onClick={() => {
+                  setMoreOpen(false);
+                  logout();
+                }}
+                className="px-3 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold cursor-pointer transition"
+              >
+                Logout
+              </button>
+            </div>
+            <div className="flex items-center gap-2">
+              <Link
+                to="/profile"
+                onClick={() => setMoreOpen(false)}
+                className="flex-1 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold text-center transition flex items-center justify-center gap-1.5"
+              >
+                <User size={13} />
+                <span>My Profile &amp; Rewards</span>
+              </Link>
+              <Link
+                to="/my-bookings"
+                onClick={() => setMoreOpen(false)}
+                className="flex-1 py-2 px-3 bg-primary/10 hover:bg-primary/20 text-primary rounded-xl text-xs font-bold text-center transition flex items-center justify-center gap-1.5"
+              >
+                <CalendarCheck size={13} />
+                <span>My Bookings</span>
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="pt-2">
+            <button
+              onClick={() => {
+                setMoreOpen(false);
+                setShowLogin(true);
+              }}
+              className="w-full py-2.5 bg-primary hover:bg-primary-dull text-white font-bold rounded-xl text-xs shadow-sm cursor-pointer transition"
+            >
+              Sign In / Register Account ➔
+            </button>
+          </div>
+        )}
  </div>
  </motion.div>
  </>

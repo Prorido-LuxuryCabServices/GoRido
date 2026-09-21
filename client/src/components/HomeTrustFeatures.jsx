@@ -32,49 +32,49 @@ const BrandLogos = [
   {
     name: 'Maruti Suzuki',
     svg: (
-      <img src="/brand-logos/suzuki-logo.png" alt="Maruti Suzuki" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/suzuki-logo.png" alt="Maruti Suzuki" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   },
   {
     name: 'Hyundai',
     svg: (
-      <img src="/brand-logos/hyundai-logo.png" alt="Hyundai" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/hyundai-logo.png" alt="Hyundai" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   },
   {
     name: 'Tata Motors',
     svg: (
-      <img src="/brand-logos/tata-logo.png" alt="Tata Motors" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/tata-logo.png" alt="Tata Motors" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   },
   {
     name: 'Toyota',
     svg: (
-      <img src="/brand-logos/toyota-logo.png" alt="Toyota" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/toyota-logo.png" alt="Toyota" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   },
   {
     name: 'Honda',
     svg: (
-      <img src="/brand-logos/honda-logo.png" alt="Honda" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/honda-logo.png" alt="Honda" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   },
   {
     name: 'Kia',
     svg: (
-      <img src="/brand-logos/kia-logo.png" alt="Kia" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/kia-logo.png" alt="Kia" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   },
   {
     name: 'Mahindra',
     svg: (
-      <img src="/brand-logos/mahindra-logo.png" alt="Mahindra" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/mahindra-logo.png" alt="Mahindra" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   },
   {
     name: 'MG Motor',
     svg: (
-      <img src="/brand-logos/mg-logo.png" alt="MG Motor" className="h-8 w-auto object-contain" />
+      <img src="/brand-logos/mg-logo.png" alt="MG Motor" loading="lazy" decoding="async" className="h-8 w-auto object-contain" />
     )
   }
 ];

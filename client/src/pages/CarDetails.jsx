@@ -89,7 +89,7 @@ const CarDetails = () => {
     { icon: Users, label: `${car.seating_capacity} Passenger Seats` },
     { icon: Fuel, label: car.fuel_type },
     { icon: Gauge, label: car.transmission },
-    { icon: MapPin, label: car.location },
+    { icon: ShieldCheck, label: 'Cab with Driver' },
   ];
 
   const viewImages = getCarViewImages(car);
@@ -102,20 +102,21 @@ const CarDetails = () => {
   const mainImage = (activeView === 'front' ? getCarDisplayImage(car) : (viewImages[activeView] || getCarDisplayImage(car))) || getCarDisplayImage(car);
 
   const handleProceedToBooking = () => {
-    setBookingDraft((prev) => ({
-      ...prev,
-      selectedCarId: car._id,
-      serviceType: selectedService,
-      pickupLocation: car.location || 'Delhi'
-    }));
-    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
+    if (setBookingDraft) {
+      setBookingDraft((prev) => ({
+        ...prev,
+        selectedCarId: car._id,
+        selectedServiceType: selectedService
+      }));
+    }
+    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}`);
     window.scrollTo(0, 0);
   };
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": `${car.brand} ${car.model} (${car.year})`,
+    "name": `${car.brand} ${car.model}`,
     "image": car.image,
     "description": car.description,
     "offers": {
@@ -130,8 +131,8 @@ const CarDetails = () => {
     <main className="relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
       <CarDetailsPattern />
       <SEO
-        title={`${car.brand} ${car.model} Rental | GoRido Mobility`}
-        description={`Rent ${car.brand} ${car.model} in ${car.location}. Chauffeur-driven luxury car rental with transparent per-km pricing, instant confirmation & airport transfer.`}
+        title={`${car.brand} ${car.model} Rental | Transparent Cab Fares | GoRido`}
+        description={`Rent ${car.brand} ${car.model} with GoRido. Cab with driver cab rental with transparent per-km pricing, instant confirmation & airport transfer.`}
         canonical={`https://gorido.in/car-details/${car._id}`}
         schema={schema}
       />
@@ -232,7 +233,7 @@ const CarDetails = () => {
                     {car.brand} {car.model}
                   </h1>
                   <p className="mt-1 text-sm text-gray-500 font-normal">
-                    Model Year {car.year} • Registered in {car.location} • {segment.tagline}
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mr-2">✓ Sanitized &amp; AC Guaranteed</span> {segment.tagline}
                   </p>
                 </div>
               );
@@ -280,19 +281,25 @@ const CarDetails = () => {
           {/* Right Column: Pricing Card & Direct Booking */}
           <ScrollBlurReveal delay={0.15} className="rounded-3xl border border-borderColor bg-white p-5 sm:p-6 shadow-xl lg:sticky lg:top-24">
             <div className="border-b border-borderColor pb-5">
-              <span className="text-xs font-bold text-gray-400 uppercase">Fixed & Transparent Cab Tariff</span>
+              <span className="text-xs font-bold text-gray-400 uppercase">Fixed & Transparent Cab Pricing</span>
               <div className="flex items-baseline justify-between mt-2">
                 <div>
                   <span className="text-[11px] text-gray-400 block">Airport starting fare</span>
                   <p className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-                    {currency}{car.airport_base_price || (car.category === 'Sedan' ? 1299 : car.category === 'SUV' ? 1799 : 2399)}
+                    {currency}{car.airport_base_price || (car.category === 'Sedan' ? 2985 : car.category === 'SUV' ? 3485 : 4285)}
                   </p>
                 </div>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">All-Inclusive</span>
               </div>
               <div className="mt-2.5 text-xs text-primary font-semibold flex items-center justify-between">
                 <span>Outstation Rate:</span>
-                <span className="font-bold">{currency}{car.pricePerKm || 13} / km</span>
+                <span className="font-bold">{currency}{car.extra_km_rate || car.pricePerKm || (car.category === 'Sedan' ? 18 : car.category === 'SUV' ? 24 : 30)} / km</span>
+              </div>
+              <div className="mt-2 text-[11px] text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
+                <span>Driver Allowance:</span>
+                <span className="font-semibold text-slate-700">
+                  Day DA: {currency}{car.driver_allowance_day || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)} • Night DA: {currency}{car.driver_allowance_night || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)}
+                </span>
               </div>
             </div>
 
@@ -315,7 +322,7 @@ const CarDetails = () => {
 
               <div className="p-3.5 rounded-xl bg-light/60 text-xs text-gray-600 space-y-1.5 border border-borderColor/60">
                 <div className="flex justify-between">
-                  <span>Chauffeur & Fuel:</span>
+                  <span>Driver & Fuel:</span>
                   <span className="font-semibold text-emerald-700">100% Included</span>
                 </div>
                 <div className="flex justify-between">

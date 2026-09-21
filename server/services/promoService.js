@@ -52,8 +52,8 @@ export const runMonthlyPromotionCheck = async () => {
         const shuffled = [...allCars].sort(() => 0.5 - Math.random());
         const selectedCars = shuffled.slice(0, Math.min(4, shuffled.length));
 
-        // Promotional discount range between 7% and 10%
-        const promoPercentages = [7, 8, 10, 8];
+        // Promotional discount set to standard economy 5%
+        const promoPercentages = [5, 5, 5, 5];
 
         for (let i = 0; i < selectedCars.length; i++) {
             const car = selectedCars[i];
@@ -75,11 +75,11 @@ export const runMonthlyPromotionCheck = async () => {
             const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
             await Coupon.create({
                 code: couponMonthCode,
-                discountPercentage: 8,
-                maxDiscount: 750,
+                discountPercentage: 5,
+                maxDiscount: 350,
                 minBookingAmount: 1200,
                 isActive: true,
-                description: `Official ${currentMonthYear} Monthly Promo (8% Flat Off)`,
+                description: `Official ${currentMonthYear} Monthly Promo (5% Flat Off)`,
                 expiresAt: nextMonth
             });
             console.log(`[PromoService] Created automated monthly coupon: ${couponMonthCode}`);

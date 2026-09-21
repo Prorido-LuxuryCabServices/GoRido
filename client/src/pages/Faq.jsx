@@ -44,15 +44,15 @@ const faqGroups = [
     ],
   },
   {
-    title: 'Dynamic Pricing Engine & Tariffs',
+    title: 'Dynamic Pricing Engine & Fares',
     icon: Coins,
     accent: 'border-emerald-500 text-emerald-600 bg-emerald-50',
-    tag: 'Pricing & Tariffs',
+    tag: 'Pricing & Fares',
     questions: [
       ['How does the GoRido Dynamic Pricing Engine calculate fares?', 'Our dynamic pricing engine calculates your fare transparently based on base fare, per-km distance rate for your vehicle category, included package hours/kms, night driving allowances (10 PM – 6 AM), and statutory 5% GST tax.'],
       ['Are tolls, parking fees, and state taxes included?', 'Driver allowance is included in outstation fares. Toll taxes, state border entry taxes, and parking fees are either itemized transparently or payable directly at actuals.'],
       ['Are there any hidden fees or surge multipliers during peak hours?', 'No. We pride ourselves on 100% price transparency. Your complete itemized fare breakdown is presented before you pay, with zero surprise surge markups.'],
-      ['How do I apply promotional coupon codes?', 'Enter your promo code (e.g. GORIDO10) in Step 4 of the booking wizard. The discount is calculated and deducted immediately from your total fare.'],
+      ['How do I apply promotional coupon codes?', 'Enter your promo code (e.g. GORIDO5) in the booking wizard. The discount is calculated and deducted immediately from your total fare.'],
     ],
   },
   {

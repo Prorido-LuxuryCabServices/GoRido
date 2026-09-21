@@ -19,7 +19,7 @@ export const seedInitialData = async () => {
                     tagline: "On-time airport pickups and drop-offs with flight tracking",
                     description: "Flight delay tracking, complimentary 45-minute waiting time, and meet-and-greet service at terminal arrival gates for hassle-free airport transit.",
                     features: ["Flight Delay Tracking", "Meet & Greet Service", "Fixed Transparent Fares", "Luggage Assistance"],
-                    startingPrice: 799,
+                    startingPrice: 2985,
                     pricingUnit: "fixed package",
                     icon: "location_icon",
                     image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800",
@@ -58,7 +58,7 @@ export const seedInitialData = async () => {
                     tagline: "Comfortable intercity travel with verified chauffeurs",
                     description: "Book reliable one-way or round-trip cabs for outstation journeys across 100+ cities. Transparent per-km rates with zero hidden charges.",
                     features: ["Doorstep Pickup & Drop", "Zero Return Fare for One-Way", "All-India GPS-enabled Fleet", "Sanitized AC Vehicles"],
-                    startingPrice: 12,
+                    startingPrice: 18,
                     pricingUnit: "per km",
                     icon: "car_icon",
                     image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800",
@@ -84,7 +84,7 @@ export const seedInitialData = async () => {
                     tagline: "Flexible local cabs for shopping, meetings, and errands",
                     description: "Rent a car with chauffeur for multiple stops across the city. Available in 4 hr / 40 km, 8 hr / 80 km, and 12 hr / 120 km customizable packages.",
                     features: ["Multiple Stops Allowed", "Chauffeur on Standby", "Flexible Hourly Extension", "Fuel & Toll Clear Policies"],
-                    startingPrice: 1199,
+                    startingPrice: 2800,
                     pricingUnit: "per 4 hrs",
                     icon: "users_icon",
                     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800",
@@ -129,74 +129,74 @@ export const seedInitialData = async () => {
                     serviceType: "outstation_oneway",
                     vehicleCategory: "Sedan",
                     title: "Outstation One-Way Sedan",
-                    baseFare: 600,
-                    includedKm: 0,
-                    perKmRate: 13,
-                    driverAllowance: 300,
-                    nightCharge: 250,
+                    baseFare: 5400,
+                    includedKm: 300,
+                    perKmRate: 18,
+                    driverAllowance: 500,
+                    nightCharge: 500,
                     gstPercentage: 5,
-                    description: "Sedan outstation one-way pricing rule"
+                    description: "Sedan outstation one-way pricing rule (300 km min package)"
                 },
                 {
                     serviceType: "outstation_oneway",
                     vehicleCategory: "SUV",
                     title: "Outstation One-Way SUV",
-                    baseFare: 800,
-                    includedKm: 0,
-                    perKmRate: 18,
-                    driverAllowance: 400,
-                    nightCharge: 250,
+                    baseFare: 7200,
+                    includedKm: 300,
+                    perKmRate: 24,
+                    driverAllowance: 600,
+                    nightCharge: 600,
                     gstPercentage: 5,
-                    description: "SUV outstation one-way pricing rule"
+                    description: "SUV outstation one-way pricing rule (300 km min package)"
                 },
                 {
                     serviceType: "outstation_roundtrip",
                     vehicleCategory: "Sedan",
                     title: "Outstation Round-Trip Sedan",
-                    baseFare: 500,
-                    includedKm: 0,
-                    perKmRate: 12,
-                    driverAllowance: 300,
-                    nightCharge: 250,
+                    baseFare: 5400,
+                    includedKm: 300,
+                    perKmRate: 18,
+                    driverAllowance: 500,
+                    nightCharge: 500,
                     gstPercentage: 5,
-                    description: "Sedan outstation round-trip (min 250km/day)"
+                    description: "Sedan outstation round-trip (min 300km/day)"
                 },
                 {
                     serviceType: "outstation_roundtrip",
                     vehicleCategory: "SUV",
                     title: "Outstation Round-Trip SUV",
-                    baseFare: 700,
-                    includedKm: 0,
-                    perKmRate: 16,
-                    driverAllowance: 400,
-                    nightCharge: 250,
+                    baseFare: 7200,
+                    includedKm: 300,
+                    perKmRate: 24,
+                    driverAllowance: 600,
+                    nightCharge: 600,
                     gstPercentage: 5,
-                    description: "SUV outstation round-trip (min 250km/day)"
+                    description: "SUV outstation round-trip (min 300km/day)"
                 },
                 {
                     serviceType: "local_hourly",
                     vehicleCategory: "All",
                     title: "Local City Hourly Package",
-                    baseFare: 1199,
-                    includedKm: 40,
-                    perKmRate: 14,
-                    perHourRate: 120,
+                    baseFare: 2800,
+                    includedKm: 80,
+                    perKmRate: 18,
+                    perHourRate: 240,
                     driverAllowance: 0,
-                    nightCharge: 200,
+                    nightCharge: 250,
                     gstPercentage: 5,
-                    description: "Local city rental package (4h/40km base)"
+                    description: "Local city rental package (8h/80km base)"
                 },
                 {
                     serviceType: "airport_transfer",
                     vehicleCategory: "All",
                     title: "Airport Transfer Standard",
-                    baseFare: 799,
-                    includedKm: 25,
-                    perKmRate: 15,
+                    baseFare: 2985,
+                    includedKm: 50,
+                    perKmRate: 18,
                     driverAllowance: 0,
-                    nightCharge: 200,
+                    nightCharge: 250,
                     gstPercentage: 5,
-                    description: "Airport pickup / drop standard package"
+                    description: "Airport pickup / drop standard package (50km base)"
                 }
             ];
             await PricingRule.insertMany(initialRules);
@@ -267,25 +267,25 @@ export const seedInitialData = async () => {
         if (couponCount === 0) {
             const initialCoupons = [
                 {
-                    code: "GORIDO10",
-                    discountPercentage: 10,
-                    maxDiscount: 500,
+                    code: "GORIDO5",
+                    discountPercentage: 5,
+                    maxDiscount: 250,
                     minBookingAmount: 1000,
-                    description: "Get 10% off up to ₹500 on all GoRido bookings"
+                    description: "Get 5% off up to ₹250 on all GoRido bookings"
                 },
                 {
-                    code: "WELCOME500",
-                    discountPercentage: 15,
-                    maxDiscount: 500,
+                    code: "WELCOME5",
+                    discountPercentage: 5,
+                    maxDiscount: 300,
                     minBookingAmount: 2000,
-                    description: "Welcome offer: 15% discount up to ₹500"
+                    description: "Welcome offer: 5% discount up to ₹300"
                 },
                 {
-                    code: "OUTSTATION20",
-                    discountPercentage: 20,
-                    maxDiscount: 1000,
+                    code: "OUTSTATION5",
+                    discountPercentage: 5,
+                    maxDiscount: 500,
                     minBookingAmount: 4000,
-                    description: "Special outstation discount: 20% off up to ₹1,000"
+                    description: "Special outstation discount: 5% off up to ₹500"
                 }
             ];
             await Coupon.insertMany(initialCoupons);

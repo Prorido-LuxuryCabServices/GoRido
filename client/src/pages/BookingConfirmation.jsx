@@ -100,7 +100,7 @@ const BookingConfirmation = () => {
     model: 'Economy Cab',
     category: booking.serviceType?.includes('suv') ? 'SUV' : 'Sedan',
     year: 2024,
-    description: 'Clean, sanitized air-conditioned vehicle with verified polite chauffeur.',
+    description: 'Clean, sanitized air-conditioned vehicle with verified polite driver.',
     seating_capacity: booking.passengerCount || 4,
     fuel_type: 'CNG / Petrol',
     transmission: 'Manual',
@@ -384,7 +384,7 @@ const BookingConfirmation = () => {
                 </h3>
                 {booking.bookingMode === 'category' && (
                   <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
-                    ✓ Chauffeur & Vehicle Registration Dispatched 2 Hours Before Pickup
+                    ✓ Driver & Vehicle Registration Dispatched 2 Hours Before Pickup
                   </span>
                 )}
               </div>
@@ -404,7 +404,7 @@ const BookingConfirmation = () => {
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
                       🎨 {booking.selectedColor || 'White'} Finish
                     </span>
-                    <span className="text-xs text-gray-500">• Model Year {car.year || 2024}</span>
+                    <span className="text-xs text-gray-500">• Clean &amp; Sanitized AC Cab</span>
                   </div>
                   <h4 className="text-xl font-bold text-gray-900 mt-1">
                     {booking.bookingMode === 'category'
@@ -494,8 +494,8 @@ const BookingConfirmation = () => {
               <span className="w-3.5 h-3.5 rounded-full bg-primary inline-block"></span>
               <span className="text-2xl font-black tracking-tight text-primary">GoRido</span>
             </div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-slate-500">Premium Chauffeur & Airport Mobility</p>
-            <p className="text-xs text-slate-600 mt-0.5 font-medium">GoRido Mobility Solutions Private Limited</p>
+            <p className="text-[10px] font-bold tracking-wider uppercase text-slate-500">Premium Cabs & Airport Transfers</p>
+            <p className="text-xs text-slate-600 mt-0.5 font-medium">GoRido Premium Cabs Private Limited</p>
             <p className="text-[11px] text-slate-500">Level 4, Aerocity Tower B, IGI Airport, New Delhi - 110037</p>
             <p className="text-[11px] text-slate-500">GSTIN: 07AABCG1234F1Z5 • SAC: 9966 • PAN: AABCG1234F</p>
           </div>
@@ -529,7 +529,7 @@ const BookingConfirmation = () => {
         <div className="grid grid-cols-2 gap-4 border border-slate-200 rounded-xl p-4 mb-5 bg-slate-50/50">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">SERVICE PROVIDER</p>
-            <p className="text-xs font-bold text-slate-900">GoRido Mobility Solutions Pvt. Ltd.</p>
+            <p className="text-xs font-bold text-slate-900">GoRido Premium Cabs Pvt. Ltd.</p>
             <p className="text-xs text-slate-600 mt-0.5">IGI Airport Zone, Aerocity, New Delhi - 110037</p>
             <p className="text-xs text-slate-600">Helpline: +91 9873041678 • Email: cs@gorido.in</p>
             <p className="text-xs text-slate-600">Website: www.gorido.in</p>
@@ -553,7 +553,7 @@ const BookingConfirmation = () => {
           <div className="grid grid-cols-3 gap-3 text-xs">
             <div>
               <p className="text-slate-500 text-[11px]">Vehicle Assigned</p>
-              <p className="font-bold text-slate-900 mt-0.5">{car ? `${car.brand} ${car.model}` : 'Chauffeur Vehicle'}</p>
+              <p className="font-bold text-slate-900 mt-0.5">{car ? `${car.brand} ${car.model}` : 'Driver Vehicle'}</p>
               <p className="text-[11px] text-slate-500 capitalize">{booking.serviceType ? booking.serviceType.replace(/_/g, ' ') : 'Outstation'} Transfer</p>
             </div>
             <div>
@@ -562,8 +562,8 @@ const BookingConfirmation = () => {
               <p className="text-[11px] text-slate-600">{booking.pickupTime || 'As per schedule'}</p>
             </div>
             <div>
-              <p className="text-slate-500 text-[11px]">Chauffeur & Status</p>
-              <p className="font-bold text-emerald-700 mt-0.5">{booking.driverName || 'Commercial Chauffeur Assigned'}</p>
+              <p className="text-slate-500 text-[11px]">Driver & Status</p>
+              <p className="font-bold text-emerald-700 mt-0.5">{booking.driverName || 'Commercial Driver Assigned'}</p>
               <p className="text-[11px] text-slate-500">Cab: DL Commercial Tourist Cab</p>
             </div>
           </div>
@@ -598,7 +598,7 @@ const BookingConfirmation = () => {
               <tr>
                 <td className="py-2 px-3 text-slate-500">1</td>
                 <td className="py-2 px-3 font-medium text-slate-800">
-                  Chauffeur Tariff ({car ? `${car.brand} ${car.model}` : 'Cab'} - {booking.serviceType ? booking.serviceType.replace(/_/g, ' ') : 'Trip'})
+                  Driver Tariff ({car ? `${car.brand} ${car.model}` : 'Cab'} - {booking.serviceType ? booking.serviceType.replace(/_/g, ' ') : 'Trip'})
                 </td>
                 <td className="py-2 px-3 text-slate-600">9966</td>
                 <td className="py-2 px-3 text-center text-slate-600">1</td>
@@ -660,7 +660,7 @@ const BookingConfirmation = () => {
         <div className="flex justify-between items-start mb-6">
           <div className="w-1/2 pr-4 text-xs">
             <p className="font-bold text-slate-700 uppercase tracking-wider text-[10px] mb-1">PAYMENT & BANK INFO</p>
-            <p className="text-slate-600">Account: GoRido Mobility Solutions Pvt Ltd</p>
+            <p className="text-slate-600">Account: GoRido Premium Cabs Pvt Ltd</p>
             <p className="text-slate-600">Bank: HDFC Bank Ltd. (Aerocity Branch)</p>
             <p className="text-slate-600">A/C: 50200084920192 • IFSC: HDFC0000240</p>
             <p className="text-slate-500 text-[11px] mt-2">
@@ -691,12 +691,12 @@ const BookingConfirmation = () => {
         {/* Terms & Conditions */}
         <div className="border-t border-slate-200 pt-3 text-[10px] text-slate-500 leading-relaxed">
           <p className="font-bold text-slate-700 mb-0.5">Terms & Instructions:</p>
-          <p>1. All rides include sanitized commercial vehicles, verified chauffeurs, passenger insurance, and fuel.</p>
+          <p>1. All rides include sanitized commercial vehicles, verified drivers, passenger insurance, and fuel.</p>
           <p>2. Free cancellation up to 2 hours prior to scheduled departure. Beyond 2 hours, standard nominal cancellation fees apply.</p>
           <p>3. Parking beyond complimentary airport waiting and inter-state permit charges are payable as per actual receipts.</p>
           <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 text-slate-400">
             <span>Computer generated digital invoice in compliance with CGST Rules, 2017.</span>
-            <span className="font-semibold text-slate-600">Authorized Signatory: GoRido Mobility</span>
+            <span className="font-semibold text-slate-600">Authorized Signatory: GoRido Premium Cabs</span>
           </div>
         </div>
       </div>

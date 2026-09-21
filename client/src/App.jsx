@@ -1,48 +1,52 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import Footer from './components/Footer';
+
+// Core Critical Pages (Eagerly Loaded for Instant First Contentful Paint)
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Cars from './pages/Cars';
 import Booking from './pages/Booking';
-import CarDetails from './pages/CarDetails';
-import MyBookings from './pages/MyBookings';
-import BookingConfirmation from './pages/BookingConfirmation';
-import Contact from './pages/Contact';
-import About from './pages/About';
-import Faq from './pages/Faq';
-import Blog from './pages/Blog';
-import OwnerAccessRequest from './pages/OwnerAccessRequest';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
-import CancellationRefund from './pages/CancellationRefund';
-import ThankYou from './pages/ThankYou';
-import RouteLandingPage from './pages/RouteLandingPage';
-import ServiceDetailPage from './pages/ServiceDetailPage';
-import AirportTransferPage from './pages/AirportTransferPage';
-import OurPresence from './pages/OurPresence';
-import BusinessEnquiry from './pages/BusinessEnquiry';
-import PartnerWithUs from './pages/PartnerWithUs';
-import Influencers from './pages/Influencers';
-import Profile from './pages/Profile';
-import NotFound from './pages/NotFound';
-import Footer from './components/Footer';
 
-// Admin / Owner Pages
-import Layout from './pages/owner/Layout';
-import Dashboard from './pages/owner/Dashboard';
-import AddCar from './pages/owner/AddCar';
-import ManageCars from './pages/owner/ManageCars';
-import ManageBookings from './pages/owner/ManageBookings';
-import ManageServices from './pages/owner/ManageServices';
-import ManagePricing from './pages/owner/ManagePricing';
-import ManageCoupons from './pages/owner/ManageCoupons';
-import ManageBlog from './pages/owner/ManageBlog';
-import ManageCustomers from './pages/owner/ManageCustomers';
-import ManageEnquiries from './pages/owner/ManageEnquiries';
-import ManagePayments from './pages/owner/ManagePayments';
-import ManageProfile from './pages/owner/ManageProfile';
-import Analytics from './pages/owner/Analytics';
+// Secondary Public Pages (Lazy Loaded)
+const CarDetails = lazy(() => import('./pages/CarDetails'));
+const MyBookings = lazy(() => import('./pages/MyBookings'));
+const BookingConfirmation = lazy(() => import('./pages/BookingConfirmation'));
+const Contact = lazy(() => import('./pages/Contact'));
+const About = lazy(() => import('./pages/About'));
+const Faq = lazy(() => import('./pages/Faq'));
+const Blog = lazy(() => import('./pages/Blog'));
+const OwnerAccessRequest = lazy(() => import('./pages/OwnerAccessRequest'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const CancellationRefund = lazy(() => import('./pages/CancellationRefund'));
+const ThankYou = lazy(() => import('./pages/ThankYou'));
+const RouteLandingPage = lazy(() => import('./pages/RouteLandingPage'));
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
+const AirportTransferPage = lazy(() => import('./pages/AirportTransferPage'));
+const OurPresence = lazy(() => import('./pages/OurPresence'));
+const BusinessEnquiry = lazy(() => import('./pages/BusinessEnquiry'));
+const PartnerWithUs = lazy(() => import('./pages/PartnerWithUs'));
+const Influencers = lazy(() => import('./pages/Influencers'));
+const Profile = lazy(() => import('./pages/Profile'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+// Admin / Owner Pages (Lazy Loaded to drastically reduce visitor bundle size)
+const Layout = lazy(() => import('./pages/owner/Layout'));
+const Dashboard = lazy(() => import('./pages/owner/Dashboard'));
+const AddCar = lazy(() => import('./pages/owner/AddCar'));
+const ManageCars = lazy(() => import('./pages/owner/ManageCars'));
+const ManageBookings = lazy(() => import('./pages/owner/ManageBookings'));
+const ManageServices = lazy(() => import('./pages/owner/ManageServices'));
+const ManagePricing = lazy(() => import('./pages/owner/ManagePricing'));
+const ManageCoupons = lazy(() => import('./pages/owner/ManageCoupons'));
+const ManageBlog = lazy(() => import('./pages/owner/ManageBlog'));
+const ManageCustomers = lazy(() => import('./pages/owner/ManageCustomers'));
+const ManageEnquiries = lazy(() => import('./pages/owner/ManageEnquiries'));
+const ManagePayments = lazy(() => import('./pages/owner/ManagePayments'));
+const ManageProfile = lazy(() => import('./pages/owner/ManageProfile'));
+const Analytics = lazy(() => import('./pages/owner/Analytics'));
 
 import Login from './pages/Login';
 import AIChatBooking from './components/AIChatBooking';
@@ -50,6 +54,14 @@ import ScrollToAnchor from './components/ScrollToAnchor';
 import Preloader from './components/Preloader';
 import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
+
+// Smooth loading spinner fallback for lazy loaded routes
+const PageLoadingFallback = () => (
+  <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 py-16">
+    <div className="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+    <span className="text-xs text-neutral-400 font-medium tracking-wide">Loading page...</span>
+  </div>
+);
 
 const App = () => {
   const { showLogin, setShowLogin, token, user } = useAppContext();
@@ -104,65 +116,67 @@ const App = () => {
         {!isOwnerPath && <Navbar />}
 
         <div className={!isOwnerPath ? "pt-[52px] sm:pt-[58px] lg:pt-[62px]" : ""}>
-          <Routes>
-            {/* Core Public Pages */}
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
-            <Route path="/airports" element={<AirportTransferPage />} />
-            <Route path="/airport-cabs" element={<AirportTransferPage />} />
-            <Route path="/our-presence" element={<OurPresence />} />
-            <Route path="/presence" element={<OurPresence />} />
-            <Route path="/cities" element={<OurPresence />} />
-            <Route path="/cars" element={<Cars />} />
-            <Route path="/fleet" element={<Cars />} />
-            <Route path="/booking" element={<Booking />} />
-            <Route path="/car-details/:id" element={<CarDetails />} />
-            <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
-            <Route path="/my-bookings" element={<MyBookings />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/business-enquiry" element={<BusinessEnquiry />} />
-            <Route path="/corporate-enquiry" element={<BusinessEnquiry />} />
-            <Route path="/attach-cab" element={<PartnerWithUs />} />
-            <Route path="/partner-with-us" element={<PartnerWithUs />} />
-            <Route path="/partner" element={<PartnerWithUs />} />
-            <Route path="/influencer-program" element={<Influencers />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/faq" element={<Faq />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
-            <Route path="/thank-you" element={<ThankYou />} />
-            <Route path="/route/:slug" element={<RouteLandingPage />} />
+          <Suspense fallback={<PageLoadingFallback />}>
+            <Routes>
+              {/* Core Public Pages */}
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+              <Route path="/airports" element={<AirportTransferPage />} />
+              <Route path="/airport-cabs" element={<AirportTransferPage />} />
+              <Route path="/our-presence" element={<OurPresence />} />
+              <Route path="/presence" element={<OurPresence />} />
+              <Route path="/cities" element={<OurPresence />} />
+              <Route path="/cars" element={<Cars />} />
+              <Route path="/fleet" element={<Cars />} />
+              <Route path="/booking" element={<Booking />} />
+              <Route path="/car-details/:id" element={<CarDetails />} />
+              <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
+              <Route path="/my-bookings" element={<MyBookings />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/business-enquiry" element={<BusinessEnquiry />} />
+              <Route path="/corporate-enquiry" element={<BusinessEnquiry />} />
+              <Route path="/attach-cab" element={<PartnerWithUs />} />
+              <Route path="/partner-with-us" element={<PartnerWithUs />} />
+              <Route path="/partner" element={<PartnerWithUs />} />
+              <Route path="/influencer-program" element={<Influencers />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/faq" element={<Faq />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
+              <Route path="/thank-you" element={<ThankYou />} />
+              <Route path="/route/:slug" element={<RouteLandingPage />} />
 
-            {/* Legal Pages */}
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/cancellation-refund" element={<CancellationRefund />} />
+              {/* Legal Pages */}
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/cancellation-refund" element={<CancellationRefund />} />
 
-            {/* Admin Panel Nested Routes */}
-            <Route path="/owner" element={<Layout />}>
-              <Route index element={<Dashboard />} />
-              <Route path="analytics" element={<Analytics />} />
-              <Route path="manage-bookings" element={<ManageBookings />} />
-              <Route path="manage-cars" element={<ManageCars />} />
-              <Route path="add-car" element={<AddCar />} />
-              <Route path="manage-services" element={<ManageServices />} />
-              <Route path="manage-pricing" element={<ManagePricing />} />
-              <Route path="manage-coupons" element={<ManageCoupons />} />
-              <Route path="manage-blog" element={<ManageBlog />} />
-              <Route path="manage-customers" element={<ManageCustomers />} />
-              <Route path="manage-enquiries" element={<ManageEnquiries />} />
-              <Route path="manage-payments" element={<ManagePayments />} />
-              <Route path="profile" element={<ManageProfile />} />
-            </Route>
+              {/* Admin Panel Nested Routes */}
+              <Route path="/owner" element={<Layout />}>
+                <Route index element={<Dashboard />} />
+                <Route path="analytics" element={<Analytics />} />
+                <Route path="manage-bookings" element={<ManageBookings />} />
+                <Route path="manage-cars" element={<ManageCars />} />
+                <Route path="add-car" element={<AddCar />} />
+                <Route path="manage-services" element={<ManageServices />} />
+                <Route path="manage-pricing" element={<ManagePricing />} />
+                <Route path="manage-coupons" element={<ManageCoupons />} />
+                <Route path="manage-blog" element={<ManageBlog />} />
+                <Route path="manage-customers" element={<ManageCustomers />} />
+                <Route path="manage-enquiries" element={<ManageEnquiries />} />
+                <Route path="manage-payments" element={<ManagePayments />} />
+                <Route path="profile" element={<ManageProfile />} />
+              </Route>
 
-            {/* 404 Catch-All */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+              {/* 404 Catch-All */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
 
-        {!isOwnerPath && <AIChatBooking />}
-        {!isOwnerPath && <Footer />}
+          {!isOwnerPath && <AIChatBooking />}
+          {!isOwnerPath && <Footer />}
         </div>
       </div>
     </>

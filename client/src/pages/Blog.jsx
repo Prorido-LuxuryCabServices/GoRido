@@ -63,7 +63,7 @@ const articles = [
     readTime: '6 min read',
     image: assets.blog_airport_transfer,
     summary: 'Everything you need to know about flight scheduling, pickup timing, luggage assistance, and choosing the right cab for a stress-free airport transfer.',
-    content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido guarantees on-time chauffeur dispatch.
+    content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido guarantees on-time driver dispatch.
     
     **How Flight Tracking Works:**
     When you provide your flight number during booking, our dispatch software monitors live radar flight statuses. If your incoming flight is delayed, your driver automatically adjusts their arrival time, with 15 minutes of complimentary terminal wait time included after touchdown.
@@ -74,13 +74,13 @@ const articles = [
   },
   {
     id: 'city-hourly-rental-secrets',
-    title: 'Maximizing Efficiency with Hourly City Chauffeur Rentals',
+    title: 'Maximizing Efficiency with Hourly City Driver Rentals',
     category: 'Travel Tips',
     date: 'Jul 29, 2024',
     author: 'City Mobility Desk',
     readTime: '4 min read',
     image: assets.blog_chauffeur_city,
-    summary: 'Why booking an 8hr/80km dedicated chauffeur cab is superior to calling multiple on-demand rides for multi-stop days.',
+    summary: 'Why booking an 8hr/80km dedicated driver cab is superior to calling multiple on-demand rides for multi-stop days.',
     content: `When you have back-to-back client meetings, wedding shopping, or doctor appointments across town, summoning individual rides after every stop creates unnecessary friction and surge surge pricing.
     
     An hourly package (4hr/40km or 8hr/80km) gives you a dedicated driver on standby. Leave your shopping bags or files securely in the car while you attend to your engagements.`
@@ -107,7 +107,7 @@ const articles = [
     readTime: '7 min read',
     image: assets.blog_scenic_getaway,
     summary: 'Discover hand-picked weekend scenic routes, highway food stops, and serene destination retreats best explored by private cab.',
-    content: `Nothing beats the feeling of the open road on a long weekend. Relax in the plush back seat of an executive sedan or spacious SUV while our seasoned chauffeur navigates mountain bends and highway expressways.
+    content: `Nothing beats the feeling of the open road on a long weekend. Relax in the plush back seat of an executive sedan or spacious SUV while our seasoned driver navigates mountain bends and highway expressways.
     
     Pack your playlist, unwind, and let GoRido take care of the driving.`
   }
@@ -351,7 +351,7 @@ const Blog = () => {
                 Planning Your Next <span className="text-[#1D61F2]">Road Trip?</span>
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Book a verified chauffeur-driven cab with zero hidden surcharges, flexible pickup timings, and upfront transparent fares.
+                Book a verified cab with driver cab with zero hidden surcharges, flexible pickup timings, and upfront transparent fares.
               </p>
             </div>
             <div className="relative flex flex-col sm:flex-row items-center gap-3 shrink-0">
@@ -380,8 +380,8 @@ const Blog = () => {
         subtitle="Insights on planning scenic highway itineraries, understanding interstate border taxes, and traveling safely."
         faqs={[
           {
-            q: "How can I plan scenic road trip itineraries with a GoRido chauffeur?",
-            a: "You can book an Outstation cab and request intermediate sightseeing detours, photography viewpoints, and clean highway restaurant halts. Our experienced highway chauffeurs know optimal scenic routes, expressway bypasses, and hill road conditions."
+            q: "How can I plan scenic road trip itineraries with a GoRido driver?",
+            a: "You can book an Outstation cab and request intermediate sightseeing detours, photography viewpoints, and clean highway restaurant halts. Our experienced highway drivers know optimal scenic routes, expressway bypasses, and hill road conditions."
           },
           {
             q: "Are interstate state border taxes and green taxes included during road trips?",
@@ -397,7 +397,7 @@ const Blog = () => {
           },
           {
             q: "Can I suggest travel topics or submit guest travel stories to GoRido Blog?",
-            a: "Yes! If you have explored an offbeat road trip route or have helpful chauffeur travel tips, feel free to share your travelogue with our editorial team at cs@gorido.in."
+            a: "Yes! If you have explored an offbeat road trip route or have helpful driver travel tips, feel free to share your travelogue with our editorial team at cs@gorido.in."
           }
         ]}
       />
@@ -449,7 +449,7 @@ const Blog = () => {
               <div className="mt-6 p-4 rounded-xl bg-blue-50/80 border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-center sm:text-left">
                   <p className="font-bold text-xs sm:text-sm text-slate-800">Heading on a road trip?</p>
-                  <p className="text-[11px] text-slate-500">Book a comfortable sanitized cab with an experienced highway chauffeur.</p>
+                  <p className="text-[11px] text-slate-500">Book a comfortable sanitized cab with an experienced highway driver.</p>
                 </div>
                 <Link
                   to="/booking?serviceType=outstation_oneway"

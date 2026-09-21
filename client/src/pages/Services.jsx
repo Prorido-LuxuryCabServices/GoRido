@@ -70,7 +70,7 @@ const fallbackServices = [
     icon: MapPin,
     badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
     tagline: "Affordable intercity one-way and round-trip journeys across 100+ cities",
-    description: "Enjoy verified, polite chauffeurs for your outstation travel. Pay only for one-way distance with zero return fare charges or plan multi-day scenic road trips across 100+ cities.",
+    description: "Enjoy verified, polite drivers for your outstation travel. Pay only for one-way distance with zero return fare charges or plan multi-day scenic road trips across 100+ cities.",
     startingPrice: 12,
     pricingUnit: "per km",
     features: [
@@ -94,14 +94,14 @@ const fallbackServices = [
     name: "Hourly City Cabs",
     icon: Clock,
     badgeColor: "bg-amber-500/10 text-amber-600 border-amber-200",
-    tagline: "Dedicated cab and chauffeur at your disposal for city travel & errands",
+    tagline: "Dedicated cab and driver at your disposal for city travel & errands",
     description: "Need a car for client meetings, shopping sprees, or family visits? Book flexible hourly packages with unlimited stops and complete convenience within city limits.",
     startingPrice: 1199,
     pricingUnit: "per 4 hrs",
     features: [
       "Multiple stops allowed anywhere in city limits",
       "Available in 4hr/40km, 8hr/80km, 12hr/120km packages",
-      "Chauffeur on standby throughout your trip",
+      "driver on standby throughout your trip",
       "Affordable extra km and hourly extension rates"
     ],
     vehicleTiers: [
@@ -150,7 +150,7 @@ const fallbackServices = [
       "Pushback reclining seats with individual AC vents",
       "Force Urbania, Tempo Traveler (12, 17, 20 & 26 Seaters)",
       "Massive luggage capacity for group bags & equipment",
-      "Experienced highway chauffeurs for outstation tours"
+      "Experienced highway drivers for outstation tours"
     ],
     vehicleTiers: [
       { name: "Toyota VIP Commuter (9-10 Pax)", price: "From ₹3,499 / day", seats: "9-10 Seats", luggage: "6 Bags" },
@@ -172,7 +172,7 @@ const fallbackServices = [
     pricingUnit: "per event",
     features: [
       "Custom floral car decorations available",
-      "Uniformed professional chauffeurs",
+      "Uniformed professional drivers",
       "Premium Sedan & Luxury options",
       "Guest transit coordination with tempo travelers & buses"
     ],
@@ -183,18 +183,18 @@ const fallbackServices = [
     image: weddingCarImg
   },
   {
-    id: "chauffeur-luxury-rental",
+    id: "driver-luxury-rental",
     aliases: ["luxury-fleet", "luxury", "luxury-rental"],
     serviceType: "luxury",
-    name: "Chauffeur-Driven Luxury Car Rental",
+    name: "Luxury Car Rental with Driver",
     icon: Award,
     badgeColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
-    tagline: "Premium chauffeur-driven luxury sedans and flagship SUVs",
-    description: "Experience premium comfort with our luxury fleet including Mercedes E-Class, BMW 5-Series, Audi A6, and Fortuner with trained professional chauffeurs.",
+    tagline: "Premium cab with driver luxury sedans and flagship SUVs",
+    description: "Experience premium comfort with our luxury fleet including Mercedes E-Class, BMW 5-Series, Audi A6, and Fortuner with trained professional drivers.",
     startingPrice: 9999,
     pricingUnit: "per package",
     features: [
-      "Trained professional chauffeurs",
+      "Trained professional drivers",
       "Mercedes, BMW, Audi & Fortuner options",
       "Complimentary refreshments & clean sanitized interiors",
       "Executive security transit available"
@@ -348,7 +348,7 @@ const ServiceBackgroundPattern = ({ serviceId }) => {
           </svg>
         </div>
       );
-    case 'chauffeur-luxury-rental':
+    case 'driver-luxury-rental':
       return (
         <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl z-0">
           <div className="absolute -top-16 -right-16 w-80 h-80 bg-indigo-500/[0.06] rounded-full blur-3xl" />
@@ -397,8 +397,8 @@ const Services = () => {
     "@type": "Service",
     "provider": {
       "@type": "Organization",
-      "name": "GoRido Car Rental & Mobility",
-      "url": "https://gorido.com"
+      "name": "GoRido Premium Cabs",
+      "url": "https://gorido.in"
     },
     "serviceType": "Car Rental, Outstation Cabs, Airport Transfers, Hourly City Rentals",
     "areaServed": "All major metropolitan areas",
@@ -408,8 +408,8 @@ const Services = () => {
   return (
     <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative w-full min-h-screen overflow-hidden bg-slate-50/50 pb-20 sm:pb-8">
       <SEO
-        title="Mobility Services & Transparent Pricing"
-        description="Explore GoRido's full range of car rental services: Premium Airport Transfers, Chauffeur-Driven Luxury, Wedding Car Rentals, Intercity Outstation Cabs, Corporate Cabs, Hourly Cabs, Private Group Vans, and Luxury Charter Coaches."
+        title="Cab Services & Transparent Pricing | GoRido Premium Cabs"
+        description="Explore GoRido Premium Cabs' full range of car rental services: Premium Airport Transfers, Executive Luxury, Wedding Car Rentals, Intercity Outstation Cabs, Corporate Cabs, Hourly Cabs, Private Group Vans, and Luxury Charter Coaches."
         schema={schema}
       />
 
@@ -422,13 +422,13 @@ const Services = () => {
           <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
               <Sparkles size={14} className="text-[#1D61F2]" />
-              GoRido Mobility Solutions
+              GoRido Premium Cabs
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
               Services Tailored for <span className="text-[#1D61F2]">Every Journey</span>
             </h1>
             <p className="text-slate-600 max-w-2xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
-              Explore our 8 specialized mobility services — from airport transfers and outstation journeys to executive luxury, wedding convoys, group vans, and luxury charter coaches.
+              Explore our 8 specialized cab services — from airport transfers and outstation journeys to executive luxury, wedding convoys, group vans, and luxury charter coaches.
             </p>
 
             {/* Quick Service Anchor Pills */}
@@ -468,7 +468,7 @@ const Services = () => {
           {displayServices.map((service, index) => {
             const isReversed = index % 2 === 1;
             const features = service.features || [
-              "Verified Professional Chauffeur",
+              "Verified Professional driver",
               "Transparent Per-KM Fare Breakdown",
               "24/7 Customer Support & GPS",
               "Sanitized Air-Conditioned Fleet"
@@ -618,7 +618,7 @@ const Services = () => {
               </div>
               <h3 className="text-lg font-bold text-gray-900">Per-KM Distance Rate</h3>
               <p className="text-gray-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Clear per-kilometer tariffs starting from ₹11/km for hatchbacks, ₹13/km for sedans, and ₹18/km for luxury SUVs. Zero return fare on one-way trips.
+                Clear per-kilometer rates starting from ₹18/km for sedans, ₹24/km for SUVs, and ₹30/km for premium SUVs. Zero return fare on one-way trips.
               </p>
             </div>
 
@@ -628,7 +628,7 @@ const Services = () => {
               </div>
               <h3 className="text-lg font-bold text-gray-900">Included Distance & Hours</h3>
               <p className="text-gray-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Local hourly packages include 40km, 80km, or 120km upfront. Outstation round-trips calculate on a fair 250km/day allowance.
+                Local hourly packages include 40km, 80km, or 120km upfront. Outstation trips include 300km/day package distance with transparent Day & Night driver allowances.
               </p>
             </div>
 
@@ -683,7 +683,7 @@ const Services = () => {
               Need a custom corporate or event fleet package?
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-              Contact our mobility specialists for monthly contracts, dedicated account managers, and custom luxury convoys.
+              Contact our fleet specialists for monthly contracts, dedicated account managers, and custom luxury fleet arrangements.
             </p>
           </div>
           <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0">
@@ -707,7 +707,7 @@ const Services = () => {
       <PageFaqSection
         patternContext="services"
         badge="Services & Fares FAQs"
-        title="Frequently Asked Questions on Services & Tariffs"
+        title="Frequently Asked Questions on Services & Fares"
         subtitle="Clear answers on one-way distance billing, hourly city packages, airport flight wait times, and corporate invoicing."
         faqs={[
           {
@@ -716,7 +716,7 @@ const Services = () => {
           },
           {
             q: "What is included in the Hourly City Rental packages (4h/40km, 8h/80km, 12h/120km)?",
-            a: "You get a dedicated car and polite chauffeur at your disposal for the full package duration, with unlimited stops anywhere within municipal city limits. Extra kilometers or hours beyond the package are billed at transparent, pre-disclosed rates."
+            a: "You get a dedicated car and polite driver at your disposal for the full package duration, with unlimited stops anywhere within municipal city limits. Extra kilometers or hours beyond the package are billed at transparent, pre-disclosed rates."
           },
           {
             q: "Do you provide GST tax invoices for corporate input credit?",

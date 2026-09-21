@@ -103,10 +103,9 @@ const Icons = {
 };
 
 const SERVICE_TOOLTIPS = {
- airport_transfer: 'We pick you up from home and drop you at the airport, or pick you up at arrivals and take you home. Fixed flat rates, no meter surprises.',
- outstation_oneway: 'Travel from one city to another, one way. You only pay for the distance you travel — no return-trip charges.',
- outstation_roundtrip: 'Go and come back to the same city. The driver stays with you for the entire trip duration.',
- local_hourly: 'Book a car + driver by the hour for shopping, meetings, or errands within your city. Driver stays on standby.',
+  outstation_roundtrip: 'Round-trip intercity cab travel with fixed daily km allowances, doorstep pickup, and verified driver.',
+  airport_transfer: 'Dedicated point-to-point airport transfers with real-time flight delay tracking and zero surge fees.',
+  local_hourly: 'Book a car + driver by the hour for shopping, meetings, or errands within your city. Driver stays on standby.',
 };
 
 const airportList = allAirportsData.map((a) => `${a.city} (${a.code}) — ${a.name}`);
@@ -163,8 +162,11 @@ const Booking = () => {
  const navigate = useNavigate();
  const { cars, currency, user, validateCoupon, axios, token, setShowLogin } = useAppContext();
 
- const incomingService = searchParams.get('serviceType');
- const [serviceType, setServiceType] = useState(incomingService || 'airport_transfer');
+  const incomingService = searchParams.get('serviceType');
+  const resolvedService = (incomingService === 'outstation_oneway' || incomingService === 'outstation_roundtrip')
+    ? 'outstation_roundtrip'
+    : (incomingService || 'outstation_roundtrip');
+  const [serviceType, setServiceType] = useState(resolvedService);
  const [activeTooltip, setActiveTooltip] = useState(null);
 
  const incomingAirportTripType = searchParams.get('airportTripType') || 'airport_drop';
@@ -426,7 +428,7 @@ const Booking = () => {
  }
  }, [user]);
 
- const incomingTierParam = searchParams.get('tier');
+  const incomingTierParam = searchParams.get('tier') || searchParams.get('segment');
  const incomingCarId = searchParams.get('carId');
  const incomingMode = searchParams.get('mode');
 
@@ -438,44 +440,38 @@ const Booking = () => {
 
  // Dynamic road distance calculation using Google Distance Matrix with fallback matrix
  const estimatedDistance = useMemo(() => {
- if (serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') {
- if (googleDistanceKm && googleDistanceKm > 0) {
- return googleDistanceKm;
- }
- return getEstimatedDistance(fromCity, toCity);
- }
- return 40;
- }, [serviceType, fromCity, toCity, googleDistanceKm]);
+    if (serviceType.startsWith('outstation')) {
+      if (googleDistanceKm && googleDistanceKm > 0) {
+        return googleDistanceKm;
+      }
+      return getEstimatedDistance(fromCity, toCity);
+    }
+    return 40;
+  }, [serviceType, fromCity, toCity, googleDistanceKm]);
 
- // Unified price calculator for any vehicle across all service types
- const calculateCarPrice = useCallback((car) => {
- if (!car) return 2985;
- if (serviceType === 'airport_transfer') {
- return car.airport_base_price || 2985;
- }
- if (serviceType === 'outstation_oneway') {
- const km = estimatedDistance;
- const baseKm = car.outstation_included_km || 300;
- const rate = car.extra_km_rate || car.pricePerKm || 18;
- const base = car.outstation_base_price || 5400;
- if (km <= baseKm) return Math.round(base);
- return Math.round(base + (km - baseKm) * rate);
- }
- if (serviceType === 'outstation_roundtrip') {
- const totalKm = estimatedDistance * 2;
- const pDate = new Date(pickupDate || todayStr);
- const rDate = new Date(returnDate || pickupDate || todayStr);
- const diffMs = rDate.getTime() - pDate.getTime();
- const days = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
- const dailyIncludedKm = car.outstation_included_km || 300;
- const minChargedKm = days * dailyIncludedKm;
- const billableKm = Math.max(totalKm, minChargedKm);
- const rate = car.extra_km_rate || car.pricePerKm || 18;
- const da = (car.driver_allowance_day || 500) * days;
- const base = (car.outstation_base_price || 5400) * days;
- const extraKmFare = billableKm > minChargedKm ? (billableKm - minChargedKm) * rate : 0;
- return Math.round(base + extraKmFare + da);
- }
+  // Unified price calculator for any vehicle across all service types
+  const calculateCarPrice = useCallback((car) => {
+    if (!car) return 2985;
+    if (serviceType === 'airport_transfer') {
+      return car.airport_base_price || 2985;
+    }
+    if (serviceType.startsWith('outstation')) {
+      const rawOneWayKm = estimatedDistance || 0;
+      const roadTripKm = rawOneWayKm * 2;
+      const totalKmWithGarage = roadTripKm + 30; // Standard 30 km operational garage-to-garage travel
+      const pDate = new Date(pickupDate || todayStr);
+      const rDate = new Date(returnDate || pickupDate || todayStr);
+      const diffMs = rDate.getTime() - pDate.getTime();
+      const days = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      const dailyIncludedKm = car.outstation_included_km || 300;
+      const minChargedKm = days * dailyIncludedKm;
+      const billableKm = Math.max(totalKmWithGarage, minChargedKm);
+      const rate = car.extra_km_rate || car.pricePerKm || 18;
+      const da = (car.driver_allowance_day || 500) * days;
+      const base = (car.outstation_base_price || 5400) * days;
+      const extraKmFare = billableKm > minChargedKm ? (billableKm - minChargedKm) * rate : 0;
+      return Math.round(base + extraKmFare + da);
+    }
  if (serviceType === 'local_hourly') {
  const h = selectedPackage?.hours || 8;
  if (h <= 4) return Math.round((car.city_base_price_1 || 2800) * 0.65);
@@ -537,7 +533,7 @@ const Booking = () => {
         badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 ',
         car: std.car,
         getPrice: () => std.minPrice,
-        inclusions: 'Tolls, Fuel & Certified Chauffeur Included',
+        inclusions: 'Tolls, Fuel & Certified Driver Included',
         availableFleetCount: std.availableFleetCount
       },
       {
@@ -567,7 +563,7 @@ const Booking = () => {
         badgeColor: 'bg-purple-50 text-purple-700 border-purple-200 ',
         car: exec.car,
         getPrice: () => exec.minPrice,
-        inclusions: 'Chauffeur in Formal Attire, Tolls & VIP Protocol',
+        inclusions: 'Professional Driver, Tolls & VIP Protocol',
         availableFleetCount: exec.availableFleetCount
       },
       {
@@ -582,7 +578,7 @@ const Booking = () => {
         badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200 ',
         car: midLux.car,
         getPrice: () => midLux.minPrice,
-        inclusions: 'Airmatic Suspension, Panoramic Vista & VIP Chauffeur',
+        inclusions: 'Airmatic Suspension, Panoramic Vista & Experienced Driver',
         availableFleetCount: midLux.availableFleetCount
       },
       {
@@ -597,7 +593,7 @@ const Booking = () => {
         badgeColor: 'bg-amber-50 text-amber-800 border-amber-300 ',
         car: ultraLux.car,
         getPrice: () => ultraLux.minPrice,
-        inclusions: 'White-Glove Chauffeur, Red Carpet & Route Concierge',
+        inclusions: 'Professional Driver, Red Carpet & Route Concierge',
         availableFleetCount: ultraLux.availableFleetCount
       },
       {
@@ -1156,51 +1152,50 @@ const Booking = () => {
  <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none" />
  <div>
  <div className="flex flex-wrap items-center gap-2 mb-1.5">
- <span className="text-[11px] font-bold text-[#008ba3] bg-teal-50 border border-teal-200/60 px-2.5 py-0.5 rounded-full capitalize">
- {serviceType === 'airport_transfer' ? 'Airport Transfer' : serviceType === 'outstation_oneway' ? 'Intercity (One-Way)' : serviceType === 'outstation_roundtrip' ? 'Outstation (Round-Trip)' : 'Hourly City Rental'}
- </span>
- <span className="text-xs text-emerald-600 font-medium flex items-center gap-1">
- <Icons.Check className="w-3 h-3 text-emerald-600" /> Zero Hidden Charges
- </span>
- </div>
- <div className="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2 flex-wrap">
- {serviceType === 'airport_transfer' ? <span>{airportTripType === 'airport_pickup' ? `${selectedAirport} ➔ ${cityAddress}` : `${cityAddress} ➔ ${selectedAirport}`}</span>
- : serviceType === 'local_hourly' ? <span>{hourlyCity} City Limits ({selectedPackage.label})</span>
- : <span>{fromCity} ➔ {toCity}</span>}
- </div>
- <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 mt-1.5 font-normal">
- <span className="flex items-center gap-1"><Icons.Clock className="w-3.5 h-3.5 text-slate-400" />{pickupDate} at {pickupTime}</span>
- {serviceType === 'outstation_roundtrip' && (<><span className="text-slate-300">•</span><span>Return: {returnDate}</span></>)}
- <span className="text-slate-300">•</span>
- <span className="flex items-center gap-1"><Icons.Users className="w-3 h-3" />{passengerCount} passenger{passengerCount > 1 ? 's' : ''}</span>
- </div>
- </div>
- <button type="button" onClick={() => setIsEditingRoute(true)} className="px-4 py-2.5 bg-white/90 hover:bg-white text-slate-700 text-xs font-semibold rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex items-center justify-center gap-1.5 self-start md:self-center cursor-pointer shrink-0">
- <svg className="w-3.5 h-3.5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
- <span>Modify Trip</span>
- </button>
- </div>
- ) : (
- <div className="relative bg-gradient-to-b from-white/95 via-white/90 to-white/80 backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-[0_16px_36px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/90 ring-1 ring-slate-200/60 overflow-hidden">
- <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none" />
- <div className="flex items-center justify-between mb-3.5">
- <h1 className="text-base sm:text-lg font-bold text-slate-800 tracking-tight">Configure Trip Details</h1>
- {hasIncomingSearchParams && (
- <button type="button" onClick={() => setIsEditingRoute(false)} className="text-xs font-semibold text-primary hover:underline cursor-pointer">
- Hide & Keep Current Fares ➔
- </button>
- )}
- </div>
+                    <span className="text-[11px] font-bold text-[#008ba3] bg-teal-50 border border-teal-200/60 px-2.5 py-0.5 rounded-full capitalize">
+                      {serviceType === 'airport_transfer' ? 'Airport Transfer' : serviceType === 'local_hourly' ? 'Hourly City Rental' : 'Outstation (Round-Trip)'}
+                    </span>
+                    <span className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+                      <Icons.Check className="w-3 h-3 text-emerald-600" /> Transparent Per-KM Breakup
+                    </span>
+                  </div>
+                  <div className="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2 flex-wrap">
+                    {serviceType === 'airport_transfer' ? <span>{airportTripType === 'airport_pickup' ? `${selectedAirport} ➔ ${cityAddress}` : `${cityAddress} ➔ ${selectedAirport}`}</span>
+                    : serviceType === 'local_hourly' ? <span>{hourlyCity} City Limits ({selectedPackage.label})</span>
+                    : <span>{fromCity} ➔ {toCity} (Round-Trip)</span>}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 mt-1.5 font-normal">
+                    <span className="flex items-center gap-1"><Icons.Clock className="w-3.5 h-3.5 text-slate-400" />{pickupDate} at {pickupTime}</span>
+                    {serviceType === 'outstation_roundtrip' && (<><span className="text-slate-300">•</span><span>Return: {returnDate}</span></>)}
+                    <span className="text-slate-300">•</span>
+                    <span className="flex items-center gap-1"><Icons.Users className="w-3 h-3" />{passengerCount} passenger{passengerCount > 1 ? 's' : ''}</span>
+                  </div>
+                </div>
+                <button type="button" onClick={() => setIsEditingRoute(true)} className="px-4 py-2.5 bg-white/90 hover:bg-white text-slate-700 text-xs font-semibold rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex items-center justify-center gap-1.5 self-start md:self-center cursor-pointer shrink-0">
+                  <svg className="w-3.5 h-3.5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                  <span>Modify Trip</span>
+                </button>
+              </div>
+            ) : (
+              <div className="relative bg-gradient-to-b from-white/95 via-white/90 to-white/80 backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-[0_16px_36px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/90 ring-1 ring-slate-200/60 overflow-hidden">
+                <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none" />
+                <div className="flex items-center justify-between mb-3.5">
+                  <h1 className="text-base sm:text-lg font-bold text-slate-800 tracking-tight">Configure Trip Details</h1>
+                  {hasIncomingSearchParams && (
+                    <button type="button" onClick={() => setIsEditingRoute(false)} className="text-xs font-semibold text-primary hover:underline cursor-pointer">
+                      Hide & Keep Current Fares ➔
+                    </button>
+                  )}
+                </div>
 
- {/* Service Type Tabs */}
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
- {[
- { id: 'airport_transfer', label: 'Airport Transfer', Icon: Icons.Plane, badge: 'Flat Fares' },
- { id: 'outstation_oneway', label: 'Intercity (1-Way)', Icon: Icons.Road, badge: 'Zero Return Fare' },
- { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', Icon: Icons.Refresh, badge: 'Multi-City' },
- { id: 'local_hourly', label: 'Hourly City Cab', Icon: Icons.Clock, badge: 'Flexible Stops' }
- ].map((tab) => {
- const isSelected = serviceType === tab.id;
+                {/* Service Type Tabs */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {[
+                    { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', Icon: Icons.Refresh, badge: 'Fixed Per-KM' },
+                    { id: 'airport_transfer', label: 'Airport Transfer', Icon: Icons.Plane, badge: 'Flight Monitored' },
+                    { id: 'local_hourly', label: 'Hourly City Cab', Icon: Icons.Clock, badge: 'Flexible Stops' }
+                  ].map((tab) => {
+                    const isSelected = serviceType === tab.id;
  const IconComp = tab.Icon;
  return (
  <div key={tab.id} className="relative">
@@ -1914,8 +1909,8 @@ const Booking = () => {
  </div>
  <span className="text-xs text-emerald-600 font-medium block mt-0.5">
  {bookingMode === 'category'
- ? `Chauffeur-Driven AC Cab • ${selectedTier?.models || 'Equivalent class'} • ${selectedColor} Finish`
- : `Chauffeur-Driven AC Cab • ${selectedCar.brand} ${selectedCar.model} • ${selectedColor} Finish`}
+ ? `Driver-Driven AC Cab • ${selectedTier?.models || 'Equivalent class'} • Commercial Yellow Plate`
+ : `Driver-Driven AC Cab • ${selectedCar.brand} ${selectedCar.model} • Commercial Yellow Plate`}
  </span>
  </div>
  </div>
@@ -1939,8 +1934,8 @@ const Booking = () => {
  <span className="text-slate-700 font-medium">{pickupTime}</span>
  </div>
  <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100 ">
- <span className="text-slate-400 block text-[10px]">Color Requested</span>
- <span className="text-slate-700 font-medium">{selectedColor}</span>
+ <span className="text-slate-400 block text-[10px]">Driver Service</span>
+ <span className="text-slate-700 font-medium">Verified Driver</span>
  </div>
  </div>
 
@@ -2029,66 +2024,64 @@ const Booking = () => {
  </>
  )}
 
- {serviceType === 'outstation_oneway' && (
+ {serviceType.startsWith('outstation') && (
  <>
  <div className="flex justify-between items-center text-slate-600">
- <span>Base Outstation Tariff (includes {selectedCar?.outstation_included_km || 300} KM)</span>
- <span className="font-medium text-slate-800">
- {currency}{(selectedFareBreakdown?.baseFare || selectedCar?.outstation_base_price || 5400).toLocaleString('en-IN')}
- </span>
- </div>
- <div className="flex justify-between items-center text-slate-600">
- <span>Estimated Trip Distance</span>
- <span className="font-medium text-slate-800">~{estimatedDistance} KM</span>
- </div>
- {estimatedDistance > (selectedCar?.outstation_included_km || 300) && (
- <div className="flex justify-between items-center text-slate-600">
- <span>Extra Highway Distance ({estimatedDistance - (selectedCar?.outstation_included_km || 300)} KM × {currency}{selectedCar?.extra_km_rate || 18}/km)</span>
- <span className="font-medium text-slate-800">
- +{currency}{((estimatedDistance - (selectedCar?.outstation_included_km || 300)) * (selectedCar?.extra_km_rate || 18)).toLocaleString('en-IN')}
- </span>
- </div>
- )}
- <div className="flex justify-between items-center text-slate-600">
- <span>Chauffeur Day Allowance</span>
- <span className="font-medium text-emerald-700">
- {currency}{selectedCar?.driver_allowance_day || 500} Included
- </span>
- </div>
- </>
- )}
-
- {serviceType === 'outstation_roundtrip' && (
- <>
- <div className="flex justify-between items-center text-slate-600">
- <span>Daily Highway Tariff ({currency}{(selectedCar?.outstation_base_price || 5400).toLocaleString('en-IN')}/day)</span>
+ <span>Daily Package Tariff ({currency}{(selectedCar?.outstation_base_price || 5400).toLocaleString('en-IN')}/day)</span>
  <span className="font-medium text-slate-800">
  {currency}{((selectedCar?.outstation_base_price || 5400) * totalTripDays).toLocaleString('en-IN')} ({totalTripDays} day{totalTripDays > 1 ? 's' : ''})
  </span>
  </div>
  <div className="flex justify-between items-center text-slate-600">
- <span>Included Highway Distance</span>
+ <span>Included KM Allowance ({selectedCar?.outstation_included_km || 300} km/day)</span>
  <span className="font-medium text-slate-800">
- {(selectedCar?.outstation_included_km || 300) * totalTripDays} KM ({selectedCar?.outstation_included_km || 300} km/day)
+ {(selectedCar?.outstation_included_km || 300) * totalTripDays} KM
  </span>
  </div>
  <div className="flex justify-between items-center text-slate-600">
- <span>Extra Distance Rate</span>
- <span className="font-medium text-slate-800">
- {currency}{selectedCar?.extra_km_rate || 18} / km beyond included limit
- </span>
+ <span>Estimated Road Distance (Round-Trip)</span>
+ <span className="font-medium text-slate-800">~{estimatedDistance * 2} KM</span>
  </div>
  <div className="flex justify-between items-center text-slate-600">
- <span>Chauffeur Allowance</span>
+ <span>Garage-to-Garage Buffer</span>
+ <span className="font-medium text-slate-800 font-semibold">+30 KM included</span>
+ </div>
+ <div className="flex justify-between items-center text-slate-600">
+ <span>Total Operational Distance</span>
+ <span className="font-medium text-slate-800 font-semibold">~{(estimatedDistance * 2) + 30} KM</span>
+ </div>
+ {((estimatedDistance * 2) + 30) > ((selectedCar?.outstation_included_km || 300) * totalTripDays) && (
+ <div className="flex justify-between items-center text-slate-600">
+ <span>
+ Extra Distance ({((estimatedDistance * 2) + 30) - ((selectedCar?.outstation_included_km || 300) * totalTripDays)} KM × {currency}{selectedCar?.extra_km_rate || 18}/km)
+ </span>
+ <span className="font-medium text-slate-800 font-semibold">
+ +{currency}{((((estimatedDistance * 2) + 30) - ((selectedCar?.outstation_included_km || 300) * totalTripDays)) * (selectedCar?.extra_km_rate || 18)).toLocaleString('en-IN')}
+ </span>
+ </div>
+ )}
+ <div className="flex justify-between items-center text-slate-600">
+ <span>Driver Day Allowance (Day DA × {totalTripDays} day{totalTripDays > 1 ? 's' : ''})</span>
  <span className="font-medium text-emerald-700">
- {currency}{(selectedCar?.driver_allowance_day || 500) * totalTripDays} Included
+ +{currency}{(selectedCar?.driver_allowance_day || 500) * totalTripDays}
  </span>
+ </div>
+ <div className="flex justify-between items-center text-slate-600">
+ <span>Driver Night Allowance (Night DA: 10 PM - 6 AM)</span>
+ <span className="font-medium text-slate-700">
+ {currency}{selectedCar?.driver_allowance_night || 500}/night (Applicable if night travel)
+ </span>
+ </div>
+ <div className="p-2.5 bg-blue-50/60 rounded-xl border border-blue-200/60 text-[11px] text-blue-900 space-y-1 mt-1">
+ <p className="font-bold text-slate-800">Operational Breakdown Notes:</p>
+ <p>• Standard 30 km (15 km pickup + 15 km drop) and 2-hour garage-to-garage transit buffer is factored into outstation routing.</p>
+ <p>• Expressway FastTag tolls, state entry permits, and designated parking fees are payable as per actual government slips/receipts.</p>
  </div>
  </>
  )}
 
  <div className="flex justify-between items-center text-slate-600">
- <span>Fuel & Verified Chauffeur</span>
+ <span>Fuel & Verified Driver</span>
  <span className="font-medium text-emerald-600">100% Included</span>
  </div>
 
@@ -2180,7 +2173,7 @@ const Booking = () => {
  <span className="text-base">🪔</span>
  <div>
  <strong className="font-semibold block">{isPeakSeason.label}: {isPeakSeason.name}</strong>
- <span className="text-[11px] text-amber-800 ">Guaranteed timely chauffeur allocation & locked transparent pricing with zero pickup surge.</span>
+ <span className="text-[11px] text-amber-800 ">Guaranteed timely driver allocation & locked transparent pricing with zero pickup surge.</span>
  </div>
  </div>
  <span className="font-semibold text-[11px] bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg shrink-0 border border-amber-300 ">
@@ -2189,39 +2182,6 @@ const Booking = () => {
  </div>
  )}
 
- {/* Preferred Vehicle Color Finish (White, Silver, Black) */}
- <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
- <div>
- <h3 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
- <span>🎨</span> Vehicle Color Preference
- </h3>
- <p className="text-xs text-slate-500 mt-0.5">Choose your preferred fleet color finish for this journey</p>
- </div>
- <div className="flex items-center gap-2 flex-wrap">
- {[
- { id: 'White', name: 'Pearl White', bg: 'bg-white', border: 'border-slate-300' },
- { id: 'Silver', name: 'Metallic Silver', bg: 'bg-slate-300', border: 'border-slate-400' },
- { id: 'Black', name: 'Midnight Black', bg: 'bg-slate-900', border: 'border-slate-700' }
- ].map((c) => {
- const isSelected = selectedColor === c.id;
- return (
- <button
- key={c.id}
- type="button"
- onClick={() => setSelectedColor(c.id)}
- className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
- isSelected
- ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
- : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 '
- }`}
- >
- <span className={`w-3 h-3 rounded-full ${c.bg} border ${c.border} inline-block`} />
- <span>{c.name}</span>
- </button>
- );
- })}
- </div>
- </div>
 
  {/* Fast Guest Form */}
  <form onSubmit={handleConfirmBooking} className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 space-y-4 transition-colors">
@@ -2298,7 +2258,7 @@ const Booking = () => {
  </button>
  <p className="text-center text-[11px] text-slate-400 mt-2 flex items-center justify-center gap-1 font-normal">
  <Icons.Lock className="w-3 h-3 text-slate-400 " />
- <span>Instant Confirmation • Free Cancellation up to 2 hours before pickup</span>
+ <span>Instant Confirmation • Punctual Commercial Driver Dispatch</span>
  </p>
  </div>
  </form>
@@ -2312,27 +2272,27 @@ const Booking = () => {
  patternContext="booking"
  badge="Booking Help & Policies"
  title="Frequently Asked Questions About Booking"
- subtitle="Need clarification on driver details, payment options, or free cancellations? Here is everything you need to know."
+ subtitle="Need clarification on driver details, payment options, or tariff terms? Here is everything you need to know."
  faqs={[
  {
  q: "How soon will I receive my driver and cab details after booking?",
- a: "Your chauffeur's name, mobile number, vehicle registration number, and a live GPS tracking link are sent directly to your registered phone number and WhatsApp 2 to 3 hours prior to your scheduled pickup time."
+ a: "Your driver's name, mobile number, vehicle registration number, and a live GPS tracking link are sent directly to your registered phone number and WhatsApp 2 to 3 hours prior to your scheduled pickup time."
  },
  {
  q: "Can I pay cash or UPI directly to the driver on pickup?",
  a: "Yes! You can choose 'Pay Cash/UPI to Driver on Pickup' with zero advance deposit required. Alternatively, you can pay online securely via UPI, Credit/Debit cards, or NetBanking."
  },
  {
- q: "What is your cancellation and refund policy?",
- a: "We offer 100% free cancellation with zero cancellation charges up to 2 hours before your scheduled pickup time. Any prepaid amount will be refunded directly to your original payment method within 3 to 5 business days."
+ q: "What is your trip modification and cancellation policy?",
+ a: "You can modify your travel dates or cancel your booking easily by contacting our 24x7 support desk or via WhatsApp. Refund and reschedule terms apply as per our transparent policy."
  },
  {
  q: "What happens if my flight is delayed for an airport booking?",
- a: "For airport transfers, our automated dispatch software tracks your flight number in real time. We automatically adjust your chauffeur's arrival time, and your 15-minute complimentary waiting time begins only from the actual wheel-touchdown time."
+ a: "For airport transfers, our automated dispatch software tracks your flight number in real time. We automatically adjust your driver's arrival time, and your 15-minute complimentary waiting time begins only from the actual wheel-touchdown time."
  },
  {
  q: "Are toll taxes, parking fees, and driver allowances included?",
- a: "Our pricing is 100% transparent. Toll taxes and parking charges can be paid at actual FastTag rates or bundled into all-inclusive packages. There are zero surprise surge fees or hidden additions."
+ a: "Our pricing is 100% transparent with clear itemized breakups. Driver day allowances are included in your tariff. Highway expressway tolls, state permits, and airport parking fees are payable as per actual government slips and FastTag records with zero markup."
  }
  ]}
  />

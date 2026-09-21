@@ -1,25 +1,12 @@
-<svg width="200" height="46" viewBox="0 0 200 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Crown Icon -->
-  <circle cx="9" cy="8" r="2.2" fill="#1D61F2"/>
-  <circle cx="21" cy="4.5" r="2.5" fill="#1D61F2"/>
-  <circle cx="33" cy="8" r="2.2" fill="#1D61F2"/>
-  
-  <path d="M9 10L14 17L21 6.5L28 17L33 10L31 18.5H11L9 10Z" fill="#1D61F2"/>
-  <rect x="9" y="19.5" width="24" height="3.5" rx="0.8" fill="#0F172A"/>
-  <circle cx="14" cy="21.2" r="0.9" fill="#FFFFFF"/>
-  <circle cx="21" cy="21.2" r="0.9" fill="#FFFFFF"/>
-  <circle cx="28" cy="21.2" r="0.9" fill="#FFFFFF"/>
-  
-  <!-- Faceted Diamond Icon -->
-  <polygon points="9,24.5 15.5,24.5 21,41.5 9,24.5" fill="#0F172A"/>
-  <polygon points="17,24.5 25,24.5 21,41.5 17,24.5" fill="#1D61F2"/>
-  <polygon points="26.5,24.5 33,24.5 21,41.5 26.5,24.5" fill="#0F172A"/>
-  
+<svg width="215" height="46" viewBox="0 0 215 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Exact Brand Emblem -->
+  <image href="data:image/png;base64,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" x="4" y="2" width="27" height="42"/>
+
   <!-- Brand Typography -->
-  <text x="46" y="24" font-family="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="21" font-weight="900" letter-spacing="1.5" fill="#0F172A">
+  <text x="41" y="24" font-family="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="21" font-weight="900" letter-spacing="1.5" fill="#0F172A">
     GORIDO
   </text>
-  <text x="47" y="37" font-family="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="8.5" font-weight="800" letter-spacing="3.8" fill="#1D61F2">
+  <text x="42" y="37" font-family="'Montserrat', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="8.5" font-weight="800" letter-spacing="3.8" fill="#0F172A">
     PREMIUM CABS
   </text>
 </svg>

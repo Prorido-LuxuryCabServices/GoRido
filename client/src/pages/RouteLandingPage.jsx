@@ -172,7 +172,7 @@ const RouteLandingPage = () => {
       <section className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-            {route.fromCity} to {route.toCity} <span className="text-primary">Taxi Tariff Card</span>
+            {route.fromCity} to {route.toCity} <span className="text-primary">Taxi Fare Card</span>
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-2">
             Deterministic, transparent fares with zero hidden surcharges or dead-mileage return fees.
@@ -186,17 +186,29 @@ const RouteLandingPage = () => {
               className="bg-white rounded-3xl border border-borderColor/80 p-6 shadow-sm hover:shadow-xl hover:border-primary transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <span className="text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-md">
-                  {t.perKm}
-                </span>
-                <h3 className="text-lg font-bold text-gray-900 mt-3">{t.category}</h3>
-                <p className="text-xs text-gray-500 mt-1">{t.capacity}</p>
-                <div className="my-5 border-y border-borderColor/50 py-3 text-xs text-gray-600">
+                <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                  <span className="text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-md">
+                    {t.perKm}
+                  </span>
+                  {t.dayDA && (
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
+                      Day DA: {currency}{t.dayDA}
+                    </span>
+                  )}
+                  {t.nightDA && (
+                    <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/60">
+                      Night DA: {currency}{t.nightDA}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mt-2">{t.category}</h3>
+                <p className="text-xs text-gray-500 mt-0.5">{t.capacity}</p>
+                <div className="my-4 border-y border-borderColor/50 py-2.5 text-xs text-gray-600">
                   {t.features}
                 </div>
                 <div className="text-2xl font-extrabold text-primary">
                   {currency}{t.fare}
-                  <span className="text-xs font-normal text-gray-400"> / all-inclusive</span>
+                  <span className="text-xs font-normal text-gray-400"> / package base</span>
                 </div>
               </div>
 

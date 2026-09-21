@@ -9,7 +9,6 @@ import ServiceCards from '../components/ServiceCards';
 import FeaturedSection from '../components/FeaturedSection';
 import FleetSegmentsShowcase from '../components/FleetSegmentsShowcase';
 import Testimonial from '../components/Testimonial';
-import HomeBlogSection from '../components/HomeBlogSection';
 import HomeFaqSection from '../components/HomeFaqSection';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
@@ -19,36 +18,39 @@ import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/Scrol
 const Home = () => {
  const { currency } = useAppContext();
 
- const tariffData = [
- {
- name: "Sedan",
- models: "(Dzire / Etios)",
- rate: 13,
- allowance: 300,
- image: assets.fleet_uniform_sedan,
- },
- {
- name: "SUV",
- models: "(Ertiga / Carens)",
- rate: 18,
- allowance: 400,
- image: assets.fleet_uniform_suv,
- },
- {
- name: "Premium SUV",
- models: "(Innova Hycross)",
- rate: 22,
- allowance: 450,
- image: assets.fleet_uniform_hycross,
- },
- ];
+  const tariffData = [
+    {
+      name: "Sedan",
+      models: "(Dzire / Etios / Aura)",
+      rate: 18,
+      dayAllowance: 500,
+      nightAllowance: 500,
+      image: assets.fleet_uniform_sedan,
+    },
+    {
+      name: "SUV",
+      models: "(Ertiga / Carens)",
+      rate: 24,
+      dayAllowance: 600,
+      nightAllowance: 600,
+      image: assets.fleet_uniform_suv,
+    },
+    {
+      name: "Premium SUV",
+      models: "(Innova Hycross)",
+      rate: 30,
+      dayAllowance: 750,
+      nightAllowance: 750,
+      image: assets.fleet_uniform_hycross,
+    },
+  ];
 
- const schema = {
- "@context": "https://schema.org",
- "@type": "AutoRental",
- "name": "GoRido Car Rental & Mobility",
- "image": "https://gorido.com/assets/logo.svg",
- "url": "https://gorido.com",
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    "name": "GoRido Premium Cabs",
+    "image": "https://gorido.in/favicon.svg",
+    "url": "https://gorido.in",
  "telephone": "+919873041678",
  "priceRange": "₹",
  "address": {
@@ -281,10 +283,10 @@ const Home = () => {
  <div className="flex items-center justify-between gap-4 mb-6">
  <div>
  <h3 className="font-extrabold text-slate-900 text-xl sm:text-2xl tracking-tight">
- Sample Outstation Tariff Card
+ Fixed Outstation Fare Card
  </h3>
  <p className="text-xs sm:text-[13px] text-slate-400 mt-1 font-medium">
- Fixed per-km rate & driver allowance
+ Fixed per-km rate &amp; driver allowance (Day DA &amp; Night DA)
  </p>
  </div>
  <span className="text-xs font-bold px-3.5 py-1.5 bg-emerald-50 text-emerald-600 border border-emerald-200/70 rounded-full shrink-0 shadow-2xs">
@@ -293,10 +295,11 @@ const Home = () => {
  </div>
 
  {/* Table Column Header */}
- <div className="grid grid-cols-12 px-4 py-3 rounded-2xl bg-slate-50/90 text-xs font-bold text-slate-500 tracking-wide mb-2">
- <span className="col-span-6 sm:col-span-5">Vehicle Category</span>
- <span className="col-span-3 sm:col-span-4 text-center">Per KM Rate</span>
- <span className="col-span-3 text-right">Driver Allowance</span>
+ <div className="grid grid-cols-12 px-3 sm:px-4 py-3 rounded-2xl bg-slate-50/90 text-xs font-bold text-slate-500 tracking-wide mb-2">
+ <span className="col-span-5">Vehicle Category</span>
+ <span className="col-span-3 text-center">Per KM Rate</span>
+ <span className="col-span-2 text-center">Day DA</span>
+ <span className="col-span-2 text-right">Night DA</span>
  </div>
 
  {/* Vehicle Rows */}
@@ -307,8 +310,8 @@ const Home = () => {
  className="grid grid-cols-12 items-center px-2 sm:px-4 py-3 sm:py-3.5 hover:bg-blue-50/30 rounded-2xl transition-all"
  >
  {/* Vehicle Category with Thumbnail */}
- <div className="col-span-6 sm:col-span-5 flex items-center gap-3">
- <div className="w-16 sm:w-20 h-11 flex items-center justify-center shrink-0">
+ <div className="col-span-5 flex items-center gap-2.5 sm:gap-3">
+ <div className="w-14 sm:w-20 h-10 sm:h-11 flex items-center justify-center shrink-0">
  <img
  src={item.image}
  alt={item.name}
@@ -316,23 +319,32 @@ const Home = () => {
  />
  </div>
  <div>
- <h4 className="font-bold text-slate-900 text-sm leading-snug">{item.name}</h4>
- <p className="text-[11px] sm:text-xs text-slate-400 font-medium">{item.models}</p>
+ <h4 className="font-bold text-slate-900 text-xs sm:text-sm leading-snug">{item.name}</h4>
+ <p className="text-[10px] sm:text-xs text-slate-400 font-medium">{item.models}</p>
  </div>
  </div>
 
  {/* Per KM Rate */}
- <div className="col-span-3 sm:col-span-4 text-center">
- <span className="text-[#1D61F2] font-black text-sm sm:text-base tracking-tight">
- {currency}{item.rate} <span className="text-xs font-semibold text-slate-400 ">/ km</span>
+ <div className="col-span-3 text-center">
+ <span className="text-[#1D61F2] font-black text-xs sm:text-base tracking-tight">
+ {currency}{item.rate} <span className="text-[10px] sm:text-xs font-semibold text-slate-400 ">/ km</span>
  </span>
  </div>
 
- {/* Driver Allowance */}
- <div className="col-span-3 text-right">
- <span className="text-slate-600 font-bold text-xs sm:text-sm">
- {currency}{item.allowance} <span className="text-[11px] font-medium text-slate-400 ">/ day</span>
+ {/* Day DA */}
+ <div className="col-span-2 text-center">
+ <span className="text-slate-700 font-bold text-xs sm:text-sm">
+ {currency}{item.dayAllowance}
  </span>
+ <span className="block text-[10px] font-medium text-slate-400">/ day</span>
+ </div>
+
+ {/* Night DA */}
+ <div className="col-span-2 text-right">
+ <span className="text-indigo-600 font-bold text-xs sm:text-sm">
+ {currency}{item.nightAllowance}
+ </span>
+ <span className="block text-[10px] font-medium text-slate-400">/ night</span>
  </div>
  </div>
  ))}
@@ -340,7 +352,7 @@ const Home = () => {
 
  {/* Footnote */}
  <p className="text-[11px] sm:text-xs text-slate-400 mt-5 leading-relaxed font-normal">
- * Minimum 250 km/day applies on round-trip bookings. Night charges apply 10 PM – 6 AM.
+ * Minimum 300 km/day applies on outstation packages. Night driver allowance applies between 10 PM – 6 AM.
  </p>
  </div>
  </ScrollBlurReveal>
@@ -361,11 +373,6 @@ const Home = () => {
  {/* Customer Testimonials */}
  <div id="testimonials" className="scroll-mt-24">
  <Testimonial />
- </div>
-
- {/* Featured Travel Guides & Blog Section */}
- <div id="blog" className="scroll-mt-24">
- <HomeBlogSection />
  </div>
 
  {/* Frequently Asked Questions */}
