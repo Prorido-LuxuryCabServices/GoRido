@@ -29,7 +29,8 @@ import {
   Navigation,
   FileText,
   BadgeCheck,
-  Compass
+  Compass,
+  MessageCircle
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import ServiceBgPattern from '../components/ServiceBgPattern';
@@ -689,10 +690,10 @@ const AirportTransferPage = () => {
                   <Receipt className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  All-Inclusive Airport Billing
+                  Transparent Airport Billing
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Never haggle or pay surprise terminal exit tolls. Every fare includes state highway Fastag tolls, designated executive airport parking fees, driver allowance, and GST. Completely immune to rainy-day or red-eye surge pricing algorithms.
+                  Never haggle or pay surprise terminal exit tolls. Tolls, airport parking fees, driver allowance, and GST are each itemized in your fare breakup before you book — no rainy-day or red-eye surge pricing.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
@@ -1444,11 +1445,13 @@ const AirportTransferPage = () => {
               <Calendar className="w-4 h-4" />
             </button>
             <a
-              href="tel:+919873041678"
+              href="https://wa.me/919873041678?text=Hello%20GoRido!%20I%20need%20help%20booking%20an%20airport%20transfer."
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-xs uppercase tracking-wider px-7 py-3.5 rounded-xl transition-all shadow-2xs inline-flex items-center gap-2"
             >
-              <Phone className="w-4 h-4 text-[#1D61F2]" />
-              <span>Call Dispatch +91 98765 43210</span>
+              <MessageCircle className="w-4 h-4 text-[#1D61F2]" />
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </div>
