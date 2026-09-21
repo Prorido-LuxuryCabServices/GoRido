@@ -59,7 +59,7 @@ const RouteLandingPage = () => {
 
   const handleBookNow = (categoryName) => {
     navigate(
-      `/booking?serviceType=outstation_oneway&from=${encodeURIComponent(
+      `/booking?serviceType=outstation_roundtrip&from=${encodeURIComponent(
         route.fromCity
       )}&to=${encodeURIComponent(route.toCity)}`
     );

@@ -110,7 +110,7 @@ const About = () => {
                 <div className="space-y-2 mb-6">
                   <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Zero Return Fare Penalty on One-Way Cabs</span>
+                    <span>Transparent Per-KM Outstation Pricing</span>
                   </div>
                   <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
                     <CheckCircle2 className="w-4 h-4 text-[#2563eb] shrink-0" />

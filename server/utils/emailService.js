@@ -96,8 +96,7 @@ export const sendBookingConfirmationEmail = async ({ booking, customerEmail }) =
 
         const serviceTitle = {
             airport_transfer: 'Airport Cab Transfer',
-            outstation_oneway: 'Outstation One-Way Cab',
-            outstation_roundtrip: 'Outstation Round-Trip Cab',
+            outstation_roundtrip: 'Outstation Cab',
             local_hourly: 'Hourly City Rental',
             wedding: 'Luxury & Wedding Rental',
             corporate: 'Corporate Ride'

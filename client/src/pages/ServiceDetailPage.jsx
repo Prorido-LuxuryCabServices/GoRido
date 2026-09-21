@@ -78,13 +78,13 @@ const serviceBlogs = [
     summary: 'From boot capacity to hill-climb performance, explore how to select the ideal SUV, sedan, or tempo traveller for a safe highway journey.'
   },
   {
-    id: 'save-money-oneway-cabs',
-    title: 'Why One-Way Cabs Are Saving Indian Travelers Up to 50%',
+    id: 'outstation-roundtrip-pricing-explained',
+    title: 'How GoRido Outstation Round-Trip Pricing Works',
     category: 'Booking Guide',
     date: 'Aug 12, 2024',
     readTime: '6 min read',
     image: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800',
-    summary: 'Discover how zero-return fare calculations eliminate dead kilometers and provide transparent point-to-point pricing.'
+    summary: 'Outstation bookings are always round-trip. See exactly how the per-km rate, driver allowance, and pickup/drop buffer add up before you book.'
   },
   {
     id: 'airport-transfer-tips',
@@ -158,7 +158,7 @@ const ServiceDetailPage = () => {
   // Handle Quick Booking Form Submission
   const handleQuickBooking = (e) => {
     e.preventDefault();
-    const serviceType = service.serviceType || 'outstation_oneway';
+    const serviceType = service.serviceType || 'outstation_roundtrip';
 
     const params = new URLSearchParams({
       serviceType,

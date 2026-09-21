@@ -52,12 +52,12 @@ export const seedInitialData = async () => {
                     order: 3
                 },
                 {
-                    name: "Intercity Outstation Cabs",
-                    slug: "intercity-outstation-cabs",
-                    serviceType: "outstation_oneway",
-                    tagline: "Comfortable intercity travel with verified chauffeurs",
-                    description: "Book reliable one-way or round-trip cabs for outstation journeys across 100+ cities. Transparent per-km rates with zero hidden charges.",
-                    features: ["Doorstep Pickup & Drop", "Zero Return Fare for One-Way", "All-India GPS-enabled Fleet", "Sanitized AC Vehicles"],
+                    name: "Outstation Cabs",
+                    slug: "outstation-cabs",
+                    serviceType: "outstation_roundtrip",
+                    tagline: "Comfortable outstation travel with verified drivers",
+                    description: "Book round-trip cabs for outstation journeys across 100+ cities. Transparent per-km rate with a full price breakup before you pay.",
+                    features: ["Doorstep Pickup & Drop", "Transparent Per-KM Rate", "All-India GPS-enabled Fleet", "Sanitized AC Vehicles"],
                     startingPrice: 18,
                     pricingUnit: "per km",
                     icon: "car_icon",
@@ -125,30 +125,6 @@ export const seedInitialData = async () => {
         const ruleCount = await PricingRule.countDocuments();
         if (ruleCount === 0) {
             const initialRules = [
-                {
-                    serviceType: "outstation_oneway",
-                    vehicleCategory: "Sedan",
-                    title: "Outstation One-Way Sedan",
-                    baseFare: 5400,
-                    includedKm: 300,
-                    perKmRate: 18,
-                    driverAllowance: 500,
-                    nightCharge: 500,
-                    gstPercentage: 5,
-                    description: "Sedan outstation one-way pricing rule (300 km min package)"
-                },
-                {
-                    serviceType: "outstation_oneway",
-                    vehicleCategory: "SUV",
-                    title: "Outstation One-Way SUV",
-                    baseFare: 7200,
-                    includedKm: 300,
-                    perKmRate: 24,
-                    driverAllowance: 600,
-                    nightCharge: 600,
-                    gstPercentage: 5,
-                    description: "SUV outstation one-way pricing rule (300 km min package)"
-                },
                 {
                     serviceType: "outstation_roundtrip",
                     vehicleCategory: "Sedan",
@@ -237,7 +213,7 @@ export const seedInitialData = async () => {
                     description: "Mumbai airport transfer with festive date pricing"
                 },
                 {
-                    serviceType: "outstation_oneway",
+                    serviceType: "outstation_roundtrip",
                     vehicleCategory: "Sedan",
                     city: "Delhi",
                     title: "Delhi NCR Outstation Prime Tariff",
@@ -256,7 +232,7 @@ export const seedInitialData = async () => {
                             surchargeAmount: 150
                         }
                     ],
-                    description: "Delhi specific outstation one-way pricing rule"
+                    description: "Delhi specific outstation round-trip pricing rule"
                 }
             ]);
             console.log("Seeded city-specific and festive holiday pricing rules");

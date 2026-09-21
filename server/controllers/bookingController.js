@@ -4,6 +4,7 @@ import User from "../models/User.js";
 import { computeFareBreakdown, computeAirportFareBreakdown } from "./pricingController.js";
 import { sendBookingConfirmationEmail } from "../utils/emailService.js";
 import { generateInvoicePDF } from "../utils/invoiceGenerator.js";
+import { resolveStateFromLocation } from "../utils/gstUtils.js";
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (carId, pickupDate, returnDate) => {
@@ -89,6 +90,10 @@ export const createBooking = async (req, res) => {
             return res.json({ success: false, message: "Please fill all required booking details" });
         }
 
+        if (serviceType === "outstation_oneway" || serviceType === "self_drive") {
+            return res.json({ success: false, message: "This service is no longer offered. Outstation trips are booked as round trips only — please select Outstation." });
+        }
+
         const carData = await Car.findById(carId);
         if (!carData) {
             return res.json({ success: false, message: "Selected car not found" });
@@ -147,6 +152,13 @@ export const createBooking = async (req, res) => {
 
         const ownerId = carData.owner || userId || carData._id;
 
+        // Resolve place-of-supply state for GST (CGST+SGST vs IGST) when not explicitly provided
+        const resolvedAddressState = addressState
+            || resolveStateFromLocation(addressCity)
+            || resolveStateFromLocation(pickupLocation)
+            || resolveStateFromLocation(airportName)
+            || "";
+
         const booking = await Booking.create({
             car: carId,
             owner: ownerId,
@@ -161,7 +173,7 @@ export const createBooking = async (req, res) => {
             flightNumber,
             pickupLocation: pickupLocation || airportName,
             dropLocation: dropLocation || airportName,
-            addressState,
+            addressState: resolvedAddressState,
             addressCity,
             addressPinCode,
             pickupDate: new Date(pickupDate),

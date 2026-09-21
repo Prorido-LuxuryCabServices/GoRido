@@ -12,9 +12,9 @@ const homeFaqs = [
  category: "Pricing & Transparency",
  },
  {
- question: "Can I book a one-way outstation cab without paying return fare?",
- answer: "Absolutely! GoRido specializes in dedicated one-way intercity cabs across 100+ cities. You pay only for the exact distance travelled one-way with zero dead-mileage or return fare penalty.",
- category: "One-Way Outstation",
+ question: "Do you offer one-way outstation trips?",
+ answer: "No. Outstation bookings are always round-trip — the vehicle and driver stay with you and return to the origin city. Distance is billed as double the one-way distance, plus a small pickup/drop buffer, all shown in your price breakup before you pay.",
+ category: "Outstation Pricing",
  },
  {
  question: "What happens if my flight is delayed for an airport pickup?",

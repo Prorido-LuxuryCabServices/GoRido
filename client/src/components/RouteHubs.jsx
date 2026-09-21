@@ -40,7 +40,7 @@ const routeHubs = [
     cardBorderHover: 'hover:border-blue-300/80 hover:shadow-blue-500/10',
     watermark: MountainWatermark,
     watermarkColor: '#2563EB',
-    link: '/booking?serviceType=outstation_oneway',
+    link: '/booking?serviceType=outstation_roundtrip',
   },
   {
     id: 'pune-mumbai',
@@ -53,7 +53,7 @@ const routeHubs = [
     cardBorderHover: 'hover:border-emerald-300/80 hover:shadow-emerald-500/10',
     watermark: ExpresswayBridgeWatermark,
     watermarkColor: '#10B981',
-    link: '/booking?pickup=Pune&drop=Mumbai&serviceType=outstation_oneway',
+    link: '/booking?pickup=Pune&drop=Mumbai&serviceType=outstation_roundtrip',
   },
   {
     id: 'mumbai-pune',
@@ -66,7 +66,7 @@ const routeHubs = [
     cardBorderHover: 'hover:border-indigo-300/80 hover:shadow-indigo-500/10',
     watermark: ExpresswayBridgeWatermark,
     watermarkColor: '#6366F1',
-    link: '/booking?pickup=Mumbai&drop=Pune&serviceType=outstation_oneway',
+    link: '/booking?pickup=Mumbai&drop=Pune&serviceType=outstation_roundtrip',
   },
   {
     id: 'all-mumbai',
@@ -79,7 +79,7 @@ const routeHubs = [
     cardBorderHover: 'hover:border-violet-300/80 hover:shadow-violet-500/10',
     watermark: CitySkylineWatermark,
     watermarkColor: '#8B5CF6',
-    link: '/booking?pickup=Mumbai&serviceType=outstation_oneway',
+    link: '/booking?pickup=Mumbai&serviceType=outstation_roundtrip',
   },
   {
     id: 'all-airports',

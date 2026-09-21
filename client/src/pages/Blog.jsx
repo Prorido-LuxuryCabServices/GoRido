@@ -37,22 +37,23 @@ const articles = [
     3. **Highway Safety:** GoRido vehicles undergo stringent mechanical audits and tire tread depth checks before every highway assignment, ensuring you enjoy a safe and memorable journey.`
   },
   {
-    id: 'save-money-oneway-cabs',
-    title: 'Why One-Way Outstation Cabs Are Saving Travelers Up to 50%',
+    id: 'outstation-roundtrip-pricing-explained',
+    title: 'How GoRido Outstation Round-Trip Pricing Works',
     category: 'Booking Guide',
     date: 'Aug 12, 2024',
     author: 'Mobility Insights',
     readTime: '6 min read',
     image: assets.blog_oneway_intercity,
-    summary: 'Learn how one-way cab rentals work, their key benefits, and why they are the smartest choice for flexible and affordable travel across India.',
-    content: `Traditionally, if you needed a taxi to travel from New York to Boston or city to city, operators charged two-way fares to cover the car's return trip without a passenger.
-    
-    GoRido’s algorithmic route-matching system connects one-way travelers on high-density intercity corridors. By eliminating dead-mileage charges, passengers save 40% to 50% compared to traditional rentals.
-    
-    **Top Benefits of One-Way Cabs:**
-    - Pay strictly for the distance you travel.
-    - Doorstep pickup from your home to your exact destination address.
-    - Zero stress about parking, tolls, or driving fatigue on long highways.`
+    summary: 'Outstation bookings on GoRido are always round-trip. Here is exactly how the per-km rate, driver allowance, and pickup/drop buffer add up.',
+    content: `GoRido outstation bookings are always round-trip — the vehicle and driver stay with you and return to the origin city. This keeps pricing simple and avoids the dead-mileage disputes that come with one-way bookings.
+
+    Distance is billed as double your one-way distance, plus a small garage-to-garage pickup/drop buffer (disclosed in the Terms & Conditions), so the fare you see includes the full round trip, not just the leg to your destination.
+
+    **What's in your fare:**
+    - A transparent per-km rate shown before you book.
+    - Driver allowance shown separately in your breakup.
+    - Doorstep pickup from your exact address.
+    - The full breakup — base fare, per-km charges, driver allowance — shown before you pay.`
   },
   {
     id: 'airport-transfer-tips',
@@ -356,7 +357,7 @@ const Blog = () => {
             </div>
             <div className="relative flex flex-col sm:flex-row items-center gap-3 shrink-0">
               <Link
-                to="/booking?serviceType=outstation_oneway"
+                to="/booking?serviceType=outstation_roundtrip"
                 className="w-full sm:w-auto px-7 py-3.5 bg-primary hover:bg-primary-dull text-white text-xs sm:text-sm font-bold rounded-xl transition shadow-lg shadow-primary/25 inline-flex items-center justify-center gap-2"
               >
                 <span>Book Outstation Cab</span>
@@ -452,7 +453,7 @@ const Blog = () => {
                   <p className="text-[11px] text-slate-500">Book a comfortable sanitized cab with an experienced highway driver.</p>
                 </div>
                 <Link
-                  to="/booking?serviceType=outstation_oneway"
+                  to="/booking?serviceType=outstation_roundtrip"
                   className="shrink-0 px-5 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-lg transition inline-flex items-center gap-1.5"
                 >
                   <span>Check Fares</span>

@@ -25,8 +25,8 @@ const TermsOfService = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">2. Booking & Dynamic Fare Rules</h2>
             <ul className="list-disc pl-5 space-y-1 text-gray-600">
-              <li><strong>One-Way Outstation:</strong> Fares are calculated based on one-way distance without return charges.</li>
-              <li><strong>Round-Trip Outstation:</strong> Subject to a minimum billing distance of 250 KM per calendar day.</li>
+              <li><strong>Outstation (Round-Trip Only):</strong> GoRido does not offer one-way outstation bookings. All outstation trips are round-trip: distance is billed as double the one-way distance, subject to a minimum billing distance per calendar day.</li>
+              <li><strong>Garage-to-Garage Buffer:</strong> Every outstation booking includes an additional 30 KM and 2 hours (15 KM / 1 hour on each side) for the vehicle's pickup and drop journey, included in your fare.</li>
               <li><strong>Hourly City Packages:</strong> Extra kilometers and hours beyond the chosen package duration will be charged at statutory rates displayed during booking.</li>
               <li><strong>Tolls and Parking:</strong> State border permits, toll booth charges, and airport parking fees must be paid directly or as itemized on your booking summary.</li>
             </ul>

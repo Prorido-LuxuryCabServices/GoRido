@@ -6,7 +6,7 @@ const serviceSchema = new mongoose.Schema({
     serviceType: {
         type: String,
         required: true,
-        enum: ["outstation_oneway", "outstation_roundtrip", "local_hourly", "airport_transfer", "daily_rental", "corporate", "wedding"]
+        enum: ["outstation_roundtrip", "local_hourly", "airport_transfer", "daily_rental", "corporate", "wedding"]
     },
     tagline: { type: String, default: "" },
     description: { type: String, required: true },

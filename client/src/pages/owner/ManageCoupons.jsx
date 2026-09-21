@@ -255,7 +255,7 @@ const ManageCoupons = () => {
                   <input
                     type="number"
                     min="1"
-                    max="100"
+                    max="10"
                     value={form.discountPercentage}
                     onChange={(e) => setForm({ ...form, discountPercentage: e.target.value })}
                     required

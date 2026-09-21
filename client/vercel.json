@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/our-fleet.html",
+      "destination": "/cars",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

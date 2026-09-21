@@ -663,6 +663,10 @@ export const saveCoupon = async (req, res) => {
             return res.json({ success: false, message: "Code and discount percentage are required" });
         }
 
+        if (Number(discountPercentage) > 10) {
+            return res.json({ success: false, message: "Discounts are capped at 10%. Please use 5%, 8% or 10%." });
+        }
+
         let coupon;
         if (id) {
             coupon = await Coupon.findByIdAndUpdate(

@@ -386,7 +386,7 @@ const Services = () => {
   const displayServices = fallbackServices;
 
   const handleBookService = (service) => {
-    const serviceType = service.serviceType || "outstation_oneway";
+    const serviceType = service.serviceType || "outstation_roundtrip";
     setBookingDraft(prev => ({ ...prev, serviceType }));
     navigate(`/booking?serviceType=${serviceType}`);
     window.scrollTo(0, 0);
@@ -708,11 +708,11 @@ const Services = () => {
         patternContext="services"
         badge="Services & Fares FAQs"
         title="Frequently Asked Questions on Services & Fares"
-        subtitle="Clear answers on one-way distance billing, hourly city packages, airport flight wait times, and corporate invoicing."
+        subtitle="Clear answers on outstation round-trip billing, hourly city packages, airport flight wait times, and corporate invoicing."
         faqs={[
           {
-            q: "How does One-Way Outstation cab pricing work without return fare?",
-            a: "With GoRido, you only pay for the exact distance travelled between your pickup city and destination city. We eliminate dead-kilometer return charges, saving you up to 45% compared to conventional two-way taxi operators."
+            q: "Do you offer one-way outstation trips?",
+            a: "No. Outstation bookings are always round-trip — the vehicle and driver stay with you and return to the origin city. Distance is billed as double the one-way distance, plus a small pickup/drop buffer, all shown in your price breakup before you pay."
           },
           {
             q: "What is included in the Hourly City Rental packages (4h/40km, 8h/80km, 12h/120km)?",

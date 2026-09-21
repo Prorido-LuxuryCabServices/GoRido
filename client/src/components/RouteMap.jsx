@@ -129,7 +129,7 @@ const RouteMap = ({
       </div>
 
       {/* Popular Intercity Fast Routes Quick Selector */}
-      {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
+      {serviceType === 'outstation_roundtrip' && (
         <div className="p-4 bg-white border-t border-borderColor/60">
           <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-2">
             Popular Intercity Corridors (Auto-Calculate Distance):

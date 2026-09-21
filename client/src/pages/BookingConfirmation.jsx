@@ -243,7 +243,7 @@ const BookingConfirmation = () => {
               pickupLocation={booking.pickupLocation}
               dropLocation={booking.dropLocation}
               distanceKm={booking.distanceKm || 150}
-              serviceType={booking.serviceType || 'outstation_oneway'}
+              serviceType={booking.serviceType || 'outstation_roundtrip'}
             />
           </div>
 
@@ -669,18 +669,38 @@ const BookingConfirmation = () => {
           </div>
 
           <div className="w-1/2 border border-slate-200 rounded-xl p-3 bg-slate-50/80 text-xs">
-            <div className="flex justify-between py-1 text-slate-600">
-              <span>Taxable Subtotal:</span>
-              <span className="font-semibold">{currency} {Math.round(Number(booking.price) / 1.05).toLocaleString('en-IN')}</span>
-            </div>
-            <div className="flex justify-between py-1 text-slate-600">
-              <span>CGST @ 2.5%:</span>
-              <span>{currency} {Math.round((Number(booking.price) - (Number(booking.price) / 1.05)) / 2).toLocaleString('en-IN')}</span>
-            </div>
-            <div className="flex justify-between py-1 text-slate-600">
-              <span>SGST @ 2.5%:</span>
-              <span>{currency} {Math.round((Number(booking.price) - (Number(booking.price) / 1.05)) / 2).toLocaleString('en-IN')}</span>
-            </div>
+            {(() => {
+              const pickupLoc = ((booking.pickupLocation || "") + " " + (booking.fromCity || "")).toLowerCase();
+              const isUttarakhand = pickupLoc.includes("uttarakhand") || pickupLoc.includes("dehradun") || pickupLoc.includes("haridwar") || pickupLoc.includes("rishikesh") || pickupLoc.includes("mussoorie");
+              const taxableTotal = Math.round((Number(booking.price) / 1.05) * 100) / 100;
+              const totalGst = Math.round((Number(booking.price) - taxableTotal) * 100) / 100;
+              const halfGst = Math.round((totalGst / 2) * 100) / 100;
+              return (
+                <>
+                  <div className="flex justify-between py-1 text-slate-600">
+                    <span>Taxable Subtotal:</span>
+                    <span className="font-semibold">{currency} {taxableTotal.toLocaleString('en-IN')}</span>
+                  </div>
+                  {isUttarakhand ? (
+                    <>
+                      <div className="flex justify-between py-1 text-slate-600">
+                        <span>CGST @ 2.5%:</span>
+                        <span>{currency} {halfGst.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div className="flex justify-between py-1 text-slate-600">
+                        <span>SGST @ 2.5%:</span>
+                        <span>{currency} {halfGst.toLocaleString('en-IN')}</span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex justify-between py-1 text-slate-600">
+                      <span>IGST @ 5.0% (Inter-State):</span>
+                      <span>{currency} {totalGst.toLocaleString('en-IN')}</span>
+                    </div>
+                  )}
+                </>
+              );
+            })()}
             <div className="flex justify-between py-2 border-t border-slate-300 font-black text-sm text-slate-900 mt-1">
               <span>TOTAL AMOUNT:</span>
               <span className="text-primary">{currency} {Number(booking.price).toLocaleString('en-IN')}</span>

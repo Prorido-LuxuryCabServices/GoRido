@@ -34,7 +34,7 @@ const ManagePricing = () => {
 
   // Initial Forms
   const initialRuleForm = {
-    serviceType: 'outstation_oneway',
+    serviceType: 'outstation_roundtrip',
     vehicleCategory: 'All',
     title: '',
     baseFare: 500,
@@ -929,7 +929,6 @@ const ManagePricing = () => {
                     onChange={(e) => setRuleForm({ ...ruleForm, serviceType: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-borderColor text-xs bg-white"
                   >
-                    <option value="outstation_oneway">Outstation One-Way</option>
                     <option value="outstation_roundtrip">Outstation Round-Trip</option>
                     <option value="local_hourly">Local Hourly Rental</option>
                     <option value="airport_transfer">Airport Transfer</option>

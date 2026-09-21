@@ -18,15 +18,15 @@ const featuredArticles = [
  summary: 'Simple tips to help you pick the right SUV or sedan for a safe, comfortable, and fun family road trip.',
  },
  {
- id: 'save-money-oneway-cabs',
- title: 'How One-Way Cabs Help You Save Up to 50% on Fares',
+ id: 'outstation-roundtrip-pricing-explained',
+ title: 'How GoRido Outstation Round-Trip Pricing Works',
  category: 'Booking Tips',
  categoryIcon: BookOpen,
  date: 'Aug 12, 2024',
  author: 'GoRido Travel Team',
  readTime: '6 min read',
  image: assets.blog_oneway_intercity,
- summary: 'See how one-way cabs work, why they save you money, and when to book one for easy travel between cities.',
+ summary: 'Outstation bookings are always round-trip. See exactly how the per-km rate, driver allowance, and pickup/drop buffer add up.',
  },
  {
  id: 'airport-transfer-tips',

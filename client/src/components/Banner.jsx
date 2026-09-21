@@ -8,7 +8,7 @@ const Banner = () => {
   const navigate = useNavigate();
 
   const handleBookClick = () => {
-    navigate('/booking?serviceType=outstation_oneway');
+    navigate('/booking?serviceType=outstation_roundtrip');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

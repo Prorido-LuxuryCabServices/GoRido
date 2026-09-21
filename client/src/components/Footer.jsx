@@ -187,7 +187,7 @@ const Footer = () => {
               <li>
                 <Link to="/services/intercity-outstation-cabs" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Outstation One-Way</span>
+                  <span>Outstation Cabs</span>
                 </Link>
               </li>
               <li>

@@ -4,7 +4,7 @@ const pricingRuleSchema = new mongoose.Schema({
     serviceType: {
         type: String,
         required: true,
-        enum: ["outstation_oneway", "outstation_roundtrip", "local_hourly", "airport_transfer", "daily_rental"]
+        enum: ["outstation_roundtrip", "local_hourly", "airport_transfer", "daily_rental"]
     },
     vehicleCategory: {
         type: String,
