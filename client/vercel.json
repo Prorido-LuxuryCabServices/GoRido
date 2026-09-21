@@ -1,10 +1,29 @@
 {
   "redirects": [
-    {
-      "source": "/our-fleet.html",
-      "destination": "/cars",
-      "permanent": true
-    }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/about", "permanent": true },
+    { "source": "/about-us.html", "destination": "/about", "permanent": true },
+    { "source": "/services.html", "destination": "/services", "permanent": true },
+    { "source": "/fleet.html", "destination": "/cars", "permanent": true },
+    { "source": "/cars.html", "destination": "/cars", "permanent": true },
+    { "source": "/our-fleet.html", "destination": "/cars", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact", "permanent": true },
+    { "source": "/contact-us.html", "destination": "/contact", "permanent": true },
+    { "source": "/outstation.html", "destination": "/services/outstation-cabs", "permanent": true },
+    { "source": "/outstation-cabs.html", "destination": "/services/outstation-cabs", "permanent": true },
+    { "source": "/airport-transfers.html", "destination": "/airport-cabs", "permanent": true },
+    { "source": "/airport-cabs.html", "destination": "/airport-cabs", "permanent": true },
+    { "source": "/hourly-rentals.html", "destination": "/services/hourly-rentals", "permanent": true },
+    { "source": "/booking.html", "destination": "/booking", "permanent": true },
+    { "source": "/faq.html", "destination": "/faq", "permanent": true },
+    { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/terms-conditions.html", "destination": "/terms-of-service", "permanent": true },
+    { "source": "/terms-of-service.html", "destination": "/terms-of-service", "permanent": true },
+    { "source": "/cancellation-refund.html", "destination": "/cancellation-refund", "permanent": true },
+    { "source": "/business-enquiry.html", "destination": "/business-enquiry", "permanent": true },
+    { "source": "/partner.html", "destination": "/partner-with-us", "permanent": true },
+    { "source": "/partner-with-us.html", "destination": "/partner-with-us", "permanent": true },
+    { "source": "/attach-cab.html", "destination": "/attach-cab", "permanent": true }
   ],
   "rewrites": [
     {
