@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
-import { Search, LocateFixed, Plane as LucidePlane, ChevronDown } from 'lucide-react';
+import { Search, LocateFixed, Plane as LucidePlane, ChevronDown, ArrowLeftRight } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import { allAirportsData } from '../data/airportsData';
 import SEO from '../components/SEO';
@@ -215,6 +215,16 @@ const Booking = () => {
  searchParams.get('pickupDate') || searchParams.get('date')
  );
  const [isEditingRoute, setIsEditingRoute] = useState(!hasIncomingSearchParams);
+  const handleSwapCities = () => {
+    const prevFrom = fromCity;
+    const prevTo = toCity;
+    setFromCity(prevTo);
+    setToCity(prevFrom);
+    if (prevTo && prevFrom) {
+      calculateGoogleRoadDistance(prevTo, prevFrom);
+    }
+  };
+
 
  // Real-time Google Distance Matrix road distance in KM
  const [googleDistanceKm, setGoogleDistanceKm] = useState(null);
@@ -690,8 +700,9 @@ const Booking = () => {
  }, [fetchLiveAirportFares]);
 
  // Resolve incoming search params & pre-selection
- useEffect(() => {
- if (cars.length > 0 && vehicleTiers.length > 0) {
+  useEffect(() => {
+    if (cars.length > 0 && vehicleTiers.length > 0 && !hasConsumedInitialTierRef.current) {
+      hasConsumedInitialTierRef.current = true;
  // 1. Check for incoming tier
  if (incomingTierParam) {
  // Handle legacy alias mappings
@@ -1423,7 +1434,19 @@ const Booking = () => {
  </div>
  </div>
 
- {/* 2. TO (DROP CITY / ADDRESS) */}
+ 
+                  {/* Swap Button (Desktop Centered) */}
+                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden sm:flex">
+                    <button
+                      type="button"
+                      onClick={handleSwapCities}
+                      title="Swap Pickup & Destination Cities"
+                      className="w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#008ba3] text-slate-500 hover:text-[#008ba3] flex items-center justify-center transition active:scale-95 cursor-pointer"
+                    >
+                      <ArrowLeftRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  {/* 2. TO (DROP CITY / ADDRESS) */}
  <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
  <div className="flex items-center justify-between mb-1">
  <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
@@ -1552,26 +1575,70 @@ const Booking = () => {
  )}
 
  {/* DATE, TIME, PASSENGERS ROW */}
- <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
- <div>
- <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Date</label>
- <input type="date" min={todayStr} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
- </div>
- {serviceType === 'outstation_roundtrip' && (
- <div>
- <label className="block text-xs font-medium text-slate-700 mb-1">Return Date</label>
- <input type="date" min={pickupDate || todayStr} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
- </div>
- )}
- <div>
- <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Time</label>
- <select value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal">
- {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
- </select>
- </div>
- </div>
+              {serviceType === 'outstation_roundtrip' ? (
+                <div className="space-y-2 pt-1">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div>
+                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Pickup Date</label>
+                      <input type="date" min={todayStr} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal" />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Return Date</label>
+                      <input type="date" min={pickupDate || todayStr} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal" />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Pickup Time</label>
+                      <select value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal">
+                        {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Return / Drop Time</label>
+                      <select value={dropTime} onChange={(e) => setDropTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal">
+                        {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
+                      </select>
+                    </div>
+                  </div>
 
- {/* Passenger Count */}
+                  {/* Smart Multi-day Route Notice */}
+                  {estimatedDistance > 300 && (!returnDate || returnDate === pickupDate) && (
+                    <div className="p-2.5 bg-amber-50 border border-amber-200/80 rounded-xl text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm">🗓️</span>
+                        <span>
+                          <strong>Multi-Day Route Notice:</strong> For a ~{estimatedDistance * 2} KM round-trip, typical commercial regulations suggest at least <strong>{Math.ceil((estimatedDistance * 2) / 300)} days</strong>. Please update your Return Date.
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const p = new Date(pickupDate || todayStr);
+                          const daysNeeded = Math.ceil((estimatedDistance * 2) / 300);
+                          p.setDate(p.getDate() + daysNeeded - 1);
+                          setReturnDate(p.toISOString().split('T')[0]);
+                        }}
+                        className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-lg shrink-0 cursor-pointer self-start sm:self-center"
+                      >
+                        Set {Math.ceil((estimatedDistance * 2) / 300)} Days
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Date</label>
+                    <input type="date" min={todayStr} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Time</label>
+                    <select value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal">
+                      {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </div>
+                </div>
+              )}
+{/* Passenger Count */}
  <div className="pt-1">
  <label className="block text-xs font-medium text-slate-700 mb-2 flex items-center gap-1.5">
  <Icons.Users className="w-3.5 h-3.5 text-slate-400" /> How many passengers?
