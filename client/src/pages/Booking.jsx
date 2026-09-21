@@ -374,17 +374,20 @@ const Booking = () => {
  }, [fromCity, toCity, serviceType, calculateGoogleRoadDistance]);
 
  const matchedPkg = hourlyPackages.find(p => p.id === searchParams.get('packageId')) || hourlyPackages[0];
- const [selectedPackage, setSelectedPackage] = useState(matchedPkg);
+  const [selectedPackage, setSelectedPackage] = useState(matchedPkg);
 
- const todayStr = new Date().toISOString().split('T')[0];
- const [pickupDate, setPickupDate] = useState(searchParams.get('pickupDate') || searchParams.get('date') || todayStr);
- const [returnDate, setReturnDate] = useState(searchParams.get('returnDate') || todayStr);
- const [pickupTime, setPickupTime] = useState(searchParams.get('pickupTime') || searchParams.get('time') || '10:00 AM');
+  const todayStr = new Date().toISOString().split('T')[0];
+  const [pickupDate, setPickupDate] = useState(searchParams.get('pickupDate') || searchParams.get('date') || todayStr);
+  const [returnDate, setReturnDate] = useState(searchParams.get('returnDate') || todayStr);
+  const [pickupTime, setPickupTime] = useState(searchParams.get('pickupTime') || searchParams.get('time') || '10:00 AM');
+  const [dropTime, setDropTime] = useState(searchParams.get('dropTime') || '08:00 PM');
+  const hasConsumedInitialTierRef = useRef(false);
 
- // Passenger count
- const [passengerCount, setPassengerCount] = useState(parseInt(searchParams.get('passengers') || '1', 10));
+  // Passenger count
+  const [passengerCount, setPassengerCount] = useState(parseInt(searchParams.get('passengers') || '1', 10));
 
- const [selectedColor, setSelectedColor] = useState(searchParams.get('color') || 'White');
+  const [selectedColor, setSelectedColor] = useState(searchParams.get('color') || 'White');
+
 
  const isPeakSeason = useMemo(() => {
  if (!pickupDate) return null;
