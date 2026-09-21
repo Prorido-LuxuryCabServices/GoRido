@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 import { ShieldCheck, Users, MapPinCheck, ArrowRight } from 'lucide-react';
 import { assets } from '../assets/assets';
 
@@ -29,75 +28,106 @@ const STEPS = [
   },
 ];
 
-const StoryStep = ({ step, index }) => {
+const StoryBeat = ({ step, index, onActivate }) => {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 0.85', 'start 0.35'],
-  });
-  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [28, 0]);
+  const inView = useInView(ref, { margin: '-45% 0px -45% 0px' });
+
+  React.useEffect(() => {
+    if (inView) onActivate(index);
+  }, [inView, index, onActivate]);
+
   const Icon = step.icon;
-  const reversed = index % 2 === 1;
 
   return (
-    <motion.div
-      ref={ref}
-      style={{ opacity, y }}
-      className={`flex flex-col ${reversed ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-6 md:gap-10 py-8 md:py-10`}
-    >
-      <div className="w-full md:w-1/2 shrink-0">
-        <div className="relative rounded-3xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-[0_16px_40px_-12px_rgba(15,23,42,0.18)]">
-          <img
-            src={step.image}
-            alt={step.title}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-      <div className="w-full md:w-1/2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-[#1D61F2] text-[11px] font-bold uppercase tracking-wider mb-3">
+    <div ref={ref} className="min-h-[62vh] md:min-h-[70vh] flex flex-col justify-center py-10">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0.25, y: 24 }}
+        transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
+      >
+        <span className="block text-[13vw] sm:text-8xl md:text-9xl font-black leading-none text-white/[0.06] select-none -mb-6 md:-mb-10">
+          0{index + 1}
+        </span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white text-[11px] font-bold uppercase tracking-wider mb-4 backdrop-blur-sm">
           <Icon size={13} />
-          <span>Step {index + 1} · {step.label}</span>
+          <span>{step.label}</span>
         </div>
-        <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
+        <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.05]">
           {step.title}
         </h3>
-        <p className="text-sm sm:text-[15px] text-slate-500 mt-3 leading-relaxed max-w-md">
+        <p className="text-sm sm:text-base text-slate-400 mt-5 leading-relaxed max-w-md">
           {step.desc}
         </p>
+      </motion.div>
+
+      {/* Mobile-only inline image (desktop uses the sticky panel instead) */}
+      <div className="md:hidden mt-8 rounded-3xl overflow-hidden aspect-[4/3] bg-slate-900">
+        <img src={step.image} alt={step.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 const HomeJourneyStory = () => {
+  const [active, setActive] = useState(0);
+
   return (
-    <section className="relative py-16 sm:py-20 bg-white overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8">
-        <div className="text-center mb-4 sm:mb-6">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-600 text-xs font-bold uppercase tracking-wider">
+    <section className="relative bg-slate-950 py-20 sm:py-28 overflow-hidden">
+      {/* Ambient glow accents */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none" />
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-8">
+        <div className="text-center mb-14 sm:mb-20">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-[0.15em]">
             How your trip goes
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-4">
-            From pickup to drop, one driver the whole way
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight mt-5 leading-[1.05]">
+            From pickup to drop,<br className="hidden sm:block" /> one driver the whole way
           </h2>
         </div>
 
-        <div className="relative">
-          {/* Connecting line for larger screens */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-slate-200 to-transparent -translate-x-1/2" />
-          {STEPS.map((step, i) => (
-            <StoryStep key={step.label} step={step} index={i} />
-          ))}
+        <div className="md:grid md:grid-cols-2 md:gap-16 lg:gap-20">
+          {/* Sticky image panel (desktop only) */}
+          <div className="hidden md:block md:sticky md:top-28 h-[70vh] self-start">
+            <div className="relative w-full h-full rounded-[32px] overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
+              {STEPS.map((step, i) => (
+                <motion.img
+                  key={step.label}
+                  src={step.image}
+                  alt={step.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  initial={false}
+                  animate={{ opacity: active === i ? 1 : 0, scale: active === i ? 1 : 1.05 }}
+                  transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
+                />
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
+              <div className="absolute bottom-6 left-6 right-6 flex gap-2">
+                {STEPS.map((_, i) => (
+                  <span
+                    key={i}
+                    className={`h-1 rounded-full transition-all duration-500 ${active === i ? 'w-10 bg-white' : 'w-4 bg-white/30'}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Scrolling story beats */}
+          <div>
+            {STEPS.map((step, i) => (
+              <StoryBeat key={step.label} step={step} index={i} onActivate={setActive} />
+            ))}
+          </div>
         </div>
 
-        <div className="text-center mt-8 sm:mt-10">
+        <div className="text-center mt-6 md:mt-10">
           <Link
             to="/booking"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1D61F2] hover:bg-blue-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 transition-all duration-300 hover:-translate-y-0.5 group"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm sm:text-base shadow-[0_16px_40px_-12px_rgba(255,255,255,0.25)] transition-all duration-300 hover:-translate-y-0.5 group"
           >
             <span>Book Now</span>
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />

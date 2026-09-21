@@ -24,6 +24,7 @@ import { useAppContext } from '../context/AppContext';
 import { getCloudinaryUrl } from '../utils/cloudinary';
 import { assets } from '../assets/assets';
 import { toast } from 'react-hot-toast';
+import DatePicker from './DatePicker';
 
 const MotionDiv = motion.div;
 
@@ -455,16 +456,8 @@ const Hero = () => {
  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
  Pickup Date
  </label>
- <div className="bg-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 focus-within:border-[#1D61F2] focus-within:ring-2 focus-within:ring-blue-500/15 transition flex items-center gap-2">
- <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
- <input
- type="date"
- min={todayStr}
- value={pickupDate}
- onChange={(e) => setPickupDate(e.target.value)}
- className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 outline-none cursor-pointer"
- required
- />
+ <div className="bg-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 focus-within:border-[#1D61F2] focus-within:ring-2 focus-within:ring-blue-500/15 transition">
+ <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} icon={Calendar} />
  </div>
  </div>
 
@@ -568,16 +561,8 @@ const Hero = () => {
  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
  Pickup Date
  </label>
- <div className="relative bg-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 focus-within:border-[#1D61F2] focus-within:ring-2 focus-within:ring-blue-500/15 transition flex items-center gap-2">
- <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
- <input
- type="date"
- min={todayStr}
- value={pickupDate}
- onChange={(e) => setPickupDate(e.target.value)}
- className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none cursor-pointer"
- required
- />
+ <div className="relative bg-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 focus-within:border-[#1D61F2] focus-within:ring-2 focus-within:ring-blue-500/15 transition">
+ <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} icon={Calendar} />
  </div>
  </div>
 
@@ -588,17 +573,7 @@ const Hero = () => {
  </label>
  <div className="relative bg-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 focus-within:border-[#1D61F2] focus-within:ring-2 focus-within:ring-blue-500/15 transition flex items-center gap-2">
  {activeTab === 'outstation_roundtrip' ? (
- <>
- <RotateCw className="w-4 h-4 text-slate-400 shrink-0" />
- <input
- type="date"
- min={pickupDate || todayStr}
- value={returnDate}
- onChange={(e) => setReturnDate(e.target.value)}
- className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none cursor-pointer"
- required
- />
- </>
+ <DatePicker value={returnDate} onChange={setReturnDate} min={pickupDate || todayStr} icon={RotateCw} />
  ) : (
  <>
  <Clock className="w-4 h-4 text-slate-400 shrink-0" />

@@ -8,6 +8,7 @@ import { allAirportsData } from '../data/airportsData';
 import SEO from '../components/SEO';
 import PageFaqSection from '../components/PageFaqSection';
 import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
+import DatePicker from '../components/DatePicker';
 import { getEstimatedDistance } from '../data/cityDistances';
 import { FLEET_SEGMENTS } from '../data/fleetSegmentsData';
 import { getCarDisplayImage } from '../data/carViewImages';
@@ -1622,11 +1623,15 @@ const Booking = () => {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-700 mb-1">Pickup Date</label>
-                      <input type="date" min={todayStr} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal" />
+                      <div className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 focus-within:border-primary">
+                        <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} />
+                      </div>
                     </div>
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-700 mb-1">Return Date</label>
-                      <input type="date" min={pickupDate || todayStr} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal" />
+                      <div className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 focus-within:border-primary">
+                        <DatePicker value={returnDate} onChange={setReturnDate} min={pickupDate || todayStr} />
+                      </div>
                     </div>
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-700 mb-1">Pickup Time</label>
@@ -1670,7 +1675,9 @@ const Booking = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Date</label>
-                    <input type="date" min={todayStr} value={pickupDate} onChange={(e) => setPickupDate(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+                    <div className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 focus-within:border-primary">
+                      <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} />
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Time</label>

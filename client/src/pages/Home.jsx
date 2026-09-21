@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
 import HomeJourneyStory from '../components/HomeJourneyStory';
-import HowItWorks from '../components/HowItWorks';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import ServiceCards from '../components/ServiceCards';
@@ -370,9 +369,6 @@ const Home = () => {
 
  {/* Popular Intercity Routes & Airport Hubs */}
  <PopularRoutesAirports />
-
- {/* How It Works - 4 Simple Steps */}
- <HowItWorks />
 
  {/* Customer Testimonials */}
  <div id="testimonials" className="scroll-mt-24">
