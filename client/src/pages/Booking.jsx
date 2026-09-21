@@ -1920,7 +1920,58 @@ const Booking = () => {
  </div>
  </div>
 
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+ 
+          {/* Confirmed Route & Destination Card */}
+          <div className="bg-slate-50/90 rounded-xl p-3 sm:p-3.5 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+              <div className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200/80 flex items-center justify-center shrink-0 text-[#008ba3]">
+                <Icons.Location className="w-3.5 h-3.5 text-[#008ba3]" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Confirmed Route:</span>
+                  {serviceType === 'airport_transfer' ? (
+                    <span className="font-bold text-slate-800 text-xs sm:text-sm">
+                      {airportTripType === 'airport_pickup' ? `${selectedAirport} ➔ ${cityAddress || 'City Drop'}` : `${cityAddress || 'City Pickup'} ➔ ${selectedAirport}`}
+                    </span>
+                  ) : serviceType === 'local_hourly' ? (
+                    <span className="font-bold text-slate-800 text-xs sm:text-sm">
+                      {hourlyCity} City Limits ({selectedPackage?.label || 'Hourly Rental'})
+                    </span>
+                  ) : (
+                    <div className="flex items-center gap-1.5 flex-wrap font-bold text-slate-800 text-xs sm:text-sm">
+                      <span>{fromCity || 'Pickup City'}</span>
+                      <span className="text-[#008ba3]">➔</span>
+                      <span>{toCity || 'Destination'}</span>
+                      <span className="text-[10px] font-bold text-teal-800 bg-teal-100/70 px-2 py-0.5 rounded-md border border-teal-200">
+                        Round-Trip
+                      </span>
+                    </div>
+                  )}
+                </div>
+                {serviceType.startsWith('outstation') && pickupAddress && (
+                  <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                    <span className="font-medium text-slate-600">Doorstep Pickup:</span> {pickupAddress}
+                  </p>
+                )}
+                {serviceType === 'local_hourly' && hourlyAddress && (
+                  <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                    <span className="font-medium text-slate-600">Pickup Address:</span> {hourlyAddress}
+                  </p>
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => { setStep(1); setIsEditingRoute(true); }}
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#008ba3] hover:underline self-start sm:self-center cursor-pointer shrink-0"
+            >
+              <span>Change Route</span>
+              <Icons.ArrowRight className="w-3 h-3 text-[#008ba3]" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
  <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100 ">
  <span className="text-slate-400 block text-[10px]">Trip Type</span>
  <span className="text-slate-700 capitalize font-medium">{serviceType.replace(/_/g, ' ')}</span>
