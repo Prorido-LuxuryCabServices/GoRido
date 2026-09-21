@@ -319,31 +319,30 @@ const Booking = () => {
  };
 
  const initAllAutocomplete = () => {
- // 1. Airport address
- attachAutocomplete(cityAddressInputRef, (addr) => setCityAddress(addr));
+    // 1. Airport address
+    attachAutocomplete(cityAddressInputRef, (addr) => setCityAddress(addr));
 
- // 2. Outstation from city / pickup
- attachAutocomplete(fromCityInputRef, (addr) => {
- setFromCity(addr);
- if (toCity) calculateGoogleRoadDistance(addr, toCity);
- });
+    // 2. Outstation from city / pickup
+    attachAutocomplete(fromCityInputRef, (addr) => {
+      setFromCity(addr);
+      if (toCity) calculateGoogleRoadDistance(addr, toCity);
+    });
 
- // 3. Outstation to destination / drop
- attachAutocomplete(toCityInputRef, (addr) => {
- setToCity(addr);
- if (fromCity) calculateGoogleRoadDistance(fromCity, addr);
- });
+    // 3. Outstation to destination / drop
+    attachAutocomplete(toCityInputRef, (addr) => {
+      setToCity(addr);
+      if (fromCity) calculateGoogleRoadDistance(fromCity, addr);
+    });
 
- // 4. Exact doorstep pickup address
- attachAutocomplete(pickupAddressInputRef, (addr) => setPickupAddress(addr));
+    // 4. Exact doorstep pickup address: No Google Places attached! Free-text input for house/flat numbers.
 
- // 5. Hourly pickup address
- attachAutocomplete(hourlyAddressInputRef, (addr) => setHourlyAddress(addr));
- };
+    // 5. Hourly pickup address
+    attachAutocomplete(hourlyAddressInputRef, (addr) => setHourlyAddress(addr));
+  };
 
- if (window.google?.maps?.places) {
- initAllAutocomplete();
- } else {
+  if (window.google?.maps?.places) {
+    initAllAutocomplete();
+  } else {
  let count = 0;
  const interval = setInterval(() => {
  count++;
@@ -1470,43 +1469,41 @@ const Booking = () => {
  required
  />
  </div>
- </div>
- </div>
+                    </div>
+                  </div>
 
- {/* 3. EXACT PICKUP ADDRESS / DOORSTEP LANDMARK */}
- <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
- <div className="flex items-center justify-between mb-1">
- <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
- <Icons.Location className="w-3 h-3 text-[#008ba3]" />
- EXACT PICKUP ADDRESS / DOORSTEP LANDMARK <span className="text-red-500">*</span>
- </label>
- <span className="text-[10px] font-semibold text-[#008ba3]">Google Places</span>
- </div>
- <div className="flex items-center gap-2">
- <Search className="w-4 h-4 text-[#008ba3] shrink-0" />
- <input
- ref={pickupAddressInputRef}
- type="text"
- value={pickupAddress}
- onChange={(e) => setPickupAddress(e.target.value)}
- placeholder="e.g. Hotel Radisson Blu, Flat 402 Sector 62, or Near Railway Station Gate 1"
- autoComplete="off"
- className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
- required
- />
- <button
- type="button"
- onClick={() => handleDetectGps(setPickupAddress, pickupAddressInputRef, 'exact-pickup-gps')}
- title="Use current GPS location as pickup address"
- className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition"
- >
- <LocateFixed className="w-4 h-4 shrink-0" />
- </button>
- </div>
- </div>
+                  {/* 3. EXACT PICKUP ADDRESS / DOORSTEP LANDMARK */}
+                  <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <Icons.Location className="w-3 h-3 text-[#008ba3]" />
+                        EXACT PICKUP ADDRESS / DOORSTEP LANDMARK <span className="text-red-500">*</span>
+                      </label>
+                      <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Doorstep / Flat No.</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Icons.Location className="w-4 h-4 text-[#008ba3] shrink-0" />
+                      <input
+                        type="text"
+                        value={pickupAddress}
+                        onChange={(e) => setPickupAddress(e.target.value)}
+                        placeholder="e.g. Flat 402 Tower B, Near Metro Pillar 54, House No. 12"
+                        autoComplete="off"
+                        className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleDetectGps(setPickupAddress, null, 'exact-pickup-gps')}
+                        title="Use current GPS location as pickup address"
+                        className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition"
+                      >
+                        <LocateFixed className="w-4 h-4 shrink-0" />
+                      </button>
+                    </div>
+                  </div>
 
- {/* Real-time Distance Indicator */}
- {estimatedDistance > 0 && (
+                  {estimatedDistance > 0 && (
  <div className="flex items-center justify-between text-xs text-slate-600 bg-teal-50/60 border border-teal-200/60 rounded-xl px-3 py-2 font-medium">
  <span className="flex items-center gap-1.5">
  <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
