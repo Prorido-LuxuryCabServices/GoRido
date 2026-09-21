@@ -48,9 +48,7 @@ const Cars = () => {
 
  const [input, setInput] = useState('');
  const [selectedSegment, setSelectedSegment] = useState(segmentParam);
- const [selectedFuel, setSelectedFuel] = useState('All');
  const [selectedSeats, setSelectedSeats] = useState('All');
- const [selectedTransmission, setSelectedTransmission] = useState('All');
  const [maxPrice, setMaxPrice] = useState(0);
  const [sortBy, setSortBy] = useState('price-low');
  const [filteredCars, setFilteredCars] = useState([]);
@@ -145,11 +143,6 @@ const Cars = () => {
  result = result.filter((c) => getSegmentForCar(c).id === selectedSegment);
  }
 
- // Fuel Type filter
- if (selectedFuel !== 'All') {
- result = result.filter((c) => (c.fuel_type || '').toLowerCase() === selectedFuel.toLowerCase());
- }
-
  // Seating Capacity filter
  if (selectedSeats !== 'All') {
  if (selectedSeats === '4-5') {
@@ -159,11 +152,6 @@ const Cars = () => {
  } else if (selectedSeats === '8+') {
  result = result.filter((c) => (c.seating_capacity || 4) >= 8);
  }
- }
-
- // Transmission filter
- if (selectedTransmission !== 'All') {
- result = result.filter((c) => (c.transmission || '').toLowerCase() === selectedTransmission.toLowerCase());
  }
 
  // Max Price filter
@@ -182,7 +170,7 @@ const Cars = () => {
 
  setFilteredCars(result);
  setVisibleCount(PAGE_SIZE);
- }, [input, selectedSegment, selectedFuel, selectedSeats, selectedTransmission, maxPrice, sortBy, cars]);
+ }, [input, selectedSegment, selectedSeats, maxPrice, sortBy, cars]);
 
   const handleBookNow = (car) => {
     setBookingDraft((prev) => ({
@@ -415,24 +403,8 @@ const Cars = () => {
  );
  })()}
 
- {/* Bottom Secondary Filter Bar: Fuel, Seating, Transmission, Budget */}
+ {/* Bottom Secondary Filter Bar: Seating, Budget */}
  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
- {/* Fuel Filter */}
- <div className="flex items-center gap-1.5">
- <span className="text-xs font-medium text-slate-500">Fuel:</span>
- <select
- value={selectedFuel}
- onChange={(e) => setSelectedFuel(e.target.value)}
- className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
- >
- <option value="All">All Fuels</option>
- <option value="Petrol">Petrol</option>
- <option value="Diesel">Diesel</option>
- <option value="Electric">Electric (EV)</option>
- <option value="Hybrid">Hybrid</option>
- </select>
- </div>
-
  {/* Seating Filter */}
  <div className="flex items-center gap-1.5">
  <span className="text-xs font-medium text-slate-500">Capacity:</span>
@@ -445,20 +417,6 @@ const Cars = () => {
  <option value="4-5">4 - 5 Seater</option>
  <option value="6-7">6 - 7 Seater (Family)</option>
  <option value="8+">8+ Seater (Tempo/Van/Bus)</option>
- </select>
- </div>
-
- {/* Transmission Filter */}
- <div className="flex items-center gap-1.5">
- <span className="text-xs font-medium text-slate-500">Gearbox:</span>
- <select
- value={selectedTransmission}
- onChange={(e) => setSelectedTransmission(e.target.value)}
- className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
- >
- <option value="All">All Transmissions</option>
- <option value="Automatic">Automatic</option>
- <option value="Manual">Manual</option>
  </select>
  </div>
 
@@ -478,14 +436,12 @@ const Cars = () => {
  </div>
 
  {/* Reset All */}
- {(selectedSegment !== 'all' || selectedFuel !== 'All' || selectedSeats !== 'All' || selectedTransmission !== 'All' || maxPrice > 0 || input) && (
+ {(selectedSegment !== 'all' || selectedSeats !== 'All' || maxPrice > 0 || input) && (
  <button
  type="button"
  onClick={() => {
  handleSelectSegment('all');
- setSelectedFuel('All');
  setSelectedSeats('All');
- setSelectedTransmission('All');
  setMaxPrice(0);
  setInput('');
  }}

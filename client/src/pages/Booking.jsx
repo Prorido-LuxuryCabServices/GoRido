@@ -1159,7 +1159,7 @@ const Booking = () => {
  <DispatchBookingPattern />
  <SEO
  title="Book Cab Online | Transparent Fares - GoRido"
- description="Book airport cabs, outstation one-way cabs, and hourly rentals with transparent fixed fares. No login required. Fast 30-second confirmation."
+ description="Book airport cabs, outstation round-trip cabs, and hourly rentals with transparent fixed fares. No login required. Fast 30-second confirmation."
  />
 
  <div className="max-w-6xl mx-auto space-y-5">
@@ -1169,7 +1169,7 @@ const Booking = () => {
  <div className="flex items-center gap-2 text-slate-700 font-normal">
  <Icons.Shield className="w-4 h-4 text-emerald-600 shrink-0" />
  <span>
- <span className="font-semibold text-slate-800 ">Guaranteed Fares:</span> Zero surge pricing • All inclusive of tolls and fuel
+ <span className="font-semibold text-slate-800 ">Fixed Fares:</span> Zero surge pricing • All inclusive of tolls and fuel
  </span>
  </div>
  <div className="flex items-center gap-2 shrink-0">
@@ -1735,7 +1735,7 @@ const Booking = () => {
  </p>
  </div>
  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0 self-start sm:self-auto">
- <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>100% On-Time Guarantee</span>
+ <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>On-Time Pickup, Tracked Live</span>
  </span>
  </div>
 
@@ -1743,7 +1743,7 @@ const Booking = () => {
  <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
  <div>
  <span className="text-xs font-bold text-slate-800 block">Select Booking Mode:</span>
- <span className="text-[11px] text-slate-500 ">Choose guaranteed category tier or select a specific individual fleet car</span>
+ <span className="text-[11px] text-slate-500 ">Choose a category tier or select a specific individual fleet car</span>
  </div>
  <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/80 ">
  <button
@@ -2009,11 +2009,11 @@ const Booking = () => {
  <div className="flex items-center gap-2 flex-wrap">
  <h2 className="text-sm sm:text-base font-bold text-slate-800 ">
  {bookingMode === 'category'
- ? (selectedTier?.name || selectedCar?.segment_name || 'Guaranteed Category Cab')
+ ? (selectedTier?.name || selectedCar?.segment_name || 'Category Tier Cab')
  : (selectedCar.name || `${selectedCar.brand} ${selectedCar.model}`)}
  </h2>
  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
- {bookingMode === 'category' ? 'Guaranteed Category Class' : 'Guaranteed Exact Model'}
+ {bookingMode === 'category' ? 'Category Tier' : 'Exact Model'}
  </span>
  </div>
  <span className="text-xs text-emerald-600 font-medium block mt-0.5">
@@ -2377,7 +2377,7 @@ const Booking = () => {
  <span className="text-base">🪔</span>
  <div>
  <strong className="font-semibold block">{isPeakSeason.label}: {isPeakSeason.name}</strong>
- <span className="text-[11px] text-amber-800 ">Guaranteed timely driver allocation & locked transparent pricing with zero pickup surge.</span>
+ <span className="text-[11px] text-amber-800 ">Priority driver allocation & locked transparent pricing with zero pickup surge.</span>
  </div>
  </div>
  <span className="font-semibold text-[11px] bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg shrink-0 border border-amber-300 ">

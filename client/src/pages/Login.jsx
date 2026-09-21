@@ -296,11 +296,11 @@ const Login = () => {
         {
           icon: Building2,
           title: "Intercity & Outstation Cabs",
-          desc: "Clean commercial cabs for round-trips & one-way travel"
+          desc: "Clean commercial cabs for outstation round-trips & local travel"
         },
         {
           icon: ShieldCheck,
-          title: "Guaranteed On-Time Pickup",
+          title: "On-Time Pickup, Tracked Live",
           desc: "Complimentary 15-min wait time & flight tracking"
         }
       ]

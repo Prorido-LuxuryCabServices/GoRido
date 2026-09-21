@@ -180,7 +180,7 @@ const Blog = () => {
     <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative overflow-hidden bg-[#F3F6FF] pb-20">
       <SEO
         title="Travel Guides, Road Trip Tips & Mobility Insights"
-        description="Read the latest articles on outstation travel, saving on one-way cabs, airport transfer flight delay tips, and dynamic pricing transparency."
+        description="Read the latest articles on outstation travel, round-trip pricing explained, airport transfer flight delay tips, and dynamic pricing transparency."
         schema={schema}
       />
 
@@ -393,8 +393,8 @@ const Blog = () => {
             a: "All highway vehicles are speed-governed at 80 km/h in accordance with national safety norms, equipped with real-time GPS telemetry, and piloted by vetted drivers with at least 5+ years of interstate commercial driving experience."
           },
           {
-            q: "How can one-way cabs save up to 50% compared to traditional taxis?",
-            a: "Conventional taxi operators charge return kilometer fares to cover dead mileage. GoRido algorithmic dispatch pairs passengers on high-density corridors, so you only pay for the exact distance from pickup to drop address."
+            q: "How does GoRido's round-trip pricing avoid the extra charges traditional taxis add?",
+            a: "Conventional taxi operators often quote a one-way fare, then add a separate return kilometer charge to cover dead mileage once you're already on the trip. GoRido bookings are round-trip from the start — the fare shown upfront already includes double the one-way distance plus a small pickup/drop buffer, so there's no surprise return-leg charge added later."
           },
           {
             q: "Can I suggest travel topics or submit guest travel stories to GoRido Blog?",

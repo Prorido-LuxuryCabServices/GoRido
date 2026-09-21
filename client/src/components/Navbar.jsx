@@ -31,8 +31,8 @@ import {
 
 
 const servicesList = [
-  { name: 'Airport Cab Transfer', desc: 'Guaranteed fixed fares & flight tracking', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
-  { name: 'Outstation Cabs', desc: 'One-way & round-trip intercity cabs', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
+  { name: 'Airport Cab Transfer', desc: 'Fixed fares & live flight tracking', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
+  { name: 'Outstation Cabs', desc: 'Round-trip intercity cabs', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
   { name: 'Hourly City Rental', desc: 'Driver on standby for 4h, 8h, or 12h', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
   { name: 'Wedding & Bridal Cars', desc: 'Showstopping bridal cars & guest convoys', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
   { name: 'Private Van Rental', desc: 'Force Urbania & tempo travellers 9-26 seats', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },

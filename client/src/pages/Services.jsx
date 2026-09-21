@@ -45,7 +45,7 @@ const fallbackServices = [
     name: "Airport Cab Transfer",
     icon: Plane,
     badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
-    tagline: "Guaranteed on-time airport pickup and drop-off with live flight tracking",
+    tagline: "On-time airport pickup and drop-off with live flight tracking",
     description: "Never miss a flight or wait at the arrivals terminal. Our polite drivers track your flight status in real time and provide complimentary 15 minutes of wait time with meet & greet at arrival gates.",
     startingPrice: 2985,
     pricingUnit: "flat package (50 km / 2 hrs)",

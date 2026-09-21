@@ -33,7 +33,7 @@ const partnerBenefits = [
   {
     icon: TrendingUp,
     title: 'High-Ticket Intercity Trips',
-    desc: 'Focus on profitable outstation one-way, round-trip, and airport transfers without low-fare city traffic hassle.',
+    desc: 'Focus on profitable outstation round-trip and airport transfers without low-fare city traffic hassle.',
     accent: 'text-blue-600 bg-blue-50 border-blue-100'
   },
   {

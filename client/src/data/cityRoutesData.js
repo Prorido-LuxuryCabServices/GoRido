@@ -6,9 +6,9 @@ export const cityRoutes = [
     distanceKm: 230,
     duration: '3.5 - 4 Hours',
     expressway: 'Yamuna Expressway (6-lane speedway)',
-    tollEstimate: '₹415 (Yamuna Expressway one-way)',
+    tollEstimate: '₹830 (Yamuna Expressway, round trip)',
     overview:
-      'Book a reliable and comfortable Delhi to Agra one-way or round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with zero dead-mileage charges, verified drivers, and instant confirmation.',
+      'Book a reliable and comfortable Delhi to Agra round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with zero dead-mileage charges, verified drivers, and instant confirmation.',
     startingPrice: 5400,
     tariffs: [
       { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
@@ -24,8 +24,8 @@ export const cityRoutes = [
     ],
     faqs: [
       {
-        q: 'How much does a one-way cab from Delhi to Agra cost?',
-        a: 'GoRido outstation packages from Delhi to Agra start at ₹5,400 for a comfortable AC Sedan including 300 KM package distance and driver allowance.',
+        q: 'How much does a round-trip cab from Delhi to Agra cost?',
+        a: 'GoRido outstation packages from Delhi to Agra start at ₹5,400 for a comfortable AC Sedan including 300 KM package distance and driver allowance. Outstation bookings are always round-trip, with the fare covering the full there-and-back distance.',
       },
       {
         q: 'Is toll tax included in the fare?',
@@ -80,7 +80,7 @@ export const cityRoutes = [
     expressway: 'Mumbai-Pune Yashwantrao Chavan Expressway',
     tollEstimate: '₹320',
     overview:
-      'Book the fastest, most reliable Mumbai to Pune one-way and return cab service with GoRido. Enjoy scenic Western Ghats views across the Mumbai-Pune Expressway.',
+      'Book the fastest, most reliable Mumbai to Pune round-trip cab service with GoRido. Enjoy scenic Western Ghats views across the Mumbai-Pune Expressway.',
     startingPrice: 5400,
     tariffs: [
       { category: 'Sedan (Dzire / Amaze)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Clean Interiors, Day DA: ₹500, Night DA: ₹500' },

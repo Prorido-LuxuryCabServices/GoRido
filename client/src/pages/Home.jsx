@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
+import HomeJourneyStory from '../components/HomeJourneyStory';
 import HowItWorks from '../components/HowItWorks';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
@@ -70,6 +71,9 @@ const Home = () => {
 
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
+
+ {/* Scroll-Driven Trip Story: pickup -> journey -> drop-off -> book now */}
+ <HomeJourneyStory />
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />
@@ -161,7 +165,7 @@ const Home = () => {
  </g>
  <g transform="translate(450, 200)">
  <circle cx="0" cy="0" r="3" fill="currentColor" fillOpacity="0.35" />
- <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.32" fontSize="10" fontWeight="bold" fontFamily="sans-serif">₹0 RETURN FARE</text>
+ <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.32" fontSize="10" fontWeight="bold" fontFamily="sans-serif">FULL BREAKUP SHOWN</text>
  </g>
 
  {/* Subtle Matrix Dot Grid on Bottom Right */}

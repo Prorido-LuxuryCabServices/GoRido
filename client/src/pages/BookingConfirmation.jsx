@@ -380,7 +380,7 @@ const BookingConfirmation = () => {
             <section className="rounded-2xl border border-borderColor p-6 lg:col-span-2">
               <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
                 <h3 className="font-bold text-gray-900 text-base">
-                  {booking.bookingMode === 'category' ? 'Guaranteed Fleet Category' : 'Assigned Vehicle Details'}
+                  {booking.bookingMode === 'category' ? 'Category Tier Booking' : 'Assigned Vehicle Details'}
                 </h3>
                 {booking.bookingMode === 'category' && (
                   <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
@@ -413,7 +413,7 @@ const BookingConfirmation = () => {
                   </h4>
                   <p className="text-xs text-gray-500 mt-1">
                     {booking.bookingMode === 'category' && booking.bookedModels
-                      ? `Guaranteed tier models: ${booking.bookedModels}`
+                      ? `Category tier includes: ${booking.bookedModels}`
                       : car.description}
                   </p>
                   <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-gray-700">

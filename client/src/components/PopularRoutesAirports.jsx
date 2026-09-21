@@ -190,7 +190,7 @@ const PopularRoutesAirports = () => {
  Top Intercity Cabs &amp; <span className="text-[#1D61F2] ">Airport Transfers</span>
  </h2>
  <p className="text-slate-500 text-xs sm:text-sm md:text-base mt-2 leading-relaxed">
- Our most booked city pairs and airport rides. Fixed fares, clean cars, and on-time pickup guaranteed.
+ Our most booked city pairs and airport rides. Fixed fares, clean cars, and reliable on-time pickup.
  </p>
  </ScrollBlurReveal>
 

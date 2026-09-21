@@ -34,7 +34,7 @@ const services = [
     title: 'Airport Cab Transfer',
     badge: 'Flight Tracking',
     price: 'From ₹2,985',
-    subtitle: 'Guaranteed on-time airport pickup & drop-off with live flight tracking.',
+    subtitle: 'On-time airport pickup & drop-off with live flight tracking.',
     highlights: ['Live flight delay tracking', '30 mins complimentary wait'],
     image: airportCabImg,
     icon: Plane,
@@ -42,11 +42,11 @@ const services = [
   },
   {
     id: 'intercity-outstation-cabs',
-    title: 'Intercity Outstation Cabs',
-    badge: 'Zero Return Tolls',
+    title: 'Outstation Cabs',
+    badge: 'Transparent Per-KM Rate',
     price: 'From ₹18/km',
-    subtitle: 'Affordable one-way & round-trip highway journeys across 100+ cities.',
-    highlights: ['Pay one-way drop only', 'Verified interstate captains'],
+    subtitle: 'Round-trip highway journeys across 100+ cities with transparent per-km pricing.',
+    highlights: ['Full price breakup before you pay', 'Verified interstate drivers'],
     image: 'https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg',
     icon: MapPin,
     link: '/services#intercity-outstation-cabs',
@@ -233,7 +233,7 @@ const ServiceCards = () => {
  <span className="text-primary ">GoRido</span>
  </h2>
  <p className="text-slate-500 text-sm sm:text-base mt-2 max-w-xl">
- From guaranteed airport transfers and intercity highway cabs to luxury drivers and wedding fleets.
+ From on-time airport transfers and outstation highway cabs to luxury drivers and wedding fleets.
  </p>
  </div>
  <Link

@@ -12,7 +12,12 @@ const ScrollToAnchor = () => {
 
   useEffect(() => {
     if (hash) {
-      const targetId = decodeURIComponent(hash.replace(/^#/, ''));
+      let targetId = hash.replace(/^#/, '');
+      try {
+        targetId = decodeURIComponent(targetId);
+      } catch (_) {
+        // Malformed hash (stray % not part of a valid escape) — fall back to the raw value
+      }
       let attempts = 0;
       const maxAttempts = 25; // Poll up to 2.5s to account for framer-motion / dynamic renders
 

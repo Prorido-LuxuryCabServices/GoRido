@@ -83,7 +83,7 @@ const Banner = () => {
               </span>
               <span className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15">
                 <Clock className="w-4 h-4 text-sky-300" strokeWidth={2} />
-                Guaranteed On-Time Pickup
+                On-Time Pickup, Tracked Live
               </span>
             </motion.div>
 

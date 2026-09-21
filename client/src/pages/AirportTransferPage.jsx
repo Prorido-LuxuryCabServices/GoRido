@@ -329,7 +329,7 @@ const AirportTransferPage = () => {
             </h1>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-              Seamless 24x7 curbside & tarmac connectivity across <strong className="text-slate-800 font-medium">33 Indian airport hubs</strong>. Enjoy guaranteed flight tracking with our <strong className="text-blue-600 font-medium">60-minute complimentary grace period</strong>, inside-terminal personalized meet & greet, and crystal-clear flat fares spanning DEL, BOM, BLR, HYD, CCU, MAA, and more.
+              Seamless 24x7 curbside & tarmac connectivity across <strong className="text-slate-800 font-medium">33 Indian airport hubs</strong>. Enjoy live flight tracking with our <strong className="text-blue-600 font-medium">60-minute complimentary grace period</strong>, inside-terminal personalized meet & greet, and crystal-clear flat fares spanning DEL, BOM, BLR, HYD, CCU, MAA, and more.
             </p>
 
             {/* Flight Shield Assurance Pills */}
@@ -432,7 +432,7 @@ const AirportTransferPage = () => {
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
               <div>
                 <h2 className="text-lg sm:text-xl font-semibold text-slate-800">Instant Airport Fare Engine</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Guaranteed flat rate • Automated tail tracking</p>
+                <p className="text-xs text-slate-500 mt-0.5">Flat rate • Automated tail tracking</p>
               </div>
               <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1D61F2] flex items-center justify-center">
                 <Sparkles className="w-5 h-5" />
@@ -696,7 +696,7 @@ const AirportTransferPage = () => {
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
-                <span>Zero Surge Guaranteed</span>
+                <span>No Surge Pricing</span>
                 <CheckCircle2 className="w-4 h-4" />
               </div>
             </BlurRevealItem>

@@ -280,7 +280,7 @@ const About = () => {
                   Transparent Highway Transit
                 </h3>
                 <p className="text-sm text-[#434655] leading-relaxed mb-6">
-                  Every intercity route is calibrated with upfront toll calculations, state tax inclusions, and zero return dead-mileage charges on one-way trips.
+                  Every intercity route is calibrated with upfront toll calculations, state tax inclusions, and a single round-trip fare that covers the full return leg — no separate dead-mileage add-on after booking.
                 </p>
               </div>
               <div className="flex items-center gap-2 text-[#2563eb] text-xs font-semibold border-t border-slate-100 pt-4">
@@ -300,7 +300,7 @@ const About = () => {
                   <Clock className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#131b2e] mb-2 font-['Plus_Jakarta_Sans',sans-serif]">
-                  Guaranteed Driver Arrival
+                  Driver No-Show Protection
                 </h3>
                 <p className="text-sm text-[#434655] leading-relaxed mb-6">
                   Once confirmed, your ride is locked. In the rare event of an operational anomaly, our automated backup allocation dispatches an immediate upgraded replacement with ₹500 credit.
@@ -308,7 +308,7 @@ const About = () => {
               </div>
               <div className="flex items-center gap-2 text-[#006c49] text-xs font-bold border-t border-blue-100 pt-4">
                 <ShieldCheck className="w-4 h-4" />
-                <span>100% Punctuality SLA Guaranteed</span>
+                <span>On-Time Pickup, Tracked Live</span>
               </div>
             </div>
 
@@ -407,7 +407,7 @@ const About = () => {
                 </li>
                 <li className="flex items-center gap-2 text-sm">
                   <Check className="text-[#006c49] w-4 h-4 shrink-0" />
-                  <span>Zero dead-mileage on one-way rides</span>
+                  <span>Full round-trip fare shown before you book</span>
                 </li>
                 <li className="flex items-center gap-2 text-sm">
                   <Check className="text-[#006c49] w-4 h-4 shrink-0" />

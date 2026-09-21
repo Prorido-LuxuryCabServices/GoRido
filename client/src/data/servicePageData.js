@@ -23,7 +23,7 @@ export const servicePageList = [
     serviceType: "airport_transfer",
     name: "Airport Cab Transfer",
     categoryBadge: "Flight-Tracked Airport Transfers",
-    tagline: "Guaranteed on-time airport pickup and drop-off with automated live flight tracking",
+    tagline: "On-time airport pickup and drop-off with automated live flight tracking",
     heroTitle: "Executive Airport Cab & Cab Transfers",
     heroDescription:
       "Never miss a flight or wait at the arrivals terminal again. GoRido monitors your flight in real-time, adjusts pickup schedules for delays, provides complimentary 15 minutes of wait time, and offers personalized Meet & Greet at terminal gates.",
@@ -715,7 +715,7 @@ export const servicePageList = [
       { label: "Weddings Managed", value: "3,500+" },
       { label: "Floral Styling", value: "Custom Fresh" },
       { label: "Driver Attire", value: "Full Suit & Cap" },
-      { label: "Punctuality", value: "100% Guaranteed" },
+      { label: "Punctuality", value: "On-Time Arrival" },
     ],
     features: [
       "Custom fresh floral car decorations designed to match your wedding color palette",
@@ -777,7 +777,7 @@ export const servicePageList = [
     ],
     whyChooseUs: [
       {
-        title: "Guaranteed Punctuality for Auspicious Timings",
+        title: "Early Arrival for Auspicious Timings",
         desc: "We plan vehicle arrival 45 minutes ahead of Muhurat time to ensure stress-free Baraat and Bidai ceremonies.",
         icon: "clock"
       },
@@ -848,7 +848,7 @@ export const servicePageList = [
       { label: "Luxury Fleet", value: "Mercedes / BMW / Audi" },
       { label: "Driver Vetting", value: "100% Background-Checked" },
       { label: "Cabin Experience", value: "Silent & Sanitized" },
-      { label: "VIP Confidentiality", value: "100% Guaranteed" },
+      { label: "VIP Confidentiality", value: "Tinted & Soundproofed" },
     ],
     features: [
       "White-glove executive drivers trained in diplomatic etiquette",
@@ -921,7 +921,7 @@ export const servicePageList = [
       },
       {
         title: "VIP Meet & Greet Included",
-        desc: "Guaranteed on-time pickup, with your driver standing by with an umbrella and curbside luggage assistance.",
+        desc: "On-time pickup, with your driver standing by with an umbrella and curbside luggage assistance.",
         icon: "userCheck"
       },
       {

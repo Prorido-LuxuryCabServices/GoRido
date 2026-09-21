@@ -318,7 +318,7 @@ const Preloader = ({ onFinish }) => {
               {/* Trust Badges */}
               <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 <span className="bg-white/90 border border-blue-100 shadow-xs px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 flex items-center gap-1.5">
-                  <span className="text-blue-600 font-bold">&#10003;</span> Guaranteed Cabs
+                  <span className="text-blue-600 font-bold">&#10003;</span> Confirmed Bookings
                 </span>
                 <span className="bg-white/90 border border-blue-100 shadow-xs px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 flex items-center gap-1.5">
                   <span className="text-blue-600 font-bold">&#10003;</span> Verified Drivers

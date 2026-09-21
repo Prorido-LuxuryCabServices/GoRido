@@ -40,7 +40,7 @@ const influencerPerks = [
   {
     icon: Award,
     title: 'VIP Driver & Airport Access',
-    desc: 'Zero-stress airport escorts with guaranteed flight delay tracking, luxury lounge pickup, and luggage assistance.',
+    desc: 'Zero-stress airport escorts with live flight delay tracking, luxury lounge pickup, and luggage assistance.',
     accent: 'text-pink-600 bg-pink-50 border-pink-100'
   },
   {

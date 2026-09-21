@@ -70,7 +70,7 @@ const RouteLandingPage = () => {
       <RouteCorridorPattern />
       <SEO
         title={`${route.fromCity} to ${route.toCity} Cab Booking from ${currency}${route.startingPrice} | GoRido`}
-        description={`Book verified one-way and round-trip cabs from ${route.fromCity} to ${route.toCity} via ${route.expressway}. Guaranteed lowest per-km rates, zero return penalty, and AC cars.`}
+        description={`Book verified round-trip cabs from ${route.fromCity} to ${route.toCity} via ${route.expressway}. Transparent per-km rates, zero return penalty, and AC cars.`}
         breadcrumbs={breadcrumbs}
         schema={schemas}
       />
@@ -106,8 +106,8 @@ const RouteLandingPage = () => {
                 <span className="text-base font-extrabold text-primary">{currency}{route.startingPrice}</span>
               </div>
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">
-                <span className="text-xs text-gray-400 block font-medium">Dead Mileage</span>
-                <span className="text-base font-extrabold text-green-600">ZERO (0)</span>
+                <span className="text-xs text-gray-400 block font-medium">Trip Type</span>
+                <span className="text-base font-extrabold text-green-600">Round-Trip</span>
               </div>
             </div>
 

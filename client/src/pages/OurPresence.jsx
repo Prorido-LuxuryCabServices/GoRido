@@ -399,7 +399,7 @@ const OurPresence = () => {
  All 100 Cities &amp; Regional Hubs
  </h2>
  <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
- Guaranteed transparent fares, verified driver background checks, and flight delay protection nationwide.
+ Transparent fares, verified driver background checks, and flight delay protection nationwide.
  </p>
  </div>
 

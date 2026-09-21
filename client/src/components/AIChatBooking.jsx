@@ -111,7 +111,7 @@ const AIChatBooking = () => {
     } else if (chip.includes('Airport')) {
       handleUserSend('What are your airport transfer fares and packages?');
     } else if (chip.includes('Outstation')) {
-      handleUserSend('What are your outstation cab rates and one-way pricing?');
+      handleUserSend('What are your outstation cab rates and round-trip pricing?');
     } else if (chip.includes('Cancellation') || chip.includes('Deposit')) {
       handleUserSend('What is your cancellation policy and security deposit requirement?');
     } else if (chip.includes('Booking')) {
