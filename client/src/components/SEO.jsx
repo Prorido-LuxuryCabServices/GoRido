@@ -2,9 +2,9 @@ import React, { useEffect } from 'react';
 
 const defaultTitle = 'GoRido | Car Rental, Outstation Cabs & Airport Transfers';
 const defaultDescription =
-  'Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified chauffeurs.';
+  'Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers.';
 const defaultKeywords =
-  'car rental, outstation cabs, airport taxi, hourly car hire, GoRido, chauffeur drive, one way taxi, intercity cab service, luxury car rental, self drive';
+  'car rental, outstation cabs, airport taxi, hourly car hire, GoRido, driver drive, one way taxi, intercity cab service, luxury car rental, self drive';
 const defaultImage = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200';
 
 const SEO = ({

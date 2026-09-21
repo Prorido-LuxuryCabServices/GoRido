@@ -25,7 +25,7 @@ const PrivacyPolicy = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">2. How We Use Your Information</h2>
             <ul className="list-disc pl-5 space-y-1 text-gray-600">
-              <li>To dispatch assigned vehicles and send live chauffeur GPS tracking links via SMS/Email.</li>
+              <li>To dispatch assigned vehicles and send live driver GPS tracking links via SMS/Email.</li>
               <li>To compute dynamic fares, process secure payments, and issue official GST Tax Invoices.</li>
               <li>To provide customer support and emergency roadside assistance.</li>
               <li>To prevent fraudulent bookings and ensure driver and passenger safety.</li>

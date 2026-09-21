@@ -208,7 +208,7 @@ const Navbar = () => {
         : ''
     }`}
   >
-    Presence
+    Cities we serve
   </Link>
 
   <Link
@@ -675,7 +675,7 @@ const Navbar = () => {
                 <MapPin size={16} />
               </div>
               <div>
-                <span className="block text-xs font-bold text-slate-800">Our Presence</span>
+                <span className="block text-xs font-bold text-slate-800">Cities we serve</span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">100+ Cities Served</span>
               </div>
             </Link>

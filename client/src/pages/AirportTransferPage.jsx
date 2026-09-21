@@ -1137,7 +1137,7 @@ const AirportTransferPage = () => {
                   <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Quiet acoustic cabin</li>
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Onboard Wi-Fi & device chargers</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> NDA-certified senior driver</li>
+                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> NDA-verified senior driver</li>
                   </ul>
                 </div>
                 <div className="mt-6 pt-3 border-t border-slate-100">

@@ -32,7 +32,7 @@ export const generateInvoicePDF = (booking, stream) => {
 
     // Brand Logo & Subtitle
     doc.fillColor(primaryColor).fontSize(24).font("Helvetica-Bold").text("GoRido", 52, 48);
-    doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text("PREMIUM CHAUFFEUR & AIRPORT MOBILITY", 52, 74);
+    doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text("PREMIUM DRIVER & AIRPORT MOBILITY", 52, 74);
     doc.fillColor(darkColor).fontSize(7.5).font("Helvetica").text("GoRido Mobility Solutions Private Limited", 52, 85);
 
     // Invoice Meta (Top Right)
@@ -83,7 +83,7 @@ export const generateInvoicePDF = (booking, stream) => {
     doc.rect(36, y, 523, 42).fill(lightBg);
     doc.rect(36, y, 523, 42).strokeColor(borderColor).stroke();
 
-    const carName = booking.car ? `${booking.car.brand} ${booking.car.model}` : "Chauffeur Vehicle";
+    const carName = booking.car ? `${booking.car.brand} ${booking.car.model}` : "Driver Vehicle";
     const srvType = booking.serviceType ? booking.serviceType.replace(/_/g, " ").toUpperCase() : "CAB TRANSFER";
     const pickupDateStr = booking.pickupDate ? new Date(booking.pickupDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "N/A";
 
@@ -100,7 +100,7 @@ export const generateInvoicePDF = (booking, stream) => {
         doc.text(`To: ${dropLoc}`, 220, y + 22);
     }
     if (booking.driverName) {
-        doc.fillColor("#059669").font("Helvetica-Bold").text(`Chauffeur: ${booking.driverName}`, 380, y + 22);
+        doc.fillColor("#059669").font("Helvetica-Bold").text(`Driver: ${booking.driverName}`, 380, y + 22);
     }
 
     // 4. Line Items Table Header
@@ -226,12 +226,12 @@ export const generateInvoicePDF = (booking, stream) => {
     doc.fillColor(darkColor).fontSize(7.5).font("Helvetica-Bold").text("Terms & Conditions:", 36, y);
     y += 10;
     doc.fillColor(mutedColor).fontSize(6.8).font("Helvetica");
-    doc.text("1. All tariffs include professional verified chauffeur charges, commercial vehicle insurance, and fuel.", 36, y);
+    doc.text("1. All tariffs include professional verified driver charges, commercial vehicle insurance, and fuel.", 36, y);
     doc.text("2. Parking beyond complimentary airport waiting time and inter-state permits are billed per official receipts.", 36, y + 9);
-    doc.text("3. Free cancellation up to 2 hours prior to scheduled departure. Support: support@gorido.in • +91 9873041678", 36, y + 18);
+    doc.text("3. Cancellations made more than 4 hours before departure receive a full refund; a sliding fee applies closer to departure. Support: support@gorido.in • +91 9873041678", 36, y + 18);
 
     y += 30;
-    doc.fillColor(primaryColor).fontSize(7.5).font("Helvetica-Bold").text("GoRido • 24x7 Airport & City Chauffeur Services • www.gorido.in", 36, y, { align: "center" });
+    doc.fillColor(primaryColor).fontSize(7.5).font("Helvetica-Bold").text("GoRido • 24x7 Airport & City Driver Services • www.gorido.in", 36, y, { align: "center" });
 
     doc.end();
 };

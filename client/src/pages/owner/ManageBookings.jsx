@@ -349,7 +349,7 @@ const ManageBookings = () => {
                 <span className="text-xs font-bold text-emerald-600 uppercase">
                   Booking #{assignModalBooking._id.slice(-8).toUpperCase()}
                 </span>
-                <h3 className="text-xl font-bold text-gray-900">Assign Chauffeur & Vehicle</h3>
+                <h3 className="text-xl font-bold text-gray-900">Assign Driver & Vehicle</h3>
               </div>
               <button
                 type="button"
@@ -372,7 +372,7 @@ const ManageBookings = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  Chauffeur / Driver Name <span className="text-red-500">*</span>
+                  Driver Name <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -386,7 +386,7 @@ const ManageBookings = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  Chauffeur Mobile Number <span className="text-red-500">*</span>
+                  Driver Mobile Number <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="tel"
@@ -487,7 +487,7 @@ const ManageBookings = () => {
               <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-bold uppercase text-emerald-800">
-                    Chauffeur & Dispatch Details
+                    Driver & Dispatch Details
                   </span>
                   <button
                     type="button"

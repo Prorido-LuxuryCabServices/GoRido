@@ -585,7 +585,7 @@ const Booking = () => {
         badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 ',
         car: std.car,
         getPrice: () => std.minPrice,
-        inclusions: 'Tolls, Fuel & Certified Driver Included',
+        inclusions: 'Tolls, Fuel & Verified Driver Included',
         availableFleetCount: std.availableFleetCount
       },
       {

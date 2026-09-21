@@ -221,7 +221,7 @@ const ServiceDetailPage = () => {
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            <span>24x7 Live Fleet Dispatch Active</span>
+            <span>Available 24x7</span>
           </div>
         </div>
       </div>
@@ -614,7 +614,7 @@ const ServiceDetailPage = () => {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs text-slate-500">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <span>Zero surge pricing • Free cancellation up to 6 hours before departure</span>
+                <span>Zero surge pricing</span>
               </div>
 
               <button

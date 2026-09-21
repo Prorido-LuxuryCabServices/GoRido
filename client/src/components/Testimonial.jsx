@@ -302,7 +302,7 @@ const Testimonial = () => {
  <ScrollBlurReveal yOffset={16} blur="8px" className="mt-10 pt-6 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-600 font-medium text-center">
  <div className="flex items-center gap-1.5">
  <ShieldCheck size={16} className="text-emerald-600" />
- <span>100% Verified Rides</span>
+ <span>Verified Rides</span>
  </div>
  <div className="flex items-center gap-1.5">
  <Star size={16} className="text-amber-500 fill-amber-500" />

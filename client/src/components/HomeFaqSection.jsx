@@ -8,7 +8,7 @@ import { PageFaqPattern } from './ContextualBgPatterns';
 const homeFaqs = [
  {
  question: "Are toll taxes, state border permits, and driver allowance included in outstation fares?",
- answer: "Yes! Driver allowance is 100% included in all outstation fares. Toll taxes and state entry permits are presented transparently before booking with zero hidden surcharges or surprise cash demands by the chauffeur.",
+ answer: "Yes! Driver allowance is 100% included in all outstation fares. Toll taxes and state entry permits are presented transparently before booking with zero hidden surcharges or surprise cash demands by the driver.",
  category: "Pricing & Transparency",
  },
  {
@@ -18,17 +18,17 @@ const homeFaqs = [
  },
  {
  question: "What happens if my flight is delayed for an airport pickup?",
- answer: "Our automated flight-tracking system monitors your flight number in real time. Your chauffeur will automatically adjust their arrival time to your actual touchdown, and we provide 15 minutes of complimentary waiting time.",
+ answer: "Our automated flight-tracking system monitors your flight number in real time. Your driver will automatically adjust their arrival time to your actual touchdown, and we provide 15 minutes of complimentary waiting time.",
  category: "Airport Transfers",
  },
  {
- question: "When and how do I receive my chauffeur and vehicle details?",
- answer: "Chauffeur details, vehicle registration number, and a live GPS tracking link are sent directly via SMS and WhatsApp 2 hours prior to your scheduled pickup time. You can call your driver directly at any point.",
- category: "Booking & Chauffeur",
+ question: "When and how do I receive my driver and vehicle details?",
+ answer: "Driver details, vehicle registration number, and a live GPS tracking link are sent directly via SMS and WhatsApp 2 hours prior to your scheduled pickup time. You can call your driver directly at any point.",
+ category: "Booking & Driver",
  },
  {
  question: "What is GoRido's cancellation and refund policy?",
- answer: "We offer 100% free cancellation with instant full refund up to 6 hours before your scheduled pickup time. No cancellation fees, no voucher lock-ins, and no questions asked.",
+ answer: "Cancellations made more than 4 hours before your scheduled pickup receive a full refund. Refunds scale down the closer you cancel to pickup time — see our Cancellation & Refund Policy for the full breakdown.",
  category: "Cancellations & Refunds",
  },
  {

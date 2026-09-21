@@ -590,7 +590,7 @@ export const servicePageList = [
       "Massive dedicated luggage boot space for group suitcases and gear",
       "Chilled multi-ducted air conditioning with roof blowers",
       "Senior-friendly low entry steps and spacious standing aisle height",
-      "Experienced highway drivers certified for ghat and mountain routes"
+      "Experienced highway drivers trusted for ghat and mountain routes"
     ],
     fleet: [
       {
@@ -827,7 +827,7 @@ export const servicePageList = [
     tagline: "Premium cab with driver luxury sedans and flagship SUVs for dignitaries and VIPs",
     heroTitle: "Cab with Driver Luxury Sedans & SUVs",
     heroDescription:
-      "Experience premier comfort and status with GoRido's distinguished luxury fleet. Travel in immaculate Mercedes-Benz, BMW, Audi, and Toyota Fortuner vehicles piloted by certified, discreet professional drivers.",
+      "Experience premier comfort and status with GoRido's distinguished luxury fleet. Travel in immaculate Mercedes-Benz, BMW, Audi, and Toyota Fortuner vehicles piloted by verified, discreet professional drivers.",
     startingPrice: "₹9,999",
     pricingUnit: "per luxury package",
     bgPatternType: "luxury",
@@ -980,7 +980,7 @@ export const servicePageList = [
     heroStats: [
       { label: "Coach Seating", value: "30 to 55 Seats" },
       { label: "Air Suspension", value: "Glide Comfort" },
-      { label: "Driver Crew", value: "2 Certified Drivers" },
+      { label: "Driver Crew", value: "2 Verified Drivers" },
       { label: "Highway Tours", value: "10,000+" },
     ],
     features: [
@@ -1032,7 +1032,7 @@ export const servicePageList = [
     whyChooseUs: [
       {
         title: "Dual-Driver Safety Standard",
-        desc: "Every coach chartered for long-distance or overnight travel includes two certified drivers who rotate to prevent fatigue.",
+        desc: "Every coach chartered for long-distance or overnight travel includes two verified drivers who rotate to prevent fatigue.",
         icon: "shieldCheck"
       },
       {

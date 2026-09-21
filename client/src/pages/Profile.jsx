@@ -550,7 +550,7 @@ const Profile = () => {
             <div className="mb-6">
               <h2 className="text-lg font-bold text-slate-900">Personal Information</h2>
               <p className="text-xs text-slate-500">
-                Update your profile photo and contact details for faster checkout and chauffeur dispatches.
+                Update your profile photo and contact details for faster checkout and driver dispatches.
               </p>
             </div>
 
@@ -806,7 +806,6 @@ const Profile = () => {
                   <ul className="text-[11px] text-slate-700 space-y-1">
                     <li>✓ 5% Points Earning Multiplier</li>
                     <li>✓ Priority Driver Dispatch</li>
-                    <li>✓ Free Cancellation up to 4 hrs before</li>
                   </ul>
                 </div>
 

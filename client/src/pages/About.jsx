@@ -102,7 +102,7 @@ const About = () => {
                     Designed for Travelers Who Value Comfort &amp; Time.
                   </h3>
                   <p className="text-xs sm:text-sm text-[#334155] font-medium mt-2 leading-relaxed">
-                    Every GoRido trip is backed by certified professional highway drivers, sanitized vehicles, live GPS monitoring, and round-the-clock concierge support.
+                    Every GoRido trip is backed by verified professional highway drivers, sanitized vehicles, live GPS monitoring, and round-the-clock concierge support.
                   </p>
                 </div>
 
@@ -227,7 +227,7 @@ const About = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="text-[#006c49] w-4 h-4" />
-                    <span>100% Verified Drivers</span>
+                    <span>Background-Checked Drivers</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Lock className="text-[#2563eb] w-4 h-4" />

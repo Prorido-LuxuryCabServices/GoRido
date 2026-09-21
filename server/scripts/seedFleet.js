@@ -684,7 +684,7 @@ const formatCarDocument = (item) => {
     const features = Array.from(new Set([
         ...includes,
         "Air Conditioning",
-        "Verified Professional Chauffeur",
+        "Verified Professional Driver",
         "24/7 Support & Roadside Assistance",
         "Sanitized Premium Interiors"
     ])).filter(Boolean);
@@ -744,7 +744,7 @@ const formatCarDocument = (item) => {
         includes: includes,
         excludes: excludes,
         location: location,
-        description: `Experience luxury and peace of mind with our chauffeur-driven ${fullName} (${category}, Seating: ${seatingStr}) across India. Fixed transparent tariffs, airport transfers, city packages and outstation journeys.`,
+        description: `Experience luxury and peace of mind with our driver-driven ${fullName} (${category}, Seating: ${seatingStr}) across India. Fixed transparent tariffs, airport transfers, city packages and outstation journeys.`,
         features: features,
         isAvailable: true,
         isAvaliable: true

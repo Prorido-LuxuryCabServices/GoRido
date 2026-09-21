@@ -64,7 +64,7 @@ const partnerSteps = [
   {
     step: '03',
     title: 'Fleet Onboarding',
-    desc: 'Chauffeur briefing on GoRido guest service standards and partner portal credentials.'
+    desc: 'Driver briefing on GoRido guest service standards and partner portal credentials.'
   },
   {
     step: '04',
@@ -80,7 +80,7 @@ const partnerFaqs = [
   },
   {
     q: 'How does GoRido allocate trips to fleet partners?',
-    a: 'Trips are matched dynamically based on vehicle category, operator rating, proximity to the pickup hub, and chauffeur availability, ensuring fair and consistent order volume.'
+    a: 'Trips are matched dynamically based on vehicle category, operator rating, proximity to the pickup hub, and driver availability, ensuring fair and consistent order volume.'
   },
   {
     q: 'What documents are required to complete onboarding?',

@@ -70,7 +70,7 @@ const OwnerAccessRequest = () => {
     <div className="min-h-screen bg-light/40 py-12 px-4 sm:px-6 lg:px-8">
       <SEO
         title="Partner & Owner Access Request | GoRido"
-        description="Apply for owner and fleet partner access to list chauffeur-driven vehicles, manage bookings, and access the GoRido Admin Panel."
+        description="Apply for owner and fleet partner access to list driver-driven vehicles, manage bookings, and access the GoRido Admin Panel."
       />
 
       <div className="max-w-3xl mx-auto space-y-8">
@@ -84,7 +84,7 @@ const OwnerAccessRequest = () => {
             Request Owner & Admin Access
           </h1>
           <p className="text-sm sm:text-base text-gray-600 max-w-xl mx-auto">
-            To ensure the highest safety and chauffeur standards, all fleet owner accounts require review by administrator <strong className="text-gray-900">hussainasghar017@gmail.com</strong>.
+            To ensure the highest safety and driver standards, all fleet owner accounts require review by administrator <strong className="text-gray-900">hussainasghar017@gmail.com</strong>.
           </p>
         </div>
 
@@ -230,7 +230,7 @@ const OwnerAccessRequest = () => {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us about your fleet models, chauffeur experience, or partner requirements..."
+                  placeholder="Tell us about your fleet models, driver experience, or partner requirements..."
                   className="w-full bg-light/60 border border-borderColor rounded-xl px-4 py-3 text-sm text-gray-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 />
               </div>

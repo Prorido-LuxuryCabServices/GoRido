@@ -21,7 +21,7 @@ const FeaturedSection = () => {
  >
  <FeaturedFleetPattern />
  <ScrollBlurReveal duration={0.7} yOffset={24} blur="10px">
- <Title title='Featured Cabs & Fleet' subTitle='Explore our affordable, verified chauffeur-driven cabs available for your next trip.'/>
+ <Title title='Featured Cabs & Fleet' subTitle='Explore our affordable, verified driver-driven cabs available for your next trip.'/>
  </ScrollBlurReveal>
 
  <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-10 sm:mt-18 w-full max-w-7xl'>

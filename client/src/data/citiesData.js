@@ -125,7 +125,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "VIP Leisure",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502647/gorido/cities/udaipur.jpg",
-    "description": "Elite wedding fleets and lake palace chauffeurs for sovereign celebrations and luxury getaways."
+    "description": "Elite wedding fleets and lake palace drivers for sovereign celebrations and luxury getaways."
   },
   {
     "id": "jodhpur",
@@ -145,7 +145,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Heritage",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502648/gorido/cities/jodhpur.jpg",
-    "description": "Historic palace transit and desert safaris backed by vetted, polite royal chauffeurs."
+    "description": "Historic palace transit and desert safaris backed by vetted, polite royal drivers."
   },
   {
     "id": "amritsar",
@@ -246,7 +246,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "VIP Leisure",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502655/gorido/cities/shimla.jpg",
-    "description": "All-weather mountain chauffeurs for luxury Himalayan retreats and Chandigarh corridors."
+    "description": "All-weather mountain drivers for luxury Himalayan retreats and Chandigarh corridors."
   },
   {
     "id": "manali",
@@ -306,7 +306,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Heritage",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502658/gorido/cities/agra.jpg",
-    "description": "Seamless Golden Triangle day tours from Delhi with verified heritage chauffeurs."
+    "description": "Seamless Golden Triangle day tours from Delhi with verified heritage drivers."
   },
   {
     "id": "varanasi",
@@ -427,7 +427,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Heritage",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502664/gorido/cities/mathura.jpg",
-    "description": "Devotional temple circuits with calm, vegetarian, English/Hindi fluent chauffeurs."
+    "description": "Devotional temple circuits with calm, vegetarian, English/Hindi fluent drivers."
   },
   {
     "id": "nainital",
@@ -467,7 +467,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "VIP Leisure",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502666/gorido/cities/mussoorie.jpg",
-    "description": "Luxury heritage hill station chauffeuring with seasoned Himalayan drivers."
+    "description": "Luxury heritage hill station driving with seasoned Himalayan drivers."
   },
   {
     "id": "jammu",
@@ -711,7 +711,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Coastal",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502678/gorido/cities/thiruvananthapuram.jpg",
-    "description": "Technopark IT delegations and Kovalam cliffside luxury resort chauffeur escorts."
+    "description": "Technopark IT delegations and Kovalam cliffside luxury resort driver escorts."
   },
   {
     "id": "coimbatore",
@@ -751,7 +751,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Heritage",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502680/gorido/cities/madurai.jpg",
-    "description": "Pilgrimage VIP handling and heritage hospitality with polite regional chauffeurs."
+    "description": "Pilgrimage VIP handling and heritage hospitality with polite regional drivers."
   },
   {
     "id": "mysore",
@@ -892,7 +892,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Coastal",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502687/gorido/cities/puducherry.jpg",
-    "description": "Chauffeured luxury cruising along the East Coast Road into colonial White Town."
+    "description": "Driver-led luxury cruising along the East Coast Road into colonial White Town."
   },
   {
     "id": "ooty",
@@ -912,7 +912,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "VIP Leisure",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502688/gorido/cities/ooty.jpg",
-    "description": "Scenic 36-hairpin bend mountain drive handled with utmost chauffeur precision."
+    "description": "Scenic 36-hairpin bend mountain drive handled with utmost driver precision."
   },
   {
     "id": "kodaikanal",
@@ -1298,7 +1298,7 @@ export const allCitiesData = [
     "featured": true,
     "tag": "VIP Leisure",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502707/gorido/cities/goa-north.jpg",
-    "description": "Chauffeured open-top convertibles, luxury villa transfers, and international beach clubs."
+    "description": "Driver-led open-top convertibles, luxury villa transfers, and international beach clubs."
   },
   {
     "id": "goa-south",
@@ -1784,7 +1784,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "VIP Leisure",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502732/gorido/cities/gangtok.jpg",
-    "description": "Organic state mountain highways and Tsomgo Lake passes with permitted mountain chauffeurs."
+    "description": "Organic state mountain highways and Tsomgo Lake passes with permitted mountain drivers."
   },
   {
     "id": "shillong",
@@ -1824,7 +1824,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Heritage",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502733/gorido/cities/gaya.jpg",
-    "description": "International Buddhist pilgrimages and Pind Daan ancestral rites with compassionate chauffeurs."
+    "description": "International Buddhist pilgrimages and Pind Daan ancestral rites with compassionate drivers."
   },
   {
     "id": "muzaffarpur",
@@ -2066,7 +2066,7 @@ export const executivePromiseList = [
   },
   {
     "icon": "ShieldCheck",
-    "title": "Uniformed Verified Chauffeurs",
+    "title": "Uniformed Verified Drivers",
     "desc": "100% background-checked, English-fluent drivers in executive attire with personalized name signboards."
   },
   {

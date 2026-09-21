@@ -8,13 +8,13 @@ export const cityRoutes = [
     expressway: 'Yamuna Expressway (6-lane speedway)',
     tollEstimate: '₹415 (Yamuna Expressway one-way)',
     overview:
-      'Book a reliable and comfortable Delhi to Agra one-way or round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with zero dead-mileage charges, verified chauffeurs, and instant confirmation.',
+      'Book a reliable and comfortable Delhi to Agra one-way or round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with zero dead-mileage charges, verified drivers, and instant confirmation.',
     startingPrice: 5400,
     tariffs: [
       { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
       { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', fare: 7200, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'Extra Legroom, Dual AC, Day DA: ₹600, Night DA: ₹600' },
       { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 7800, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Captain Seats, Highway Comfort, Day DA: ₹750, Night DA: ₹750' },
-      { category: 'Executive Luxury (BMW / E-Class)', capacity: '4 Passengers', fare: 39000, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'VIP Chauffeur, Leather Trim, Day DA: ₹1,000, Night DA: ₹1,000' },
+      { category: 'Executive Luxury (BMW / E-Class)', capacity: '4 Passengers', fare: 39000, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'VIP Driver, Leather Trim, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Mathura Vrindavan Temples',
@@ -52,7 +52,7 @@ export const cityRoutes = [
       { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', fare: 5400, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
       { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', fare: 7200, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'High Ground Clearance, Dual AC, Day DA: ₹600, Night DA: ₹600' },
       { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', fare: 7800, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Executive Captain Seats, Day DA: ₹750, Night DA: ₹750' },
-      { category: 'Executive Luxury (Mercedes / Audi)', capacity: '4 Passengers', fare: 39000, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'Luxury Chauffeur, Day DA: ₹1,000, Night DA: ₹1,000' },
+      { category: 'Executive Luxury (Mercedes / Audi)', capacity: '4 Passengers', fare: 39000, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'Luxury Driver, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Neemrana Fort Palace',

@@ -17,7 +17,6 @@ import {
  Zap,
  Car,
  Star,
- Target,
  ArrowLeftRight
 } from 'lucide-react';
 import { allAirportsData } from '../data/airportsData';
@@ -624,10 +623,6 @@ const Hero = () => {
  {/* Bottom Action Row: Trust Indicators + Action Button */}
  <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6 text-xs text-slate-600 ">
- <div className="flex items-center gap-2">
- <Target className="w-4 h-4 text-emerald-600 shrink-0" />
- <span>Free cancellation up to 2 hours before trip</span>
- </div>
  <div className="flex items-center gap-2">
  <ShieldCheck className="w-4 h-4 text-[#1D61F2] shrink-0" />
  <span>Transparent Per-KM Fares</span>

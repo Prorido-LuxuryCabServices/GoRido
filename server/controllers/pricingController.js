@@ -472,7 +472,7 @@ export const computeAirportFareBreakdown = async ({
 
     const standardInclusions = [
         `${freeWaitMins} mins complimentary airport wait`,
-        "Verified Chauffeur Charges",
+        "Verified Driver Charges",
         "Fuel & Standard Baggage Assistance"
     ];
     if (airportEntryFee > 0) standardInclusions.push(`Airport Authority Entry Fee (₹${airportEntryFee})`);

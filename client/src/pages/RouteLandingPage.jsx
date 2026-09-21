@@ -141,7 +141,7 @@ const RouteLandingPage = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">⭐</span>
-                <span><strong>Chauffeurs:</strong> Highway certified & GPS tracked 24/7</span>
+                <span><strong>Drivers:</strong> Highway trusted & GPS tracked 24/7</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">🛡️</span>

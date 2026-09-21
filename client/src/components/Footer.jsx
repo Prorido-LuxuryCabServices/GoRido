@@ -65,7 +65,7 @@ const Footer = () => {
                 Ready for your next journey across 100+ cities?
               </h3>
               <p className="text-sm text-slate-300 max-w-xl">
-                Book verified chauffeur-driven airport transfers, intercity outstation cabs, and hourly rentals with guaranteed upfront fares.
+                Book verified driver-driven airport transfers, intercity outstation cabs, and hourly rentals with guaranteed upfront fares.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">

@@ -39,7 +39,7 @@ const influencerPerks = [
   },
   {
     icon: Award,
-    title: 'VIP Chauffeur & Airport Access',
+    title: 'VIP Driver & Airport Access',
     desc: 'Zero-stress airport escorts with guaranteed flight delay tracking, luxury lounge pickup, and luggage assistance.',
     accent: 'text-pink-600 bg-pink-50 border-pink-100'
   },
@@ -62,11 +62,11 @@ const creatorFaqs = [
   },
   {
     q: 'Can GoRido sponsor cabs for destination weddings or multi-day road trips?',
-    a: 'Yes! For established creators planning high-production road trips (e.g., Manali, Goa, Rajasthan, Char Dham, Ooty), we sponsor dedicated chauffeur-driven vehicles throughout the itinerary.'
+    a: 'Yes! For established creators planning high-production road trips (e.g., Manali, Goa, Rajasthan, Char Dham, Ooty), we sponsor dedicated driver-driven vehicles throughout the itinerary.'
   },
   {
     q: 'What deliverables are expected from partner creators?',
-    a: 'Typically, a mix of Instagram Reels/Stories, YouTube travel vlog integrations, or honest chauffeur experience reviews highlighting safety, punctuality, and comfort.'
+    a: 'Typically, a mix of Instagram Reels/Stories, YouTube travel vlog integrations, or honest driver experience reviews highlighting safety, punctuality, and comfort.'
   }
 ];
 
@@ -132,7 +132,7 @@ const Influencers = () => {
     <div className="min-h-screen bg-gradient-to-b from-[#FAF5FF] via-white to-[#F8FAFC] relative overflow-x-hidden text-slate-800">
       <SEO
         title="GoRido Creator & Influencer Collaboration Program | Drive & Create"
-        description="Collaborate with GoRido. Sponsored luxury road trips, VIP chauffeur escorts, custom discount promo codes, and affiliate earnings for travel & lifestyle creators."
+        description="Collaborate with GoRido. Sponsored luxury road trips, VIP driver escorts, custom discount promo codes, and affiliate earnings for travel & lifestyle creators."
       />
 
       {/* Decorative Non-Overlapping Background Pattern */}

@@ -158,9 +158,9 @@ const OurPresence = () => {
  return (
  <div className="w-full bg-slate-50/50 min-h-screen font-sans text-slate-900 antialiased selection:bg-primary selection:text-white">
  <SEO
- title="Our Presence - 100 Cities Served | Pan-India Executive Mobility"
- description="Explore GoRido's executive chauffeur network operating across 100 premier cities in India. Verified drivers, luxury fleets, and transparent pricing nationwide."
- keywords="GoRido cities, car rental India, outstation cabs 100 cities, airport transfers Bengaluru Mumbai Delhi, corporate chauffeur India"
+ title="Cities We Serve - 100 Cities | Pan-India Executive Mobility"
+ description="Explore GoRido's executive driver network operating across 100 premier cities in India. Verified drivers, luxury fleets, and transparent pricing nationwide."
+ keywords="GoRido cities, car rental India, outstation cabs 100 cities, airport transfers Bengaluru Mumbai Delhi, corporate driver India"
  />
 
  {/* =========================================================================
@@ -289,7 +289,7 @@ const OurPresence = () => {
  Priority Gateways
  </span>
  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
- Primary Tier-1 Chauffeur Hubs
+ Primary Tier-1 Driver Hubs
  </h2>
  </div>
  <p className="text-sm text-slate-600 max-w-md">
@@ -596,7 +596,7 @@ const OurPresence = () => {
  </div>
  <div>
  <h4 className="font-bold text-base text-white">Automated Flight Tracking</h4>
- <p className="text-xs text-slate-300 mt-1">Chauffeurs automatically adjust pickup times for delayed, diverted, or early domestic flights.</p>
+ <p className="text-xs text-slate-300 mt-1">Drivers automatically adjust pickup times for delayed, diverted, or early domestic flights.</p>
  </div>
  </div>
  <div className="flex items-start gap-4">
@@ -604,7 +604,7 @@ const OurPresence = () => {
  <Award className="w-6 h-6 text-emerald-400" />
  </div>
  <div>
- <h4 className="font-bold text-base text-white">Top 1% Vetted Chauffeurs</h4>
+ <h4 className="font-bold text-base text-white">Top 1% Vetted Drivers</h4>
  <p className="text-xs text-slate-300 mt-1">Police background checked, English-speaking, trained for VIP, business and embassy guests.</p>
  </div>
  </div>
@@ -657,7 +657,7 @@ const OurPresence = () => {
  <ShieldCheck size={20} />
  </div>
  <div>
- <h4 className="text-sm font-bold text-slate-900 ">Uniformed Chauffeurs</h4>
+ <h4 className="text-sm font-bold text-slate-900 ">Uniformed Drivers</h4>
  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
  100% background-checked, English-fluent drivers in executive attire with signboards.
  </p>
@@ -711,7 +711,7 @@ const OurPresence = () => {
 
  <div className="space-y-3 pt-2">
  <a
- href="https://wa.me/919873041678?text=Hello%20GoRido%20Concierge,%20I%20would%20like%20to%20inquire%20about%20a%20luxury%20chauffeur%20inquiry"
+ href="https://wa.me/919873041678?text=Hello%20GoRido%20Concierge,%20I%20would%20like%20to%20inquire%20about%20a%20luxury%20driver%20inquiry"
  target="_blank"
  rel="noopener noreferrer"
  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-all shadow-md active:scale-98"

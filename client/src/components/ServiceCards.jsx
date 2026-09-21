@@ -54,9 +54,9 @@ const services = [
   {
     id: 'hourly-cabs',
     title: 'Hourly City Cabs',
-    badge: 'Chauffeur on Standby',
+    badge: 'Driver on Standby',
     price: 'From ₹2,800',
-    subtitle: 'Dedicated cab and chauffeur on standby for city travel & multiple errands.',
+    subtitle: 'Dedicated cab and driver on standby for city travel & multiple errands.',
     highlights: ['Multiple stops in city', '8h / 10h / 12h / Full Day packages'],
     image: hourlyCabImg,
     icon: Clock,
@@ -90,17 +90,17 @@ const services = [
  badge: 'Decorated Convoys',
  price: 'From ₹7,999',
  subtitle: 'Exquisite decorated bridal luxury cars and coordinated VIP guest convoys.',
- highlights: ['Custom floral car decor', 'Uniformed executive chauffeurs'],
+ highlights: ['Custom floral car decor', 'Uniformed executive drivers'],
  image: weddingCarImg,
  icon: Heart,
  link: '/services#wedding-car-rental',
  },
  {
  id: 'chauffeur-luxury-rental',
- title: 'Chauffeur-Driven Luxury',
+ title: 'Driver-Driven Luxury',
  badge: 'Flagship Fleet',
  price: 'From ₹9,999',
- subtitle: 'Mercedes E/S-Class, BMW & Audi flagship sedans with elite chauffeurs.',
+ subtitle: 'Mercedes E/S-Class, BMW & Audi flagship sedans with elite drivers.',
  highlights: ['Mercedes & BMW options', 'Immaculate white-glove service'],
  image: luxuryCarImg,
  icon: Award,
@@ -233,7 +233,7 @@ const ServiceCards = () => {
  <span className="text-primary ">GoRido</span>
  </h2>
  <p className="text-slate-500 text-sm sm:text-base mt-2 max-w-xl">
- From guaranteed airport transfers and intercity highway cabs to luxury chauffeurs and wedding fleets.
+ From guaranteed airport transfers and intercity highway cabs to luxury drivers and wedding fleets.
  </p>
  </div>
  <Link

@@ -177,7 +177,7 @@ export const sendBookingConfirmationEmail = async ({ booking, customerEmail }) =
                         </table>
 
                         <p class="support-note">
-                            🚗 <strong>Driver Dispatch Notice:</strong> Your chauffeur details and vehicle registration number will be assigned and shared via SMS/Email before pickup.
+                            🚗 <strong>Driver Dispatch Notice:</strong> Your driver details and vehicle registration number will be assigned and shared via SMS/Email before pickup.
                         </p>
 
                         <div style="text-align: center; margin-top: 10px;">
@@ -187,7 +187,7 @@ export const sendBookingConfirmationEmail = async ({ booking, customerEmail }) =
                         </div>
                     </div>
                     <div class="footer">
-                        GoRido Mobility Services • Pan-India Executive Chauffeur Services • +91 9873041678
+                        GoRido Mobility Services • Pan-India Executive Driver Services • +91 9873041678
                     </div>
                 </div>
             </body>
@@ -306,16 +306,16 @@ export const sendDriverAssignedEmail = async ({ booking, customerEmail }) => {
             <body>
                 <div class="card">
                     <div class="header">
-                        <h1>Chauffeur & Cab Assigned! 🚖</h1>
+                        <h1>Driver & Cab Assigned! 🚖</h1>
                         <p style="margin: 6px 0 0 0; font-size: 13px; opacity: 0.9;">Booking #${bookingShortId}</p>
                     </div>
                     <div class="content">
                         <p style="font-size: 15px; color: #334155; margin-top: 0;">
-                            Hello <strong>${booking.customerName || 'Guest'}</strong>, your verified chauffeur has been dispatched for your upcoming GoRido trip:
+                            Hello <strong>${booking.customerName || 'Guest'}</strong>, your verified driver has been dispatched for your upcoming GoRido trip:
                         </p>
 
                         <div class="driver-card">
-                            <div class="driver-name">👤 ${booking.driverName || 'Chauffeur Assigned'}</div>
+                            <div class="driver-name">👤 ${booking.driverName || 'Driver Assigned'}</div>
                             <div class="driver-row">
                                 <span class="driver-label">📞 Mobile Number:</span>
                                 <span class="driver-val"><a href="tel:${booking.driverPhone}" style="color: #047857; text-decoration: underline;">${booking.driverPhone || 'Shared shortly'}</a></span>
@@ -327,7 +327,7 @@ export const sendDriverAssignedEmail = async ({ booking, customerEmail }) => {
                             ${booking.driverETA ? `<div class="driver-row"><span class="driver-label">⏱️ Expected Arrival:</span><span class="driver-val">${booking.driverETA}</span></div>` : ''}
                             
                             <div style="text-align: center; margin-top: 12px;">
-                                <a href="tel:${booking.driverPhone}" class="call-btn">📞 Call Chauffeur Directly</a>
+                                <a href="tel:${booking.driverPhone}" class="call-btn">📞 Call Driver Directly</a>
                             </div>
                         </div>
 
@@ -346,9 +346,9 @@ export const sendDriverAssignedEmail = async ({ booking, customerEmail }) => {
 
         if (mailer) {
             const info = await mailer.transporter.sendMail({
-                from: `"GoRido Chauffeur Dispatch" <${mailer.fromEmail}>`,
+                from: `"GoRido Driver Dispatch" <${mailer.fromEmail}>`,
                 to: targetEmail,
-                subject: `Chauffeur Assigned for Booking #${bookingShortId}: ${booking.driverName || 'Driver'} (${booking.vehicleNumber || ''})`,
+                subject: `Driver Assigned for Booking #${bookingShortId}: ${booking.driverName || 'Driver'} (${booking.vehicleNumber || ''})`,
                 html: emailContent
             });
             console.log(`Driver assignment email sent to ${targetEmail}. ID: ${info.messageId}`);

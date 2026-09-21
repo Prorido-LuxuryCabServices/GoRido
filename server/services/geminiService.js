@@ -11,7 +11,7 @@ Company Information:
 - Services Offered: Airport Transfers, Outstation (always round-trip; billed as double the one-way distance plus a 30km/2hr pickup-drop buffer), Local Hourly Rentals (4h/40km, 8h/80km, 12h/120km), Daily Rentals, Driver-driven & Luxury cars.
 - IMPORTANT: GoRido does not offer one-way outstation trips. If asked, explain that outstation trips are always round-trip and quoted with a full per-km breakup.
 - 24/7 Helpline / WhatsApp: +91 9873041678
-- Website features: Transparent pricing, verified chauffeurs, instant confirmation.
+- Website features: Transparent pricing, verified drivers, instant confirmation.
 
 Tone & Style:
 - Professional, welcoming, helpful, and concise.
@@ -216,11 +216,11 @@ async function executeTool(name, args) {
 
     if (name === "getGoRidoPolicies") {
       const policies = {
-        cancellation: "Cancellation Policy: Free cancellation up to 24 hours prior to scheduled pickup time with 100% refund. Cancellations made within 24 hours may attract a nominal 10% fee. No-shows are non-refundable.",
-        fuel_and_tolls: "Fuel & Toll Policy: For Chauffeur-driven Airport Transfers & Fixed Outstation trips, fuel and tolls are typically inclusive as indicated in the booking summary. For Daily Self-Drive rentals, fuel is on a 'same-to-same' level basis.",
-        security_deposit: "Security Deposit: ₹0 (Zero) security deposit for all chauffeur-driven cab bookings. For Self-Drive rentals, a refundable security deposit of ₹3,000 - ₹10,000 (depending on car category) is held and refunded within 48 hours after vehicle inspection.",
+        cancellation: "Cancellation Policy: Cancellations made more than 4 hours before scheduled pickup receive a 100% refund. Cancellations 2-4 hours before pickup receive an 80% refund. Cancellations under 2 hours before pickup, or after the driver is dispatched, receive a 50% refund. No-shows are non-refundable.",
+        fuel_and_tolls: "Fuel & Toll Policy: For Driver-driven Airport Transfers & Fixed Outstation trips, fuel and tolls are typically inclusive as indicated in the booking summary. For Daily Self-Drive rentals, fuel is on a 'same-to-same' level basis.",
+        security_deposit: "Security Deposit: ₹0 (Zero) security deposit for all driver-driven cab bookings. For Self-Drive rentals, a refundable security deposit of ₹3,000 - ₹10,000 (depending on car category) is held and refunded within 48 hours after vehicle inspection.",
         documents_required: "Documents Required: (1) Valid original Driver's License (for self-drive, minimum 1 year old), (2) Govt ID (Aadhaar Card, Passport, or Voter ID). Minimum age requirement is 21 years.",
-        driver_allowance: "Driver Allowance & Night Charges: Chauffeur day allowance is included in daily rates. Night allowance of ₹600 applies if the vehicle is driven between 10:00 PM and 06:00 AM.",
+        driver_allowance: "Driver Allowance & Night Charges: Driver day allowance is included in daily rates. Night allowance of ₹600 applies if the vehicle is driven between 10:00 PM and 06:00 AM.",
         general: "GoRido offers 24/7 roadside assistance, sanitized fleet, GPS-tracked vehicles, and transparent billing with no hidden surprises."
       };
       return { topic: args.topic, policy: policies[args.topic] || policies.general };

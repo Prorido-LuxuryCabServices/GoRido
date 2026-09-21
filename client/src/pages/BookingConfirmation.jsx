@@ -712,7 +712,7 @@ const BookingConfirmation = () => {
         <div className="border-t border-slate-200 pt-3 text-[10px] text-slate-500 leading-relaxed">
           <p className="font-bold text-slate-700 mb-0.5">Terms & Instructions:</p>
           <p>1. All rides include sanitized commercial vehicles, verified drivers, passenger insurance, and fuel.</p>
-          <p>2. Free cancellation up to 2 hours prior to scheduled departure. Beyond 2 hours, standard nominal cancellation fees apply.</p>
+          <p>2. Cancellations made more than 4 hours before scheduled departure receive a full refund; a sliding fee applies closer to departure.</p>
           <p>3. Parking beyond complimentary airport waiting and inter-state permit charges are payable as per actual receipts.</p>
           <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 text-slate-400">
             <span>Computer generated digital invoice in compliance with CGST Rules, 2017.</span>

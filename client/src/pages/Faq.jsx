@@ -61,8 +61,8 @@ const faqGroups = [
     accent: 'border-indigo-500 text-indigo-600 bg-indigo-50',
     tag: 'Airport Flights',
     questions: [
-      ['What happens if my flight is delayed?', 'Our operations system automatically tracks your flight number in real time. Your chauffeur will adjust their arrival time accordingly, and we include 15 minutes of complimentary waiting time from the actual flight touch-down.'],
-      ['Where will I meet my chauffeur at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details and live tracking links are SMSed 2 hours before pickup.'],
+      ['What happens if my flight is delayed?', 'Our operations system automatically tracks your flight number in real time. Your driver will adjust their arrival time accordingly, and we include 15 minutes of complimentary waiting time from the actual flight touch-down.'],
+      ['Where will I meet my driver at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details and live tracking links are SMSed 2 hours before pickup.'],
       ['Is there sufficient luggage space in airport cabs?', 'Yes. Our Sedan models accommodate 2-3 standard suitcases, while our SUV and Innova models easily hold 4-6 large suitcases.'],
     ],
   },

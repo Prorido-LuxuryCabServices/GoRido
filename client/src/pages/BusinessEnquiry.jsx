@@ -29,7 +29,7 @@ const corporatePillars = [
   {
     icon: Briefcase,
     title: 'Executive & CXO Travel',
-    desc: 'Bespoke chauffeur-driven luxury sedans and premium SUVs for C-level executives with flight delay buffering.',
+    desc: 'Bespoke driver-driven luxury sedans and premium SUVs for C-level executives with flight delay buffering.',
     accent: 'text-blue-600 bg-blue-50 border-blue-100'
   },
   {
@@ -62,8 +62,8 @@ const corporateFaqs = [
     a: 'Yes! GoRido operates across 100+ cities and tier-1/2 industrial corridors nationwide. Your account manager handles intercity transfers seamlessly under one national master contract.'
   },
   {
-    q: 'What chauffeur safety standards and compliance do you adhere to?',
-    a: 'Every corporate chauffeur undergoes comprehensive criminal background verification, defensive driving certification, uniform standards, and GPS telematics speed monitoring.'
+    q: 'What driver safety standards and compliance do you adhere to?',
+    a: 'Every corporate driver undergoes comprehensive criminal background verification, defensive driving certification, uniform standards, and GPS telematics speed monitoring.'
   },
   {
     q: 'Do you provide on-site transport managers for large conferences?',
@@ -154,7 +154,7 @@ const BusinessEnquiry = () => {
           </h1>
 
           <p className="mt-4 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
-            Elevate your enterprise mobility with verified chauffeurs, flight-tracked airport transfers, dedicated account managers, and transparent GST e-invoicing across 100+ cities.
+            Elevate your enterprise mobility with verified drivers, flight-tracked airport transfers, dedicated account managers, and transparent GST e-invoicing across 100+ cities.
           </p>
 
           {/* Quick Metrics Bar */}
@@ -356,7 +356,7 @@ const BusinessEnquiry = () => {
                   Executive Standard
                 </span>
                 <p className="text-xs font-semibold text-white/95 leading-snug">
-                  Pristine Executive Vehicles &amp; White-Glove Corporate Chauffeurs
+                  Pristine Executive Vehicles &amp; White-Glove Corporate Drivers
                 </p>
               </div>
             </div>

@@ -368,7 +368,7 @@ const MyBookings = () => {
                       ) : booking.status !== 'cancelled' ? (
                         <p className="text-[11px] text-gray-400 italic flex items-center gap-1">
                           <Car size={13} className="text-slate-400 shrink-0" />
-                          <span>Chauffeur will be assigned & sent via SMS/WhatsApp before pickup.</span>
+                          <span>Driver will be assigned & sent via SMS/WhatsApp before pickup.</span>
                         </p>
                       ) : null}
                     </div>
@@ -459,7 +459,7 @@ const MyBookings = () => {
                           }`}>
                             3
                           </div>
-                          <span className="text-[10px] font-bold text-slate-700 mt-1">Chauffeur Ready</span>
+                          <span className="text-[10px] font-bold text-slate-700 mt-1">Driver Ready</span>
                         </div>
 
                         {/* Step 4 */}
@@ -603,7 +603,7 @@ const MyBookings = () => {
                 <textarea
                   value={reviewText}
                   onChange={(e) => setReviewText(e.target.value)}
-                  placeholder="The chauffeur was punctual, car was clean and comfortable..."
+                  placeholder="The driver was punctual, car was clean and comfortable..."
                   rows="3"
                   className="w-full rounded-xl border border-slate-200 p-3 text-xs outline-none focus:border-primary focus:bg-white bg-slate-50 transition"
                 />

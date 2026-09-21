@@ -64,7 +64,7 @@ const Home = () => {
  <main className="overflow-x-hidden">
  <SEO
  title="GoRido | Car Rental, Outstation Cabs & Airport Transfers"
- description="Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified chauffeurs."
+ description="Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers."
  schema={schema}
  />
 

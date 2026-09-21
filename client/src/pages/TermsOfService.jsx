@@ -35,7 +35,7 @@ const TermsOfService = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">3. User Responsibilities & Code of Conduct</h2>
             <p>
-              Passengers must adhere to standard safety guidelines, wear seatbelts, and treat chauffeurs with dignity and respect. Smoking, illegal substances, and hazardous materials are strictly prohibited inside all GoRido vehicles.
+              Passengers must adhere to standard safety guidelines, wear seatbelts, and treat drivers with dignity and respect. Smoking, illegal substances, and hazardous materials are strictly prohibited inside all GoRido vehicles.
             </p>
           </section>
 

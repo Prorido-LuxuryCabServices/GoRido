@@ -38,7 +38,7 @@ const CancellationRefund = () => {
                     <td className="p-3">20% of Base Fare</td>
                   </tr>
                   <tr>
-                    <td className="p-3 font-semibold">&lt; 2 Hours Before Pickup or Chauffeur Dispatched</td>
+                    <td className="p-3 font-semibold">&lt; 2 Hours Before Pickup or Driver Dispatched</td>
                     <td className="p-3 text-red-600 font-bold">50% Refund</td>
                     <td className="p-3">50% of Booking Amount</td>
                   </tr>

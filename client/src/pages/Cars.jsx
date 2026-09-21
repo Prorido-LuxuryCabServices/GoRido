@@ -500,7 +500,7 @@ const Cars = () => {
  {/* Cars Counter */}
  <div className="flex items-center justify-between mt-6 text-sm text-gray-500">
  <p>
- Showing <strong>{filteredCars.length}</strong> cab{filteredCars.length !== 1 ? 's' : ''} available with verified chauffeurs
+ Showing <strong>{filteredCars.length}</strong> cab{filteredCars.length !== 1 ? 's' : ''} available with verified drivers
  </p>
  </div>
 
@@ -812,7 +812,7 @@ const Cars = () => {
  
  <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
  <div className="flex items-center justify-between">
- <span className="text-slate-400">Chauffeur:</span>
+ <span className="text-slate-400">Driver:</span>
  <span className="font-bold text-slate-800">Uniformed & Groomed</span>
  </div>
  <div className="flex items-center justify-between">
@@ -848,7 +848,7 @@ const Cars = () => {
  },
  {
  q: "Is air conditioning (AC) kept on during steep hill climbs (Ooty, Manali, Shimla)?",
- a: "Air conditioning remains on throughout all plains, expressways, and regular highways. During exceptionally steep, high-gradient hill climbs, chauffeurs may temporarily regulate the AC blower to prevent engine overheating, in accordance with standard automotive safety protocols."
+ a: "Air conditioning remains on throughout all plains, expressways, and regular highways. During exceptionally steep, high-gradient hill climbs, drivers may temporarily regulate the AC blower to prevent engine overheating, in accordance with standard automotive safety protocols."
  },
  {
  q: "Are all vehicles verified, sanitized, and commercially permitted?",
@@ -860,7 +860,7 @@ const Cars = () => {
  },
  {
  q: "Do you offer group vans (Force Urbania) and charter coaches (Volvo)?",
- a: "Yes, our fleet includes 9 to 26-seater Force Urbania and luxury Tempo Travellers, as well as 35 to 55-seater Volvo and BharatBenz air-suspension coaches with certified dual-driver crews for large group travel."
+ a: "Yes, our fleet includes 9 to 26-seater Force Urbania and luxury Tempo Travellers, as well as 35 to 55-seater Volvo and BharatBenz air-suspension coaches with verified dual-driver crews for large group travel."
  }
  ]}
  />
