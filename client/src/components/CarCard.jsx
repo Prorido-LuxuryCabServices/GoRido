@@ -112,9 +112,12 @@ const CarCard = ({ car, index = 0 }) => {
             )}
 
             {/* Pricing Banner */}
-            <div className="absolute bottom-3 right-3 bg-slate-900/90 backdrop-blur-md text-white px-3.5 py-1.5 rounded-2xl text-right border border-white/10 shadow-md">
-              <span className="text-[10px] text-slate-300 font-medium block">Airport starting</span>
-              <span className="font-extrabold text-sm sm:text-base text-white">{currency}{tierInfo.startingAirport.toLocaleString('en-IN')}</span>
+            <div className="absolute bottom-3 right-3 bg-slate-950/85 backdrop-blur-md text-white px-3 py-1.5 rounded-xl text-right border border-white/10 shadow-md">
+              <div className="flex items-baseline justify-end gap-1">
+                <span className="font-extrabold text-sm sm:text-base text-white">{currency}{(car.outstation_base_price || car.pricePerDay || (tierInfo.perKm * 300)).toLocaleString('en-IN')}</span>
+                <span className="text-[10px] text-slate-300">/day</span>
+              </div>
+              <span className="text-[9px] text-emerald-300 font-semibold block leading-tight">2-Way Base (300 km + 2hr)</span>
             </div>
           </div>
 
@@ -133,9 +136,12 @@ const CarCard = ({ car, index = 0 }) => {
                 <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-lg">
                   {currency}{tierInfo.perKm}/km
                 </span>
-                <span className="block text-[10px] font-semibold text-slate-600 mt-1">Round-Trip Rate</span>
-                <span className="block text-[9.5px] font-medium text-slate-500 mt-0.5">
-                  Min 300 km/day • Day DA: +{currency}{tierInfo.dayDA}
+                <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
+                <span className="block text-[9px] font-medium text-slate-500 mt-0.5">
+                  Min 300 km/day • +30 km & 2h buffer
+                </span>
+                <span className="block text-[9px] font-medium text-slate-500">
+                  Day DA: +{currency}{tierInfo.dayDA}
                 </span>
               </div>
             </div>

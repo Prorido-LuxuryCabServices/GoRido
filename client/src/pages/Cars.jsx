@@ -586,7 +586,7 @@ const Cars = () => {
  <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right shadow-sm">
  <span className="font-bold text-base">{currency}{car.pricePerDay || 5400}</span>
  <span className="text-[10px] text-gray-300"> / day</span>
- <span className="block text-[9px] text-slate-300 font-medium">Round-Trip Base (300 km)</span>
+ <span className="block text-[9px] text-emerald-300 font-semibold">2-Way Base (300 km + 2hr)</span>
  </div>
  </div>
 
@@ -609,8 +609,11 @@ const Cars = () => {
  <span className="text-xs font-bold text-gray-800 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md inline-block">
  {currency}{car.extra_km_rate || car.pricePerKm || 18}/km
  </span>
- <span className="block text-[10px] font-semibold text-slate-600 mt-1">Round-Trip Rate</span>
- <span className="block text-[9.5px] text-slate-500 font-medium">
+ <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
+ <span className="block text-[9px] font-medium text-slate-500 mt-0.5">
+ Min 300 km/day • +30 km & 2h buffer
+ </span>
+ <span className="block text-[9px] font-medium text-slate-500">
  Day DA: +{currency}{car.driver_allowance_day || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)}
  </span>
  </div>

@@ -27,8 +27,8 @@ export const servicePageList = [
     heroTitle: "Executive Airport Cab & Cab Transfers",
     heroDescription:
       "Never miss a flight or wait at the arrivals terminal again. GoRido monitors your flight in real-time, adjusts pickup schedules for delays, provides complimentary 15 minutes of wait time, and offers personalized Meet & Greet at terminal gates.",
-    startingPrice: "₹799",
-    pricingUnit: "all-inclusive flat package",
+    startingPrice: "₹2,985",
+    pricingUnit: "doorstep flat package (50 km / 2 hrs)",
     bgPatternType: "airport",
     theme: {
       primary: "blue-600",
@@ -46,16 +46,16 @@ export const servicePageList = [
     heroStats: [
       { label: "On-Time Rate", value: "99.8%" },
       { label: "Complimentary Wait", value: "15 Mins" },
-      { label: "Airports Served", value: "33 Hubs" },
-      { label: "Driver Rating", value: "4.92 ★" },
+      { label: "Airports Served", value: "100+ Hubs" },
+      { label: "Verified Drivers", value: "100% Commercial" },
     ],
     features: [
       "Real-time flight arrival & delay synchronization",
       "Complimentary 15-minute terminal waiting time",
       "Meet & Greet service with personalized passenger placard",
-      "Pre-cooled, sanitized cabin with generous boot space",
+      "Clean, sanitized AC cabin with generous boot space",
       "Assistance with luggage loading and terminal drop-off",
-      "Transparent toll & parking inclusive billing"
+      "Transparent toll & airport parking billing"
     ],
     fleet: [
       {
@@ -119,13 +119,13 @@ export const servicePageList = [
         icon: "userCheck"
       },
       {
-        title: "Zero Surge & Fixed Tariffs",
-        desc: "Late-night landing or peak holiday rush, your booked price stays 100% fixed with transparent invoice items.",
+        title: "Zero Surge & Transparent Tariffs",
+        desc: "Late-night landing or peak holiday rush, your booked price stays 100% transparent with itemized airport invoice.",
         icon: "shield"
       },
       {
         title: "24/7 Airport Terminal Dispatch",
-        desc: "Round-the-clock ground dispatch coordinators stationed across major Indian airport hubs for swift handoffs.",
+        desc: "Round-the-clock ground dispatch coordinators stationed across 100+ Indian airport hubs for swift handoffs.",
         icon: "clock"
       }
     ],
@@ -157,15 +157,15 @@ export const servicePageList = [
     id: "intercity-outstation-cabs",
     slug: "intercity-outstation-cabs",
     aliases: ["outstation-cabs", "outstation", "oneway-cabs", "intercity-cabs"],
-    serviceType: "outstation_oneway",
-    name: "Intercity Outstation Cabs",
-    categoryBadge: "Pan-India Outstation Cabs",
-    tagline: "Affordable intercity one-way and round-trip journeys across 100+ Indian cities",
-    heroTitle: "Reliable Intercity One-Way & Roundtrip Cabs",
+    serviceType: "outstation_roundtrip",
+    name: "Intercity Outstation Round-Trip Cabs",
+    categoryBadge: "2-Way Round-Trip Outstation Cabs",
+    tagline: "Dedicated 2-way round-trip highway cabs across 100+ cities with 300 km/day base and 30km + 2hr operational buffer",
+    heroTitle: "Reliable 2-Way Round-Trip Intercity Cabs",
     heroDescription:
-      "Travel between cities in complete serenity. Pay only for the one-way distance with zero return fare charges, or book multi-day round-trips with vetted highway drivers who know every hill station turn, expressway shortcut, and clean food stop.",
-    startingPrice: "₹18 / km",
-    pricingUnit: "transparent per-km billing",
+      "Travel between cities in complete peace of mind. Every outstation booking includes a transparent 2-way round-trip tariff with standard 300 km/day base, 30 km garage buffer, 2-hour duty window buffer, and vetted highway drivers who know every highway shortcut and clean food stop.",
+    startingPrice: "₹5,400 / day",
+    pricingUnit: "2-Way Round-Trip (300 km included)",
     bgPatternType: "outstation",
     theme: {
       primary: "violet-600",
@@ -182,36 +182,36 @@ export const servicePageList = [
     heroVideo: getCloudinaryUrl("/videos/intercity_outstation.mp4"),
     heroStats: [
       { label: "Cities Connected", value: "100+ Hubs" },
-      { label: "One-Way Savings", value: "Up to 45%" },
+      { label: "Operational Buffer", value: "30km + 2hr" },
       { label: "Verified Drivers", value: "10,000+" },
       { label: "Intercity Trips", value: "250K+" },
     ],
     features: [
-      "Zero return fare on all one-way intercity routes",
-      "Doorstep pickup and drop to any destination address",
-      "Live GPS tracking and SOS emergency response",
-      "Experienced highway drivers with verified credentials",
-      "Spacious air-conditioned vehicles with regular maintenance",
-      "Transparent toll, tax, and driver allowance breakdown (Day DA & Night DA)"
+      "Strictly transparent 2-way round-trip pricing (Min 300 km/day base)",
+      "Includes standard 30 km (15 km pickup + 15 km drop) garage travel buffer",
+      "Includes 2 hours (1 hr pickup + 1 hr drop) operational duty window buffer",
+      "Doorstep pickup and drop to your exact address / flat",
+      "Experienced highway drivers with verified commercial credentials",
+      "Transparent toll, interstate tax, and driver allowance breakdown (Day DA & Night DA)"
     ],
     fleet: [
       {
         name: "Highway Sedan",
         models: "Maruti Dzire / Honda Amaze / Aura",
-        price: "₹18 / km",
-        perKm: "Min 300 km/day (Day DA: ₹500, Night DA: ₹500)",
+        price: "₹5,400 / day (₹18/km)",
+        perKm: "Min 300 km/day • 2-Way + 30km & 2h buffer (Day DA: ₹500)",
         seats: "4 Passengers",
         luggage: "2 Large Bags",
         ac: "Efficient AC Cabin",
         tag: "Best Value",
         image: fleetDzire,
-        features: ["Zero return fare", "Music system", "FastTag equipped"]
+        features: ["2-Way Round-Trip", "Music system", "FastTag equipped"]
       },
       {
         name: "Family Comfort SUV",
         models: "Maruti Ertiga / Kia Carens",
-        price: "₹24 / km",
-        perKm: "Min 300 km/day (Day DA: ₹600, Night DA: ₹600)",
+        price: "₹7,200 / day (₹24/km)",
+        perKm: "Min 300 km/day • 2-Way + 30km & 2h buffer (Day DA: ₹600)",
         seats: "6 Passengers",
         luggage: "4 Large Bags",
         ac: "Roof-mounted AC",
@@ -222,8 +222,8 @@ export const servicePageList = [
       {
         name: "Grand Cruiser Innova",
         models: "Toyota Innova Crysta / Hycross",
-        price: "₹26 - ₹30 / km",
-        perKm: "Min 300 km/day (Day DA: ₹750, Night DA: ₹750)",
+        price: "₹8,400 / day (₹28/km)",
+        perKm: "Min 300 km/day • 2-Way + 30km & 2h buffer (Day DA: ₹750)",
         seats: "7 Passengers",
         luggage: "5 Large Bags",
         ac: "Dual AC Climate Control",
@@ -234,8 +234,8 @@ export const servicePageList = [
       {
         name: "Executive Luxury Tourer",
         models: "Mercedes-Benz E-Class / BMW 5-Series",
-        price: "₹130 - ₹150 / km",
-        perKm: "Min 300 km/day (Day DA: ₹1,000, Night DA: ₹1,000)",
+        price: "₹39,000 / day (₹130/km)",
+        perKm: "Min 300 km/day • 2-Way + 30km & 2h buffer (Day DA: ₹1,000)",
         seats: "4 Passengers",
         luggage: "3 Bags",
         ac: "Multi-Zone Climate Control",
@@ -246,8 +246,8 @@ export const servicePageList = [
     ],
     whyChooseUs: [
       {
-        title: "Zero Return Fare Charges",
-        desc: "Only pay for the exact kilometers between your origin and destination city on all one-way drop bookings.",
+        title: "Transparent 2-Way Round-Trip Billing",
+        desc: "Clear upfront billing with 300 km/day standard base, 30 km garage buffer, 2-hour duty buffer, and zero hidden markups.",
         icon: "badgePercent"
       },
       {
@@ -268,8 +268,8 @@ export const servicePageList = [
     ],
     faqs: [
       {
-        q: "What is the difference between One-Way and Round-Trip outstation booking?",
-        a: "With One-Way booking, you are only charged for the point-to-point journey to your destination city with zero return kilometer fees. Round-Trip includes the vehicle staying with you for multiple days and returning to the origin city."
+        q: "How is outstation pricing calculated on GoRido?",
+        a: "All outstation journeys in India are operated as 2-way round-trips with a minimum billing of 300 km/day. We include a standard 30 km operational garage-to-garage travel buffer (15 km pickup + 15 km drop) and a 2-hour buffer in the operational duty schedule."
       },
       {
         q: "Are toll taxes and state border permits included?",
@@ -297,8 +297,8 @@ export const servicePageList = [
     heroTitle: "Flexible City Hourly Cab Rentals",
     heroDescription:
       "Need a car on standby for back-to-back meetings, doctor visits, shopping runs, or visiting family? Book GoRido hourly packages with unlimited stops and complete flexibility inside city limits.",
-    startingPrice: "₹1,199",
-    pricingUnit: "for 4 Hours / 40 KM",
+    startingPrice: "₹1,820",
+    pricingUnit: "for 4 Hours / 40 KM (₹2,800 for 8h / 80km)",
     bgPatternType: "hourly",
     theme: {
       primary: "amber-600",

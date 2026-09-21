@@ -397,11 +397,13 @@ const ServiceDetailPage = () => {
 
             <div className="flex items-center gap-3">
               <a
-                href="tel:+919873041678"
+                href="https://wa.me/919873041678?text=Hello%20GoRido,%20I%20want%20to%20inquire%20about%20cab%20booking"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition"
               >
                 <Phone className="w-4 h-4 text-emerald-600" />
-                <span>Phone Booking: +91 98765 43210</span>
+                <span>WhatsApp Helpdesk</span>
               </a>
             </div>
           </div>

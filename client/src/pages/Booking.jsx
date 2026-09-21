@@ -461,6 +461,27 @@ const Booking = () => {
     return 40;
   }, [serviceType, fromCity, toCity, googleDistanceKm]);
 
+  // Helper to parse date and time strings accurately
+  const parseDateTime = (dateStr, timeStr) => {
+    if (!dateStr) return new Date();
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return new Date();
+    if (!timeStr) return d;
+
+    const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+    if (match) {
+      let hours = parseInt(match[1], 10);
+      const minutes = parseInt(match[2], 10);
+      const meridiem = match[3]?.toUpperCase();
+
+      if (meridiem === 'PM' && hours < 12) hours += 12;
+      if (meridiem === 'AM' && hours === 12) hours = 0;
+
+      d.setHours(hours, minutes, 0, 0);
+    }
+    return d;
+  };
+
   // Unified price calculator for any vehicle across all service types
   const calculateCarPrice = useCallback((car) => {
     if (!car) return 2985;
@@ -482,18 +503,37 @@ const Booking = () => {
       const da = (car.driver_allowance_day || 500) * days;
       const base = (car.outstation_base_price || 5400) * days;
       const extraKmFare = billableKm > minChargedKm ? (billableKm - minChargedKm) * rate : 0;
-      return Math.round(base + extraKmFare + da);
+
+      // 2-Hour Garage Buffer Duration Logic:
+      // Standard duty allowance is (days * 12) + 2 hours garage buffer (1 hr pickup + 1 hr drop)
+      let extraHourCharges = 0;
+      if (pickupDate && pickupTime) {
+        try {
+          const startDt = parseDateTime(pickupDate, pickupTime);
+          const endDt = parseDateTime(returnDate || pickupDate, dropTime || '08:00 PM');
+          const tripHours = Math.max(0, (endDt.getTime() - startDt.getTime()) / (1000 * 60 * 60));
+          const allowedHours = (days * 12) + 2;
+          if (tripHours > allowedHours) {
+            const extraHrs = Math.ceil(tripHours - allowedHours);
+            extraHourCharges = extraHrs * (car.extra_hour_rate || 240);
+          }
+        } catch (e) {
+          // ignore parse errors
+        }
+      }
+
+      return Math.round(base + extraKmFare + da + extraHourCharges);
     }
- if (serviceType === 'local_hourly') {
- const h = selectedPackage?.hours || 8;
- if (h <= 4) return Math.round((car.city_base_price_1 || 2800) * 0.65);
- if (h <= 8) return car.city_base_price_1 || 2800;
- if (h <= 10) return car.city_base_price_2 || 3640;
- if (h <= 12) return car.city_base_price_3 || 4480;
- return car.city_full_day_price || 5400;
- }
- return car.pricePerDay || car.city_full_day_price || 4999;
- }, [serviceType, estimatedDistance, pickupDate, returnDate, todayStr, selectedPackage?.hours]);
+    if (serviceType === 'local_hourly') {
+      const h = selectedPackage?.hours || 8;
+      if (h <= 4) return Math.round((car.city_base_price_1 || 2800) * 0.65);
+      if (h <= 8) return car.city_base_price_1 || 2800;
+      if (h <= 10) return car.city_base_price_2 || 3640;
+      if (h <= 12) return car.city_base_price_3 || 4480;
+      return car.city_full_day_price || 5400;
+    }
+    return car.pricePerDay || car.city_full_day_price || 4999;
+  }, [serviceType, estimatedDistance, pickupDate, returnDate, todayStr, pickupTime, dropTime, selectedPackage?.hours]);
 
   // Canonical 8 GoRido Segments Definition with Dynamic Lowest-Price Resolution
   const vehicleTiers = useMemo(() => {
@@ -794,6 +834,7 @@ const Booking = () => {
             pickupDate,
             returnDate,
             pickupTime,
+            dropTime,
             couponCode: appliedCoupon?.code || couponCode || ''
           });
           if (isMounted && data?.success) {
@@ -837,6 +878,7 @@ const Booking = () => {
     pickupDate,
     returnDate,
     pickupTime,
+    dropTime,
     appliedCoupon?.code,
     couponCode,
     calculateCarPrice,
@@ -2161,8 +2203,8 @@ const Booking = () => {
  <span className="font-medium text-slate-800">~{estimatedDistance * 2} KM</span>
  </div>
  <div className="flex justify-between items-center text-slate-600">
- <span>Garage-to-Garage Buffer</span>
- <span className="font-medium text-slate-800 font-semibold">+30 KM included</span>
+ <span>Garage-to-Garage Travel Buffer</span>
+ <span className="font-medium text-slate-800 font-semibold">+30 KM included (15 km pickup + 15 km drop)</span>
  </div>
  <div className="flex justify-between items-center text-slate-600">
  <span>Total Operational Distance</span>
@@ -2178,6 +2220,50 @@ const Booking = () => {
  </span>
  </div>
  )}
+
+ {(() => {
+   let tripHours = 0;
+   let extraHours = 0;
+   let durationFare = 0;
+   const allowedHours = (totalTripDays * 12) + 2;
+   if (pickupDate && pickupTime) {
+     try {
+       const startDt = parseDateTime(pickupDate, pickupTime);
+       const endDt = parseDateTime(returnDate || pickupDate, dropTime || '08:00 PM');
+       const diff = Math.max(0, (endDt.getTime() - startDt.getTime()) / (1000 * 60 * 60));
+       tripHours = Math.round(diff * 10) / 10;
+       if (tripHours > allowedHours) {
+         extraHours = Math.ceil(tripHours - allowedHours);
+         durationFare = extraHours * (selectedCar?.extra_hour_rate || 240);
+       }
+     } catch (e) {}
+   }
+
+   return (
+     <>
+       <div className="flex justify-between items-center text-slate-600">
+         <span>Operational Duty Window (12h/day + 2h buffer)</span>
+         <span className="font-medium text-slate-800">{allowedHours} Hours</span>
+       </div>
+       <div className="flex justify-between items-center text-slate-600">
+         <span>Scheduled Trip Duration ({pickupTime} ➔ {dropTime})</span>
+         <span className="font-medium text-slate-800 font-semibold">{tripHours} Hours</span>
+       </div>
+       {extraHours > 0 ? (
+         <div className="flex justify-between items-center text-slate-600">
+           <span>Extra Duration ({extraHours} hrs beyond buffer × {currency}{selectedCar?.extra_hour_rate || 240}/hr)</span>
+           <span className="font-medium text-slate-800 font-semibold">+{currency}{durationFare.toLocaleString('en-IN')}</span>
+         </div>
+       ) : (
+         <div className="flex justify-between items-center text-slate-600">
+           <span>Operational Time Buffer (2 Hours)</span>
+           <span className="font-medium text-emerald-600 font-semibold">Included (Within duty window)</span>
+         </div>
+       )}
+     </>
+   );
+ })()}
+
  <div className="flex justify-between items-center text-slate-600">
  <span>Driver Day Allowance (Day DA × {totalTripDays} day{totalTripDays > 1 ? 's' : ''})</span>
  <span className="font-medium text-emerald-700">

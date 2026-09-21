@@ -4,6 +4,27 @@ import Coupon from "../models/Coupon.js";
 import Car from "../models/Car.js";
 import Airport from "../models/Airport.js";
 
+// Helper to parse date and time strings accurately
+export const parseDateTime = (dateStr, timeStr) => {
+    if (!dateStr) return new Date();
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return new Date();
+    if (!timeStr) return d;
+
+    const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+    if (match) {
+        let hours = parseInt(match[1], 10);
+        const minutes = parseInt(match[2], 10);
+        const meridiem = match[3]?.toUpperCase();
+
+        if (meridiem === "PM" && hours < 12) hours += 12;
+        if (meridiem === "AM" && hours === 12) hours = 0;
+
+        d.setHours(hours, minutes, 0, 0);
+    }
+    return d;
+};
+
 // Helper function to calculate fare breakdown
 export const computeFareBreakdown = async ({
     serviceType = "daily_rental",
@@ -15,6 +36,7 @@ export const computeFareBreakdown = async ({
     pickupDate,
     returnDate,
     pickupTime = "10:00 AM",
+    dropTime = "08:00 PM",
     couponCode = ""
 }) => {
     let car = null;
@@ -87,6 +109,7 @@ export const computeFareBreakdown = async ({
                 includedKm = dailyKm * totalDays;
                 basePrice = (car.outstation_base_price || 5400) * totalDays;
                 perKmRate = car.extra_km_rate || car.pricePerKm || 18;
+                perHourRate = car.extra_hour_rate || 240;
                 driverAllowance = car.driver_allowance_day || 500;
                 allowance = driverAllowance * totalDays;
 
@@ -96,8 +119,22 @@ export const computeFareBreakdown = async ({
                 const effectiveKm = Math.max(totalTravelWithGarageKm, includedKm);
                 extraKmCharges = Math.max(0, effectiveKm - includedKm) * perKmRate;
 
-                // 2-hour garage buffer added to standard operational package duration
+                // 2-hour garage buffer added to standard operational duty package (totalDays * 12 hrs + 2 hrs buffer)
                 includedHours = (totalDays * 12) + 2;
+
+                if (pickupDate && pickupTime) {
+                    try {
+                        const startDt = parseDateTime(pickupDate, pickupTime);
+                        const endDt = parseDateTime(returnDate || pickupDate, dropTime || "08:00 PM");
+                        const diffHrs = (endDt - startDt) / (1000 * 60 * 60);
+                        if (diffHrs > includedHours) {
+                            const extraHrs = Math.ceil(diffHrs - includedHours);
+                            durationCharges = extraHrs * perHourRate;
+                        }
+                    } catch (e) {
+                        // ignore parse errors
+                    }
+                }
                 break;
             }
             case "local_hourly": {
@@ -168,6 +205,20 @@ export const computeFareBreakdown = async ({
                 const effectiveKm = Math.max(totalTravelWithGarageKm, minKm);
                 extraKmCharges = Math.max(0, effectiveKm - minKm) * perKmRate;
                 allowance = driverAllowance * totalDays;
+                includedHours = (totalDays * 12) + 2;
+                if (pickupDate && pickupTime) {
+                    try {
+                        const startDt = parseDateTime(pickupDate, pickupTime);
+                        const endDt = parseDateTime(returnDate || pickupDate, dropTime || "08:00 PM");
+                        const diffHrs = (endDt - startDt) / (1000 * 60 * 60);
+                        if (diffHrs > includedHours) {
+                            const extraHrs = Math.ceil(diffHrs - includedHours);
+                            durationCharges = extraHrs * perHourRate;
+                        }
+                    } catch (e) {
+                        // ignore parse errors
+                    }
+                }
                 break;
             }
             case "local_hourly": {

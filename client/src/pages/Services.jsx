@@ -47,18 +47,18 @@ const fallbackServices = [
     badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
     tagline: "Guaranteed on-time airport pickup and drop-off with live flight tracking",
     description: "Never miss a flight or wait at the arrivals terminal. Our polite drivers track your flight status in real time and provide complimentary 15 minutes of wait time with meet & greet at arrival gates.",
-    startingPrice: 799,
-    pricingUnit: "flat package",
+    startingPrice: 2985,
+    pricingUnit: "flat package (50 km / 2 hrs)",
     features: [
       "Live flight delay & arrival tracking",
       "15 mins complimentary waiting time",
       "Meet & Greet service with personalized nameboard",
-      "Spacious boot space for luggage & travel bags"
+      "Clean, sanitized AC cabin with generous luggage boot"
     ],
     vehicleTiers: [
-      { name: "Airport Sedan (Dzire / Etios / Aura)", price: "₹799 flat (upto 25 km)", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Airport SUV (Ertiga / Triber)", price: "₹1,199 flat (upto 25 km)", seats: "6-7 Seats", luggage: "4 Bags" },
-      { name: "Premium SUV (Innova Crysta)", price: "₹1,799 flat (upto 25 km)", seats: "7 Seats", luggage: "5 Bags" }
+      { name: "Airport Sedan (Dzire / Etios / Aura)", price: "₹2,985 flat (incl 50 km / 2 hrs)", seats: "4 Seats", luggage: "3 Bags" },
+      { name: "Airport SUV (Ertiga / Carens / Triber)", price: "₹3,485 flat (incl 50 km / 2 hrs)", seats: "6-7 Seats", luggage: "4 Bags" },
+      { name: "Premium MPV (Innova Crysta / Hycross)", price: "₹4,285 flat (incl 50 km / 2 hrs)", seats: "7 Seats", luggage: "5 Bags" }
     ],
     image: airportCabImg
   },
@@ -69,20 +69,20 @@ const fallbackServices = [
     name: "Outstation Round-Trip Cabs",
     icon: MapPin,
     badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-    tagline: "Dedicated round-trip road trips and interstate travel across 100+ cities",
-    description: "Enjoy verified, polite drivers for your outstation travel. Fixed daily 300 km packages, vetted highway drivers, and transparent billing.",
-    startingPrice: 18,
-    pricingUnit: "per km",
+    tagline: "Dedicated 2-way round-trip road trips across 100+ cities with 300 km/day base and 30km + 2h buffer",
+    description: "Enjoy verified, polite drivers for your outstation travel. Fixed daily 300 km packages, vetted highway drivers, 30 km garage buffer, 2-hour duty buffer, and transparent billing.",
+    startingPrice: 5400,
+    pricingUnit: "per day (300 km base)",
     features: [
       "Fixed 300 km/day round-trip packages",
+      "Includes 30 km garage buffer & 2-hour duty buffer",
       "Doorstep pickup & drop in 100+ Indian cities",
-      "GPS tracking & emergency SOS enabled",
-      "Transparent driver allowance itemization"
+      "GPS tracking & verified commercial drivers"
     ],
     vehicleTiers: [
-      { name: "Sedan (Dzire / Etios / Aura)", price: "₹18 / km (₹5,400 base)", seats: "4 Seats", luggage: "2 Bags" },
-      { name: "SUV (Ertiga / Carens)", price: "₹24 / km (₹7,200 base)", seats: "6 Seats", luggage: "4 Bags" },
-      { name: "Premium MPV (Innova Crysta)", price: "₹27 / km (₹8,100 base)", seats: "7 Seats", luggage: "5 Bags" }
+      { name: "Sedan (Dzire / Etios / Aura)", price: "₹5,400 / day (₹18/km, 2-Way + 30km/2h buffer)", seats: "4 Seats", luggage: "2 Bags" },
+      { name: "SUV (Ertiga / Carens)", price: "₹7,200 / day (₹24/km, 2-Way + 30km/2h buffer)", seats: "6 Seats", luggage: "4 Bags" },
+      { name: "Premium MPV (Innova Crysta / Hycross)", price: "₹8,400 / day (₹28/km, 2-Way + 30km/2h buffer)", seats: "7 Seats", luggage: "5 Bags" }
     ],
     image: "https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg",
     video: getCloudinaryUrl("/videos/highway_journey.mp4")
@@ -96,18 +96,18 @@ const fallbackServices = [
     badgeColor: "bg-amber-500/10 text-amber-600 border-amber-200",
     tagline: "Dedicated cab and driver at your disposal for city travel & errands",
     description: "Need a car for client meetings, shopping sprees, or family visits? Book flexible hourly packages with unlimited stops and complete convenience within city limits.",
-    startingPrice: 1199,
-    pricingUnit: "per 4 hrs",
+    startingPrice: 1820,
+    pricingUnit: "for 4 Hours / 40 KM",
     features: [
       "Multiple stops allowed anywhere in city limits",
       "Available in 4hr/40km, 8hr/80km, 12hr/120km packages",
-      "driver on standby throughout your trip",
+      "Driver on standby throughout your trip",
       "Affordable extra km and hourly extension rates"
     ],
     vehicleTiers: [
-      { name: "4 Hours / 40 KM Package", price: "Starting ₹1,199", seats: "4-6 Seats", luggage: "Flexible" },
-      { name: "8 Hours / 80 KM Package", price: "Starting ₹2,199", seats: "4-6 Seats", luggage: "Flexible" },
-      { name: "12 Hours / 120 KM Package", price: "Starting ₹2,999", seats: "4-6 Seats", luggage: "Flexible" }
+      { name: "4 Hours / 40 KM Package", price: "Starting ₹1,820", seats: "4-6 Seats", luggage: "Flexible" },
+      { name: "8 Hours / 80 KM Package", price: "Starting ₹2,800", seats: "4-6 Seats", luggage: "Flexible" },
+      { name: "12 Hours / 120 KM Package", price: "Starting ₹4,480", seats: "4-6 Seats", luggage: "Flexible" }
     ],
     image: hourlyCabImg
   },
