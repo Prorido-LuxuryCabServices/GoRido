@@ -117,7 +117,7 @@ const App = () => {
 
         {!isOwnerPath && <Navbar />}
 
-        <div className={!isOwnerPath && location.pathname !== '/' ? "pt-[52px] sm:pt-[58px] lg:pt-[62px]" : ""}>
+        <div className={!isOwnerPath ? "pt-[52px] sm:pt-[58px] lg:pt-[62px]" : ""}>
           <Suspense fallback={<PageLoadingFallback />}>
             <Routes>
               {/* Core Public Pages */}
@@ -180,7 +180,7 @@ const App = () => {
           </Suspense>
 
           {!isOwnerPath && <AIChatBooking />}
-          {!isOwnerPath && location.pathname !== '/' && <Footer />}
+          {!isOwnerPath && <Footer />}
         </div>
       </div>
     </>
