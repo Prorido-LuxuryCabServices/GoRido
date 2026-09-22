@@ -366,8 +366,8 @@ async function fallbackChatHandler(userMessage = "") {
 export async function handleChatMessage(history = [], userMessage = "") {
   const apiKey = process.env.GEMINI_API_KEY;
 
-  // If apiKey is missing or doesn't start with standard AIza key, smoothly use GoRido Concierge
-  if (!apiKey || !apiKey.startsWith("AIza")) {
+  // If apiKey is missing, smoothly use GoRido Concierge
+  if (!apiKey) {
     return await fallbackChatHandler(userMessage);
   }
 
@@ -442,14 +442,19 @@ export async function handleChatMessage(history = [], userMessage = "") {
       contents.push(candidate.content);
 
       // Append tool execution response as user role
+      const functionResponseObj = {
+        name,
+        response: { output: toolResult }
+      };
+      if (functionCallPart.functionCall.id) {
+        functionResponseObj.id = functionCallPart.functionCall.id;
+      }
+
       contents.push({
         role: "user",
         parts: [
           {
-            functionResponse: {
-              name,
-              response: toolResult
-            }
+            functionResponse: functionResponseObj
           }
         ]
       });
@@ -467,11 +472,13 @@ export async function handleChatMessage(history = [], userMessage = "") {
 
       const data2 = await res2.json();
       if (data2.error) {
-        console.error("Gemini Turn 2 Error:", data2.error);
+        console.warn("Gemini Turn 2 Error, using fallback:", data2.error);
+        return await fallbackChatHandler(userMessage);
       }
       const finalCandidate = data2.candidates?.[0];
       const textParts = finalCandidate?.content?.parts?.filter((p) => p.text).map((p) => p.text).join("\n") || "";
       const finalText = textParts.trim() || (recommendedCars.length > 0 ? `I found ${recommendedCars.length} great vehicles matching your requirements. You can view specifications and book directly below:` : "How else can I assist with your GoRido rental?");
+
 
       return {
         text: finalText,
