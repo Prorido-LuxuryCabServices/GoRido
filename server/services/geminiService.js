@@ -234,17 +234,141 @@ async function executeTool(name, args) {
 }
 
 /**
+ * Intelligent GoRido Concierge Engine
+ * Handles user inquiries directly using live MongoDB queries when Gemini API is unauthenticated,
+ * rate-limited, or unavailable.
+ */
+async function fallbackChatHandler(userMessage = "") {
+  try {
+    const text = (userMessage || "").trim();
+    const lower = text.toLowerCase();
+
+    // 1. Check for specific Booking ID or Phone Number
+    const phoneMatch = text.match(/\b[6-9]\d{9}\b/);
+    const objectIdMatch = text.match(/\b[0-9a-fA-F]{24}\b/);
+    const isBookingQuery = /status|booking|track|my trip|reserve/i.test(lower);
+
+    if (phoneMatch || objectIdMatch || (isBookingQuery && /\d/.test(text))) {
+      const bookingResult = await executeTool("checkBookingStatus", {
+        phone: phoneMatch ? phoneMatch[0] : undefined,
+        bookingId: objectIdMatch ? objectIdMatch[0] : undefined
+      });
+
+      if (bookingResult.found && bookingResult.booking) {
+        const b = bookingResult.booking;
+        return {
+          text: `Here is the current status of your booking:\n\n* **Booking ID**: \`${b.id}\`\n* **Vehicle**: **${b.carName}**\n* **Service**: ${b.serviceType?.toUpperCase() || "Rental"}\n* **Scheduled Pickup**: ${b.pickupDate} at ${b.pickupTime || "Scheduled"}\n* **Route**: ${b.pickupLocation} ➔ ${b.dropLocation}\n* **Total Amount**: ₹${Number(b.totalPrice || 0).toLocaleString("en-IN")}\n* **Booking Status**: **${b.status?.toUpperCase()}**\n* **Payment Status**: ${b.paymentStatus?.toUpperCase() || "PENDING"}\n\nOur dispatch desk has logged your itinerary. If you need any timing modifications, feel free to call our 24/7 hotline at **+91 9873041678**.`,
+          recommendedCars: []
+        };
+      } else {
+        return {
+          text: `I could not locate an active booking matching **"${phoneMatch ? phoneMatch[0] : (objectIdMatch ? objectIdMatch[0] : text)}"**.\n\n* Please verify your **10-digit mobile number** or 24-character **Booking ID**.\n* If you booked recently, our dispatch team may still be generating your confirmation.\n* You can also connect directly with our support team on WhatsApp or call **+91 9873041678**.`,
+          recommendedCars: []
+        };
+      }
+    }
+
+    // 2. Query for 7-Seater / 6-Seater / Family / Large Group / SUV
+    if (/7\s*seat|6\s*seat|8\s*seat|family|large\s*group|spacious/i.test(lower)) {
+      const carResult = await executeTool("searchCars", { minSeats: 6 });
+      const cars = carResult.cars || [];
+      return {
+        text: `Here are our top **6 and 7-seater family & group vehicles** available in the GoRido fleet:\n\n* **Ample Seating & Reclining Comfort**: Spacious cabin layouts ideal for family vacations, airport transfers, and long highway journeys.\n* **Generous Luggage Capacity**: Dedicated boot space for multiple large suitcases and travel gear.\n* **Transparent Pricing & Verified Chauffeurs**: Includes sanitized vehicle, GPS tracking, and experienced commercial chauffeurs.\n\nClick **Book** below on any vehicle card to customize your travel dates and route:`,
+        recommendedCars: cars
+      };
+    }
+
+    // 3. Airport Transfers & Fares
+    if (/airport|flight|terminal|igi|pickup from airport|drop to airport|transfer/i.test(lower)) {
+      const carResult = await executeTool("searchCars", { category: "Sedan" });
+      let cars = carResult.cars || [];
+      if (cars.length === 0) {
+        const fallback = await executeTool("searchCars", {});
+        cars = fallback.cars || [];
+      }
+      return {
+        text: `GoRido provides dedicated **Airport Transfer Services** (Pickups & Drops) designed for zero stress:\n\n* **Transparent Fixed Pricing**: Airport cab transfers starting from **₹1,299** with zero unexpected surge pricing.\n* **Flight Tracking & Complimentary Wait**: We track live flight status; enjoy up to **60 minutes free waiting time** after landing.\n* **Terminal Meet & Greet**: Our courteous chauffeur greets you right at the arrival gate with your name placard and assists with luggage.\n* **Punctual & Guaranteed**: On-time pickup guaranteed for early morning or late night flights.\n\nSelect a vehicle below to lock in your airport transfer:`,
+        recommendedCars: cars
+      };
+    }
+
+    // 4. Outstation Cab Rates & Round-Trip
+    if (/outstation|out-station|out station|round trip|roundtrip|intercity|highway|per km/i.test(lower)) {
+      const carResult = await executeTool("searchCars", {});
+      const cars = carResult.cars || [];
+      return {
+        text: `Here is everything you need to know about GoRido **Outstation Travel**:\n\n* **Transparent Round-Trip Policy**: All GoRido outstation bookings are transparent round-trips (calculated as double the one-way distance plus a 30km/2hr city pickup-drop buffer).\n* **Per-KM Pricing**: Fares start from **₹12/km** (Sedans) to **₹18 - ₹22/km** (Premium SUVs like Innova Crysta & Fortuner).\n* **Driver Allowance**: Day allowance is included in daily rates. A night allowance of **₹600** applies only if traveling between 10:00 PM and 06:00 AM.\n* **Zero Hidden Extras**: State taxes, highway tolls, and parking receipts are settled transparently at actual costs.\n\nExplore our most popular highway tourers below:`,
+        recommendedCars: cars
+      };
+    }
+
+    // 5. Cancellation, Security Deposit & Policies
+    if (/cancell?ation|refund|deposit|security deposit|terms|policy|policies|document|driver allowance|fuel/i.test(lower)) {
+      let topic = "general";
+      if (/cancell?ation|refund/i.test(lower)) topic = "cancellation";
+      else if (/deposit|security/i.test(lower)) topic = "security_deposit";
+      else if (/document|license|licence|aadhaar/i.test(lower)) topic = "documents_required";
+      else if (/driver allowance|night/i.test(lower)) topic = "driver_allowance";
+      else if (/fuel|toll/i.test(lower)) topic = "fuel_and_tolls";
+
+      const policyResult = await executeTool("getGoRidoPolicies", { topic });
+      return {
+        text: `**GoRido Official Rental Policies & Terms**:\n\n* **Cancellation & Refunds**: Cancellations made >4 hours before scheduled pickup receive a **100% full refund**. Cancellations 2-4 hours before pickup receive an **80% refund**. Cancellations under 2 hours receive a **50% refund**.\n* **Security Deposit**: **₹0 (Zero) Deposit** on all chauffeur-driven cab bookings. For self-drive rentals, a refundable ₹3,000 - ₹10,000 deposit is inspected and refunded within 48 hours.\n* **Required Documents**: Valid Driver's License (min 1 year old for self-drive) + Government Photo ID (Aadhaar, Passport, or Voter ID).\n* **Driver & Fuel**: Fuel and tolls are inclusive on airport and fixed outstation packages. Driver night allowance (₹600) only applies between 10:00 PM and 06:00 AM.\n\nOur 24/7 team is also reachable on WhatsApp or call at **+91 9873041678**.`,
+        recommendedCars: []
+      };
+    }
+
+    // 6. Specific Brand / Model / Keyword Search (e.g. Innova, Ertiga, Swift, Dzire, Fortuner, Sedan, SUV, Luxury)
+    const carKeywords = ["innova", "ertiga", "swift", "dzire", "fortuner", "creta", "scorpio", "sedan", "suv", "hatchback", "luxury", "crysta", "hycross", "baleno", "etios", "audi", "bmw"];
+    const matchedKeyword = carKeywords.find((kw) => lower.includes(kw));
+
+    if (matchedKeyword) {
+      const isCategory = ["sedan", "suv", "hatchback", "luxury"].includes(matchedKeyword);
+      const searchArgs = isCategory ? { category: matchedKeyword } : { keyword: matchedKeyword };
+      const carResult = await executeTool("searchCars", searchArgs);
+      const cars = carResult.cars || [];
+
+      return {
+        text: `Here are the matching vehicles found for **"${matchedKeyword.toUpperCase()}"** in the GoRido fleet:\n\n* Sanitized and commercially registered vehicles with GPS tracking.\n* Real-time pricing, seating capacity, and fuel/transmission specs are listed below.\n* Click **Book** to reserve or configure your trip itinerary:`,
+        recommendedCars: cars
+      };
+    }
+
+    // 7. General Check Booking request without phone/id
+    if (/check.*booking|status.*booking|where.*booking|my booking/i.test(lower)) {
+      return {
+        text: `To look up your GoRido booking status in real time, please share either:\n\n* Your **10-digit registered mobile number** (e.g., \`9873041678\`)\n* Or your **GoRido Booking ID** (24-character reference ID)\n\nOnce provided, I will pull up your assigned vehicle, driver contact, route schedule, and payment details immediately.`,
+        recommendedCars: []
+      };
+    }
+
+    // 8. General Greeting or Helpdesk Default
+    const fleetResult = await executeTool("searchCars", {});
+    const cars = fleetResult.cars || [];
+    return {
+      text: `Namaste! 🙏 Welcome to the **GoRido Trip Concierge**.\n\nI can assist you with all your travel requirements:\n* **Find & Compare Fleets**: 4-seater sedans, 7-seater family SUVs, and premium luxury cars\n* **Airport Transfers**: Fixed fare airport pickups & drops with free flight tracking\n* **Outstation Journeys**: Transparent round-trip per-km billing with zero hidden costs\n* **Policies & Status**: Instant cancellation refund rules, ₹0 deposit terms, or live booking lookups\n\nYou can also book through our **4 Flexible Ways to Book**: Online Web Form, WhatsApp (+91 9873041678), this AI Assistant, or Direct Phone Call.\n\nHere are some of our popular available fleet vehicles ready for immediate booking:`,
+      recommendedCars: cars
+    };
+  } catch (err) {
+    console.error("fallbackChatHandler error:", err);
+    return {
+      text: "Namaste! Welcome to GoRido. Please browse our Cars page or reach our 24/7 desk at +91 9873041678.",
+      recommendedCars: []
+    };
+  }
+}
+
+/**
  * Handle incoming chat interaction
  * @param {Array} history - Previous messages [{ role: 'user'|'model', text: string }]
  * @param {string} userMessage - Latest message from customer
  */
 export async function handleChatMessage(history = [], userMessage = "") {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return {
-      text: "GoRido AI is temporarily unavailable. Please contact our 24/7 team at +91 9873041678 for assistance.",
-      recommendedCars: []
-    };
+
+  // If apiKey is missing or doesn't start with standard AIza key, smoothly use GoRido Concierge
+  if (!apiKey || !apiKey.startsWith("AIza")) {
+    return await fallbackChatHandler(userMessage);
   }
 
   // Format history for Gemini API
@@ -290,19 +414,13 @@ export async function handleChatMessage(history = [], userMessage = "") {
     const data = await res.json();
 
     if (!res.ok || data.error) {
-      console.error("Gemini API Error:", data.error);
-      return {
-        text: "I am having trouble connecting right now. Please browse our Cars page or reach us at +91 9873041678.",
-        recommendedCars: []
-      };
+      console.warn("Gemini API Error, falling back to GoRido Concierge:", data.error?.message || res.statusText);
+      return await fallbackChatHandler(userMessage);
     }
 
     const candidate = data.candidates?.[0];
     if (!candidate || !candidate.content) {
-      return {
-        text: "I didn't quite catch that. How can I help you with your car rental today?",
-        recommendedCars: []
-      };
+      return await fallbackChatHandler(userMessage);
     }
 
     const parts = candidate.content.parts || [];
@@ -368,10 +486,8 @@ export async function handleChatMessage(history = [], userMessage = "") {
       recommendedCars: []
     };
   } catch (error) {
-    console.error("handleChatMessage error:", error);
-    return {
-      text: "Sorry, I ran into an error while processing your request. Please try again or explore our fleet directly on the Cars page.",
-      recommendedCars: []
-    };
+    console.warn("handleChatMessage error, falling back to local concierge:", error.message);
+    return await fallbackChatHandler(userMessage);
   }
 }
+
