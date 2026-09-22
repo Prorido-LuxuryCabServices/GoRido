@@ -1,8 +1,6 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
-import Hero3DExperience from '../components/Hero3DExperience';
-import CustomCursor from '../components/3d/CustomCursor';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import ServiceCards from '../components/ServiceCards';
@@ -14,6 +12,10 @@ import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+
+// Lazy-loaded: pulls in three.js, only needed on the homepage
+const Hero3DExperience = lazy(() => import('../components/Hero3DExperience'));
+const CustomCursor = lazy(() => import('../components/3d/CustomCursor'));
 
 const Home = () => {
   const { currency } = useAppContext();
@@ -62,7 +64,9 @@ const Home = () => {
 
   return (
     <main className="overflow-x-hidden bg-[#030712]">
-      <CustomCursor />
+      <Suspense fallback={null}>
+        <CustomCursor />
+      </Suspense>
       <SEO
         title="GoRido | Car Rental, Outstation Cabs & Airport Transfers"
         description="Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers."
@@ -70,7 +74,9 @@ const Home = () => {
       />
 
       {/* Cinematic 3D Automotive Hero & Scroll Story Engine */}
-      <Hero3DExperience />
+      <Suspense fallback={<div className="bg-[#030712] h-screen" />}>
+        <Hero3DExperience />
+      </Suspense>
 
       {/* Services Section Discovery Portal */}
       <div id="services-section" className="scroll-mt-24">

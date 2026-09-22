@@ -15,6 +15,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import HeroScene3D from './3d/HeroScene3D';
+import DatePicker from './DatePicker';
 
 const Hero3DExperience = () => {
   const containerRef = useRef(null);
@@ -337,12 +338,12 @@ const Hero3DExperience = () => {
                           Pickup Date
                         </label>
                         <div className="flex items-center bg-slate-900/80 border border-white/15 focus-within:border-blue-500 rounded-2xl px-3.5 py-3 transition">
-                          <Calendar size={16} className="text-emerald-400 mr-2.5 shrink-0" />
-                          <input
-                            type="date"
+                          <DatePicker
                             value={pickupDate}
-                            onChange={(e) => setPickupDate(e.target.value)}
-                            className="bg-transparent text-white text-xs sm:text-sm font-medium focus:outline-none w-full cursor-pointer [color-scheme:dark]"
+                            onChange={setPickupDate}
+                            icon={Calendar}
+                            iconClassName="w-4 h-4 text-emerald-400 shrink-0"
+                            textClassName="text-white"
                           />
                         </div>
                       </div>
@@ -354,13 +355,13 @@ const Hero3DExperience = () => {
                             Return Date
                           </label>
                           <div className="flex items-center bg-slate-900/80 border border-white/15 focus-within:border-blue-500 rounded-2xl px-3.5 py-3 transition">
-                            <Calendar size={16} className="text-emerald-400 mr-2.5 shrink-0" />
-                            <input
-                              type="date"
-                              min={pickupDate}
+                            <DatePicker
                               value={returnDate}
-                              onChange={(e) => setReturnDate(e.target.value)}
-                              className="bg-transparent text-white text-xs sm:text-sm font-medium focus:outline-none w-full cursor-pointer [color-scheme:dark]"
+                              onChange={setReturnDate}
+                              min={pickupDate}
+                              icon={Calendar}
+                              iconClassName="w-4 h-4 text-emerald-400 shrink-0"
+                              textClassName="text-white"
                             />
                           </div>
                         </div>

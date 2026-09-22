@@ -21,7 +21,7 @@ const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
  * Lightweight calendar dropdown. Controlled via `value` (YYYY-MM-DD string) and `onChange`.
  * `min` (YYYY-MM-DD) disables earlier dates.
  */
-const DatePicker = ({ value, onChange, min, icon: Icon = CalendarIcon, iconClassName = 'w-4 h-4 text-slate-400 shrink-0', placeholder = 'Select date' }) => {
+const DatePicker = ({ value, onChange, min, icon: Icon = CalendarIcon, iconClassName = 'w-4 h-4 text-slate-400 shrink-0', textClassName = 'text-slate-800', placeholder = 'Select date' }) => {
   const [open, setOpen] = useState(false);
   const selected = parseDateStr(value);
   const minDate = parseDateStr(min);
@@ -79,7 +79,7 @@ const DatePicker = ({ value, onChange, min, icon: Icon = CalendarIcon, iconClass
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center gap-2 bg-transparent text-xs sm:text-sm font-semibold text-slate-800 outline-none cursor-pointer text-left"
+        className={`w-full flex items-center gap-2 bg-transparent text-xs sm:text-sm font-semibold outline-none cursor-pointer text-left ${textClassName}`}
       >
         <Icon className={iconClassName} />
         <span className={selected ? '' : 'text-slate-400 font-normal'}>{displayValue}</span>
