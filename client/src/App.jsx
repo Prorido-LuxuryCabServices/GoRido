@@ -178,7 +178,7 @@ const App = () => {
           </Suspense>
 
           {!isOwnerPath && <AIChatBooking />}
-          {!isOwnerPath && <Footer />}
+          {!isOwnerPath && location.pathname !== '/' && <Footer />}
         </div>
       </div>
     </>
