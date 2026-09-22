@@ -35,6 +35,19 @@ const AIChatBooking = () => {
     }
   }, [messages, isOpen, isLoading]);
 
+  useEffect(() => {
+    const handleExternalOpen = (event) => {
+      setIsOpen(true);
+      if (event?.detail?.prompt) {
+        setTimeout(() => {
+          handleUserSend(event.detail.prompt);
+        }, 400);
+      }
+    };
+    window.addEventListener('open-gorido-ai-chat', handleExternalOpen);
+    return () => window.removeEventListener('open-gorido-ai-chat', handleExternalOpen);
+  }, []);
+
   // Convert internal messages to Gemini history format
   const getAiHistory = () => {
     return messages

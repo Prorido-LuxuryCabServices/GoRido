@@ -4,8 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Users,
-  Fuel,
-  Gauge,
+  CheckCircle2,
   MapPin,
   Check,
   ShieldCheck,
@@ -86,10 +85,10 @@ const CarDetails = () => {
   if (!car) return <Loader />;
 
   const specifications = [
-    { icon: Users, label: `${car.seating_capacity} Passenger Seats` },
-    { icon: Fuel, label: car.fuel_type },
-    { icon: Gauge, label: car.transmission },
-    { icon: ShieldCheck, label: 'Cab with Driver' },
+    { icon: Users, label: `${car.seating_capacity || 4} Passenger Seats` },
+    { icon: Briefcase, label: `${car.luggage_capacity || (car.category === 'Sedan' ? 2 : car.category === 'SUV' ? 4 : 5)} Luggage Bags` },
+    { icon: ShieldCheck, label: 'Verified Chauffeur' },
+    { icon: CheckCircle2, label: 'Clean AC Fleet' },
   ];
 
   const viewImages = getCarViewImages(car);

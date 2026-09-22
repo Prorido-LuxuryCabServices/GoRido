@@ -2,10 +2,10 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { 
-  Search, X, Users, Fuel, Gauge, MapPin, ArrowRight, 
+  Search, X, Users, MapPin, ArrowRight, 
   Car as CarIcon, Briefcase, ShieldCheck, Sparkles, CheckCircle2, 
   Crown, Zap, Gem, Bus, Star, Layers, BusFront,
-  ChevronLeft, ChevronRight 
+  ChevronLeft, ChevronRight, Laptop, MessageCircle, Bot, FileText 
 } from 'lucide-react';
 import Title from '../components/Title';
 import SEO from '../components/SEO';
@@ -17,6 +17,52 @@ import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/Scrol
 import TiltCard from '../components/animations/TiltCard';
 import { FLEET_SEGMENTS, getSegmentById, getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarsCatalogPattern, VehicleGuidePattern } from '../components/ContextualBgPatterns';
+
+export const getCarComfortUsp = (car) => {
+  if (car.comfortUsp) return car.comfortUsp;
+  const name = `${car.brand || ''} ${car.model || ''} ${car.name || ''}`.toLowerCase();
+  const cat = (car.category || '').toLowerCase();
+  const seats = car.seating_capacity || 4;
+
+  if (seats >= 12) return 'Executive Recliner Captain Seats & High Roof';
+  if (seats >= 9) return 'Dedicated Chauffeur & Ample Luggage Bay';
+  if (name.includes('innova hycross')) return 'Ottoman Recliners & Panoramic Dual AC';
+  if (name.includes('crysta') || name.includes('innova')) return 'Ultra-Smooth Highway Suspension & Captain Seats';
+  if (name.includes('fortuner')) return 'High Ground Clearance & Command Seating';
+  if (name.includes('mercedes') || name.includes('bmw') || name.includes('audi')) return 'First-Class Chauffeur Comfort & Ambient Cabin';
+  if (name.includes('camry')) return 'Executive Hybrid Ride & Rear Armrest Controls';
+  if (name.includes('ertiga') || name.includes('carens') || name.includes('rumion')) return 'Efficient Family Touring & Generous Legroom';
+  if (name.includes('city') || name.includes('ciaz') || name.includes('verna')) return 'Spacious Rear Sofa & Executive Legroom';
+  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura')) return 'Budget Friendly & Chilled Rapid AC';
+  if (cat.includes('sedan')) return 'Plush Rear Bench & Smooth Ride';
+  if (cat.includes('suv')) return 'Elevated Road View & Large Boot Capacity';
+  return 'Chilled Air Conditioning & Sanitized Fleet';
+};
+
+export const getCarIdealFor = (car) => {
+  if (car.idealFor) return car.idealFor;
+  const name = `${car.brand || ''} ${car.model || ''} ${car.name || ''}`.toLowerCase();
+  const cat = (car.category || '').toLowerCase();
+  const seats = car.seating_capacity || 4;
+
+  if (seats >= 12) return 'Corporate Groups, Wedding Guests & Pilgrimages';
+  if (seats >= 7) return 'Big Families, Hill Station Getaways & Heavy Luggage';
+  if (seats === 6) return 'Executive Team Outings & Airport Group Transfers';
+  if (name.includes('mercedes') || name.includes('bmw') || name.includes('audi') || name.includes('camry')) {
+    return 'VIP Delegates, Weddings, High-Profile Airport Pickups';
+  }
+  if (cat.includes('sedan')) return 'Airport Runs, Couple Trips & Business Commutes';
+  return 'City Rides, Quick Outstation Trips & Budget Travel';
+};
+
+export const getCarLuggageBags = (car) => {
+  if (car.luggage_capacity) return car.luggage_capacity;
+  const seats = car.seating_capacity || 4;
+  if (seats >= 12) return 10;
+  if (seats >= 7) return 4;
+  if (seats >= 6) return 3;
+  return 2;
+};
 
 const SEGMENT_ICONS = {
  all: Layers,
@@ -245,10 +291,149 @@ const Cars = () => {
  )}
  </div>
  </MotionDiv>
- </div>
+    </div>
 
- {/* Search & Filter Bar */}
- <div id="fleet-list" className="relative scroll-mt-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-8">
+    {/* 4 Convenient Ways to Book Your Fleet Showcase */}
+    <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto -mt-6 mb-3 relative z-10">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-primary text-xs font-bold uppercase tracking-wider">
+              <Sparkles size={13} className="text-primary" />
+              Ways to Book
+            </span>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+              4 Seamless Ways to <span className="text-primary">Book Your Ride</span>
+            </h2>
+            <p className="text-slate-500 text-xs sm:text-sm mt-1 max-w-2xl">
+              Choose the booking method that matches your convenience — from instant web booking to direct WhatsApp dispatch, 24/7 AI chat, or multi-vehicle custom quotes.
+            </p>
+          </div>
+          <div className="hidden lg:flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full shrink-0">
+            <CheckCircle2 size={15} className="text-emerald-600" />
+            <span>Zero Booking Surcharge • Instant Slip</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Way 1: Online Booking Form */}
+          <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/60 to-white p-5 flex flex-col justify-between hover:border-primary/50 hover:shadow-md transition group">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-primary flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <Laptop size={20} />
+              </div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-md">Way 01</span>
+                <span className="text-[11px] font-semibold text-emerald-600">Self-Service</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900">Online Booking Form</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Select your route, dates, and pick your preferred cab with transparent per-km rates and flat airport fares.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById('fleet-list');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-primary text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+            >
+              <span>Select Fleet Below</span>
+              <ArrowRight size={13} />
+            </button>
+          </div>
+
+          {/* Way 2: Direct WhatsApp Concierge */}
+          <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50/40 to-white p-5 flex flex-col justify-between hover:border-emerald-500/50 hover:shadow-md transition group">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <MessageCircle size={20} />
+              </div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md">Way 02</span>
+                <span className="text-[11px] font-semibold text-emerald-600">⚡ 60s Dispatch</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900">WhatsApp Concierge</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Connect directly with our 24/7 dispatch desk at <strong className="text-slate-700">+91 9873041678</strong>. Send your itinerary for instant fare lock.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/919873041678?text=Hello%20GoRido!%20I%20want%20to%20book%20a%20cab%20for%20an%20upcoming%20trip.%20Please%20share%20availability%20and%20rates."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+            >
+              <MessageCircle size={14} />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          {/* Way 3: AI Assistant (24/7) */}
+          <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-b from-indigo-50/40 to-white p-5 flex flex-col justify-between hover:border-indigo-500/50 hover:shadow-md transition group">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <Bot size={20} />
+              </div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100/70 px-2 py-0.5 rounded-md">Way 03</span>
+                <span className="text-[11px] font-semibold text-indigo-600">Smart Agent</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900">Ask AI Assistant</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Need help sizing seats, luggage space, or finding the cheapest tier? Get instant personalized recommendations from AI.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent('open-gorido-ai-chat', {
+                    detail: { prompt: 'Recommend the best cab category for my outstation journey.' }
+                  })
+                );
+              }}
+              className="mt-4 w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+            >
+              <Sparkles size={14} />
+              <span>Ask AI Assistant</span>
+            </button>
+          </div>
+
+          {/* Way 4: Custom Group & Event Quote */}
+          <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50/40 to-white p-5 flex flex-col justify-between hover:border-amber-500/50 hover:shadow-md transition group">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <FileText size={20} />
+              </div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/70 px-2 py-0.5 rounded-md">Way 04</span>
+                <span className="text-[11px] font-semibold text-amber-600">B2B & Events</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900">Custom Group Quote</h3>
+              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Multi-vehicle convoy for weddings, corporate offsites, or group airport shuttles. Receive a digital lead-to-estimate quotation.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                navigate('/contact');
+                window.scrollTo(0, 0);
+              }}
+              className="mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+            >
+              <span>Request Custom Quote</span>
+              <ArrowRight size={13} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Search & Filter Bar */}
+    <div id="fleet-list" className="relative scroll-mt-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-6">
  <span id="fleet" className="absolute -top-24 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
  <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
  
@@ -575,42 +760,75 @@ const Cars = () => {
  </div>
  </div>
 
-                  {/* Specs Grid: Seats, Luggage, Verified Driver, Clean AC */}
-                  <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-borderColor/60 text-xs text-gray-600 ">
-                    <div className="flex items-center gap-1.5">
-                      <Users size={14} className="text-slate-500" />
-                      <span>{car.seating_capacity || 4} Passengers</span>
+                  {/* Specs & USPs Grid */}
+                  <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
+                    {/* Top Row: Passengers & Luggage Bags Prominently on Top */}
+                    <div className="grid grid-cols-2 gap-2 text-xs font-medium text-slate-700">
+                      <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+                        <Users size={15} className="text-primary shrink-0" />
+                        <span className="font-semibold text-slate-900">{car.seating_capacity || 4} Passengers</span>
+                      </div>
+                      <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
+                        <Briefcase size={15} className="text-primary shrink-0" />
+                        <span className="font-semibold text-slate-900">{getCarLuggageBags(car)} Luggage Bags</span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <Briefcase size={14} className="text-slate-500" />
-                      <span>{car.luggage_capacity || 2} Luggage Bags</span>
+
+                    {/* Comfort USP Pill */}
+                    <div className="text-[11px] font-semibold text-slate-800 bg-blue-50/70 border border-blue-200/60 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                      <Sparkles size={13} className="text-primary shrink-0" />
+                      <span className="truncate">{getCarComfortUsp(car)}</span>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <ShieldCheck size={14} className="text-emerald-600" />
-                      <span className="truncate">Verified Driver</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <CheckCircle2 size={14} className="text-emerald-600" />
-                      <span className="truncate">Clean AC Fleet</span>
+
+                    {/* Ideal For Snippet */}
+                    <p className="text-[11px] text-slate-500 font-normal leading-tight px-1">
+                      🎯 <strong className="text-slate-700 font-medium">Best for:</strong> {getCarIdealFor(car)}
+                    </p>
+
+                    {/* Quality Badges */}
+                    <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 pt-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
+                        <span className="truncate">Verified Driver</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                        <span className="truncate">Clean AC Fleet</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons: Details, WhatsApp, Book Now */}
               <div className="p-5 pt-0 flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => {
                     navigate(`/car-details/${car._id}`);
                     window.scrollTo(0, 0);
                   }}
-                  className="flex-1 py-2.5 rounded-xl border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-xs font-semibold transition cursor-pointer"
+                  className="py-2.5 px-3 rounded-xl border border-slate-200 hover:border-primary text-slate-700 hover:text-primary text-xs font-semibold transition cursor-pointer text-center whitespace-nowrap"
                 >
-                  View Details
+                  Details
                 </button>
+                <a
+                  href={`https://wa.me/919873041678?text=${encodeURIComponent(
+                    `Hi GoRido! I want to book the ${car.brand} ${car.model} (${car.seating_capacity || 4} Seater). Please share fare & availability.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="py-2.5 px-3 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 shrink-0 whitespace-nowrap"
+                  title="Book via WhatsApp"
+                >
+                  <MessageCircle size={14} className="text-emerald-600 fill-emerald-600" />
+                  <span>WhatsApp</span>
+                </a>
                 <button
+                  type="button"
                   onClick={() => handleBookNow(car)}
-                  className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-sm hover:shadow cursor-pointer inline-flex items-center justify-center gap-1"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-xs hover:shadow cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap"
                 >
                   <span>Book Now</span>
                   <ArrowRight size={13} />

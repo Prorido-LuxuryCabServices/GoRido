@@ -7,6 +7,7 @@ import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle
 import { motion } from 'motion/react';
 import TiltCard from './animations/TiltCard';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
+import { getCarComfortUsp, getCarLuggageBags } from '../pages/Cars';
 
 const SEGMENT_ICONS = {
   all: Layers,
@@ -159,15 +160,20 @@ const CarCard = ({ car, index = 0 }) => {
               </span>
             </div>
 
-            {/* Specs Grid */}
-            <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
-              <div className="flex items-center gap-1.5">
-                <Users size={14} className="text-slate-400" />
-                <span className="font-medium">{car.seating_capacity} Seats</span>
+            {/* Specs Grid: Passengers, Luggage Bags & Comfort USP */}
+            <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-2">
+              <div className="grid grid-cols-2 gap-2 text-xs text-slate-700">
+                <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                  <Users size={14} className="text-primary shrink-0" />
+                  <span className="font-semibold text-slate-900">{car.seating_capacity || 4} Seats</span>
+                </div>
+                <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                  <Briefcase size={14} className="text-primary shrink-0" />
+                  <span className="font-semibold text-slate-900">{getCarLuggageBags(car)} Bags</span>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Snowflake size={14} className="text-sky-500" />
-                <span className="font-medium">AC Vehicle</span>
+              <div className="text-[11px] font-semibold text-slate-700 bg-blue-50/60 border border-blue-100 px-2.5 py-1 rounded-lg truncate">
+                ✨ {getCarComfortUsp(car)}
               </div>
             </div>
           </div>
@@ -190,7 +196,7 @@ const CarCard = ({ car, index = 0 }) => {
             onClick={handleBookNow}
             className="flex-1 py-2.5 px-1.5 sm:px-3 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold transition shadow-xs hover:shadow cursor-pointer text-center inline-flex items-center justify-center gap-1 whitespace-nowrap"
           >
-            <span>Book Cab</span>
+            <span>Book Now</span>
             <ArrowRight size={13} />
           </button>
           <a
