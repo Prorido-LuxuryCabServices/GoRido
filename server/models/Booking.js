@@ -104,12 +104,33 @@ const bookingSchema = new mongoose.Schema({
     },
     paymentMethod: {
         type: String,
-        enum: ["razorpay", "pay_on_pickup", "offline"],
+        enum: ["razorpay", "phonepe", "gpay", "openbook", "pay_on_pickup", "offline"],
         default: "pay_on_pickup"
     },
+    paymentGateway: {
+        type: String,
+        enum: ["razorpay", "phonepe", "gpay", "openbook", "manual", "none"],
+        default: "razorpay"
+    },
+    captureMode: {
+        type: String,
+        enum: ["automated", "manual_hold"],
+        default: "automated"
+    },
+    captureStatus: {
+        type: String,
+        enum: ["authorized", "captured", "refunded", "voided"],
+        default: "captured"
+    },
+    authorizedAt: { type: Date, default: null },
+    capturedAt: { type: Date, default: null },
     razorpayOrderId: { type: String, default: "" },
     razorpayPaymentId: { type: String, default: "" },
     razorpaySignature: { type: String, default: "" },
+    gatewayOrderId: { type: String, default: "" },
+    gatewayPaymentId: { type: String, default: "" },
+    gatewaySignature: { type: String, default: "" },
+    gatewayTransactionDetails: { type: mongoose.Schema.Types.Mixed, default: {} },
     cancellationReason: { type: String, default: "" },
 
     // Driver Assignment & Dispatch

@@ -31,6 +31,7 @@ const BusinessEnquiry = lazy(() => import('./pages/BusinessEnquiry'));
 const PartnerWithUs = lazy(() => import('./pages/PartnerWithUs'));
 const Influencers = lazy(() => import('./pages/Influencers'));
 const Profile = lazy(() => import('./pages/Profile'));
+const EstimatePayment = lazy(() => import('./pages/EstimatePayment'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin / Owner Pages (Lazy Loaded to drastically reduce visitor bundle size)
@@ -149,6 +150,7 @@ const App = () => {
               <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
               <Route path="/thank-you" element={<ThankYou />} />
               <Route path="/route/:slug" element={<RouteLandingPage />} />
+              <Route path="/pay-estimate/:token" element={<EstimatePayment />} />
 
               {/* Legal Pages */}
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />

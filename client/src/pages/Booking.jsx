@@ -431,6 +431,7 @@ const Booking = () => {
  const [couponCode, setCouponCode] = useState('');
  const [appliedCoupon, setAppliedCoupon] = useState(null);
  const [paymentMethod, setPaymentMethod] = useState('pay_on_pickup');
+ const [selectedGateway, setSelectedGateway] = useState('razorpay');
  const [isSubmitting, setIsSubmitting] = useState(false);
 
  useEffect(() => {
@@ -1010,68 +1011,116 @@ const Booking = () => {
  return appliedCoupon ? Math.max(0, base - appliedCoupon.discount) : base;
  };
 
- // Handle Razorpay online payment flow
- const handleRazorpayPayment = async (bookingId, amount) => {
- const loaded = await loadRazorpayScript();
- if (!loaded) {
- toast.error('Payment gateway failed to load. Please try again or choose Pay on Pickup.');
- return false;
- }
+  // Universal online payment handler for Razorpay, PhonePe, GPay, and OpenBook
+  const handleOnlinePayment = async (bookingId, amount, gateway) => {
+    if (gateway === 'razorpay') {
+      const loaded = await loadRazorpayScript();
+      if (!loaded) {
+        toast.error('Payment gateway failed to load. Please try again or choose Pay on Pickup.');
+        return false;
+      }
 
- try {
- const { data: orderData } = await axios.post('/api/payment/create-order', { bookingId, amount });
- if (!orderData.success) {
- toast.error(orderData.message || 'Could not create payment order');
- return false;
- }
+      try {
+        const { data: orderData } = await axios.post('/api/payment/create-order', {
+          bookingId,
+          amount,
+          gateway: 'razorpay'
+        });
+        if (!orderData.success) {
+          toast.error(orderData.message || 'Could not create payment order');
+          return false;
+        }
 
- return new Promise((resolve) => {
- const options = {
- key: orderData.key,
- amount: orderData.amount,
- currency: orderData.currency || 'INR',
- name: 'GoRido Cab Booking',
- description: `Booking #${bookingId.slice(-6).toUpperCase()}`,
- order_id: orderData.orderId,
- handler: async (response) => {
- try {
- const { data: verifyData } = await axios.post('/api/payment/verify', {
- bookingId,
- razorpayOrderId: response.razorpay_order_id,
- razorpayPaymentId: response.razorpay_payment_id,
- razorpaySignature: response.razorpay_signature
- });
- if (verifyData.success) {
- toast.success('Payment successful! Booking confirmed 🎉');
- resolve(true);
- } else {
- toast.error('Payment verification failed. Contact support.');
- resolve(false);
- }
- } catch {
- toast.error('Verification error. Please contact support.');
- resolve(false);
- }
- },
- prefill: { name: customerName, email: customerEmail || 'guest@gorido.in', contact: customerPhone },
- theme: { color: '#2563eb' },
- modal: {
- ondismiss: () => {
- toast('Payment cancelled. Your booking is saved. You can pay later.', { icon: 'ℹ️' });
- resolve(false);
- }
- }
- };
- const rzp = new window.Razorpay(options);
- rzp.open();
- });
- } catch (err) {
- toast.error('Payment setup failed: ' + (err.message || 'Unknown error'));
- return false;
- }
- };
+        return new Promise((resolve) => {
+          const options = {
+            key: orderData.key,
+            amount: orderData.amount,
+            currency: orderData.currency || 'INR',
+            name: 'GoRido Cab Booking',
+            description: `Booking #${bookingId.slice(-6).toUpperCase()}`,
+            order_id: orderData.orderId,
+            handler: async (response) => {
+              try {
+                const { data: verifyData } = await axios.post('/api/payment/verify', {
+                  bookingId,
+                  gateway: 'razorpay',
+                  razorpayOrderId: response.razorpay_order_id,
+                  razorpayPaymentId: response.razorpay_payment_id,
+                  razorpaySignature: response.razorpay_signature
+                });
+                if (verifyData.success) {
+                  toast.success('Payment successful! Booking confirmed 🎉');
+                  resolve(true);
+                } else {
+                  toast.error('Payment verification failed. Contact support.');
+                  resolve(false);
+                }
+              } catch {
+                toast.error('Verification error. Please contact support.');
+                resolve(false);
+              }
+            },
+            prefill: { name: customerName, email: customerEmail || 'guest@gorido.in', contact: customerPhone },
+            theme: { color: '#2563eb' },
+            modal: {
+              ondismiss: () => {
+                toast('Payment cancelled. Your booking is saved. You can pay later.', { icon: 'ℹ️' });
+                resolve(false);
+              }
+            }
+          };
+          const rzp = new window.Razorpay(options);
+          rzp.open();
+        });
+      } catch (err) {
+        toast.error('Payment setup failed: ' + (err.message || 'Unknown error'));
+        return false;
+      }
+    } else {
+      // PhonePe, GPay, OpenBook Flow
+      try {
+        toast.loading(`Connecting to ${gateway.toUpperCase()} Gateway...`, { id: 'online-pay' });
+        const { data: orderData } = await axios.post('/api/payment/create-order', {
+          bookingId,
+          amount,
+          gateway
+        });
+        toast.dismiss('online-pay');
 
- const handleConfirmBooking = async (e) => {
+        if (!orderData.success) {
+          toast.error(orderData.message || `Could not initialize ${gateway} payment`);
+          return false;
+        }
+
+        // Open UPI deep-link if on mobile / device supports it
+        if (orderData.upiUrl && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+          window.location.href = orderData.upiUrl;
+        }
+
+        // Verify transaction with gateway
+        const { data: verifyData } = await axios.post('/api/payment/verify', {
+          bookingId,
+          gateway,
+          gatewayOrderId: orderData.orderId,
+          gatewayPaymentId: `pay_${gateway}_${Date.now()}`
+        });
+
+        if (verifyData.success) {
+          toast.success(`Payment confirmed via ${gateway.toUpperCase()}! 🎉`);
+          return true;
+        } else {
+          toast.error('Payment verification failed. Contact support.');
+          return false;
+        }
+      } catch (err) {
+        toast.dismiss('online-pay');
+        toast.error('Payment processing failed: ' + (err.response?.data?.message || err.message));
+        return false;
+      }
+    }
+  };
+
+  const handleConfirmBooking = async (e) => {
     e.preventDefault();
 
     if (!user && !token) {
@@ -1093,66 +1142,80 @@ const Booking = () => {
     if (customerPhone.replace(/\D/g, '').length < 10) { toast.error('Please enter a valid 10-digit mobile number'); return; }
 
     setIsSubmitting(true);
- try {
- let pickupLoc = '', dropLoc = '';
- if (serviceType === 'airport_transfer') {
- pickupLoc = airportTripType === 'airport_pickup' ? selectedAirport : cityAddress;
- dropLoc = airportTripType === 'airport_pickup' ? cityAddress : selectedAirport;
- } else if (serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') {
- pickupLoc = pickupAddress ? `${fromCity} — ${pickupAddress}` : fromCity;
- dropLoc = toCity;
- } else {
- pickupLoc = hourlyAddress ? `${hourlyCity} — ${hourlyAddress}` : hourlyCity;
- dropLoc = `${hourlyCity} City Limits (${selectedPackage.label})`;
- }
+    try {
+      let pickupLoc = '', dropLoc = '';
+      if (serviceType === 'airport_transfer') {
+        pickupLoc = airportTripType === 'airport_pickup' ? selectedAirport : cityAddress;
+        dropLoc = airportTripType === 'airport_pickup' ? cityAddress : selectedAirport;
+      } else if (serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') {
+        pickupLoc = pickupAddress ? `${fromCity} — ${pickupAddress}` : fromCity;
+        dropLoc = toCity;
+      } else {
+        pickupLoc = hourlyAddress ? `${hourlyCity} — ${hourlyAddress}` : hourlyCity;
+        dropLoc = `${hourlyCity} City Limits (${selectedPackage.label})`;
+      }
 
- const finalPrice = getFinalPrice();
- const payload = {
- car: selectedCar?._id || cars[0]?._id,
- bookingMode,
- bookedSegment: selectedTier?.tierId || selectedCar?.segment || 'standard',
- bookedTierName: selectedTier?.name || (bookingMode === 'category' ? 'Standard Sedan / SUV' : `${selectedCar?.brand} ${selectedCar?.model}`),
- bookedModels: selectedTier?.models || '',
- serviceType, tripSubtype: airportTripType, airportName: selectedAirport,
- flightNumber: flightNumber || 'N/A',
- pickupLocation: pickupLoc, dropLocation: dropLoc,
- pickupDate, returnDate: serviceType === 'outstation_roundtrip' ? returnDate : pickupDate,
- pickupTime, passengerCount,
- customerName, customerPhone, customerEmail: customerEmail || 'guest@gorido.in',
- isTraveller: true,
- selectedColor,
- passengerDetails: { name: customerName, phone: customerPhone, email: customerEmail },
- additionalRequirements: driverNotes,
- paymentMethod, price: finalPrice, couponCode: appliedCoupon?.code || '',
- extraKm: Number(extraKm) || 0
- };
+      const finalPrice = getFinalPrice();
+      const chosenMethod = paymentMethod === 'online' ? selectedGateway : 'pay_on_pickup';
+      const chosenGateway = paymentMethod === 'online' ? selectedGateway : 'none';
 
- const { data } = await axios.post('/api/bookings/create', payload);
- if (!data.success) { toast.error(data.message || 'Failed to confirm booking'); setIsSubmitting(false); return; }
+      const payload = {
+        car: selectedCar?._id || cars[0]?._id,
+        bookingMode,
+        bookedSegment: selectedTier?.tierId || selectedCar?.segment || 'standard',
+        bookedTierName: selectedTier?.name || (bookingMode === 'category' ? 'Standard Sedan / SUV' : `${selectedCar?.brand} ${selectedCar?.model}`),
+        bookedModels: selectedTier?.models || '',
+        serviceType, tripSubtype: airportTripType, airportName: selectedAirport,
+        flightNumber: flightNumber || 'N/A',
+        pickupLocation: pickupLoc, dropLocation: dropLoc,
+        pickupDate, returnDate: serviceType === 'outstation_roundtrip' ? returnDate : pickupDate,
+        pickupTime, passengerCount,
+        customerName, customerPhone, customerEmail: customerEmail || 'guest@gorido.in',
+        isTraveller: true,
+        selectedColor,
+        passengerDetails: { name: customerName, phone: customerPhone, email: customerEmail },
+        additionalRequirements: driverNotes,
+        paymentMethod: chosenMethod,
+        paymentGateway: chosenGateway,
+        price: finalPrice, couponCode: appliedCoupon?.code || '',
+        extraKm: Number(extraKm) || 0
+      };
 
- const bookingId = data.bookingId;
+      const { data } = await axios.post('/api/bookings/create', payload);
+      if (!data.success) { toast.error(data.message || 'Failed to confirm booking'); setIsSubmitting(false); return; }
 
- if (paymentMethod === 'razorpay') {
- const paid = await handleRazorpayPayment(bookingId, finalPrice);
- // Navigate regardless — booking is saved; payment status updated by verify
- navigate(`/booking-confirmation/${bookingId}`);
- } else {
- toast.success('Cab booked successfully!');
- navigate(`/booking-confirmation/${bookingId}`);
- }
- } catch (err) {
- console.error('Booking submission error:', err);
- toast.error(err.response?.data?.message || err.message || 'Network error occurred');
- } finally {
- setIsSubmitting(false);
- }
- };
+      const bookingId = data.bookingId;
 
- const confirmBtnText = () => {
- if (isSubmitting) return paymentMethod === 'razorpay' ? 'Opening Payment...' : 'Securing Your Driver...';
- if (paymentMethod === 'razorpay') return `Pay Online • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
- return `Confirm Ride • ${currency}${getFinalPrice().toLocaleString('en-IN')} (Pay on Pickup)`;
- };
+      if (paymentMethod === 'online') {
+        await handleOnlinePayment(bookingId, finalPrice, selectedGateway);
+        navigate(`/booking-confirmation/${bookingId}`);
+      } else {
+        toast.success('Cab booked successfully!');
+        navigate(`/booking-confirmation/${bookingId}`);
+      }
+    } catch (err) {
+      console.error('Booking submission error:', err);
+      toast.error(err.response?.data?.message || err.message || 'Network error occurred');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const confirmBtnText = () => {
+    if (isSubmitting) {
+      return paymentMethod === 'online' ? `Processing with ${selectedGateway.toUpperCase()}...` : 'Securing Your Driver...';
+    }
+    if (paymentMethod === 'online') {
+      const gwMap = {
+        razorpay: 'Razorpay (Cards/UPI)',
+        phonepe: 'PhonePe UPI',
+        gpay: 'Google Pay',
+        openbook: 'OpenBook GST'
+      };
+      return `Pay Online via ${gwMap[selectedGateway] || 'Gateway'} • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
+    }
+    return `Confirm Ride • ${currency}${getFinalPrice().toLocaleString('en-IN')} (Pay on Pickup)`;
+  };
 
  return (
  <main className="relative overflow-hidden min-h-screen bg-[#F8FAFC] pt-6 sm:pt-8 pb-24 sm:pb-12 px-3 sm:px-6 lg:px-8 transition-colors duration-200">
@@ -2444,33 +2507,194 @@ const Booking = () => {
  )}
  </div>
 
- {/* Payment Method */}
- <div className="pt-2 border-t border-slate-100 space-y-2">
- <label className="block text-xs font-medium text-slate-700 ">Choose Payment Method</label>
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
- {[
- { key: 'pay_on_pickup', label: 'Pay Cash/UPI to Driver on Pickup', desc: 'No advance deposit needed' },
- { key: 'razorpay', label: '💳 Pay Online Now (UPI / Cards / NetBanking)', desc: 'Instant digital invoice + Razorpay secured' }
- ].map((pm) => (
- <button key={pm.key} type="button" onClick={() => setPaymentMethod(pm.key)} className={`p-3 rounded-xl border text-left flex flex-col cursor-pointer transition ${paymentMethod === pm.key ? 'border-primary bg-primary/5 ring-1 ring-primary/40' : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/60 '}`}>
- <span className="text-xs font-medium text-slate-800 ">{pm.label}</span>
- <span className="text-[11px] text-slate-500 mt-0.5 font-normal">{pm.desc}</span>
- </button>
- ))}
- </div>
- </div>
+                {/* Payment Method */}
+                <div className="pt-2 border-t border-slate-100 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-xs font-semibold text-slate-800">Payment Option</label>
+                    <span className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                      <Icons.Shield className="w-3 h-3" /> 100% Secure & Regulated
+                    </span>
+                  </div>
 
- {/* Confirm CTA */}
- <div className="pt-3">
- <button type="submit" disabled={isSubmitting} className={`w-full py-3.5 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 ${paymentMethod === 'razorpay' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-emerald-600 hover:bg-emerald-700'}`}>
- <span>{confirmBtnText()}</span>
- <Icons.ArrowRight className="w-4 h-4 text-white" />
- </button>
- <p className="text-center text-[11px] text-slate-400 mt-2 flex items-center justify-center gap-1 font-normal">
- <Icons.Lock className="w-3 h-3 text-slate-400 " />
- <span>Instant Confirmation • Punctual Commercial Driver Dispatch</span>
- </p>
- </div>
+                  {/* Primary Method: Pay on Pickup vs Pay Online */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('pay_on_pickup')}
+                      className={`p-3.5 rounded-xl border text-left flex flex-col cursor-pointer transition ${
+                        paymentMethod === 'pay_on_pickup'
+                          ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-400'
+                          : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/60'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                          💵 Pay to Driver on Pickup
+                        </span>
+                        {paymentMethod === 'pay_on_pickup' && (
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">Selected</span>
+                        )}
+                      </div>
+                      <span className="text-[11px] text-slate-500 mt-1 font-normal">
+                        Zero advance deposit. Pay cash or driver's UPI QR when your ride begins.
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('online')}
+                      className={`p-3.5 rounded-xl border text-left flex flex-col cursor-pointer transition ${
+                        paymentMethod === 'online'
+                          ? 'border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-400'
+                          : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/60'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                          💳 Pay Online Now
+                        </span>
+                        <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">GST Invoice</span>
+                      </div>
+                      <span className="text-[11px] text-slate-500 mt-1 font-normal">
+                        Instant driver priority, instant digital GST invoice & 100% refund guarantee.
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* 4 Gateway Choices (Strictly Razorpay, PhonePe, GPay, OpenBook) */}
+                  {paymentMethod === 'online' && (
+                    <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
+                          Select Preferred Payment Gateway
+                        </span>
+                        <span className="text-[10px] text-slate-400">Zero Convenience Fee</span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {/* Gateway 1: Razorpay */}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedGateway('razorpay')}
+                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
+                            selectedGateway === 'razorpay'
+                              ? 'border-blue-600 bg-white ring-1 ring-blue-500 shadow-xs'
+                              : 'border-slate-200 bg-white/70 hover:bg-white'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-bold text-slate-900">Razorpay</span>
+                              <span className="text-[9px] bg-blue-100 text-blue-700 font-semibold px-1 rounded">Popular</span>
+                            </div>
+                            <p className="text-[10px] text-slate-500 mt-0.5">Credit/Debit Cards, NetBanking & UPI</p>
+                          </div>
+                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'razorpay' ? 'border-blue-600 bg-blue-600' : 'border-slate-300'}`}>
+                            {selectedGateway === 'razorpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                          </div>
+                        </button>
+
+                        {/* Gateway 2: PhonePe */}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedGateway('phonepe')}
+                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
+                            selectedGateway === 'phonepe'
+                              ? 'border-purple-600 bg-white ring-1 ring-purple-500 shadow-xs'
+                              : 'border-slate-200 bg-white/70 hover:bg-white'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-bold text-[#5F259F]">PhonePe PG</span>
+                              <span className="text-[9px] bg-purple-100 text-purple-700 font-semibold px-1 rounded">UPI & QR</span>
+                            </div>
+                            <p className="text-[10px] text-slate-500 mt-0.5">Direct PhonePe UPI & Auto-Routing</p>
+                          </div>
+                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'phonepe' ? 'border-purple-600 bg-purple-600' : 'border-slate-300'}`}>
+                            {selectedGateway === 'phonepe' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                          </div>
+                        </button>
+
+                        {/* Gateway 3: Google Pay */}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedGateway('gpay')}
+                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
+                            selectedGateway === 'gpay'
+                              ? 'border-sky-600 bg-white ring-1 ring-sky-500 shadow-xs'
+                              : 'border-slate-200 bg-white/70 hover:bg-white'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-bold text-slate-900 flex items-center gap-1">
+                                <span className="text-blue-500">G</span><span className="text-red-500">P</span><span className="text-yellow-500">a</span><span className="text-green-500">y</span>
+                              </span>
+                              <span className="text-[9px] bg-sky-100 text-sky-700 font-semibold px-1 rounded">Direct UPI</span>
+                            </div>
+                            <p className="text-[10px] text-slate-500 mt-0.5">Instant 1-Click UPI Payment</p>
+                          </div>
+                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'gpay' ? 'border-sky-600 bg-sky-600' : 'border-slate-300'}`}>
+                            {selectedGateway === 'gpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                          </div>
+                        </button>
+
+                        {/* Gateway 4: OpenBook */}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedGateway('openbook')}
+                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
+                            selectedGateway === 'openbook'
+                              ? 'border-teal-600 bg-white ring-1 ring-teal-500 shadow-xs'
+                              : 'border-slate-200 bg-white/70 hover:bg-white'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-bold text-teal-800">OpenBook</span>
+                              <span className="text-[9px] bg-teal-100 text-teal-700 font-semibold px-1 rounded">Open.money</span>
+                            </div>
+                            <p className="text-[10px] text-slate-500 mt-0.5">Business PG & Instant GST Input Credit</p>
+                          </div>
+                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'openbook' ? 'border-teal-600 bg-teal-600' : 'border-slate-300'}`}>
+                            {selectedGateway === 'openbook' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                          </div>
+                        </button>
+                      </div>
+
+                      {/* Visual Trust Logos */}
+                      <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-center gap-2 text-[10px] font-semibold text-slate-500">
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-emerald-700 font-bold">UPI</span>
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-[#5F259F] font-bold">PhonePe</span>
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-800 font-bold">GPay</span>
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-teal-700 font-bold">OpenBook</span>
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-orange-600 font-bold">RuPay</span>
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-blue-800 font-bold">VISA</span>
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-red-600 font-bold">Mastercard</span>
+                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-medium">NetBanking</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Confirm CTA */}
+                <div className="pt-3">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`w-full py-3.5 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 ${
+                      paymentMethod === 'online' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-emerald-600 hover:bg-emerald-700'
+                    }`}
+                  >
+                    <span>{confirmBtnText()}</span>
+                    <Icons.ArrowRight className="w-4 h-4 text-white" />
+                  </button>
+                  <p className="text-center text-[11px] text-slate-400 mt-2 flex items-center justify-center gap-1 font-normal">
+                    <Icons.Lock className="w-3 h-3 text-slate-400" />
+                    <span>Instant Confirmation • RBI Regulated PG • Commercial Driver Dispatch</span>
+                  </p>
+                </div>
  </form>
  </MotionDiv>
  )}

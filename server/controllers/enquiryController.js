@@ -3,6 +3,7 @@ import Razorpay from "razorpay";
 import Enquiry from "../models/Enquiry.js";
 import Booking from "../models/Booking.js";
 import Car from "../models/Car.js";
+import User from "../models/User.js";
 import { sendCustomerEnquiryNotificationEmail } from "../utils/emailService.js";
 
 const getRazorpayInstance = () => {
@@ -59,7 +60,9 @@ export const getEnquiries = async (req, res) => {
     try {
         const { status } = req.query;
         const filter = status && status !== "all" ? { status } : {};
-        const enquiries = await Enquiry.find(filter).sort({ createdAt: -1 });
+        const enquiries = await Enquiry.find(filter)
+            .populate("convertedBookingId")
+            .sort({ createdAt: -1 });
         res.json({ success: true, enquiries });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
@@ -69,15 +72,172 @@ export const getEnquiries = async (req, res) => {
 // Admin: Update enquiry status & notes
 export const updateEnquiryStatus = async (req, res) => {
     try {
-        const { id, status, adminNotes } = req.body;
+        const { id, status, adminNotes, assignedDriver, assignedVendor } = req.body;
 
         const updateData = {};
         if (status) updateData.status = status;
         if (adminNotes !== undefined) updateData.adminNotes = adminNotes;
+        if (assignedDriver !== undefined) updateData.assignedDriver = assignedDriver;
+        if (assignedVendor !== undefined) updateData.assignedVendor = assignedVendor;
 
         const enquiry = await Enquiry.findByIdAndUpdate(id, updateData, { new: true });
         res.json({ success: true, message: "Enquiry updated", enquiry });
     } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Admin (ADM-05): Generate & Send Estimate Quote
+export const generateEstimate = async (req, res) => {
+    try {
+        const { id, estimateAmount, estimateDetails, assignedDriver, assignedVendor } = req.body;
+
+        if (!id || !estimateAmount) {
+            return res.status(400).json({ success: false, message: "Enquiry ID and estimate amount are required" });
+        }
+
+        const enquiry = await Enquiry.findById(id);
+        if (!enquiry) {
+            return res.status(404).json({ success: false, message: "Enquiry not found" });
+        }
+
+        const estimateToken = crypto.randomBytes(16).toString("hex");
+
+        enquiry.estimateAmount = Number(estimateAmount);
+        enquiry.estimateDetails = estimateDetails || `Custom tariff quote for ${enquiry.serviceType} trip.`;
+        enquiry.estimateToken = estimateToken;
+        enquiry.estimateStatus = "sent";
+        enquiry.status = "estimate_sent";
+        enquiry.estimateSentAt = new Date();
+        if (assignedDriver) enquiry.assignedDriver = assignedDriver;
+        if (assignedVendor) enquiry.assignedVendor = assignedVendor;
+
+        await enquiry.save();
+
+        const paymentLink = `/pay-estimate/${estimateToken}`;
+
+        res.json({
+            success: true,
+            message: "Estimate quote generated successfully!",
+            estimateToken,
+            paymentLink,
+            enquiry
+        });
+    } catch (error) {
+        console.error("Generate estimate error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Public (ADM-05): Customer retrieves estimate quote by token
+export const getEstimateByToken = async (req, res) => {
+    try {
+        const { token } = req.params;
+        const enquiry = await Enquiry.findOne({ estimateToken: token }).populate("convertedBookingId");
+
+        if (!enquiry) {
+            return res.status(404).json({ success: false, message: "Estimate quote not found or expired" });
+        }
+
+        res.json({
+            success: true,
+            estimate: {
+                id: enquiry._id,
+                token: enquiry.estimateToken,
+                customerName: `${enquiry.firstName} ${enquiry.lastName}`.trim(),
+                customerEmail: enquiry.email,
+                customerPhone: enquiry.phone,
+                serviceType: enquiry.serviceType,
+                subject: enquiry.subject,
+                message: enquiry.message,
+                amount: enquiry.estimateAmount,
+                details: enquiry.estimateDetails,
+                status: enquiry.estimateStatus,
+                sentAt: enquiry.estimateSentAt,
+                convertedBookingId: enquiry.convertedBookingId
+            }
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Public/System (ADM-05): Convert Estimate to Paid Booking upon checkout
+export const convertEstimateToBooking = async (req, res) => {
+    try {
+        const { token, gateway = "razorpay", paymentId = "", paymentDetails = {} } = req.body;
+
+        const enquiry = await Enquiry.findOne({ estimateToken: token });
+        if (!enquiry) {
+            return res.status(404).json({ success: false, message: "Estimate quote not found" });
+        }
+
+        if (enquiry.convertedBookingId) {
+            return res.json({
+                success: true,
+                message: "This estimate has already been converted to a booking",
+                bookingId: enquiry.convertedBookingId
+            });
+        }
+
+        // Find primary system admin or car
+        let adminUser = await User.findOne({ role: "admin" });
+        if (!adminUser) adminUser = await User.findOne();
+
+        let car = await Car.findOne({ status: "active" });
+        if (!car) car = await Car.findOne();
+
+        const today = new Date();
+        const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
+
+        // Auto-create Booking document
+        const newBooking = new Booking({
+            car: car?._id,
+            owner: adminUser?._id,
+            serviceType: enquiry.serviceType.startsWith("outstation") ? "outstation_roundtrip" : enquiry.serviceType === "airport" ? "airport_transfer" : "daily_rental",
+            pickupLocation: enquiry.subject || "Customer Pickup Address",
+            dropLocation: "As specified in estimate",
+            pickupDate: today,
+            returnDate: tomorrow,
+            customerName: `${enquiry.firstName} ${enquiry.lastName}`.trim(),
+            customerPhone: enquiry.phone || "9999999999",
+            customerEmail: enquiry.email,
+            passengerDetails: {
+                name: `${enquiry.firstName} ${enquiry.lastName}`.trim(),
+                phone: enquiry.phone || "",
+                email: enquiry.email
+            },
+            price: enquiry.estimateAmount,
+            basePrice: enquiry.estimateAmount,
+            status: "confirmed",
+            paymentStatus: "paid",
+            paymentMethod: gateway,
+            paymentGateway: gateway,
+            gatewayPaymentId: paymentId || `pay_est_${Date.now()}`,
+            razorpayPaymentId: paymentId || `pay_est_${Date.now()}`,
+            captureStatus: "captured",
+            capturedAt: new Date(),
+            driverName: enquiry.assignedDriver || "Assigned on schedule",
+            additionalRequirements: `Estimate Quote #${enquiry._id.toString().slice(-6)}: ${enquiry.estimateDetails}`,
+            gatewayTransactionDetails: paymentDetails
+        });
+
+        await newBooking.save();
+
+        // Update Enquiry state to converted
+        enquiry.convertedBookingId = newBooking._id;
+        enquiry.status = "converted";
+        enquiry.estimateStatus = "paid";
+        enquiry.estimatePaidAt = new Date();
+        await enquiry.save();
+
+        res.json({
+            success: true,
+            message: "Estimate successfully converted to confirmed booking with invoice!",
+            bookingId: newBooking._id
+        });
+    } catch (error) {
+        console.error("Convert estimate error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };

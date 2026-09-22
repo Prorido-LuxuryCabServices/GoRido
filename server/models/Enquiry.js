@@ -16,8 +16,17 @@ const enquirySchema = new mongoose.Schema({
     },
     adminNotes: { type: String, default: "" },
 
-    // Lead -> Estimate -> Payment -> Booking workflow
-    estimateToken: { type: String, default: () => crypto.randomBytes(16).toString("hex"), unique: true },
+    // Lead-to-Estimate Workflow Fields (ADM-05)
+    estimateToken: { type: String, default: () => crypto.randomBytes(16).toString("hex") },
+    estimateAmount: { type: Number, default: 0 },
+    estimateDetails: { type: mongoose.Schema.Types.Mixed, default: "" },
+    estimateStatus: {
+        type: String,
+        enum: ["none", "draft", "sent", "accepted", "paid", "expired"],
+        default: "none"
+    },
+    estimateSentAt: { type: Date, default: null },
+    estimatePaidAt: { type: Date, default: null },
     estimate: {
         amount: { type: Number, default: 0 },
         description: { type: String, default: "" },
@@ -35,7 +44,9 @@ const enquirySchema = new mongoose.Schema({
         sentAt: { type: Date, default: null },
         razorpayOrderId: { type: String, default: "" }
     },
-    convertedBookingId: { type: mongoose.Schema.Types.ObjectId, ref: "Booking", default: null }
+    convertedBookingId: { type: mongoose.Schema.Types.ObjectId, ref: "Booking", default: null },
+    assignedDriver: { type: String, default: "" },
+    assignedVendor: { type: String, default: "" }
 }, { timestamps: true });
 
 const Enquiry = mongoose.model("Enquiry", enquirySchema);
