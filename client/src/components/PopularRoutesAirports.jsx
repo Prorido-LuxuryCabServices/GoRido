@@ -5,22 +5,23 @@ import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 import TiltCard from './animations/TiltCard';
 
+// Grouped by origin city (not scattered) so all Delhi routes, then Mumbai, etc. appear together
 const popularRoutes = [
   { from: 'Delhi NCR', to: 'Agra', price: '₹8,600', time: '3.5 hrs', distance: '210 km' },
-  { from: 'Mumbai', to: 'Pune', price: '₹6,440', time: '3 hrs', distance: '150 km' },
-  { from: 'Bengaluru', to: 'Mysore', price: '₹6,260', time: '3 hrs', distance: '145 km' },
   { from: 'Delhi NCR', to: 'Jaipur', price: '₹11,120', time: '4.5 hrs', distance: '280 km' },
-  { from: 'Chennai', to: 'Pondicherry', price: '₹6,620', time: '3.5 hrs', distance: '155 km' },
+  { from: 'Delhi NCR', to: 'Dehradun', price: '₹10,040', time: '5 hrs', distance: '250 km' },
+  { from: 'Mumbai', to: 'Pune', price: '₹6,440', time: '3 hrs', distance: '150 km' },
+  { from: 'Mumbai', to: 'Nashik', price: '₹6,980', time: '3.5 hrs', distance: '165 km' },
+  { from: 'Bengaluru', to: 'Mysore', price: '₹6,260', time: '3 hrs', distance: '145 km' },
+  { from: 'Bengaluru', to: 'Coorg', price: '₹10,400', time: '5.5 hrs', distance: '260 km' },
   { from: 'Chandigarh', to: 'Shimla', price: '₹5,900', time: '3.5 hrs', distance: '115 km' },
+  { from: 'Chandigarh', to: 'Manali', price: '₹11,480', time: '7.5 hrs', distance: '290 km' },
+  { from: 'Chennai', to: 'Pondicherry', price: '₹6,620', time: '3.5 hrs', distance: '155 km' },
   { from: 'Hyderabad', to: 'Vijayawada', price: '₹10,940', time: '5 hrs', distance: '275 km' },
   { from: 'Ahmedabad', to: 'Vadodara', price: '₹5,900', time: '2 hrs', distance: '110 km' },
   { from: 'Pune', to: 'Shirdi', price: '₹7,880', time: '4.5 hrs', distance: '190 km' },
   { from: 'Kolkata', to: 'Digha', price: '₹7,700', time: '4 hrs', distance: '185 km' },
-  { from: 'Delhi NCR', to: 'Dehradun', price: '₹10,040', time: '5 hrs', distance: '250 km' },
-  { from: 'Bengaluru', to: 'Coorg', price: '₹10,400', time: '5.5 hrs', distance: '260 km' },
-  { from: 'Mumbai', to: 'Nashik', price: '₹6,980', time: '3.5 hrs', distance: '165 km' },
   { from: 'Jaipur', to: 'Udaipur', price: '₹15,080', time: '6 hrs', distance: '390 km' },
-  { from: 'Chandigarh', to: 'Manali', price: '₹11,480', time: '7.5 hrs', distance: '290 km' },
 ];
 
 const topAirports = [
