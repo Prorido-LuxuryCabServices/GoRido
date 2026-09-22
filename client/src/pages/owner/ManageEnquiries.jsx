@@ -3,13 +3,27 @@ import Title from '../../components/owner/Title';
 import { useAppContext } from '../../context/AppContext';
 import toast from 'react-hot-toast';
 
+const emptyEstimateForm = {
+  amount: '',
+  description: '',
+  carId: '',
+  serviceType: '',
+  pickupDate: '',
+  returnDate: '',
+  pickupLocation: '',
+  dropLocation: ''
+};
+
 const ManageEnquiries = () => {
-  const { axios } = useAppContext();
+  const { axios, cars, currency } = useAppContext();
   const [enquiries, setEnquiries] = useState([]);
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
   const [adminNotes, setAdminNotes] = useState('');
   const [loading, setLoading] = useState(true);
+  const [estimateForm, setEstimateForm] = useState(emptyEstimateForm);
+  const [sendingEstimate, setSendingEstimate] = useState(false);
+  const [estimateLink, setEstimateLink] = useState('');
 
   const fetchEnquiries = async () => {
     try {
@@ -53,6 +67,37 @@ const ManageEnquiries = () => {
     }
   };
 
+  const handleSendEstimate = async () => {
+    if (!estimateForm.amount || Number(estimateForm.amount) <= 0) {
+      toast.error('Enter a valid estimate amount');
+      return;
+    }
+    setSendingEstimate(true);
+    try {
+      const { data } = await axios.post('/api/enquiry/send-estimate', {
+        id: selectedEnquiry._id,
+        ...estimateForm
+      });
+      if (data.success) {
+        toast.success(data.message);
+        setEstimateLink(data.estimateUrl);
+        setSelectedEnquiry(data.enquiry);
+        fetchEnquiries();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setSendingEstimate(false);
+    }
+  };
+
+  const handleCopyLink = (url) => {
+    navigator.clipboard.writeText(url);
+    toast.success('Link copied — share it via WhatsApp or email');
+  };
+
   const handleDeleteEnquiry = async (id) => {
     if (!window.confirm('Delete this customer inquiry?')) return;
     try {
@@ -80,7 +125,7 @@ const ManageEnquiries = () => {
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 my-6">
-        {['all', 'new', 'in_review', 'contacted', 'resolved'].map((st) => (
+        {['all', 'new', 'in_review', 'contacted', 'estimate_sent', 'converted', 'resolved'].map((st) => (
           <button
             key={st}
             onClick={() => setStatusFilter(st)}
@@ -128,8 +173,12 @@ const ManageEnquiries = () => {
                       value={enq.status || 'new'}
                       onChange={(e) => handleUpdateStatus(enq._id, e.target.value)}
                       className={`px-2 py-1 rounded-lg text-xs font-bold uppercase outline-none border cursor-pointer ${
-                        enq.status === 'resolved'
+                        enq.status === 'converted'
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          : enq.status === 'resolved'
                           ? 'bg-green-50 text-green-700 border-green-200'
+                          : enq.status === 'estimate_sent'
+                          ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
                           : enq.status === 'contacted'
                           ? 'bg-blue-50 text-blue-700 border-blue-200'
                           : enq.status === 'in_review'
@@ -140,6 +189,8 @@ const ManageEnquiries = () => {
                       <option value="new">New</option>
                       <option value="in_review">In Review</option>
                       <option value="contacted">Contacted</option>
+                      <option value="estimate_sent">Estimate Sent</option>
+                      <option value="converted">Converted</option>
                       <option value="resolved">Resolved</option>
                     </select>
                   </td>
@@ -152,6 +203,13 @@ const ManageEnquiries = () => {
                         onClick={() => {
                           setSelectedEnquiry(enq);
                           setAdminNotes(enq.adminNotes || '');
+                          setEstimateForm({
+                            ...emptyEstimateForm,
+                            amount: enq.estimate?.amount || '',
+                            description: enq.estimate?.description || '',
+                            serviceType: enq.estimate?.serviceType || enq.serviceType || ''
+                          });
+                          setEstimateLink(enq.estimate?.status === 'sent' ? `${window.location.origin}/estimate/${enq.estimateToken}` : '');
                         }}
                         className="px-2.5 py-1 bg-light hover:bg-gray-200 text-xs font-bold text-gray-700 rounded-lg"
                       >
@@ -183,7 +241,7 @@ const ManageEnquiries = () => {
       {/* Enquiry Detail Modal */}
       {selectedEnquiry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-borderColor">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-borderColor max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-borderColor/60 pb-3">
               <h3 className="text-lg font-bold text-gray-900">Enquiry Details</h3>
               <button
@@ -223,6 +281,132 @@ const ManageEnquiries = () => {
                   rows="3"
                   className="w-full mt-1 p-3 rounded-xl border border-borderColor text-xs outline-none focus:border-primary"
                 />
+              </div>
+
+              {/* Lead -> Estimate -> Payment Workflow */}
+              <div className="pt-3 border-t border-borderColor/60">
+                <span className="text-gray-400 text-[11px] block uppercase font-bold mb-2">Send Estimate</span>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="col-span-2">
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Amount ({currency})*</label>
+                    <input
+                      type="number"
+                      value={estimateForm.amount}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, amount: e.target.value })}
+                      placeholder="e.g. 8500"
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Vehicle (optional)</label>
+                    <select
+                      value={estimateForm.carId}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, carId: e.target.value })}
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary bg-white"
+                    >
+                      <option value="">Not specified</option>
+                      {cars.map((c) => (
+                        <option key={c._id} value={c._id}>{c.brand} {c.model}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Service Type</label>
+                    <select
+                      value={estimateForm.serviceType}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, serviceType: e.target.value })}
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary bg-white"
+                    >
+                      <option value="">Select</option>
+                      <option value="airport_transfer">Airport Transfer</option>
+                      <option value="outstation_roundtrip">Outstation</option>
+                      <option value="local_hourly">Hourly City</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Pickup Date</label>
+                    <input
+                      type="date"
+                      value={estimateForm.pickupDate}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, pickupDate: e.target.value })}
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Return Date</label>
+                    <input
+                      type="date"
+                      value={estimateForm.returnDate}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, returnDate: e.target.value })}
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Pickup Location</label>
+                    <input
+                      type="text"
+                      value={estimateForm.pickupLocation}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, pickupLocation: e.target.value })}
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Drop Location</label>
+                    <input
+                      type="text"
+                      value={estimateForm.dropLocation}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, dropLocation: e.target.value })}
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary"
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <label className="block text-[10px] font-bold text-gray-500 mb-1">Note to customer (optional)</label>
+                    <input
+                      type="text"
+                      value={estimateForm.description}
+                      onChange={(e) => setEstimateForm({ ...estimateForm, description: e.target.value })}
+                      placeholder="e.g. Sedan, round-trip, includes driver allowance and tolls"
+                      className="w-full p-2.5 rounded-xl border border-borderColor text-xs outline-none focus:border-primary"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSendEstimate}
+                  disabled={sendingEstimate}
+                  className="mt-3 w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white py-2.5 text-xs font-bold transition"
+                >
+                  {sendingEstimate ? 'Saving…' : estimateLink ? 'Update Estimate' : 'Generate Estimate Link'}
+                </button>
+
+                {estimateLink && (
+                  <div className="mt-2.5 flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl p-2.5">
+                    <span className="flex-1 text-[11px] text-indigo-800 truncate">{estimateLink}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyLink(estimateLink)}
+                      className="shrink-0 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold rounded-lg"
+                    >
+                      Copy
+                    </button>
+                    <a
+                      href={`https://wa.me/${(selectedEnquiry.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(`Hi ${selectedEnquiry.firstName}, here's your GoRido estimate: ${estimateLink}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
+                )}
+
+                {selectedEnquiry.status === 'converted' && (
+                  <p className="mt-2.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                    ✓ Paid and converted to a confirmed booking.
+                  </p>
+                )}
               </div>
             </div>
 

@@ -13,6 +13,7 @@ import Booking from './pages/Booking';
 const CarDetails = lazy(() => import('./pages/CarDetails'));
 const MyBookings = lazy(() => import('./pages/MyBookings'));
 const BookingConfirmation = lazy(() => import('./pages/BookingConfirmation'));
+const EstimateView = lazy(() => import('./pages/EstimateView'));
 const Contact = lazy(() => import('./pages/Contact'));
 const About = lazy(() => import('./pages/About'));
 const Faq = lazy(() => import('./pages/Faq'));
@@ -115,7 +116,7 @@ const App = () => {
 
         {!isOwnerPath && <Navbar />}
 
-        <div className={!isOwnerPath ? "pt-[52px] sm:pt-[58px] lg:pt-[62px]" : ""}>
+        <div className={!isOwnerPath && location.pathname !== '/' ? "pt-[52px] sm:pt-[58px] lg:pt-[62px]" : ""}>
           <Suspense fallback={<PageLoadingFallback />}>
             <Routes>
               {/* Core Public Pages */}
@@ -132,6 +133,7 @@ const App = () => {
               <Route path="/booking" element={<Booking />} />
               <Route path="/car-details/:id" element={<CarDetails />} />
               <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmation />} />
+              <Route path="/estimate/:token" element={<EstimateView />} />
               <Route path="/my-bookings" element={<MyBookings />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/contact" element={<Contact />} />

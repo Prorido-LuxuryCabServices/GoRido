@@ -1,7 +1,8 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
-import Hero from '../components/Hero';
+import Hero3DExperience from '../components/Hero3DExperience';
+import CustomCursor from '../components/3d/CustomCursor';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import ServiceCards from '../components/ServiceCards';
@@ -14,11 +15,8 @@ import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 
-// Lazy-loaded: pulls in three.js, only needed on the homepage
-const HomeJourneyStory = lazy(() => import('../components/HomeJourneyStory'));
-
 const Home = () => {
- const { currency } = useAppContext();
+  const { currency } = useAppContext();
 
   const tariffData = [
     {
@@ -53,33 +51,34 @@ const Home = () => {
     "name": "GoRido Premium Cabs",
     "image": "https://gorido.in/favicon.svg",
     "url": "https://gorido.in",
- "telephone": "+919873041678",
- "priceRange": "₹",
- "address": {
- "@type": "PostalAddress",
- "addressCountry": "IN"
- },
- "description": "GoRido offers outstation cabs, local hourly rentals, and airport transfer services with transparent dynamic pricing."
- };
+    "telephone": "+919873041678",
+    "priceRange": "₹",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN"
+    },
+    "description": "GoRido offers outstation cabs, local hourly rentals, and airport transfer services with transparent dynamic pricing."
+  };
 
- return (
- <main className="overflow-x-hidden">
- <SEO
- title="GoRido | Car Rental, Outstation Cabs & Airport Transfers"
- description="Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers."
- schema={schema}
- />
+  return (
+    <main className="overflow-x-hidden bg-[#030712]">
+      <CustomCursor />
+      <SEO
+        title="GoRido | Car Rental, Outstation Cabs & Airport Transfers"
+        description="Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers."
+        schema={schema}
+      />
 
- {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
- <Hero />
+      {/* Cinematic 3D Automotive Hero & Scroll Story Engine */}
+      <Hero3DExperience />
 
- {/* 3D Animated Trip Story: pickup -> journey -> drop-off -> book now */}
- <Suspense fallback={<div className="bg-[#050810] h-screen" />}>
- <HomeJourneyStory />
- </Suspense>
+      {/* Services Section Discovery Portal */}
+      <div id="services-section" className="scroll-mt-24">
+        <ServiceCards />
+      </div>
 
- {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
- <FeaturedSection />
+      {/* Featured Fleet Catalog */}
+      <FeaturedSection />
 
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
  <HomeTrustFeatures />

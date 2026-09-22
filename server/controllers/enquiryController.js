@@ -1,5 +1,18 @@
+import crypto from "crypto";
+import Razorpay from "razorpay";
 import Enquiry from "../models/Enquiry.js";
+import Booking from "../models/Booking.js";
+import Car from "../models/Car.js";
 import { sendCustomerEnquiryNotificationEmail } from "../utils/emailService.js";
+
+const getRazorpayInstance = () => {
+    const key_id = process.env.RAZORPAY_KEY_ID;
+    const key_secret = process.env.RAZORPAY_KEY_SECRET;
+    if (key_id && key_secret && key_id !== "your_razorpay_key_id") {
+        return new Razorpay({ key_id, key_secret });
+    }
+    return null;
+};
 
 // Public: Create enquiry from Contact page
 export const createEnquiry = async (req, res) => {
@@ -76,6 +89,167 @@ export const deleteEnquiry = async (req, res) => {
         await Enquiry.findByIdAndDelete(id);
         res.json({ success: true, message: "Enquiry deleted" });
     } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Admin: Send a price estimate to a lead (generates/reuses a public payment link)
+export const sendEstimate = async (req, res) => {
+    try {
+        const { id, amount, description, carId, serviceType, pickupDate, returnDate, pickupLocation, dropLocation } = req.body;
+
+        if (!amount || Number(amount) <= 0) {
+            return res.json({ success: false, message: "Please enter a valid estimate amount" });
+        }
+
+        const enquiry = await Enquiry.findById(id);
+        if (!enquiry) {
+            return res.json({ success: false, message: "Enquiry not found" });
+        }
+
+        enquiry.estimate = {
+            amount: Number(amount),
+            description: description || "",
+            car: carId || null,
+            serviceType: serviceType || enquiry.serviceType || "",
+            pickupDate: pickupDate || null,
+            returnDate: returnDate || pickupDate || null,
+            pickupLocation: pickupLocation || "",
+            dropLocation: dropLocation || "",
+            status: "sent",
+            sentAt: new Date(),
+            razorpayOrderId: ""
+        };
+        enquiry.status = "estimate_sent";
+        await enquiry.save();
+
+        const estimateUrl = `${process.env.CLIENT_URL || "https://gorido.in"}/estimate/${enquiry.estimateToken}`;
+
+        res.json({
+            success: true,
+            message: "Estimate saved. Share the link with the customer.",
+            estimateUrl,
+            enquiry
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Public: Fetch an estimate by its share token
+export const getEstimateByToken = async (req, res) => {
+    try {
+        const { token } = req.params;
+        const enquiry = await Enquiry.findOne({ estimateToken: token }).populate("estimate.car");
+        if (!enquiry || enquiry.estimate?.status === "none") {
+            return res.json({ success: false, message: "This estimate link is invalid or has expired" });
+        }
+        res.json({ success: true, enquiry });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Public: Create a Razorpay order to pay an estimate
+export const createEstimateOrder = async (req, res) => {
+    try {
+        const { token } = req.params;
+        const enquiry = await Enquiry.findOne({ estimateToken: token });
+        if (!enquiry || enquiry.estimate?.status !== "sent") {
+            return res.json({ success: false, message: "This estimate is not available for payment" });
+        }
+
+        const amount = enquiry.estimate.amount;
+        const razorpay = getRazorpayInstance();
+
+        if (razorpay) {
+            const order = await razorpay.orders.create({
+                amount: Math.round(amount * 100),
+                currency: "INR",
+                receipt: `est_${enquiry._id.toString().slice(-8)}`,
+                notes: { enquiryId: enquiry._id.toString() }
+            });
+            enquiry.estimate.razorpayOrderId = order.id;
+            await enquiry.save();
+            return res.json({ success: true, orderId: order.id, amount: order.amount, currency: order.currency, key: process.env.RAZORPAY_KEY_ID, isLive: true });
+        }
+
+        const mockOrderId = `order_test_${Date.now()}_${Math.random().toString(36).substring(7)}`;
+        enquiry.estimate.razorpayOrderId = mockOrderId;
+        await enquiry.save();
+        res.json({ success: true, orderId: mockOrderId, amount: Math.round(amount * 100), currency: "INR", key: process.env.RAZORPAY_KEY_ID || "rzp_test_GoRidoDemo", isLive: false });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Public: Verify estimate payment and auto-convert the lead into a real Booking
+export const verifyEstimatePayment = async (req, res) => {
+    try {
+        const { token, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
+        const enquiry = await Enquiry.findOne({ estimateToken: token });
+        if (!enquiry || enquiry.estimate?.status !== "sent") {
+            return res.json({ success: false, message: "This estimate is not available for payment" });
+        }
+
+        const secret = process.env.RAZORPAY_KEY_SECRET;
+        const razorpay = getRazorpayInstance();
+        let isSignatureValid = false;
+
+        if (razorpay && secret && razorpaySignature) {
+            const body = razorpayOrderId + "|" + razorpayPaymentId;
+            const expectedSignature = crypto.createHmac("sha256", secret).update(body.toString()).digest("hex");
+            isSignatureValid = expectedSignature === razorpaySignature;
+        } else if (process.env.NODE_ENV !== "production" && razorpayPaymentId && razorpayPaymentId.startsWith("pay_sim_")) {
+            isSignatureValid = true;
+        }
+
+        if (!isSignatureValid) {
+            return res.json({ success: false, message: "Payment verification failed. Invalid signature." });
+        }
+
+        let carDoc = null;
+        if (enquiry.estimate.car) {
+            carDoc = await Car.findById(enquiry.estimate.car);
+        }
+        if (!carDoc) {
+            // Fall back to any available car so the booking record has a valid reference
+            carDoc = await Car.findOne({ $or: [{ isAvailable: true }, { isAvaliable: true }] });
+        }
+
+        const pickupDate = enquiry.estimate.pickupDate || new Date();
+        const returnDate = enquiry.estimate.returnDate || pickupDate;
+
+        const booking = await Booking.create({
+            car: carDoc?._id,
+            owner: carDoc?.owner || carDoc?._id,
+            bookingMode: "individual",
+            serviceType: enquiry.estimate.serviceType || "airport_transfer",
+            pickupLocation: enquiry.estimate.pickupLocation || enquiry.subject,
+            dropLocation: enquiry.estimate.dropLocation || "",
+            pickupDate,
+            returnDate,
+            customerName: `${enquiry.firstName} ${enquiry.lastName}`,
+            customerPhone: enquiry.phone,
+            customerEmail: enquiry.email,
+            additionalRequirements: enquiry.estimate.description || `Converted from lead: ${enquiry.subject}`,
+            price: enquiry.estimate.amount,
+            paymentMethod: "razorpay",
+            paymentStatus: "paid",
+            status: "confirmed",
+            razorpayOrderId,
+            razorpayPaymentId: razorpayPaymentId || `pay_sim_${Date.now()}`,
+            razorpaySignature: razorpaySignature || "test_signature"
+        });
+
+        enquiry.estimate.status = "paid";
+        enquiry.status = "converted";
+        enquiry.convertedBookingId = booking._id;
+        await enquiry.save();
+
+        res.json({ success: true, message: "Payment verified! Booking confirmed.", booking });
+    } catch (error) {
+        console.error("Estimate payment verification error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };
