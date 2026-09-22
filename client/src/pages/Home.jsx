@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
-import HomeJourneyStory from '../components/HomeJourneyStory';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import ServiceCards from '../components/ServiceCards';
@@ -14,6 +13,9 @@ import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+
+// Lazy-loaded: pulls in three.js, only needed on the homepage
+const HomeJourneyStory = lazy(() => import('../components/HomeJourneyStory'));
 
 const Home = () => {
  const { currency } = useAppContext();
@@ -71,8 +73,10 @@ const Home = () => {
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
 
- {/* Scroll-Driven Trip Story: pickup -> journey -> drop-off -> book now */}
+ {/* 3D Animated Trip Story: pickup -> journey -> drop-off -> book now */}
+ <Suspense fallback={<div className="bg-[#050810] h-screen" />}>
  <HomeJourneyStory />
+ </Suspense>
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />
