@@ -133,28 +133,35 @@ export const generateEstimate = async (req, res) => {
 export const getEstimateByToken = async (req, res) => {
     try {
         const { token } = req.params;
-        const enquiry = await Enquiry.findOne({ estimateToken: token }).populate("convertedBookingId");
+        const enquiry = await Enquiry.findOne({ estimateToken: token })
+            .populate("convertedBookingId")
+            .populate("estimate.car");
 
-        if (!enquiry) {
+        if (!enquiry || (enquiry.estimateStatus === "none" && enquiry.estimate?.status === "none")) {
             return res.status(404).json({ success: false, message: "Estimate quote not found or expired" });
         }
 
+        const amount = enquiry.estimateAmount || enquiry.estimate?.amount || 0;
+        const status = enquiry.estimateStatus || enquiry.estimate?.status || "sent";
+
         res.json({
             success: true,
+            enquiry,
             estimate: {
                 id: enquiry._id,
                 token: enquiry.estimateToken,
                 customerName: `${enquiry.firstName} ${enquiry.lastName}`.trim(),
                 customerEmail: enquiry.email,
                 customerPhone: enquiry.phone,
-                serviceType: enquiry.serviceType,
+                serviceType: enquiry.serviceType || enquiry.estimate?.serviceType,
                 subject: enquiry.subject,
-                message: enquiry.message,
-                amount: enquiry.estimateAmount,
-                details: enquiry.estimateDetails,
-                status: enquiry.estimateStatus,
-                sentAt: enquiry.estimateSentAt,
-                convertedBookingId: enquiry.convertedBookingId
+                message: enquiry.message || enquiry.estimate?.description,
+                amount,
+                details: enquiry.estimateDetails || enquiry.estimate?.description,
+                status,
+                sentAt: enquiry.estimateSentAt || enquiry.estimate?.sentAt,
+                convertedBookingId: enquiry.convertedBookingId,
+                car: enquiry.estimate?.car
             }
         });
     } catch (error) {
@@ -296,19 +303,6 @@ export const sendEstimate = async (req, res) => {
     }
 };
 
-// Public: Fetch an estimate by its share token
-export const getEstimateByToken = async (req, res) => {
-    try {
-        const { token } = req.params;
-        const enquiry = await Enquiry.findOne({ estimateToken: token }).populate("estimate.car");
-        if (!enquiry || enquiry.estimate?.status === "none") {
-            return res.json({ success: false, message: "This estimate link is invalid or has expired" });
-        }
-        res.json({ success: true, enquiry });
-    } catch (error) {
-        res.status(500).json({ success: false, message: error.message });
-    }
-};
 
 // Public: Create a Razorpay order to pay an estimate
 export const createEstimateOrder = async (req, res) => {
