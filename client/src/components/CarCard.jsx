@@ -1,13 +1,14 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { assets } from '../assets/assets';
 import { useNavigate } from 'react-router-dom';
 import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import { useAppContext } from '../context/AppContext';
-import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle, Crown, Gem, BusFront, Bus, Briefcase, Star, Car as CarIcon, Zap, Layers } from 'lucide-react';
+import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle, Crown, Gem, BusFront, Bus, Briefcase, Star, Car as CarIcon, Zap, Layers, Calendar as CalendarIcon, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import TiltCard from './animations/TiltCard';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { getCarComfortUsp, getCarLuggageBags } from '../pages/Cars';
+import AvailabilityCalendar14Days from './AvailabilityCalendar14Days';
 
 const SEGMENT_ICONS = {
   all: Layers,
@@ -25,6 +26,8 @@ const CarCard = ({ car, index = 0 }) => {
   const { currency = '₹', setBookingDraft } = useAppContext() || {};
   const navigate = useNavigate();
   const cardImage = getCarDisplayImage(car);
+  const [showAvailabilityModal, setShowAvailabilityModal] = useState(false);
+  const [selectedCardDate, setSelectedCardDate] = useState(null);
 
   const segment = getSegmentForCar(car);
 
@@ -175,9 +178,29 @@ const CarCard = ({ car, index = 0 }) => {
               <div className="text-[11px] font-semibold text-slate-700 bg-blue-50/60 border border-blue-100 px-2.5 py-1 rounded-lg truncate">
                 ✨ {getCarComfortUsp(car)}
               </div>
+
+              {/* Quick 14-Day Live Availability Trigger */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowAvailabilityModal(true);
+                }}
+                className="w-full py-1.5 px-2.5 rounded-xl border border-slate-200/90 hover:border-primary/50 bg-slate-50/80 hover:bg-blue-50/50 text-[11px] font-semibold text-slate-700 flex items-center justify-between transition cursor-pointer group/avail"
+              >
+                <span className="flex items-center gap-1.5">
+                  <CalendarIcon size={12} className="text-primary" />
+                  <span>Next 14 Days Availability</span>
+                </span>
+                <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/80 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Live Status</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
+
 
         {/* Action Buttons */}
         <div className="p-4 sm:p-5 pt-0 flex items-center gap-1.5 sm:gap-2">
@@ -211,7 +234,68 @@ const CarCard = ({ car, index = 0 }) => {
             <MessageCircle size={15} />
           </a>
         </div>
+
+        {/* 14-Day Availability Interactive Modal */}
+        {showAvailabilityModal && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowAvailabilityModal(false);
+            }}
+          >
+            <div
+              className="bg-white rounded-3xl p-5 max-w-md w-full shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-200"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+                <div>
+                  <h4 className="text-sm font-bold text-slate-900">
+                    {car.brand} {car.model}
+                  </h4>
+                  <p className="text-[11px] text-slate-500">
+                    Select an available date to reserve this cab instantly
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAvailabilityModal(false)}
+                  className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 cursor-pointer transition"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              <AvailabilityCalendar14Days
+                carId={car._id}
+                carName={`${car.brand} ${car.model}`}
+                selectedDate={selectedCardDate}
+                onSelectDate={(date) => {
+                  setSelectedCardDate(date);
+                  setShowAvailabilityModal(false);
+                  const formatted = date ? new Date(date).toISOString().split('T')[0] : '';
+                  if (setBookingDraft) {
+                    setBookingDraft((prev) => ({
+                      ...prev,
+                      selectedCarId: car._id,
+                      selectedTierId: tierInfo.tier,
+                      pickupDate: formatted || prev?.pickupDate
+                    }));
+                  }
+                  navigate(
+                    `/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&serviceType=outstation_roundtrip${
+                      formatted ? `&pickupDate=${formatted}` : ''
+                    }`
+                  );
+                  window.scrollTo(0, 0);
+                }}
+                interactive={true}
+              />
+            </div>
+          </div>
+        )}
       </TiltCard>
+
     </motion.div>
   );
 };

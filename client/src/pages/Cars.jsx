@@ -434,49 +434,48 @@ const Cars = () => {
 
     {/* Search & Filter Bar */}
     <div id="fleet-list" className="relative scroll-mt-24 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto mt-6">
- <span id="fleet" className="absolute -top-24 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
- <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
- 
- {/* Top Row: Segment Title & Sort Controls */}
- <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 ">
- <div className="flex items-center gap-2.5">
- <h2 className="text-sm sm:text-base font-semibold text-slate-800 tracking-tight flex items-center gap-2">
- <Sparkles size={16} className="text-primary" />
- <span>Fleet Segments</span>
- </h2>
- <span className="text-xs text-slate-400 font-normal">
- • {cars.length} vehicles in 8 tiers
- </span>
- </div>
+      <span id="fleet" className="absolute -top-24 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
+      <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-3.5">
+      
+        {/* Header & Quick Counter */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Sparkles size={16} className="text-primary" />
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">Fleet Segments</h2>
+            <span className="text-xs text-slate-400 font-normal">
+              • {filteredCars.length} of {cars.length} vehicles available
+            </span>
+          </div>
 
- {/* Sort Filter */}
- <div className="flex items-center gap-2 self-start sm:self-auto">
- <span className="text-xs font-medium text-slate-500 ">Sort:</span>
- <select
- value={sortBy}
- onChange={(e) => setSortBy(e.target.value)}
- className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50/70 focus:bg-white outline-none cursor-pointer font-medium transition hover:border-slate-300"
- >
- <option value="featured">Featured / Recommended</option>
- <option value="price-low">Price: Low to High</option>
- <option value="price-high">Price: High to Low</option>
- <option value="seats">Capacity: Seats (High to Low)</option>
- </select>
- </div>
- </div>
+          {/* Reset All Filters if Active */}
+          {(selectedSegment !== 'all' || selectedSeats !== 'All' || maxPrice > 0 || input) && (
+            <button
+              type="button"
+              onClick={() => {
+                handleSelectSegment('all');
+                setSelectedSeats('All');
+                setMaxPrice(0);
+                setInput('');
+              }}
+              className="text-primary text-xs font-bold hover:underline cursor-pointer flex items-center gap-1"
+            >
+              <span>Reset All Filters</span>
+            </button>
+          )}
+        </div>
 
         {/* 8-Segment Horizontal Scroller with Controls */}
         <div className="relative group/scroller">
           {/* Left Scroller Arrow */}
           {canScrollLeft && (
-            <div className="absolute left-0 top-0 bottom-1.5 z-20 flex items-center pr-4 pl-0.5 bg-gradient-to-r from-white via-white/90 to-transparent pointer-events-auto transition-opacity duration-200">
+            <div className="absolute left-0 top-0 bottom-1 z-20 flex items-center pr-3 pl-0.5 bg-gradient-to-r from-white via-white/90 to-transparent pointer-events-auto transition-opacity duration-200">
               <button
                 type="button"
                 onClick={() => scrollTabs('left')}
                 aria-label="Scroll left"
-                className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary/40 shadow-md flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary/40 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
               >
-                <ChevronLeft size={16} strokeWidth={2.4} />
+                <ChevronLeft size={15} strokeWidth={2.4} />
               </button>
             </div>
           )}
@@ -492,9 +491,9 @@ const Cars = () => {
                 }
               }
             }}
-            className="overflow-x-auto scroll-smooth py-1.5 px-1 scroller-thin"
+            className="overflow-x-auto scroll-smooth py-1 px-0.5 scroller-thin"
           >
-            <div className="flex items-center gap-2 min-w-max pb-1">
+            <div className="flex items-center gap-2 min-w-max pb-0.5">
               {FLEET_SEGMENTS.map((seg) => {
                 const isSelected = selectedSegment === seg.id;
                 const count = segmentCounts[seg.id] ?? 0;
@@ -504,23 +503,23 @@ const Cars = () => {
                     key={seg.id}
                     type="button"
                     onClick={() => handleSelectSegment(seg.id)}
-                    className={`group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer select-none whitespace-nowrap ${
+                    className={`group flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer select-none whitespace-nowrap ${
                       isSelected
                         ? 'bg-primary text-white shadow-xs shadow-primary/30'
-                        : 'bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/70 '
+                        : 'bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/70'
                     }`}
                   >
                     <IconComp
-                      size={15}
+                      size={14}
                       strokeWidth={isSelected ? 2.2 : 1.8}
                       className={isSelected ? 'text-white' : 'text-slate-500 group-hover:text-primary transition-colors'}
                     />
                     <span>{seg.shortName}</span>
                     <span
-                      className={`px-1.5 py-0.5 rounded-full text-[11px] font-normal leading-none ${
+                      className={`px-1.5 py-0.5 rounded-full text-[10.5px] font-normal leading-none ${
                         isSelected
                           ? 'bg-white/20 text-white'
-                          : 'bg-slate-200/70 text-slate-600 '
+                          : 'bg-slate-200/70 text-slate-600'
                       }`}
                     >
                       {count}
@@ -533,110 +532,118 @@ const Cars = () => {
 
           {/* Right Scroller Arrow */}
           {canScrollRight && (
-            <div className="absolute right-0 top-0 bottom-1.5 z-20 flex items-center pl-4 pr-0.5 bg-gradient-to-l from-white via-white/90 to-transparent pointer-events-auto transition-opacity duration-200">
+            <div className="absolute right-0 top-0 bottom-1 z-20 flex items-center pl-3 pr-0.5 bg-gradient-to-l from-white via-white/90 to-transparent pointer-events-auto transition-opacity duration-200">
               <button
                 type="button"
                 onClick={() => scrollTabs('right')}
                 aria-label="Scroll right"
-                className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary/40 shadow-md flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary/40 shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
               >
-                <ChevronRight size={16} strokeWidth={2.4} />
+                <ChevronRight size={15} strokeWidth={2.4} />
               </button>
             </div>
           )}
         </div>
 
- {/* Active Segment Spotlight Banner */}
- {selectedSegment !== 'all' && (() => {
- const currentSeg = getSegmentById(selectedSegment);
- const SpotlightIcon = SEGMENT_ICONS[currentSeg.id] || CarIcon;
- return (
- <motion.div
- initial={{ opacity: 0, y: -4 }}
- animate={{ opacity: 1, y: 0 }}
- className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xs border border-slate-800"
- >
- <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
- <div>
- <div className="flex items-center gap-2.5 flex-wrap">
- <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-400">
- <SpotlightIcon size={16} strokeWidth={2} />
- </div>
- <h3 className="font-semibold text-sm sm:text-base text-white tracking-tight">
- {currentSeg.name}
- </h3>
- <span className={`inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${currentSeg.accentBg}`}>
- <span>{currentSeg.badge}</span>
- </span>
- <span className="text-xs font-normal text-emerald-400 bg-emerald-950/40 border border-emerald-500/25 px-2.5 py-0.5 rounded-lg">
- Starting ₹{currentSeg.startingPerKm}/km
- </span>
- </div>
- <p className="text-xs text-slate-300 mt-1 max-w-2xl font-normal">
-              {currentSeg.tagline} • <span className="text-amber-200 font-medium">{currentSeg.fleetModels || currentSeg.sampleModels}</span>
- </p>
- </div>
- <div className="flex flex-wrap items-center gap-1.5">
- {currentSeg.highlights?.slice(0, 3).map((hl, i) => (
- <span key={i} className="text-[11px] bg-white/10 text-slate-200 px-2.5 py-1 rounded-lg border border-white/10 font-normal whitespace-nowrap">
- ✓ {hl}
- </span>
- ))}
- </div>
- </div>
- </motion.div>
- );
- })()}
+        {/* Unified Single-Line Filter Row: Capacity + Budget + Sort All Together */}
+        <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Seating Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-slate-600">Capacity:</span>
+              <select
+                value={selectedSeats}
+                onChange={(e) => setSelectedSeats(e.target.value)}
+                className="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50/70 focus:bg-white font-medium cursor-pointer transition hover:border-slate-300 outline-none"
+              >
+                <option value="All">All Capacities</option>
+                <option value="4-5">4 - 5 Seater</option>
+                <option value="6-7">6 - 7 Seater (Family)</option>
+                <option value="8+">8+ Seater (Tempo/Van/Bus)</option>
+              </select>
+            </div>
 
- {/* Bottom Secondary Filter Bar: Seating, Budget */}
- <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
- {/* Seating Filter */}
- <div className="flex items-center gap-1.5">
- <span className="text-xs font-medium text-slate-500">Capacity:</span>
- <select
- value={selectedSeats}
- onChange={(e) => setSelectedSeats(e.target.value)}
- className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
- >
- <option value="All">All Capacities</option>
- <option value="4-5">4 - 5 Seater</option>
- <option value="6-7">6 - 7 Seater (Family)</option>
- <option value="8+">8+ Seater (Tempo/Van/Bus)</option>
- </select>
- </div>
+            {/* Price Cap Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-slate-600">Max Budget:</span>
+              <select
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(Number(e.target.value))}
+                className="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50/70 focus:bg-white font-medium cursor-pointer transition hover:border-slate-300 outline-none"
+              >
+                <option value="0">Any Budget</option>
+                <option value="5000">Under {currency}5,000</option>
+                <option value="15000">Under {currency}15,000</option>
+                <option value="35000">Under {currency}35,000</option>
+              </select>
+            </div>
 
- {/* Price Cap Filter */}
- <div className="flex items-center gap-1.5">
- <span className="text-xs font-medium text-slate-500">Max Budget:</span>
- <select
- value={maxPrice}
- onChange={(e) => setMaxPrice(Number(e.target.value))}
- className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white font-normal cursor-pointer"
- >
- <option value="0">Any Budget</option>
- <option value="5000">Under {currency}5,000</option>
- <option value="15000">Under {currency}15,000</option>
- <option value="35000">Under {currency}35,000</option>
- </select>
- </div>
+            {/* Sort Filter - Integrated in the same single filter row */}
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-slate-600">Sort:</span>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50/70 focus:bg-white font-medium cursor-pointer transition hover:border-slate-300 outline-none"
+              >
+                <option value="featured">Featured / Recommended</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="seats">Capacity: Seats (High to Low)</option>
+              </select>
+            </div>
+          </div>
 
- {/* Reset All */}
- {(selectedSegment !== 'all' || selectedSeats !== 'All' || maxPrice > 0 || input) && (
- <button
- type="button"
- onClick={() => {
- handleSelectSegment('all');
- setSelectedSeats('All');
- setMaxPrice(0);
- setInput('');
- }}
- className="ml-auto text-primary text-xs font-bold hover:underline cursor-pointer flex items-center gap-1"
- >
- <span>Reset All Filters</span>
- </button>
- )}
- </div>
- </div>
+          {/* Quick 14-Day Live Availability Live Status Hint */}
+          <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 rounded-lg">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="font-medium">14-Day Live Availability Active</span>
+          </div>
+        </div>
+
+        {/* Active Segment Spotlight Banner */}
+        {selectedSegment !== 'all' && (() => {
+          const currentSeg = getSegmentById(selectedSegment);
+          const SpotlightIcon = SEGMENT_ICONS[currentSeg.id] || CarIcon;
+          return (
+            <motion.div
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-3.5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xs border border-slate-800"
+            >
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <div className="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-amber-400">
+                      <SpotlightIcon size={14} strokeWidth={2} />
+                    </div>
+                    <h3 className="font-bold text-sm text-white tracking-tight">
+                      {currentSeg.name}
+                    </h3>
+                    <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${currentSeg.accentBg}`}>
+                      <span>{currentSeg.badge}</span>
+                    </span>
+                    <span className="text-xs font-semibold text-emerald-400 bg-emerald-950/40 border border-emerald-500/25 px-2 py-0.5 rounded-lg">
+                      Starting ₹{currentSeg.startingPerKm}/km
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 mt-1 max-w-2xl font-normal">
+                    {currentSeg.tagline} • <span className="text-amber-200 font-medium">{currentSeg.fleetModels || currentSeg.sampleModels}</span>
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {currentSeg.highlights?.slice(0, 3).map((hl, i) => (
+                    <span key={i} className="text-[10.5px] bg-white/10 text-slate-200 px-2 py-0.5 rounded-lg border border-white/10 font-normal whitespace-nowrap">
+                      ✓ {hl}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })()}
+      </div>
+
 
  {/* Cars Counter */}
  <div className="flex items-center justify-between mt-6 text-sm text-gray-500">

@@ -30,6 +30,7 @@ import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';
+import AvailabilityCalendar14Days from '../components/AvailabilityCalendar14Days';
 
 const SEGMENT_ICONS = {
   all: Layers,
@@ -50,44 +51,19 @@ const CarDetails = () => {
   const [car, setCar] = useState(null);
   const [activeView, setActiveView] = useState('front');
   const [selectedService, setSelectedService] = useState('outstation_roundtrip');
-  const [bookedRanges, setBookedRanges] = useState([]);
+  const [selectedPickupDate, setSelectedPickupDate] = useState(null);
 
   useEffect(() => {
     setCar(cars.find((item) => item._id === id) || null);
     setActiveView('front');
-    if (id) {
-      axios.get(`/api/bookings/booked-dates/${id}`)
-        .then(({ data }) => {
-          if (data.success) {
-            setBookedRanges(data.bookedRanges || []);
-          }
-        })
-        .catch((err) => console.error('Error fetching car booked dates:', err));
-    }
   }, [cars, id]);
-
-  const isDateBooked = (dateObj) => {
-    const time = dateObj.getTime();
-    return bookedRanges.some((range) => {
-      const from = new Date(range.from).setHours(0, 0, 0, 0);
-      const to = new Date(range.to).setHours(23, 59, 59, 999);
-      return time >= from && time <= to;
-    });
-  };
-
-  const next14Days = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() + i);
-    d.setHours(0, 0, 0, 0);
-    return d;
-  });
 
   if (!car) return <Loader />;
 
   const specifications = [
     { icon: Users, label: `${car.seating_capacity || 4} Passenger Seats` },
     { icon: Briefcase, label: `${car.luggage_capacity || (car.category === 'Sedan' ? 2 : car.category === 'SUV' ? 4 : 5)} Luggage Bags` },
-    { icon: ShieldCheck, label: 'Verified Chauffeur' },
+    { icon: ShieldCheck, label: 'Verified Driver' },
     { icon: CheckCircle2, label: 'Clean AC Fleet' },
   ];
 
@@ -101,14 +77,20 @@ const CarDetails = () => {
   const mainImage = (activeView === 'front' ? getCarDisplayImage(car) : (viewImages[activeView] || getCarDisplayImage(car))) || getCarDisplayImage(car);
 
   const handleProceedToBooking = () => {
+    const formattedDate = selectedPickupDate
+      ? new Date(selectedPickupDate).toISOString().split('T')[0]
+      : '';
+
     if (setBookingDraft) {
       setBookingDraft((prev) => ({
         ...prev,
         selectedCarId: car._id,
-        selectedServiceType: selectedService
+        selectedServiceType: selectedService,
+        pickupDate: formattedDate || prev?.pickupDate
       }));
     }
-    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}`);
+    const dateParam = formattedDate ? `&pickupDate=${formattedDate}` : '';
+    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}${dateParam}`);
     window.scrollTo(0, 0);
   };
 
@@ -337,49 +319,18 @@ const CarDetails = () => {
                 </div>
               </div>
 
-              {/* 14-Day Availability Preview */}
+              {/* 14-Day Live Availability Calendar */}
               <div className="pt-2 border-t border-borderColor/60">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold text-gray-700 flex items-center gap-1.5">
-                    <CalendarIcon size={13} className="text-primary" />
-                    Next 14 Days Availability
-                  </span>
-                  <span className="text-[10px] text-gray-400">Live Status</span>
-                </div>
-                <div className="overflow-x-auto scroller-thin pb-1">
-                  <div className="grid grid-cols-7 gap-1 min-w-[260px]">
-                  {next14Days.map((d, idx) => {
-                    const booked = isDateBooked(d);
-                    const dayName = d.toLocaleDateString('en-US', { weekday: 'narrow' });
-                    const dayNum = d.getDate();
-                    return (
-                      <div
-                        key={idx}
-                        title={`${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: ${booked ? 'Already Reserved' : 'Available for Booking'}`}
-                        className={`flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border text-center transition ${
-                          booked
-                            ? 'bg-red-50/70 border-red-200 text-red-700'
-                            : 'bg-emerald-50/80 border-emerald-200 text-emerald-800'
-                        }`}
-                      >
-                        <span className="text-[8px] font-semibold opacity-70">{dayName}</span>
-                        <span className="text-[11px] font-bold leading-tight">{dayNum}</span>
-                        <span className={`w-1 h-1 mt-0.5 rounded-full ${booked ? 'bg-red-500' : 'bg-emerald-500'}`} />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-              <div className="mt-2 flex items-center justify-center gap-4 text-[10px] text-gray-500">
-                  <span className="flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" /> Available
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" /> Reserved
-                  </span>
-                </div>
+                <AvailabilityCalendar14Days
+                  carId={car._id}
+                  carName={`${car.brand} ${car.model}`}
+                  selectedDate={selectedPickupDate}
+                  onSelectDate={setSelectedPickupDate}
+                  interactive={true}
+                />
               </div>
             </div>
+
 
             <button
               onClick={handleProceedToBooking}
