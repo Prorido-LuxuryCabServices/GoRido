@@ -417,7 +417,7 @@ const Contact = () => {
                   onChange={updateField}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white transition"
                 >
-                  <option value="outstation_roundtrip">Outstation Cab</option>
+                  <option value="outstation_roundtrip">Outstation Round-Trip (2-Way)</option>
                   <option value="local_hourly">Hourly City Rental</option>
                   <option value="airport_transfer">Airport Transfer (Pick / Drop)</option>
                   <option value="corporate">Corporate / Business Mobility</option>

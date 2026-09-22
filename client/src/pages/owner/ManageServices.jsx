@@ -227,7 +227,7 @@ const ManageServices = () => {
                     onChange={(e) => setForm({ ...form, serviceType: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-borderColor text-sm outline-none focus:border-primary bg-white"
                   >
-                    <option value="outstation_roundtrip">Outstation</option>
+                    <option value="outstation_roundtrip">Outstation Round-Trip</option>
                     <option value="local_hourly">Local Hourly Rental</option>
                     <option value="airport_transfer">Airport Transfer</option>
                     <option value="corporate">Corporate Mobility</option>
@@ -276,7 +276,7 @@ const ManageServices = () => {
                   type="text"
                   value={form.tagline}
                   onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-                  placeholder="e.g. Comfortable outstation round-trip travel..."
+                  placeholder="e.g. Comfortable intercity one-way travel..."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-borderColor text-sm outline-none focus:border-primary"
                 />
               </div>

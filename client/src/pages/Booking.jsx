@@ -988,15 +988,14 @@ const Booking = () => {
  }
  };
 
- const getWhatsAppBookingLink = () => {
- let tripDetails = '';
- if (serviceType === 'airport_transfer') tripDetails = `Airport Transfer (${airportTripType === 'airport_pickup' ? 'Pickup from ' + selectedAirport : 'Drop to ' + selectedAirport}) on ${pickupDate} at ${pickupTime}`;
- else if (serviceType === 'outstation_oneway') tripDetails = `Outstation One-Way from ${fromCity} to ${toCity} on ${pickupDate} at ${pickupTime}`;
- else if (serviceType === 'outstation_roundtrip') tripDetails = `Outstation Round-Trip ${fromCity} to ${toCity} (${pickupDate} to ${returnDate})`;
- else tripDetails = `Hourly City Cab in ${hourlyCity} (${selectedPackage.label}) on ${pickupDate}`;
- const text = encodeURIComponent(`Hello GoRido!\nI want to book a cab:\n\nTrip: ${tripDetails}\n\nPlease share available drivers and confirm my booking.`);
- return `https://wa.me/919873041678?text=${text}`;
- };
+  const getWhatsAppBookingLink = () => {
+    let tripDetails = '';
+    if (serviceType === 'airport_transfer') tripDetails = `Airport Transfer (${airportTripType === 'airport_pickup' ? 'Pickup from ' + selectedAirport : 'Drop to ' + selectedAirport}) on ${pickupDate} at ${pickupTime}`;
+    else if (serviceType === 'outstation_roundtrip' || serviceType === 'outstation_oneway') tripDetails = `Outstation 2-Way Round-Trip ${fromCity} to ${toCity} (${pickupDate} ${pickupTime} to ${returnDate} ${dropTime})`;
+    else tripDetails = `Hourly City Cab in ${hourlyCity} (${selectedPackage.label}) on ${pickupDate}`;
+    const text = encodeURIComponent(`Hello GoRido!\nI want to book a cab:\n\nTrip: ${tripDetails}\n\nPlease share available drivers and confirm my booking.`);
+    return `https://wa.me/919873041678?text=${text}`;
+  };
 
  const getFinalPrice = () => {
  if (serviceType === 'airport_transfer' && selectedFareBreakdown) {

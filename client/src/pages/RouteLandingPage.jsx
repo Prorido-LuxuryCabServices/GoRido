@@ -6,6 +6,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import { cityRoutes } from '../data/cityRoutesData';
 import { useAppContext } from '../context/AppContext';
 import { RouteCorridorPattern } from '../components/ContextualBgPatterns';
+import { calculateOutstationFare } from '../utils/pricingEngine';
 
 const RouteLandingPage = () => {
   const { slug } = useParams();
@@ -26,18 +27,20 @@ const RouteLandingPage = () => {
     const serviceSchema = {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: `${route.fromCity} to ${route.toCity} Cab Rental Service`,
+      name: `${route.fromCity} to ${route.toCity} Cab Service`,
       provider: {
-        '@type': 'AutoRental',
-        name: 'GoRido Mobility',
+        '@type': 'Organization',
+        name: 'GoRido',
+        url: 'https://gorido.in',
       },
-      areaServed: [route.fromCity, route.toCity],
-      description: route.overview,
+      areaServed: [
+        { '@type': 'City', name: route.fromCity },
+        { '@type': 'City', name: route.toCity },
+      ],
       offers: {
-        '@type': 'Offer',
-        price: route.startingPrice,
+        '@type': 'AggregateOffer',
         priceCurrency: 'INR',
-        availability: 'https://schema.org/InStock',
+        lowPrice: route.startingPrice,
       },
     };
 
@@ -69,8 +72,8 @@ const RouteLandingPage = () => {
     <main className="relative overflow-hidden bg-light/30 pb-20">
       <RouteCorridorPattern />
       <SEO
-        title={`${route.fromCity} to ${route.toCity} Cab Booking from ${currency}${route.startingPrice} | GoRido`}
-        description={`Book verified round-trip cabs from ${route.fromCity} to ${route.toCity} via ${route.expressway}. Transparent per-km rates, zero return penalty, and AC cars.`}
+        title={`${route.fromCity} to ${route.toCity} 2-Way Cab Booking from ${currency}${route.startingPrice} | GoRido`}
+        description={`Book verified 2-way round-trip cabs from ${route.fromCity} to ${route.toCity} via ${route.expressway}. Transparent billing with 30 km garage buffer, 2-hour duty buffer, and commercial yellow-plate fleet.`}
         breadcrumbs={breadcrumbs}
         schema={schemas}
       />
@@ -102,12 +105,12 @@ const RouteLandingPage = () => {
                 <span className="text-base font-extrabold text-gray-900">{route.duration}</span>
               </div>
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">
-                <span className="text-xs text-gray-400 block font-medium">Starting Fare</span>
+                <span className="text-xs text-gray-400 block font-medium">Daily Base (300 km)</span>
                 <span className="text-base font-extrabold text-primary">{currency}{route.startingPrice}</span>
               </div>
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">
-                <span className="text-xs text-gray-400 block font-medium">Trip Type</span>
-                <span className="text-base font-extrabold text-green-600">Round-Trip</span>
+                <span className="text-xs text-gray-400 block font-medium">Garage Buffer</span>
+                <span className="text-base font-extrabold text-emerald-600">+30 KM / 2 HR</span>
               </div>
             </div>
 
@@ -141,11 +144,11 @@ const RouteLandingPage = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">⭐</span>
-                <span><strong>Drivers:</strong> Highway trusted & GPS tracked 24/7</span>
+                <span><strong>Drivers:</strong> Commercial highway certified & GPS tracked 24/7</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">🛡️</span>
-                <span><strong>Safety:</strong> Commercial yellow-plate fleet with full passenger insurance</span>
+                <span><strong>Safety:</strong> Commercial yellow-plate fleet with passenger insurance</span>
               </li>
             </ul>
 
@@ -175,51 +178,66 @@ const RouteLandingPage = () => {
             {route.fromCity} to {route.toCity} <span className="text-primary">Taxi Fare Card</span>
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-2">
-            Deterministic, transparent fares with zero hidden surcharges or dead-mileage return fees.
+            Deterministic 2-way round-trip fares with standard 300 km/day base, +30 km garage buffer, and +2 hour operational window.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {route.tariffs.map((t, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-3xl border border-borderColor/80 p-6 shadow-sm hover:shadow-xl hover:border-primary transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                  <span className="text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-md">
-                    {t.perKm}
-                  </span>
-                  {t.dayDA && (
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
-                      Day DA: {currency}{t.dayDA}
-                    </span>
-                  )}
-                  {t.nightDA && (
-                    <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/60">
-                      Night DA: {currency}{t.nightDA}
-                    </span>
-                  )}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mt-2">{t.category}</h3>
-                <p className="text-xs text-gray-500 mt-0.5">{t.capacity}</p>
-                <div className="my-4 border-y border-borderColor/50 py-2.5 text-xs text-gray-600">
-                  {t.features}
-                </div>
-                <div className="text-2xl font-extrabold text-primary">
-                  {currency}{t.fare}
-                  <span className="text-xs font-normal text-gray-400"> / package base</span>
-                </div>
-              </div>
+          {route.tariffs.map((t, idx) => {
+            const calculated = calculateOutstationFare({
+              car: {
+                extra_km_rate: t.rate || 18,
+                outstation_base_price: (t.rate || 18) * 300,
+                driver_allowance_day: t.dayDA || 500,
+              },
+              distanceKm: route.distanceKm,
+              days: 1,
+            });
 
-              <button
-                onClick={() => handleBookNow(t.category)}
-                className="mt-6 w-full py-2.5 bg-light hover:bg-primary hover:text-white border border-borderColor hover:border-primary text-gray-800 text-xs font-bold rounded-xl transition cursor-pointer"
+            return (
+              <div
+                key={idx}
+                className="bg-white rounded-3xl border border-borderColor/80 p-6 shadow-sm hover:shadow-xl hover:border-primary transition-all duration-300 flex flex-col justify-between"
               >
-                Select & Book ➔
-              </button>
-            </div>
-          ))}
+                <div>
+                  <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                    <span className="text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-md">
+                      {t.perKm}
+                    </span>
+                    {t.dayDA && (
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
+                        Day DA: {currency}{t.dayDA}
+                      </span>
+                    )}
+                    {t.nightDA && (
+                      <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/60">
+                        Night DA: {currency}{t.nightDA}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 mt-2">{t.category}</h3>
+                  <p className="text-xs text-gray-500 mt-0.5">{t.capacity}</p>
+                  <div className="my-4 border-y border-borderColor/50 py-2.5 text-xs text-gray-600">
+                    {t.features}
+                  </div>
+                  <div className="text-2xl font-extrabold text-primary">
+                    {currency}{calculated.subtotal.toLocaleString('en-IN')}
+                    <span className="text-xs font-normal text-gray-400"> / est. round-trip</span>
+                  </div>
+                  <p className="text-[11px] text-gray-400 mt-1">
+                    Covers {calculated.totalKmWithGarage} KM (2-Way + 30 km garage) + DA
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => handleBookNow(t.category)}
+                  className="mt-6 w-full py-2.5 bg-light hover:bg-primary hover:text-white border border-borderColor hover:border-primary text-gray-800 text-xs font-bold rounded-xl transition cursor-pointer"
+                >
+                  Select & Book ➔
+                </button>
+              </div>
+            );
+          })}
         </div>
       </section>
 

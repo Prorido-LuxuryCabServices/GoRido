@@ -66,7 +66,7 @@ const Banner = () => {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-3 sm:mt-4 text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal"
             >
-              Experience exhilarating drives and unmatched highway comfort. Rent top-rated sport sedans and SUVs with transparent upfront rates, verified polite drivers, and 24/7 roadside assistance.
+              Experience exhilarating drives and unmatched highway comfort. Rent top-rated sedans and SUVs with transparent upfront rates, verified polite drivers, and 24/7 assistance.
             </motion.p>
 
             {/* Trust Highlights List */}
@@ -79,11 +79,15 @@ const Banner = () => {
             >
               <span className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15">
                 <Check className="w-4 h-4 text-sky-300" strokeWidth={2.5} />
-                Tolls & Fuel Included
+                Fuel & Base Km Included
               </span>
               <span className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15">
                 <Clock className="w-4 h-4 text-sky-300" strokeWidth={2} />
-                On-Time Pickup, Tracked Live
+                Guaranteed On-Time Pickup
+              </span>
+              <span className="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15">
+                <ShieldCheck className="w-4 h-4 text-sky-300" strokeWidth={2} />
+                Verified Commercial Drivers
               </span>
             </motion.div>
 
