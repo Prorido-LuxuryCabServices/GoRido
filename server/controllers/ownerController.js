@@ -4,9 +4,11 @@ import Car from "../models/Car.js";
 import User from "../models/User.js";
 import Enquiry from "../models/Enquiry.js";
 import OwnerRequest from "../models/OwnerRequest.js";
+import Vendor from "../models/Vendor.js";
 import fs from "fs";
 import { syncFleetFromGoogleSheet } from "../utils/sheetSync.js";
 import { sendOwnerAccessRequestEmail, sendDriverAssignedEmail } from "../utils/emailService.js";
+import { computeFareBreakdown } from "./pricingController.js";
 
 // API to Sync Fleet Directly from Google Sheet
 export const syncGoogleSheetFleet = async (req, res) => {
@@ -444,3 +446,363 @@ export const assignDriver = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+
+// ==========================================
+// VENDOR MANAGEMENT & WHITELISTING (ADM-01, ADM-02)
+// ==========================================
+
+// Get all vendors with optional search & filter
+export const getVendors = async (req, res) => {
+    try {
+        const { search = "", whitelistedOnly = "false" } = req.query;
+        const query = {};
+
+        if (whitelistedOnly === "true") {
+            query.isWhitelisted = true;
+        }
+
+        if (search.trim()) {
+            const regex = new RegExp(search.trim(), "i");
+            query.$or = [
+                { companyName: regex },
+                { name: regex },
+                { phone: regex },
+                { city: regex }
+            ];
+        }
+
+        const vendors = await Vendor.find(query).sort({ isWhitelisted: -1, createdAt: -1 });
+        res.json({ success: true, vendors });
+    } catch (error) {
+        console.error("getVendors error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Add single vendor
+export const addVendor = async (req, res) => {
+    try {
+        const { name, companyName, phone, email, city, fleetSize, isWhitelisted, rating, notes } = req.body;
+
+        if (!name || !companyName || !phone) {
+            return res.json({ success: false, message: "Name, Company Name, and Phone number are required." });
+        }
+
+        const existing = await Vendor.findOne({ phone: phone.trim() });
+        if (existing) {
+            return res.json({ success: false, message: `A vendor with phone ${phone} already exists (${existing.companyName}).` });
+        }
+
+        const vendor = await Vendor.create({
+            name: name.trim(),
+            companyName: companyName.trim(),
+            phone: phone.trim(),
+            email: (email || "").trim(),
+            city: (city || "All India").trim(),
+            fleetSize: Number(fleetSize) || 5,
+            isWhitelisted: isWhitelisted !== undefined ? Boolean(isWhitelisted) : true,
+            rating: Number(rating) || 4.8,
+            notes: (notes || "").trim()
+        });
+
+        res.json({ success: true, message: `Vendor '${vendor.companyName}' added successfully!`, vendor });
+    } catch (error) {
+        console.error("addVendor error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Update vendor
+export const updateVendor = async (req, res) => {
+    try {
+        const { id, name, companyName, phone, email, city, fleetSize, isWhitelisted, rating, notes } = req.body;
+        if (!id) return res.json({ success: false, message: "Vendor ID is required." });
+
+        const vendor = await Vendor.findByIdAndUpdate(
+            id,
+            { name, companyName, phone, email, city, fleetSize, isWhitelisted, rating, notes },
+            { new: true }
+        );
+
+        if (!vendor) return res.json({ success: false, message: "Vendor not found." });
+        res.json({ success: true, message: `Vendor '${vendor.companyName}' updated!`, vendor });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Delete vendor
+export const deleteVendor = async (req, res) => {
+    try {
+        const { id } = req.body;
+        if (!id) return res.json({ success: false, message: "Vendor ID is required." });
+        await Vendor.findByIdAndDelete(id);
+        res.json({ success: true, message: "Vendor removed successfully." });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Toggle Vendor Whitelist status
+export const toggleVendorWhitelist = async (req, res) => {
+    try {
+        const { id } = req.body;
+        if (!id) return res.json({ success: false, message: "Vendor ID is required." });
+
+        const vendor = await Vendor.findById(id);
+        if (!vendor) return res.json({ success: false, message: "Vendor not found." });
+
+        vendor.isWhitelisted = !vendor.isWhitelisted;
+        await vendor.save();
+
+        res.json({
+            success: true,
+            message: `Vendor '${vendor.companyName}' is now ${vendor.isWhitelisted ? "Whitelisted (Active Partner)" : "Standard (Non-Whitelisted)"}.`,
+            vendor
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Bulk Import Vendors from Excel / CSV (ADM-02)
+export const bulkImportVendors = async (req, res) => {
+    try {
+        const { vendors } = req.body;
+        if (!Array.isArray(vendors) || vendors.length === 0) {
+            return res.json({ success: false, message: "No valid vendor records provided for import." });
+        }
+
+        let createdCount = 0;
+        let updatedCount = 0;
+
+        for (const item of vendors) {
+            if (!item.companyName || !item.phone) continue;
+            const phoneStr = String(item.phone).trim();
+            const existing = await Vendor.findOne({ phone: phoneStr });
+
+            if (existing) {
+                existing.companyName = item.companyName.trim();
+                existing.name = (item.name || existing.name).trim();
+                existing.city = (item.city || existing.city).trim();
+                existing.email = (item.email || existing.email).trim();
+                existing.fleetSize = Number(item.fleetSize) || existing.fleetSize;
+                existing.isWhitelisted = item.isWhitelisted !== undefined ? Boolean(item.isWhitelisted) : true;
+                await existing.save();
+                updatedCount++;
+            } else {
+                await Vendor.create({
+                    companyName: item.companyName.trim(),
+                    name: (item.name || item.companyName).trim(),
+                    phone: phoneStr,
+                    city: (item.city || "All India").trim(),
+                    email: (item.email || "").trim(),
+                    fleetSize: Number(item.fleetSize) || 5,
+                    isWhitelisted: item.isWhitelisted !== undefined ? Boolean(item.isWhitelisted) : true,
+                    rating: Number(item.rating) || 4.8
+                });
+                createdCount++;
+            }
+        }
+
+        res.json({
+            success: true,
+            message: `Bulk import completed: ${createdCount} created, ${updatedCount} updated.`,
+            createdCount,
+            updatedCount
+        });
+    } catch (error) {
+        console.error("bulkImportVendors error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Toggle Customer Whitelist Status (ADM-02)
+export const toggleCustomerWhitelist = async (req, res) => {
+    try {
+        const { userId } = req.body;
+        if (!userId) return res.json({ success: false, message: "User ID is required." });
+
+        const user = await User.findById(userId);
+        if (!user) return res.json({ success: false, message: "User not found." });
+
+        user.isWhitelisted = !user.isWhitelisted;
+        await user.save();
+
+        res.json({
+            success: true,
+            message: `Customer '${user.name}' is now ${user.isWhitelisted ? "Whitelisted (Priority Client)" : "Standard Client"}.`,
+            isWhitelisted: user.isWhitelisted
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Assign Vendor to Booking (ADM-01)
+export const assignVendor = async (req, res) => {
+    try {
+        const { bookingId, vendorId, vendorName, vendorCompany, vendorPhone } = req.body;
+        if (!bookingId) return res.json({ success: false, message: "Booking ID is required." });
+
+        const booking = await Booking.findById(bookingId);
+        if (!booking) return res.json({ success: false, message: "Booking not found." });
+
+        if (vendorId) {
+            const vendorObj = await Vendor.findById(vendorId);
+            if (vendorObj) {
+                booking.vendor = vendorObj._id;
+                booking.vendorName = vendorObj.name;
+                booking.vendorCompany = vendorObj.companyName;
+                booking.vendorPhone = vendorObj.phone;
+            }
+        } else {
+            booking.vendorName = (vendorName || "").trim();
+            booking.vendorCompany = (vendorCompany || "").trim();
+            booking.vendorPhone = (vendorPhone || "").trim();
+        }
+
+        booking.vendorAssignedAt = new Date();
+        await booking.save();
+
+        res.json({
+            success: true,
+            message: `Vendor '${booking.vendorCompany || booking.vendorName}' assigned to Booking #${booking._id.toString().slice(-6).toUpperCase()}!`,
+            booking
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// ==========================================
+// MANUAL STAFF / AGENT BOOKING CREATION (ADM-03)
+// ==========================================
+export const createManualBooking = async (req, res) => {
+    try {
+        const {
+            serviceType = "outstation_roundtrip",
+            carId,
+            pickupLocation,
+            dropLocation = "",
+            pickupDate,
+            returnDate,
+            pickupTime = "10:00 AM",
+            dropTime = "08:00 PM",
+            passengerCount = 1,
+            customerName,
+            customerPhone,
+            customerEmail = "",
+            userId,
+            driverName = "",
+            driverPhone = "",
+            vehicleNumber = "",
+            vendorId,
+            vendorName = "",
+            vendorCompany = "",
+            vendorPhone = "",
+            paymentStatus = "pending",
+            paymentMethod = "pay_on_pickup",
+            notes = ""
+        } = req.body;
+
+        if (!carId || !pickupLocation || !pickupDate || !customerName || !customerPhone) {
+            return res.json({
+                success: false,
+                message: "Vehicle, Pickup Location, Pickup Date, Customer Name, and Customer Phone are required."
+            });
+        }
+
+        const car = await Car.findById(carId);
+        if (!car) {
+            return res.json({ success: false, message: "Selected vehicle not found." });
+        }
+
+        // Exact system pricing computation via pricing engine (PRC-01 to PRC-06)
+        const fareData = await computeFareBreakdown({
+            serviceType,
+            carId,
+            pickupLocation,
+            pickupDate,
+            returnDate: serviceType === "outstation_roundtrip" ? (returnDate || pickupDate) : pickupDate,
+            pickupTime,
+            dropTime,
+            distanceKm: req.body.distanceKm || 100,
+            packageHours: req.body.packageHours || 8
+        });
+
+        const finalPrice = fareData.finalPrice || fareData.estimatedFare || 2985;
+
+        // Resolve vendor if vendorId provided
+        let resolvedVendor = null;
+        let vName = vendorName;
+        let vCompany = vendorCompany;
+        let vPhone = vendorPhone;
+
+        if (vendorId) {
+            resolvedVendor = await Vendor.findById(vendorId);
+            if (resolvedVendor) {
+                vName = resolvedVendor.name;
+                vCompany = resolvedVendor.companyName;
+                vPhone = resolvedVendor.phone;
+            }
+        }
+
+        // Create booking document
+        const newBooking = await Booking.create({
+            car: car._id,
+            user: userId || null,
+            owner: req.user._id,
+            serviceType,
+            tripSubtype: serviceType,
+            bookingMode: "individual",
+            bookedTierName: car.category || "Standard",
+            bookedModels: `${car.brand} ${car.model}`,
+            pickupLocation: pickupLocation.trim(),
+            dropLocation: (dropLocation || "").trim(),
+            pickupDate: new Date(pickupDate),
+            returnDate: new Date(returnDate || pickupDate),
+            pickupTime,
+            passengerCount: Number(passengerCount) || 1,
+            customerName: customerName.trim(),
+            customerPhone: customerPhone.trim(),
+            customerEmail: (customerEmail || "").trim(),
+            selectedColor: "Any",
+            additionalRequirements: (notes || "").trim(),
+            price: finalPrice,
+            basePrice: fareData.baseFare || finalPrice,
+            extraKmRate: fareData.perKmRate || 18,
+            driverAllowance: fareData.driverAllowance || 500,
+            fareBreakdown: {
+                baseFare: fareData.baseFare || finalPrice,
+                extraKmRate: fareData.perKmRate || 18,
+                extraKm: fareData.extraKm || 0,
+                extraKmAmount: fareData.extraKmCharges || 0,
+                subtotal: fareData.subtotal || finalPrice,
+                totalPayable: finalPrice
+            },
+            status: "confirmed",
+            paymentStatus: paymentStatus || "pending",
+            paymentMethod: paymentMethod || "pay_on_pickup",
+            driverName: driverName.trim(),
+            driverPhone: driverPhone.trim(),
+            vehicleNumber: (vehicleNumber || "").trim().toUpperCase(),
+            driverAssignedAt: driverName ? new Date() : null,
+            vendor: resolvedVendor ? resolvedVendor._id : null,
+            vendorName: vName,
+            vendorCompany: vCompany,
+            vendorPhone: vPhone,
+            vendorAssignedAt: vName ? new Date() : null
+        });
+
+        res.json({
+            success: true,
+            message: `Manual Booking #${newBooking._id.toString().slice(-6).toUpperCase()} created successfully!`,
+            booking: newBooking
+        });
+    } catch (error) {
+        console.error("createManualBooking error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+

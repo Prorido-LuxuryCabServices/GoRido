@@ -3,8 +3,10 @@ import PricingRule from "../models/PricingRule.js";
 import Coupon from "../models/Coupon.js";
 import Car from "../models/Car.js";
 import Airport from "../models/Airport.js";
+import Blog from "../models/Blog.js";
 import { seedAllAirports } from "../scripts/seedAirports.js";
 import { seedAllFleet } from "../scripts/seedFleet.js";
+import { seedAllBlogs } from "../scripts/seedBlogs.js";
 
 export const seedInitialData = async () => {
     try {
@@ -280,6 +282,13 @@ export const seedInitialData = async () => {
         if (airportCount === 0) {
             await seedAllAirports(false);
             console.log("Seeded GoRido airports from authoritative CSV");
+        }
+
+        // 6. Seed Core Foundational Blogs for Programmatic SEO (SEO-03)
+        const blogCount = await Blog.countDocuments();
+        if (blogCount === 0) {
+            await seedAllBlogs(false);
+            console.log("Seeded GoRido foundational 32 SEO blogs");
         }
     } catch (error) {
         console.error("Seeder error:", error.message);

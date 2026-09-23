@@ -140,6 +140,13 @@ const bookingSchema = new mongoose.Schema({
     driverETA: { type: String, default: "" },
     driverAssignedAt: { type: Date, default: null },
 
+    // Vendor Assignment (ADM-01)
+    vendor: { type: ObjectId, ref: "Vendor", default: null },
+    vendorName: { type: String, default: "" },
+    vendorCompany: { type: String, default: "" },
+    vendorPhone: { type: String, default: "" },
+    vendorAssignedAt: { type: Date, default: null },
+
     // Post-trip Review & Rating
     rating: { type: Number, min: 1, max: 5, default: null },
     review: { type: String, default: "" },

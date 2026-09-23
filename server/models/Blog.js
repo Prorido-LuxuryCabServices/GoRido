@@ -14,6 +14,12 @@ const blogSchema = new mongoose.Schema({
     readTime: { type: String, default: "5 min read" },
     image: { type: String, default: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200" },
     isPublished: { type: Boolean, default: true },
+    status: {
+        type: String,
+        enum: ["draft", "scheduled", "published"],
+        default: "published"
+    },
+    scheduledAt: { type: Date },
     views: { type: Number, default: 0 },
     tags: [{ type: String }]
 }, { timestamps: true });

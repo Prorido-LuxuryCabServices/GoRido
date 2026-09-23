@@ -209,6 +209,7 @@ export const ownerMenuLinks = [
     { name: "Analytics & Trends", path: "/owner/analytics", icon: dashboardIcon, coloredIcon: dashboardIconColored },
     { name: "Manage Bookings", path: "/owner/manage-bookings", icon: listIcon, coloredIcon: listIconColored },
     { name: "Manage Cars", path: "/owner/manage-cars", icon: carIcon, coloredIcon: carIconColored },
+    { name: "Vendors & Partners", path: "/owner/manage-vendors", icon: carIcon, coloredIcon: carIconColored },
     { name: "Services", path: "/owner/manage-services", icon: dashboardIcon, coloredIcon: dashboardIconColored },
     { name: "Pricing Engine", path: "/owner/manage-pricing", icon: listIcon, coloredIcon: listIconColored },
     { name: "Coupons & Promos", path: "/owner/manage-coupons", icon: check_icon, coloredIcon: check_icon },

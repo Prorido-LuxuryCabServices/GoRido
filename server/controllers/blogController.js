@@ -4,7 +4,16 @@ import Blog from "../models/Blog.js";
 export const getPublishedBlogs = async (req, res) => {
     try {
         const { category, search } = req.query;
-        const query = { isPublished: true };
+        const now = new Date();
+        const baseVisibility = {
+            $or: [
+                { status: "published", isPublished: true },
+                { status: "scheduled", scheduledAt: { $lte: now }, isPublished: true },
+                { status: { $exists: false }, isPublished: true }
+            ]
+        };
+
+        const query = { ...baseVisibility };
 
         if (category && category !== "All Articles") {
             query.category = category;
@@ -12,7 +21,11 @@ export const getPublishedBlogs = async (req, res) => {
 
         if (search) {
             const regex = new RegExp(search, "i");
-            query.$or = [{ title: regex }, { summary: regex }, { content: regex }];
+            query.$and = [
+                baseVisibility,
+                { $or: [{ title: regex }, { summary: regex }, { content: regex }] }
+            ];
+            delete query.$or;
         }
 
         const blogs = await Blog.find(query).sort({ createdAt: -1 });
@@ -65,7 +78,7 @@ export const saveBlog = async (req, res) => {
             return res.json({ success: false, message: "Unauthorized" });
         }
 
-        const { id, title, slug, category, summary, content, author, readTime, image, isPublished, tags } = req.body;
+        const { id, title, slug, category, summary, content, author, readTime, image, isPublished, status, scheduledAt, tags } = req.body;
 
         if (!title || !summary || !content) {
             return res.json({ success: false, message: "Title, summary, and content are required" });
@@ -74,6 +87,9 @@ export const saveBlog = async (req, res) => {
         const computedSlug = slug
             ? slug.toLowerCase().trim().replace(/ +/g, "-")
             : title.toLowerCase().replace(/[^\w ]+/g, "").replace(/ +/g, "-");
+
+        const blogStatus = status || (isPublished === false ? "draft" : "published");
+        const blogScheduledAt = blogStatus === "scheduled" && scheduledAt ? new Date(scheduledAt) : null;
 
         let blog;
         if (id) {
@@ -89,6 +105,8 @@ export const saveBlog = async (req, res) => {
                     readTime: readTime || "5 min read",
                     image: image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200",
                     isPublished: isPublished !== undefined ? isPublished : true,
+                    status: blogStatus,
+                    scheduledAt: blogScheduledAt,
                     tags: Array.isArray(tags) ? tags : []
                 },
                 { new: true }
@@ -108,6 +126,8 @@ export const saveBlog = async (req, res) => {
                 readTime: readTime || "5 min read",
                 image: image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200",
                 isPublished: isPublished !== undefined ? isPublished : true,
+                status: blogStatus,
+                scheduledAt: blogScheduledAt,
                 tags: Array.isArray(tags) ? tags : []
             });
         }

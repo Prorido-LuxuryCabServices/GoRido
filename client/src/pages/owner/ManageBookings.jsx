@@ -5,7 +5,7 @@ import { getCarDisplayImage } from '../../data/carViewImages';
 import toast from 'react-hot-toast';
 
 const ManageBookings = () => {
-  const { currency, axios } = useAppContext();
+  const { currency, axios, cars } = useAppContext();
 
   const [bookings, setBookings] = useState([]);
   const [filteredBookings, setFilteredBookings] = useState([]);
@@ -14,13 +14,50 @@ const ManageBookings = () => {
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Driver Assignment Modal State
+  // Whitelisted Vendors State
+  const [vendors, setVendors] = useState([]);
+
+  // Driver / Vendor Assignment Modal State
   const [assignModalBooking, setAssignModalBooking] = useState(null);
   const [driverName, setDriverName] = useState('');
   const [driverPhone, setDriverPhone] = useState('');
   const [vehicleNumber, setVehicleNumber] = useState('');
   const [driverETA, setDriverETA] = useState('');
+  const [selectedVendorId, setSelectedVendorId] = useState('');
   const [isAssigning, setIsAssigning] = useState(false);
+
+  // Manual Booking Modal State (ADM-03)
+  const [showManualModal, setShowManualModal] = useState(false);
+  const [isCreatingManual, setIsCreatingManual] = useState(false);
+  const [manualForm, setManualForm] = useState({
+    serviceType: 'outstation_roundtrip',
+    carId: '',
+    customerName: '',
+    customerPhone: '',
+    customerEmail: '',
+    pickupLocation: 'Delhi NCR',
+    dropLocation: 'Agra',
+    pickupDate: new Date().toISOString().split('T')[0],
+    returnDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
+    pickupTime: '10:00 AM',
+    dropTime: '08:00 PM',
+    distanceKm: 240,
+    vendorId: '',
+    paymentStatus: 'pending',
+    paymentMethod: 'pay_on_pickup',
+    notes: ''
+  });
+
+  const fetchVendors = async () => {
+    try {
+      const { data } = await axios.get('/api/owner/vendors?whitelistedOnly=true');
+      if (data.success) {
+        setVendors(data.vendors || []);
+      }
+    } catch (err) {
+      console.error('Fetch vendors error:', err);
+    }
+  };
 
   const fetchOwnerBookings = async () => {
     try {
@@ -44,46 +81,88 @@ const ManageBookings = () => {
     setDriverPhone(booking.driverPhone || '');
     setVehicleNumber(booking.vehicleNumber || '');
     setDriverETA(booking.driverETA || '15 mins before pickup');
+    setSelectedVendorId(booking.vendor || '');
   };
 
   const handleAssignDriverSubmit = async (e) => {
     e.preventDefault();
-    if (!driverName.trim() || !driverPhone.trim()) {
-      toast.error('Driver name and phone number are required');
-      return;
-    }
 
     try {
       setIsAssigning(true);
-      const { data } = await axios.post('/api/bookings/assign-driver', {
-        bookingId: assignModalBooking._id,
-        driverName,
-        driverPhone,
-        vehicleNumber,
-        driverETA
-      });
 
-      if (data.success) {
-        toast.success(data.message);
-        setAssignModalBooking(null);
-        fetchOwnerBookings();
-        if (selectedBooking && selectedBooking._id === assignModalBooking._id) {
-          setSelectedBooking((prev) => ({
-            ...prev,
-            driverName,
-            driverPhone,
-            vehicleNumber,
-            driverETA,
-            status: 'confirmed'
-          }));
+      // If driver details are provided, save driver info
+      if (driverName.trim() && driverPhone.trim()) {
+        const { data } = await axios.post('/api/bookings/assign-driver', {
+          bookingId: assignModalBooking._id,
+          driverName,
+          driverPhone,
+          vehicleNumber,
+          driverETA
+        });
+        if (!data.success) {
+          toast.error(data.message);
+          setIsAssigning(false);
+          return;
         }
-      } else {
-        toast.error(data.message);
+      }
+
+      // If vendor is selected, assign vendor
+      if (selectedVendorId) {
+        const { data: vData } = await axios.post('/api/owner/vendors/assign', {
+          bookingId: assignModalBooking._id,
+          vendorId: selectedVendorId
+        });
+        if (!vData.success) {
+          toast.error(vData.message);
+        }
+      }
+
+      toast.success('Driver & Vendor dispatch details updated successfully!');
+      setAssignModalBooking(null);
+      fetchOwnerBookings();
+      if (selectedBooking && selectedBooking._id === assignModalBooking._id) {
+        setSelectedBooking((prev) => ({
+          ...prev,
+          driverName,
+          driverPhone,
+          vehicleNumber,
+          driverETA,
+          vendor: selectedVendorId,
+          status: 'confirmed'
+        }));
       }
     } catch (error) {
       toast.error(error.message);
     } finally {
       setIsAssigning(false);
+    }
+  };
+
+  const handleCreateManualBooking = async (e) => {
+    e.preventDefault();
+    if (!manualForm.carId) {
+      toast.error('Please select a vehicle');
+      return;
+    }
+    if (!manualForm.customerName || !manualForm.customerPhone) {
+      toast.error('Customer name and phone are required');
+      return;
+    }
+
+    try {
+      setIsCreatingManual(true);
+      const { data } = await axios.post('/api/bookings/manual-create', manualForm);
+      if (data.success) {
+        toast.success(data.message || 'Manual booking created successfully!');
+        setShowManualModal(false);
+        fetchOwnerBookings();
+      } else {
+        toast.error(data.message || 'Failed to create booking');
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message);
+    } finally {
+      setIsCreatingManual(false);
     }
   };
 
@@ -132,6 +211,7 @@ const ManageBookings = () => {
 
   useEffect(() => {
     fetchOwnerBookings();
+    fetchVendors();
   }, []);
 
   useEffect(() => {
@@ -148,6 +228,8 @@ const ManageBookings = () => {
           (b.customerName && b.customerName.toLowerCase().includes(q)) ||
           (b.customerPhone && b.customerPhone.includes(q)) ||
           (b.driverName && b.driverName.toLowerCase().includes(q)) ||
+          (b.vendorCompany && b.vendorCompany.toLowerCase().includes(q)) ||
+          (b.vendorName && b.vendorName.toLowerCase().includes(q)) ||
           (b.vehicleNumber && b.vehicleNumber.toLowerCase().includes(q)) ||
           (b.car && `${b.car.brand} ${b.car.model}`.toLowerCase().includes(q)) ||
           (b.pickupLocation && b.pickupLocation.toLowerCase().includes(q))
@@ -159,10 +241,19 @@ const ManageBookings = () => {
 
   return (
     <div className="px-4 py-8 md:px-10 w-full min-h-screen bg-light/20">
-      <Title
-        title="Manage Reservations"
-        subTitle="Track and modify all customer bookings, change trip statuses (Pending ➔ Confirmed ➔ Completed ➔ Cancelled), and audit payment statuses."
-      />
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <Title
+          title="Manage Reservations"
+          subTitle="Track customer bookings, dispatch whitelisted vendors/drivers, and create manual reservations."
+        />
+        <button
+          type="button"
+          onClick={() => setShowManualModal(true)}
+          className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-primary to-indigo-600 hover:from-primary/90 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition cursor-pointer flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto"
+        >
+          <span className="text-base leading-none">＋</span> Create Manual Booking
+        </button>
+      </div>
 
       {/* Filter & Search Bar */}
       <div className="bg-white rounded-2xl p-4 border border-borderColor shadow-xs my-6 flex flex-wrap items-center justify-between gap-4">
@@ -189,7 +280,7 @@ const ManageBookings = () => {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search by customer, phone, car, city..."
+          placeholder="Search customer, phone, vendor, car..."
           className="px-4 py-2 rounded-xl border border-borderColor text-xs outline-none focus:border-primary w-full sm:w-64 bg-white"
         />
       </div>
@@ -203,6 +294,7 @@ const ManageBookings = () => {
                 <th className="p-4">Car & Service</th>
                 <th className="p-4">Customer</th>
                 <th className="p-4 max-md:hidden">Route & Schedule</th>
+                <th className="p-4">Vendor / Driver</th>
                 <th className="p-4">Total Fare</th>
                 <th className="p-4">Payment</th>
                 <th className="p-4">Status</th>
@@ -245,6 +337,29 @@ const ManageBookings = () => {
                     <p className="text-gray-400 mt-0.5">
                       {booking.pickupDate?.split('T')[0]} ({booking.pickupTime || '10:00 AM'})
                     </p>
+                  </td>
+
+                  {/* Vendor / Driver */}
+                  <td className="p-4 text-xs">
+                    {booking.vendorCompany || booking.vendorName ? (
+                      <div className="space-y-0.5">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 font-bold text-[10px] border border-purple-200">
+                          🏢 {booking.vendorCompany || booking.vendorName}
+                        </span>
+                        {booking.driverName && (
+                          <p className="text-gray-600 text-[11px]">👤 {booking.driverName}</p>
+                        )}
+                      </div>
+                    ) : booking.driverName ? (
+                      <div>
+                        <p className="font-semibold text-gray-800">👤 {booking.driverName}</p>
+                        <p className="text-gray-400 text-[10px]">{booking.vehicleNumber || 'No plate'}</p>
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        Unassigned
+                      </span>
+                    )}
                   </td>
 
                   {/* Fare */}
@@ -301,12 +416,12 @@ const ManageBookings = () => {
                         type="button"
                         onClick={() => handleOpenAssignModal(booking)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                          booking.driverName
+                          booking.driverName || booking.vendor
                             ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
                             : 'bg-primary/10 text-primary hover:bg-primary hover:text-white'
                         }`}
                       >
-                        <span>{booking.driverName ? '👤 Driver Assigned' : '➕ Assign Driver'}</span>
+                        <span>{booking.driverName || booking.vendor ? '👤 Dispatch Set' : '➕ Assign'}</span>
                       </button>
                       <button
                         type="button"
@@ -330,7 +445,7 @@ const ManageBookings = () => {
 
               {filteredBookings.length === 0 && !loading && (
                 <tr>
-                  <td colSpan="7" className="p-8 text-center text-gray-400">
+                  <td colSpan="8" className="p-8 text-center text-gray-400">
                     No reservations matching current criteria.
                   </td>
                 </tr>
@@ -340,16 +455,16 @@ const ManageBookings = () => {
         </div>
       </div>
 
-      {/* Driver Assignment Modal */}
+      {/* Driver & Vendor Assignment Modal */}
       {assignModalBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-borderColor">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-borderColor max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-borderColor/60 pb-3">
               <div>
                 <span className="text-xs font-bold text-emerald-600 uppercase">
                   Booking #{assignModalBooking._id.slice(-8).toUpperCase()}
                 </span>
-                <h3 className="text-xl font-bold text-gray-900">Assign Driver & Vehicle</h3>
+                <h3 className="text-xl font-bold text-gray-900">Assign Driver & Vendor</h3>
               </div>
               <button
                 type="button"
@@ -370,13 +485,38 @@ const ManageBookings = () => {
                 </p>
               </div>
 
+              {/* Vendor Partner Selection */}
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  Driver Name <span className="text-red-500">*</span>
+                  Assign Whitelisted Vendor Partner (Optional)
+                </label>
+                <select
+                  value={selectedVendorId}
+                  onChange={(e) => setSelectedVendorId(e.target.value)}
+                  className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-xs text-gray-800 outline-none focus:border-primary bg-slate-50/50"
+                >
+                  <option value="">-- No Vendor Partner (Internal Fleet / Direct Driver) --</option>
+                  {vendors.map((v) => (
+                    <option key={v._id} value={v._id}>
+                      {v.companyName || v.name} ({v.city || 'Pan-India'}) - {v.phone}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-[10px] text-gray-400 mt-1">
+                  Assigns this booking to a vetted taxi operator in our vendor network.
+                </p>
+              </div>
+
+              <div className="pt-2 border-t border-borderColor/60">
+                <p className="text-xs font-bold text-gray-800 mb-2">Driver & Vehicle Dispatch</p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  Driver Name
                 </label>
                 <input
                   type="text"
-                  required
                   value={driverName}
                   onChange={(e) => setDriverName(e.target.value)}
                   placeholder="e.g. Rajesh Kumar"
@@ -386,11 +526,10 @@ const ManageBookings = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  Driver Mobile Number <span className="text-red-500">*</span>
+                  Driver Mobile Number
                 </label>
                 <input
                   type="tel"
-                  required
                   value={driverPhone}
                   onChange={(e) => setDriverPhone(e.target.value)}
                   placeholder="e.g. +91 9876543210"
@@ -575,6 +714,253 @@ const ManageBookings = () => {
                 Close
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Manual Agent / Staff Booking Creation Modal (ADM-03) */}
+      {showManualModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-borderColor my-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-borderColor/60 pb-3">
+              <div>
+                <span className="text-xs font-bold text-primary uppercase">Staff & Agent Dispatch</span>
+                <h3 className="text-xl font-bold text-gray-900">Create Manual Booking</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowManualModal(false)}
+                className="w-8 h-8 rounded-full bg-light text-gray-500 font-bold flex items-center justify-center cursor-pointer hover:bg-gray-200"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateManualBooking} className="mt-5 space-y-4 text-xs sm:text-sm">
+              {/* Trip Service Type */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { id: 'outstation_roundtrip', label: 'Roundtrip Outstation' },
+                  { id: 'outstation_oneway', label: 'Oneway Outstation' },
+                  { id: 'airport', label: 'Airport Transfer' },
+                  { id: 'local', label: 'Local Rental' }
+                ].map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setManualForm({ ...manualForm, serviceType: s.id })}
+                    className={`py-2 px-2.5 rounded-xl font-bold text-xs text-center border cursor-pointer transition ${
+                      manualForm.serviceType === s.id
+                        ? 'bg-primary text-white border-primary shadow-xs'
+                        : 'bg-light/60 text-gray-700 border-borderColor hover:bg-light'
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Customer Details */}
+              <div className="p-4 rounded-2xl bg-light/30 border border-borderColor/60 space-y-3">
+                <p className="font-bold text-xs text-gray-700 uppercase tracking-wider">1. Customer Information</p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Customer Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={manualForm.customerName}
+                      onChange={(e) => setManualForm({ ...manualForm, customerName: e.target.value })}
+                      placeholder="e.g. Aditi Roy"
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Phone Number *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={manualForm.customerPhone}
+                      onChange={(e) => setManualForm({ ...manualForm, customerPhone: e.target.value })}
+                      placeholder="e.g. +91 9876543210"
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Email (Optional)</label>
+                    <input
+                      type="email"
+                      value={manualForm.customerEmail}
+                      onChange={(e) => setManualForm({ ...manualForm, customerEmail: e.target.value })}
+                      placeholder="e.g. guest@corporate.com"
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Vehicle Selection */}
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Assign Fleet Vehicle *</label>
+                <select
+                  required
+                  value={manualForm.carId}
+                  onChange={(e) => setManualForm({ ...manualForm, carId: e.target.value })}
+                  className="w-full border border-borderColor rounded-xl px-3.5 py-2.5 text-xs text-gray-800 outline-none focus:border-primary bg-white"
+                >
+                  <option value="">-- Select a Vehicle from Active Fleet --</option>
+                  {cars.map((c) => (
+                    <option key={c._id} value={c._id}>
+                      {c.brand} {c.model} ({c.category}) • {c.location} • ₹{c.pricePerKm || c.pricePerDay}/km
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Route & Schedule */}
+              <div className="p-4 rounded-2xl bg-light/30 border border-borderColor/60 space-y-3">
+                <p className="font-bold text-xs text-gray-700 uppercase tracking-wider">2. Route & Schedule</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Pickup Location *</label>
+                    <input
+                      type="text"
+                      required
+                      value={manualForm.pickupLocation}
+                      onChange={(e) => setManualForm({ ...manualForm, pickupLocation: e.target.value })}
+                      placeholder="e.g. Delhi Airport T3 or Connaught Place"
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Drop Location</label>
+                    <input
+                      type="text"
+                      value={manualForm.dropLocation}
+                      onChange={(e) => setManualForm({ ...manualForm, dropLocation: e.target.value })}
+                      placeholder="e.g. Taj Mahal, Agra"
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Pickup Date *</label>
+                    <input
+                      type="date"
+                      required
+                      value={manualForm.pickupDate}
+                      onChange={(e) => setManualForm({ ...manualForm, pickupDate: e.target.value })}
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                  {manualForm.serviceType === 'outstation_roundtrip' && (
+                    <div>
+                      <label className="block text-xs font-semibold text-gray-600 mb-1">Return Date *</label>
+                      <input
+                        type="date"
+                        required
+                        value={manualForm.returnDate}
+                        onChange={(e) => setManualForm({ ...manualForm, returnDate: e.target.value })}
+                        className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Pickup Time</label>
+                    <input
+                      type="text"
+                      value={manualForm.pickupTime}
+                      onChange={(e) => setManualForm({ ...manualForm, pickupTime: e.target.value })}
+                      placeholder="10:00 AM"
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Estimated Distance (KM)</label>
+                    <input
+                      type="number"
+                      value={manualForm.distanceKm}
+                      onChange={(e) => setManualForm({ ...manualForm, distanceKm: Number(e.target.value) })}
+                      className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white focus:border-primary outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Vendor & Payment Settings */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Assign Vendor (Optional)</label>
+                  <select
+                    value={manualForm.vendorId}
+                    onChange={(e) => setManualForm({ ...manualForm, vendorId: e.target.value })}
+                    className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white outline-none focus:border-primary"
+                  >
+                    <option value="">-- GoRido Direct Fleet --</option>
+                    {vendors.map((v) => (
+                      <option key={v._id} value={v._id}>
+                        {v.companyName || v.name} ({v.city || 'Pan-India'})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Payment Status</label>
+                  <select
+                    value={manualForm.paymentStatus}
+                    onChange={(e) => setManualForm({ ...manualForm, paymentStatus: e.target.value })}
+                    className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white outline-none focus:border-primary"
+                  >
+                    <option value="pending">Pending</option>
+                    <option value="paid">Pre-paid / Full Paid</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Payment Method</label>
+                  <select
+                    value={manualForm.paymentMethod}
+                    onChange={(e) => setManualForm({ ...manualForm, paymentMethod: e.target.value })}
+                    className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white outline-none focus:border-primary"
+                  >
+                    <option value="pay_on_pickup">Pay On Pickup (Cash/UPI)</option>
+                    <option value="upi">UPI / QR Code</option>
+                    <option value="corporate_invoice">Corporate Invoice / Credit</option>
+                    <option value="card">Card / Razorpay</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Notes */}
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Booking Notes / Remarks</label>
+                <textarea
+                  rows="2"
+                  value={manualForm.notes}
+                  onChange={(e) => setManualForm({ ...manualForm, notes: e.target.value })}
+                  placeholder="e.g. VIP client, flight AI-804 arrival, infant seat requested."
+                  className="w-full border border-borderColor rounded-xl px-3 py-2 text-xs bg-white outline-none focus:border-primary"
+                ></textarea>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-borderColor">
+                <button
+                  type="button"
+                  onClick={() => setShowManualModal(false)}
+                  className="px-4 py-2.5 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:bg-light cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isCreatingManual}
+                  className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs font-bold transition shadow-sm cursor-pointer"
+                >
+                  {isCreatingManual ? 'Creating Reservation...' : 'Confirm & Create Booking →'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

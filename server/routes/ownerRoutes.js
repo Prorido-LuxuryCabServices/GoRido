@@ -12,12 +12,28 @@ import {
     requestOwnerAccess,
     getOwnerRequests,
     approveOwnerRequest,
-    rejectOwnerRequest
+    rejectOwnerRequest,
+    getVendors,
+    addVendor,
+    updateVendor,
+    deleteVendor,
+    toggleVendorWhitelist,
+    bulkImportVendors,
+    toggleCustomerWhitelist
 } from "../controllers/ownerController.js";
 import { protect, authorizeRoles } from "../middleware/auth.js";
 import upload from "../middleware/multer.js";
 
 const ownerRouter = express.Router();
+
+// Vendor Management Routes (ADM-01, ADM-02)
+ownerRouter.get('/vendors', protect, authorizeRoles('owner', 'admin'), getVendors);
+ownerRouter.post('/vendors/add', protect, authorizeRoles('owner', 'admin'), addVendor);
+ownerRouter.post('/vendors/update', protect, authorizeRoles('owner', 'admin'), updateVendor);
+ownerRouter.post('/vendors/delete', protect, authorizeRoles('owner', 'admin'), deleteVendor);
+ownerRouter.post('/vendors/toggle-whitelist', protect, authorizeRoles('owner', 'admin'), toggleVendorWhitelist);
+ownerRouter.post('/vendors/bulk-import', protect, authorizeRoles('owner', 'admin'), bulkImportVendors);
+ownerRouter.post('/customers/toggle-whitelist', protect, authorizeRoles('owner', 'admin'), toggleCustomerWhitelist);
 
 // Access Request Routes (any authenticated user can request)
 ownerRouter.post('/request-access', protect, requestOwnerAccess);

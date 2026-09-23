@@ -22,7 +22,9 @@ const ManageBlog = () => {
     author: 'GoRido Editorial Team',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200',
-    isPublished: true
+    isPublished: true,
+    status: 'published',
+    scheduledAt: ''
   };
 
   const [form, setForm] = useState(initialForm);
@@ -62,7 +64,9 @@ const ManageBlog = () => {
       author: b.author || 'GoRido Editorial Team',
       readTime: b.readTime || '5 min read',
       image: b.image,
-      isPublished: b.isPublished !== undefined ? b.isPublished : true
+      isPublished: b.isPublished !== undefined ? b.isPublished : true,
+      status: b.status || (b.isPublished ? 'published' : 'draft'),
+      scheduledAt: b.scheduledAt ? new Date(b.scheduledAt).toISOString().slice(0, 16) : ''
     });
     setModalOpen(true);
   };
@@ -154,11 +158,19 @@ const ManageBlog = () => {
                     {b.category}
                   </span>
                   <span
-                    className={`absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      b.isPublished ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-white'
+                    className={`absolute top-3 right-3 text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                      b.status === 'scheduled' || (b.scheduledAt && new Date(b.scheduledAt) > new Date())
+                        ? 'bg-amber-500 text-white'
+                        : b.status === 'draft' || !b.isPublished
+                        ? 'bg-slate-700 text-white'
+                        : 'bg-emerald-500 text-white'
                     }`}
                   >
-                    {b.isPublished ? 'Published' : 'Draft'}
+                    {b.status === 'scheduled' || (b.scheduledAt && new Date(b.scheduledAt) > new Date())
+                      ? `🕒 Scheduled: ${new Date(b.scheduledAt).toLocaleDateString()}`
+                      : b.status === 'draft' || !b.isPublished
+                      ? 'Draft'
+                      : 'Published'}
                   </span>
                 </div>
 
@@ -307,17 +319,50 @@ const ManageBlog = () => {
                 />
               </div>
 
-              <div className="flex items-center gap-2 pt-1">
-                <input
-                  type="checkbox"
-                  id="blogPublished"
-                  checked={form.isPublished}
-                  onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
-                  className="rounded text-primary focus:ring-primary h-4 w-4 cursor-pointer"
-                />
-                <label htmlFor="blogPublished" className="text-xs font-bold text-slate-700 cursor-pointer">
-                  Publish to Live GoRido Blog immediately
-                </label>
+              {/* Publishing Status & Scheduling (ADM-06) */}
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <label className="block text-xs font-bold text-slate-800">Publishing Status & Scheduling</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'published', label: '🚀 Publish Live', desc: 'Visible immediately' },
+                    { id: 'scheduled', label: '🕒 Schedule', desc: 'Auto-publish on date' },
+                    { id: 'draft', label: '📝 Draft', desc: 'Internal work-in-progress' }
+                  ].map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setForm({ ...form, status: s.id, isPublished: s.id !== 'draft' })}
+                      className={`p-2.5 rounded-xl border text-left cursor-pointer transition ${
+                        form.status === s.id
+                          ? 'bg-white border-primary shadow-xs ring-1 ring-primary'
+                          : 'bg-white/60 border-slate-200 hover:bg-white text-slate-600'
+                      }`}
+                    >
+                      <p className={`text-xs font-bold ${form.status === s.id ? 'text-primary' : 'text-slate-800'}`}>
+                        {s.label}
+                      </p>
+                      <p className="text-[10px] text-slate-400 mt-0.5">{s.desc}</p>
+                    </button>
+                  ))}
+                </div>
+
+                {form.status === 'scheduled' && (
+                  <div className="pt-2">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                      Select Publish Date & Time
+                    </label>
+                    <input
+                      type="datetime-local"
+                      required={form.status === 'scheduled'}
+                      value={form.scheduledAt}
+                      onChange={(e) => setForm({ ...form, scheduledAt: e.target.value })}
+                      className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:border-primary outline-none"
+                    />
+                    <p className="text-[10px] text-slate-500 mt-1">
+                      Article will automatically unlock and appear on GoRido Blog once this timestamp arrives.
+                    </p>
+                  </div>
+                )}
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100">

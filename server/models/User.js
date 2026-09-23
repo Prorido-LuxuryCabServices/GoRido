@@ -11,6 +11,7 @@ const userSchema = new mongoose.Schema({
     resetOtp: { type: String, default: "" },
     resetOtpExpiry: { type: Date, default: null },
     resetOtpAttempts: { type: Number, default: 0 },
+    isWhitelisted: { type: Boolean, default: false },
 
     // Loyalty & Referral System
     loyaltyPoints: { type: Number, default: 100 }, // 100 welcome bonus points

@@ -278,11 +278,13 @@ const ServiceDetailPage = () => {
               </a>
 
               <a
-                href="tel:+919873041678"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 hover:border-slate-300 transition shadow-sm"
+                href="https://wa.me/919873041678?text=Hello%20GoRido!%20I%20want%20to%20inquire%20about%20booking%20a%20cab."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-sm hover:bg-emerald-100 transition shadow-sm"
               >
-                <Phone className="w-4 h-4 text-blue-600" />
-                <span>Call Concierge Desk</span>
+                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
 
@@ -991,10 +993,13 @@ const ServiceDetailPage = () => {
               Book Online Now
             </a>
             <a
-              href="tel:+919873041678"
-              className="px-5 py-3.5 rounded-xl bg-blue-800/60 border border-white/20 text-white font-semibold text-sm hover:bg-blue-800 transition"
+              href="https://wa.me/919873041678?text=Hello%20GoRido!%20I%20want%20to%20inquire%20about%20booking%20a%20cab."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-md"
             >
-              Call +91 98765 43210
+              <MessageCircle className="w-4 h-4" />
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </div>

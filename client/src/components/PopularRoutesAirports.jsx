@@ -5,23 +5,39 @@ import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 import TiltCard from './animations/TiltCard';
 
-// Grouped by origin city (not scattered) so all Delhi routes, then Mumbai, etc. appear together
 const popularRoutes = [
-  { from: 'Delhi NCR', to: 'Agra', price: '₹8,600', time: '3.5 hrs', distance: '210 km' },
-  { from: 'Delhi NCR', to: 'Jaipur', price: '₹11,120', time: '4.5 hrs', distance: '280 km' },
-  { from: 'Delhi NCR', to: 'Dehradun', price: '₹10,040', time: '5 hrs', distance: '250 km' },
-  { from: 'Mumbai', to: 'Pune', price: '₹6,440', time: '3 hrs', distance: '150 km' },
-  { from: 'Mumbai', to: 'Nashik', price: '₹6,980', time: '3.5 hrs', distance: '165 km' },
-  { from: 'Bengaluru', to: 'Mysore', price: '₹6,260', time: '3 hrs', distance: '145 km' },
-  { from: 'Bengaluru', to: 'Coorg', price: '₹10,400', time: '5.5 hrs', distance: '260 km' },
-  { from: 'Chandigarh', to: 'Shimla', price: '₹5,900', time: '3.5 hrs', distance: '115 km' },
-  { from: 'Chandigarh', to: 'Manali', price: '₹11,480', time: '7.5 hrs', distance: '290 km' },
-  { from: 'Chennai', to: 'Pondicherry', price: '₹6,620', time: '3.5 hrs', distance: '155 km' },
-  { from: 'Hyderabad', to: 'Vijayawada', price: '₹10,940', time: '5 hrs', distance: '275 km' },
-  { from: 'Ahmedabad', to: 'Vadodara', price: '₹5,900', time: '2 hrs', distance: '110 km' },
-  { from: 'Pune', to: 'Shirdi', price: '₹7,880', time: '4.5 hrs', distance: '190 km' },
-  { from: 'Kolkata', to: 'Digha', price: '₹7,700', time: '4 hrs', distance: '185 km' },
-  { from: 'Jaipur', to: 'Udaipur', price: '₹15,080', time: '6 hrs', distance: '390 km' },
+  // North
+  { from: 'Delhi NCR', to: 'Agra', price: '₹8,600', time: '3.5 hrs', distance: '210 km', region: 'north' },
+  { from: 'Delhi NCR', to: 'Jaipur', price: '₹11,120', time: '4.5 hrs', distance: '280 km', region: 'north' },
+  { from: 'Delhi NCR', to: 'Dehradun', price: '₹10,040', time: '5 hrs', distance: '250 km', region: 'north' },
+  { from: 'Chandigarh', to: 'Shimla', price: '₹5,900', time: '3.5 hrs', distance: '115 km', region: 'north' },
+  { from: 'Chandigarh', to: 'Manali', price: '₹11,480', time: '7.5 hrs', distance: '290 km', region: 'north' },
+  { from: 'Jaipur', to: 'Udaipur', price: '₹15,080', time: '6 hrs', distance: '390 km', region: 'north' },
+  { from: 'Delhi NCR', to: 'Ayodhya', price: '₹18,500', time: '9.5 hrs', distance: '680 km', region: 'north' },
+  { from: 'Delhi NCR', to: 'Haridwar', price: '₹9,200', time: '4.5 hrs', distance: '220 km', region: 'north' },
+
+  // West
+  { from: 'Mumbai', to: 'Pune', price: '₹6,440', time: '3 hrs', distance: '150 km', region: 'west' },
+  { from: 'Mumbai', to: 'Nashik', price: '₹6,980', time: '3.5 hrs', distance: '165 km', region: 'west' },
+  { from: 'Mumbai', to: 'Shirdi', price: '₹8,400', time: '4.5 hrs', distance: '240 km', region: 'west' },
+  { from: 'Pune', to: 'Shirdi', price: '₹7,880', time: '4.5 hrs', distance: '190 km', region: 'west' },
+  { from: 'Ahmedabad', to: 'Vadodara', price: '₹5,900', time: '2 hrs', distance: '110 km', region: 'west' },
+  { from: 'Ahmedabad', to: 'Rajkot', price: '₹8,200', time: '4 hrs', distance: '215 km', region: 'west' },
+  { from: 'Surat', to: 'Mumbai', price: '₹9,800', time: '5 hrs', distance: '280 km', region: 'west' },
+
+  // South
+  { from: 'Bengaluru', to: 'Mysore', price: '₹6,260', time: '3 hrs', distance: '145 km', region: 'south' },
+  { from: 'Bengaluru', to: 'Coorg', price: '₹10,400', time: '5.5 hrs', distance: '260 km', region: 'south' },
+  { from: 'Bengaluru', to: 'Ooty', price: '₹11,500', time: '6 hrs', distance: '275 km', region: 'south' },
+  { from: 'Chennai', to: 'Pondicherry', price: '₹6,620', time: '3.5 hrs', distance: '155 km', region: 'south' },
+  { from: 'Chennai', to: 'Tirupati', price: '₹6,800', time: '3.5 hrs', distance: '135 km', region: 'south' },
+  { from: 'Hyderabad', to: 'Vijayawada', price: '₹10,940', time: '5 hrs', distance: '275 km', region: 'south' },
+
+  // Central & East
+  { from: 'Kolkata', to: 'Digha', price: '₹7,700', time: '4 hrs', distance: '185 km', region: 'central' },
+  { from: 'Indore', to: 'Ujjain', price: '₹3,200', time: '1.5 hrs', distance: '55 km', region: 'central' },
+  { from: 'Bhopal', to: 'Indore', price: '₹6,800', time: '3.5 hrs', distance: '195 km', region: 'central' },
+  { from: 'Raipur', to: 'Bilaspur', price: '₹5,400', time: '2.5 hrs', distance: '115 km', region: 'central' }
 ];
 
 const topAirports = [
@@ -42,6 +58,7 @@ const topAirports = [
 const PopularRoutesAirports = () => {
  const navigate = useNavigate();
  const { setBookingDraft } = useAppContext();
+ const [selectedRegion, setSelectedRegion] = React.useState('all');
 
   const handleRouteClick = (route) => {
     const today = new Date().toISOString().split('T')[0];
@@ -197,16 +214,42 @@ const PopularRoutesAirports = () => {
 
  {/* 10 Popular Intercity Routes Grid */}
  <div className="mb-14">
- <ScrollBlurReveal yOffset={16} blur="8px" className="flex items-center justify-between mb-4">
+ <ScrollBlurReveal yOffset={16} blur="8px" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+ <div>
  <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
- <MapPin size={16} className="text-[#1D61F2] " />
+ <MapPin size={16} className="text-[#1D61F2]" />
  <span>Popular Intercity Routes</span>
  </h3>
- <span className="text-xs text-slate-500 font-medium hidden sm:inline">Easy 1-Click Booking</span>
+ <p className="text-xs text-slate-400 mt-0.5">Explore by regional hubs with 1-click booking</p>
+ </div>
+
+ {/* Geographic Region Filter Pills (HOME-10) */}
+ <div className="flex flex-wrap items-center gap-1.5">
+ {[
+ { id: 'all', label: 'All India' },
+ { id: 'north', label: 'North' },
+ { id: 'west', label: 'West' },
+ { id: 'south', label: 'South' },
+ { id: 'central', label: 'Central & East' }
+ ].map((reg) => (
+ <button
+ key={reg.id}
+ type="button"
+ onClick={() => setSelectedRegion(reg.id)}
+ className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+ selectedRegion === reg.id
+ ? 'bg-[#1D61F2] text-white shadow-xs'
+ : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
+ }`}
+ >
+ {reg.label}
+ </button>
+ ))}
+ </div>
  </ScrollBlurReveal>
 
  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
- {popularRoutes.map((route, idx) => (
+ {(selectedRegion === 'all' ? popularRoutes : popularRoutes.filter((r) => r.region === selectedRegion)).map((route, idx) => (
  <BlurRevealItem
  key={idx}
  index={idx}

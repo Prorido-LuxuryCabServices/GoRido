@@ -256,6 +256,81 @@ const RouteLandingPage = () => {
           ))}
         </div>
       </section>
+
+      {/* Programmatic Hub-and-Spoke Interlinking (SEO-04) */}
+      <section className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-10 border-t border-borderColor/60">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Spoke 1: Other Routes From Origin City */}
+          <div className="bg-white p-6 rounded-3xl border border-borderColor shadow-xs">
+            <h3 className="font-extrabold text-gray-900 text-sm sm:text-base mb-3 flex items-center gap-2">
+              <span>🛣️ More Cabs from {route.fromCity}</span>
+            </h3>
+            <div className="space-y-2.5">
+              {cityRoutes
+                .filter((r) => r.slug !== route.slug)
+                .slice(0, 4)
+                .map((r) => (
+                  <Link
+                    key={r.slug}
+                    to={`/route/${r.slug}`}
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-light/50 hover:bg-primary/10 hover:text-primary transition group text-xs font-semibold text-gray-700"
+                  >
+                    <span>{r.fromCity} ➔ {r.toCity} Cab</span>
+                    <span className="text-gray-400 group-hover:text-primary">➔</span>
+                  </Link>
+                ))}
+            </div>
+          </div>
+
+          {/* Spoke 2: Airport Transfer Connectivity */}
+          <div className="bg-white p-6 rounded-3xl border border-borderColor shadow-xs">
+            <h3 className="font-extrabold text-gray-900 text-sm sm:text-base mb-3 flex items-center gap-2">
+              <span>✈️ Connected Airport Transfers</span>
+            </h3>
+            <p className="text-xs text-gray-500 mb-3">
+              Need on-time transit to catch your flight? Book flat-rate airport cabs with live tail tracking.
+            </p>
+            <div className="space-y-2">
+              <Link
+                to="/services/airport-transfers"
+                className="block p-3 rounded-xl bg-blue-50/70 hover:bg-blue-100 text-[#1D61F2] font-bold text-xs transition border border-blue-200/60"
+              >
+                100+ Indian Airport Transfers ➔
+              </Link>
+              <Link
+                to="/booking?serviceType=airport_transfer"
+                className="block p-3 rounded-xl bg-light hover:bg-slate-200 text-gray-700 font-semibold text-xs transition border border-borderColor"
+              >
+                Instant Airport Fare Engine ➔
+              </Link>
+            </div>
+          </div>
+
+          {/* Spoke 3: Curated Travel Guides & Itineraries */}
+          <div className="bg-white p-6 rounded-3xl border border-borderColor shadow-xs">
+            <h3 className="font-extrabold text-gray-900 text-sm sm:text-base mb-3 flex items-center gap-2">
+              <span>📖 Expressway Travel Itineraries</span>
+            </h3>
+            <p className="text-xs text-gray-500 mb-3">
+              Read highway toll guides, pit-stops, and packing tips from GoRido travel writers.
+            </p>
+            <div className="space-y-2">
+              <Link
+                to="/blog"
+                className="block p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition border border-emerald-200/60"
+              >
+                GoRido Road Trip Blog & Travel Guides ➔
+              </Link>
+              <Link
+                to="/cars"
+                className="block p-3 rounded-xl bg-light hover:bg-slate-200 text-gray-700 font-semibold text-xs transition border border-borderColor"
+              >
+                Browse Fleet (Sedans, SUVs & Urbania) ➔
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 };

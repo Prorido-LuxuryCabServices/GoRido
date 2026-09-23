@@ -386,7 +386,7 @@ const Booking = () => {
   // Passenger count
   const [passengerCount, setPassengerCount] = useState(parseInt(searchParams.get('passengers') || '1', 10));
 
-  const [selectedColor, setSelectedColor] = useState(searchParams.get('color') || 'White');
+  const [selectedColor, setSelectedColor] = useState('Any');
 
 
  const isPeakSeason = useMemo(() => {
@@ -1236,13 +1236,9 @@ const Booking = () => {
  </span>
  </div>
  <div className="flex items-center gap-2 shrink-0">
- <a href={getWhatsAppBookingLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-xl shadow-xs transition">
+ <a href={getWhatsAppBookingLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-xs transition">
  <Icons.WhatsApp className="w-3.5 h-3.5 text-white" />
- <span>Book via WhatsApp</span>
- </a>
- <a href="tel:+919873041678" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-medium text-xs rounded-xl transition">
- <Icons.Phone className="w-3.5 h-3.5 text-slate-600 " />
- <span>9873041678</span>
+ <span>Instant WhatsApp Support</span>
  </a>
  </div>
  </div>

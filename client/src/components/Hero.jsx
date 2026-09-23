@@ -597,10 +597,20 @@ const Hero = () => {
 
  {/* Bottom Action Row: Trust Indicators + Action Button */}
  <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
- <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6 text-xs text-slate-600 ">
- <div className="flex items-center gap-2">
+ <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-5 text-xs text-slate-600">
+ <div className="flex items-center gap-1.5 font-medium">
  <ShieldCheck className="w-4 h-4 text-[#1D61F2] shrink-0" />
  <span>Transparent Per-KM Fares</span>
+ </div>
+ <div className="hidden md:flex items-center gap-2 pl-3 border-l border-slate-200">
+ <span className="text-[11px] text-slate-500 font-medium">Safe Payments:</span>
+ <div className="flex items-center gap-1.5">
+ <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-extrabold text-slate-800 text-[10px]">UPI</span>
+ <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-extrabold text-slate-800 text-[10px]">RuPay</span>
+ <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-extrabold text-blue-700 text-[10px]">VISA</span>
+ <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-extrabold text-orange-600 text-[10px]">Mastercard</span>
+ <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-semibold text-slate-600 text-[10px]">NetBanking</span>
+ </div>
  </div>
  </div>
 

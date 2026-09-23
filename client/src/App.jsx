@@ -49,6 +49,7 @@ const ManageEnquiries = lazy(() => import('./pages/owner/ManageEnquiries'));
 const ManagePayments = lazy(() => import('./pages/owner/ManagePayments'));
 const ManageProfile = lazy(() => import('./pages/owner/ManageProfile'));
 const Analytics = lazy(() => import('./pages/owner/Analytics'));
+const ManageVendors = lazy(() => import('./pages/owner/ManageVendors'));
 
 import Login from './pages/Login';
 import AIChatBooking from './components/AIChatBooking';
@@ -163,6 +164,7 @@ const App = () => {
                 <Route path="analytics" element={<Analytics />} />
                 <Route path="manage-bookings" element={<ManageBookings />} />
                 <Route path="manage-cars" element={<ManageCars />} />
+                <Route path="manage-vendors" element={<ManageVendors />} />
                 <Route path="add-car" element={<AddCar />} />
                 <Route path="manage-services" element={<ManageServices />} />
                 <Route path="manage-pricing" element={<ManagePricing />} />
