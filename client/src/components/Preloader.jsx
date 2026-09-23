@@ -92,7 +92,7 @@ const Preloader = ({ onFinish }) => {
                 <img
                   src={assets.logo}
                   alt="GoRido Car Rental"
-                  className="h-8 sm:h-10 w-auto object-contain rounded-md"
+                  className="h-8 sm:h-10 w-auto object-contain"
                 />
               ) : (
                 <span className="text-2xl font-extrabold tracking-tight text-slate-900">

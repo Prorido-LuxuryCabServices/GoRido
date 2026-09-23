@@ -57,7 +57,7 @@ const NavbarOwner = () => {
       {/* Brand & Breadcrumb */}
       <div className="flex items-center gap-3">
         <Link to="/" className="flex items-center gap-2">
-          <img src={assets.logo} alt="GoRido" className="h-7 w-auto object-contain rounded-md" />
+          <img src={assets.logo} alt="GoRido" className="h-7 w-auto object-contain" />
         </Link>
         <span className="hidden sm:inline-block w-px h-5 bg-slate-200" />
         <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/60">
