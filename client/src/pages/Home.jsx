@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
-import StoryScroller from '../components/StoryScroller';
+// import StoryScroller from '../components/StoryScroller';
 import HowItWorks from '../components/HowItWorks';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
@@ -72,13 +72,13 @@ const Home = () => {
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
 
-      {/* Scroll-Driven Customer Journey Story (GoRido Light Theme) */}
-      <div id="customer-story">
+      {/* Scroll-Driven Customer Journey Story (Preserved in repo for GitHub, disabled on live FTP) */}
+      {/* <div id="customer-story">
         <StoryScroller onBookNowClick={() => {
           const el = document.getElementById('booking-engine') || document.getElementById('hero');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }} />
-      </div>
+      </div> */}
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />
