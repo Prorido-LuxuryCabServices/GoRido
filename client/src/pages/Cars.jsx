@@ -695,14 +695,16 @@ const Cars = () => {
  navigate(`/car-details/${car._id}`);
  window.scrollTo(0, 0);
  }}
- className="relative aspect-[16/10] overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100/60 p-4 flex items-center justify-center cursor-pointer"
+ className="relative aspect-[16/10] overflow-hidden bg-gradient-to-b from-slate-50 via-slate-50 to-slate-100/70 px-4 pt-8 pb-4 flex items-end justify-center cursor-pointer"
  >
+ {/* Shared Ground Contact Shadow Baseline */}
+ <div className="absolute bottom-5 left-1/2 -translate-x-1/2 w-3/4 h-3 bg-slate-300/35 rounded-[100%] blur-[3px] pointer-events-none" />
  <img
  src={getCarDisplayImage(car)}
  alt={`${car.brand} ${car.model}`}
  loading="lazy"
  decoding="async"
- className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+ className="w-full h-[78%] max-h-[148px] object-contain object-bottom transition-transform duration-700 group-hover:scale-105 z-1 relative"
  />
 
  {(() => {

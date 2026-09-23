@@ -106,7 +106,7 @@ const Navbar = () => {
             <img
               src={assets.logo}
               alt="GoRido Car Rental"
-              className="h-7 sm:h-8 lg:h-9 w-auto object-contain"
+              className="h-8 sm:h-9 lg:h-10 w-auto object-contain rounded-lg shadow-2xs hover:opacity-95 transition-all"
             />
           </Link>
 

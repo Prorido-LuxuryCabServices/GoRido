@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
-import { Search, LocateFixed, Plane as LucidePlane, ChevronDown, ArrowLeftRight } from 'lucide-react';
+import { Search, LocateFixed, Plane as LucidePlane, ChevronDown, ArrowLeftRight, X, CreditCard, ShieldCheck, CheckCircle } from 'lucide-react';
+import PaymentLogosStrip from '../components/PaymentLogos';
 import { useAppContext } from '../context/AppContext';
 import { allAirportsData } from '../data/airportsData';
 import SEO from '../components/SEO';
@@ -432,6 +433,7 @@ const Booking = () => {
  const [appliedCoupon, setAppliedCoupon] = useState(null);
  const [paymentMethod, setPaymentMethod] = useState('pay_on_pickup');
  const [selectedGateway, setSelectedGateway] = useState('razorpay');
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
  const [isSubmitting, setIsSubmitting] = useState(false);
 
  useEffect(() => {
@@ -2538,7 +2540,7 @@ const Booking = () => {
 
                     <button
                       type="button"
-                      onClick={() => setPaymentMethod('online')}
+                      onClick={() => { setPaymentMethod('online'); setShowPaymentModal(true); }}
                       className={`p-3.5 rounded-xl border text-left flex flex-col cursor-pointer transition ${
                         paymentMethod === 'online'
                           ? 'border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-400'
@@ -2557,118 +2559,39 @@ const Booking = () => {
                     </button>
                   </div>
 
-                  {/* 4 Gateway Choices (Strictly Razorpay, PhonePe, GPay, OpenBook) */}
+                  {/* Online Payment Gateway Selection & Trust Badges */}
                   {paymentMethod === 'online' && (
-                    <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 space-y-2.5">
+                    <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
-                          Select Preferred Payment Gateway
+                          Online Payment Method
                         </span>
-                        <span className="text-[10px] text-slate-400">Zero Convenience Fee</span>
+                        <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-100">
+                          Zero Convenience Fee
+                        </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {/* Gateway 1: Razorpay */}
+                      {/* Selected Method Bar + Trigger Window Button */}
+                      <div className="flex items-center justify-between p-3 bg-white rounded-xl border border-blue-200 shadow-2xs">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-slate-700 font-medium">Selected:</span>
+                          <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs">
+                            {selectedGateway === 'razorpay' ? 'Razorpay (Cards, NetBanking, UPI)' : selectedGateway === 'phonepe' ? 'PhonePe UPI & QR' : 'Google Pay Direct UPI'}
+                          </span>
+                        </div>
                         <button
                           type="button"
-                          onClick={() => setSelectedGateway('razorpay')}
-                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
-                            selectedGateway === 'razorpay'
-                              ? 'border-blue-600 bg-white ring-1 ring-blue-500 shadow-xs'
-                              : 'border-slate-200 bg-white/70 hover:bg-white'
-                          }`}
+                          onClick={() => setShowPaymentModal(true)}
+                          className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition shadow-2xs cursor-pointer"
                         >
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold text-slate-900">Razorpay</span>
-                              <span className="text-[9px] bg-blue-100 text-blue-700 font-semibold px-1 rounded">Popular</span>
-                            </div>
-                            <p className="text-[10px] text-slate-500 mt-0.5">Credit/Debit Cards, NetBanking & UPI</p>
-                          </div>
-                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'razorpay' ? 'border-blue-600 bg-blue-600' : 'border-slate-300'}`}>
-                            {selectedGateway === 'razorpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                          </div>
-                        </button>
-
-                        {/* Gateway 2: PhonePe */}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedGateway('phonepe')}
-                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
-                            selectedGateway === 'phonepe'
-                              ? 'border-purple-600 bg-white ring-1 ring-purple-500 shadow-xs'
-                              : 'border-slate-200 bg-white/70 hover:bg-white'
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold text-[#5F259F]">PhonePe PG</span>
-                              <span className="text-[9px] bg-purple-100 text-purple-700 font-semibold px-1 rounded">UPI & QR</span>
-                            </div>
-                            <p className="text-[10px] text-slate-500 mt-0.5">Direct PhonePe UPI & Auto-Routing</p>
-                          </div>
-                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'phonepe' ? 'border-purple-600 bg-purple-600' : 'border-slate-300'}`}>
-                            {selectedGateway === 'phonepe' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                          </div>
-                        </button>
-
-                        {/* Gateway 3: Google Pay */}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedGateway('gpay')}
-                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
-                            selectedGateway === 'gpay'
-                              ? 'border-sky-600 bg-white ring-1 ring-sky-500 shadow-xs'
-                              : 'border-slate-200 bg-white/70 hover:bg-white'
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold text-slate-900 flex items-center gap-1">
-                                <span className="text-blue-500">G</span><span className="text-red-500">P</span><span className="text-yellow-500">a</span><span className="text-green-500">y</span>
-                              </span>
-                              <span className="text-[9px] bg-sky-100 text-sky-700 font-semibold px-1 rounded">Direct UPI</span>
-                            </div>
-                            <p className="text-[10px] text-slate-500 mt-0.5">Instant 1-Click UPI Payment</p>
-                          </div>
-                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'gpay' ? 'border-sky-600 bg-sky-600' : 'border-slate-300'}`}>
-                            {selectedGateway === 'gpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                          </div>
-                        </button>
-
-                        {/* Gateway 4: OpenBook */}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedGateway('openbook')}
-                          className={`p-2.5 rounded-xl border text-left flex items-start justify-between cursor-pointer transition ${
-                            selectedGateway === 'openbook'
-                              ? 'border-teal-600 bg-white ring-1 ring-teal-500 shadow-xs'
-                              : 'border-slate-200 bg-white/70 hover:bg-white'
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold text-teal-800">OpenBook</span>
-                              <span className="text-[9px] bg-teal-100 text-teal-700 font-semibold px-1 rounded">Open.money</span>
-                            </div>
-                            <p className="text-[10px] text-slate-500 mt-0.5">Business PG & Instant GST Input Credit</p>
-                          </div>
-                          <div className={`w-3.5 h-3.5 rounded-full mt-0.5 border flex items-center justify-center ${selectedGateway === 'openbook' ? 'border-teal-600 bg-teal-600' : 'border-slate-300'}`}>
-                            {selectedGateway === 'openbook' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                          </div>
+                          Select Option
                         </button>
                       </div>
 
-                      {/* Visual Trust Logos */}
-                      <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-center gap-2 text-[10px] font-semibold text-slate-500">
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-emerald-700 font-bold">UPI</span>
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-[#5F259F] font-bold">PhonePe</span>
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-800 font-bold">GPay</span>
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-teal-700 font-bold">OpenBook</span>
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-orange-600 font-bold">RuPay</span>
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-blue-800 font-bold">VISA</span>
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-red-600 font-bold">Mastercard</span>
-                        <span className="px-2 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-medium">NetBanking</span>
+                      {/* Authentic Vector Trust Logos */}
+                      <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                        <span className="text-[11px] text-slate-500 font-semibold shrink-0">Accepted Payment Methods:</span>
+                        <PaymentLogosStrip className="scale-95 origin-center sm:origin-right" />
                       </div>
                     </div>
                   )}
@@ -2726,7 +2649,178 @@ const Booking = () => {
  }
  ]}
  />
- </main>
+ 
+      {/* 💳 Online Payment Method Selection Modal Window */}
+      {showPaymentModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-100 overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
+            {/* Modal Header */}
+            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                  💳
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 leading-tight">
+                    Select Online Payment Method
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Amount Payable: <span className="font-extrabold text-blue-600">{currency}{getFinalPrice().toLocaleString('en-IN')}</span> (100% Refundable)
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPaymentModal(false)}
+                className="w-8 h-8 rounded-full bg-white hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition border border-slate-200 cursor-pointer"
+                title="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body: Payment Gateways & Methods */}
+            <div className="p-5 space-y-3">
+              <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                Select your preferred way to pay:
+              </p>
+
+              {/* Option 1: Unified Razorpay Gateway (Recommended) */}
+              <div
+                onClick={() => setSelectedGateway('razorpay')}
+                className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex items-start justify-between ${
+                  selectedGateway === 'razorpay'
+                    ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-500 shadow-xs'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
+                    <img src="/payment-logos/razorpay.svg" alt="Razorpay" className="h-4 w-auto max-w-[28px] object-contain" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-slate-900">All-in-One Razorpay Checkout</span>
+                      <span className="text-[10px] bg-blue-100 text-blue-700 font-bold px-1.5 py-0.5 rounded">Recommended</span>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Pay using any UPI App, Credit/Debit Card, or NetBanking in a single secure popup.
+                    </p>
+                    <div className="flex items-center gap-1.5 mt-2">
+                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
+                        <img src="/payment-logos/upi.svg" alt="UPI" className="h-3 w-auto object-contain" />
+                      </div>
+                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
+                        <img src="/payment-logos/gpay.svg" alt="GPay" className="h-3 w-auto object-contain" />
+                      </div>
+                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
+                        <img src="/payment-logos/phonepe.svg" alt="PhonePe" className="h-3 w-auto object-contain" />
+                      </div>
+                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
+                        <img src="/payment-logos/visa.svg" alt="Visa" className="h-2.5 w-auto object-contain" />
+                      </div>
+                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
+                        <img src="/payment-logos/mastercard.svg" alt="Mastercard" className="h-3 w-auto object-contain" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
+                  selectedGateway === 'razorpay' ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300'
+                }`}>
+                  {selectedGateway === 'razorpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                </div>
+              </div>
+
+              {/* Option 2: Direct UPI (GPay / PhonePe / QR) */}
+              <div
+                onClick={() => setSelectedGateway('gpay')}
+                className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex items-start justify-between ${
+                  selectedGateway === 'gpay'
+                    ? 'border-emerald-600 bg-emerald-50/40 ring-1 ring-emerald-500 shadow-xs'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
+                    <img src="/payment-logos/upi.svg" alt="UPI" className="h-4 w-auto max-w-[28px] object-contain" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-slate-900">Direct UPI (Google Pay, PhonePe, Paytm)</span>
+                      <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded">Instant 0% Fee</span>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Fast 1-click mobile authorization or scan dynamic QR code.
+                    </p>
+                    <div className="flex items-center gap-1.5 mt-2">
+                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
+                        <img src="/payment-logos/gpay.svg" alt="GPay" className="h-3 w-auto object-contain" />
+                      </div>
+                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
+                        <img src="/payment-logos/phonepe.svg" alt="PhonePe" className="h-3 w-auto object-contain" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
+                  selectedGateway === 'gpay' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'
+                }`}>
+                  {selectedGateway === 'gpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                </div>
+              </div>
+
+              {/* Option 3: PhonePe Direct PG */}
+              <div
+                onClick={() => setSelectedGateway('phonepe')}
+                className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex items-start justify-between ${
+                  selectedGateway === 'phonepe'
+                    ? 'border-purple-600 bg-purple-50/40 ring-1 ring-purple-500 shadow-xs'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
+                    <img src="/payment-logos/phonepe.svg" alt="PhonePe" className="h-4 w-auto max-w-[28px] object-contain" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-slate-900">PhonePe Gateway</span>
+                      <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">UPI Auto-Detect</span>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Directly opens PhonePe on mobile or shows instant QR on desktop.
+                    </p>
+                  </div>
+                </div>
+                <div className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
+                  selectedGateway === 'phonepe' ? 'border-purple-600 bg-purple-600 text-white' : 'border-slate-300'
+                }`}>
+                  {selectedGateway === 'phonepe' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-5 py-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
+                🔒 256-Bit SSL Encrypted & PCI-DSS Compliant
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPaymentModal(false);
+                  toast.success(`Selected ${selectedGateway.toUpperCase()} payment method`);
+                }}
+                className="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
+              >
+                Continue with {selectedGateway === 'razorpay' ? 'Razorpay' : selectedGateway === 'phonepe' ? 'PhonePe' : 'Google Pay'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
  );
 };
 

@@ -1,6 +1,7 @@
-import logo from "./logo.png";
-import logoSvg from "./logo.svg";
-import logoWhite from "./logo-white.svg";
+import logo from "./goridologo_tight.jpeg";
+import logoRaw from "./goridologo.jpeg";
+import logoSvg from "./goridologo_tight.jpeg";
+import logoWhite from "./goridologo_tight.jpeg";
 import gmail_logo from "./gmail_logo.svg";
 import facebook_logo from "./facebook_logo.svg";
 import instagram_logo from "./instagram_logo.svg";
@@ -136,6 +137,7 @@ export const cityList = [
 
 export const assets = {
     logo,
+    logoRaw,
     logoSvg,
     logoWhite,
     gmail_logo,

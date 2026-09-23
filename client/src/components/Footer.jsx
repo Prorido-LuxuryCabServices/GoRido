@@ -238,7 +238,7 @@ const Footer = () => {
                   className="text-blue-400 hover:text-blue-300 font-semibold transition flex items-center gap-1"
                 >
                   <PlaneTakeoff size={13} className="text-blue-400 shrink-0" />
-                  <span>Airports (33 Hubs)</span>
+                  <span>Airports (100 Hubs)</span>
                 </Link>
               </li>
               <li>

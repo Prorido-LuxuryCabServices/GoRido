@@ -9,6 +9,7 @@ dist/
 /*.mp4
 /videos/
 /scratch/
+/client/scratch/
 
 # Cloudinary-hosted local video binaries
 /client/public/videos/*.mp4

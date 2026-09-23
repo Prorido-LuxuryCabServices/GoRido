@@ -468,10 +468,10 @@ const AirportTransferPage = () => {
 
             {/* Form Fields */}
             <div className="space-y-4">
-              {/* Select Airport (all 33 airports) */}
+              {/* Select Airport (all 100 airports) */}
               <div>
                 <label className="block text-[11px] font-medium uppercase tracking-wider text-slate-500 mb-1.5">
-                  Select Hub Airport (33 Pan-India Hubs)
+                  Select Hub Airport ({allAirportsData.length} Pan-India Hubs)
                 </label>
                 <div className="relative">
                   <select
@@ -705,7 +705,7 @@ const AirportTransferPage = () => {
         </div>
       </section>
 
-      {/* MAJOR AIRPORTS HUB SHOWCASE & 33-AIRPORT DIRECTORY */}
+      {/* MAJOR AIRPORTS HUB SHOWCASE & 100-AIRPORT DIRECTORY */}
       <section className="relative z-10 py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="airports">
         {/* Section Header */}
         <ScrollBlurReveal className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-4">
@@ -864,7 +864,7 @@ const AirportTransferPage = () => {
           </div>
         </div>
 
-        {/* EXPANDED 33-AIRPORT PAN-INDIA DIRECTORY (Interactive Filter & Search) */}
+        {/* EXPANDED 100-AIRPORT PAN-INDIA DIRECTORY (Interactive Filter & Search) */}
         <div>
           <ScrollBlurReveal className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
@@ -872,7 +872,7 @@ const AirportTransferPage = () => {
                 Complete Aviation Network
               </span>
               <h3 className="text-xl sm:text-2xl font-semibold text-slate-800">
-                Pan-India Airport Terminal Bay Directory (33 Hubs)
+                Pan-India Airport Terminal Bay Directory ({allAirportsData.length} Hubs)
               </h3>
             </div>
 
@@ -1389,7 +1389,7 @@ const AirportTransferPage = () => {
           {[
             {
               q: "What are your operational hours for airport transfers?",
-              a: "GoRido operates 24 hours a day, 7 days a week, 365 days a year across all 33 Indian hub airports. Our operations center and driver dispatch units run continuous day and night shifts, ensuring reliable pickup even for red-eye flights arriving at 2:00 AM or 4:00 AM."
+              a: "GoRido operates 24 hours a day, 7 days a week, 365 days a year across all 100 Indian hub airports. Our operations center and driver dispatch units run continuous day and night shifts, ensuring reliable pickup even for red-eye flights arriving at 2:00 AM or 4:00 AM."
             },
             {
               q: "What happens if my flight is delayed or arrives early?",
