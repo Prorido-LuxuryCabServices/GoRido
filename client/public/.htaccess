@@ -116,6 +116,11 @@ Redirect 301 /blog/intently-article.html https://gorido.in/blog
 Redirect 301 /testimonial.html https://gorido.in/about
 Redirect 301 /testimonial-2.html https://gorido.in/about
 
+# Old WordPress Sitemaps (prevents Google Search Console errors)
+Redirect 301 /sitemap_index.xml https://gorido.in/sitemap.xml
+Redirect 301 /page-sitemap.xml https://gorido.in/sitemap-pages.xml
+Redirect 301 /post-sitemap.xml https://gorido.in/sitemap-blogs.xml
+
 # -----------------------------------------------
 # React SPA: Route all unknown paths to index.html
 # (needed for client-side routing to work)

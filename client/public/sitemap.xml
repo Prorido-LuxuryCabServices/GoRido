@@ -1,206 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- ============================= -->
-  <!-- TIER 1: CORE PAGES            -->
-  <!-- ============================= -->
-  <url>
-    <loc>https://gorido.in/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/booking</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/cars</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/airports</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <!-- Core Website Pages -->
+  <sitemap>
+    <loc>https://gorido.in/sitemap-pages.xml</loc>
+    <lastmod>2026-09-26</lastmod>
+  </sitemap>
 
-  <!-- ============================= -->
-  <!-- TIER 2: SERVICES              -->
-  <!-- ============================= -->
-  <url>
-    <loc>https://gorido.in/services</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/intercity-outstation-cabs</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/airport-cab-transfer</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/hourly-city-cabs</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/corporate-cab-service</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/private-group-van-rental</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/wedding-car-rental</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/driver-luxury-rental</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/services/luxury-group-charter-coach</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
+  <!-- Car Rental & Cab Services -->
+  <sitemap>
+    <loc>https://gorido.in/sitemap-services.xml</loc>
+    <lastmod>2026-09-26</lastmod>
+  </sitemap>
 
-  <!-- ============================= -->
-  <!-- TIER 3: INFO PAGES            -->
-  <!-- ============================= -->
-  <url>
-    <loc>https://gorido.in/our-presence</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/faq</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
+  <!-- Outstation Routes & Airports -->
+  <sitemap>
+    <loc>https://gorido.in/sitemap-routes.xml</loc>
+    <lastmod>2026-09-26</lastmod>
+  </sitemap>
 
-  <!-- ============================= -->
-  <!-- TIER 4: PARTNER / ENQUIRY     -->
-  <!-- ============================= -->
-  <url>
-    <loc>https://gorido.in/partner-with-us</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/attach-cab</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/business-enquiry</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/influencer-program</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  <!-- Travel Guides & Blogs -->
+  <sitemap>
+    <loc>https://gorido.in/sitemap-blogs.xml</loc>
+    <lastmod>2026-09-26</lastmod>
+  </sitemap>
 
-  <!-- ============================= -->
-  <!-- TIER 5: LEGAL                 -->
-  <!-- ============================= -->
-  <url>
-    <loc>https://gorido.in/privacy-policy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/terms-of-service</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://gorido.in/cancellation-refund</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <!-- ============================= -->
-  <!-- TIER 6: OUTSTATION ROUTES     -->
-  <!-- Programmatic SEO pages        -->
-  <!-- ============================= -->
-
-  <!-- Bangalore -->
-  <url><loc>https://gorido.in/route/bangalore-to-mysore</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-coorg</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-goa</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-ooty</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-hampi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-gokarna</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-bandipur</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-chikmagalur</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-chennai</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-hyderabad</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-tirupati</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/bangalore-to-pondicherry</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-
-  <!-- Delhi / NCR -->
-  <url><loc>https://gorido.in/route/delhi-to-agra</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-jaipur</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-shimla</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-manali</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-chandigarh</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-haridwar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-rishikesh</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-amritsar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/delhi-to-nainital</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-
-  <!-- Mumbai -->
-  <url><loc>https://gorido.in/route/mumbai-to-pune</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/mumbai-to-goa</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://gorido.in/route/mumbai-to-shirdi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/mumbai-to-nashik</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/mumbai-to-lonavala</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/mumbai-to-mahabaleshwar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-
-  <!-- Hyderabad -->
-  <url><loc>https://gorido.in/route/hyderabad-to-bangalore</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/hyderabad-to-vijayawada</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/hyderabad-to-tirupati</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/hyderabad-to-warangal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-
-  <!-- Chennai -->
-  <url><loc>https://gorido.in/route/chennai-to-bangalore</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/chennai-to-pondicherry</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/chennai-to-tirupati</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/chennai-to-ooty</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-
-  <!-- Pune -->
-  <url><loc>https://gorido.in/route/pune-to-mumbai</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/pune-to-goa</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/pune-to-shirdi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/pune-to-mahabaleshwar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gorido.in/route/pune-to-nashik</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-
-</urlset>
+</sitemapindex>
