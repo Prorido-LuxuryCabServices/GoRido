@@ -17,6 +17,7 @@ import blogRouter from "./routes/blogRoutes.js";
 import airportRouter from "./routes/airportRoutes.js";
 import { seedInitialData } from "./configs/seeder.js";
 import { startMonthlyPromotionScheduler } from "./services/promoService.js";
+import { startPaymentCaptureScheduler } from "./services/captureService.js";
 
 // Validate Environment Variables
 validateEnv();
@@ -28,6 +29,7 @@ const app = express();
 await connectDB();
 await seedInitialData();
 startMonthlyPromotionScheduler();
+startPaymentCaptureScheduler(); // 24-hour Razorpay manual-capture auto-job
 
 // Security Headers via Helmet
 // This server only ever returns JSON (no HTML/static files are served), so the

@@ -1,108 +1,125 @@
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
+# =============================================
+# GoRido.in - .htaccess
+# Old WordPress Site → New React App Redirects
+# =============================================
 
-  # Force HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+Options -Indexes
 
-  # 301 Permanent Redirects from Legacy .html URLs
-  RewriteRule ^index\.html$ / [R=301,L]
-  RewriteRule ^about(-us)?\.html$ /about [R=301,L]
-  RewriteRule ^services\.html$ /services [R=301,L]
-  RewriteRule ^(fleet|cars)\.html$ /cars [R=301,L]
-  RewriteRule ^contact(-us)?\.html$ /contact [R=301,L]
-  RewriteRule ^outstation(-cabs)?\.html$ /services/outstation-cabs [R=301,L]
-  RewriteRule ^airport-(transfers|cabs)\.html$ /airport-cabs [R=301,L]
-  RewriteRule ^hourly-rentals\.html$ /services/hourly-rentals [R=301,L]
-  RewriteRule ^booking\.html$ /booking [R=301,L]
-  RewriteRule ^faq\.html$ /faq [R=301,L]
-  RewriteRule ^privacy-policy\.html$ /privacy-policy [R=301,L]
-  RewriteRule ^terms-(conditions|of-service)\.html$ /terms-of-service [R=301,L]
-  RewriteRule ^cancellation-refund\.html$ /cancellation-refund [R=301,L]
-  RewriteRule ^business-enquiry\.html$ /business-enquiry [R=301,L]
-  RewriteRule ^partner(-with-us)?\.html$ /partner-with-us [R=301,L]
-  RewriteRule ^attach-cab\.html$ /attach-cab [R=301,L]
+# Enable Rewrite Engine
+RewriteEngine On
 
-  # SPA fallback to index.html
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
-</IfModule>
+# -----------------------------------------------
+# Force HTTPS (if not already done)
+# -----------------------------------------------
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Enable GZIP / Deflate Compression for Speed
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/plain
-  AddOutputFilterByType DEFLATE text/html
-  AddOutputFilterByType DEFLATE text/xml
-  AddOutputFilterByType DEFLATE text/css
-  AddOutputFilterByType DEFLATE text/javascript
-  AddOutputFilterByType DEFLATE application/xml
-  AddOutputFilterByType DEFLATE application/xhtml+xml
-  AddOutputFilterByType DEFLATE application/rss+xml
-  AddOutputFilterByType DEFLATE application/javascript
-  AddOutputFilterByType DEFLATE application/x-javascript
-  AddOutputFilterByType DEFLATE application/json
-  AddOutputFilterByType DEFLATE image/svg+xml
-  AddOutputFilterByType DEFLATE font/ttf
-  AddOutputFilterByType DEFLATE font/otf
-  AddOutputFilterByType DEFLATE font/eot
-  AddOutputFilterByType DEFLATE font/woff
-  AddOutputFilterByType DEFLATE font/woff2
-</IfModule>
+# -----------------------------------------------
+# Remove www (use non-www gorido.in)
+# -----------------------------------------------
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
-# Leverage Browser Caching (Expires Headers)
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresDefault "access plus 1 month"
+# -----------------------------------------------
+# OLD → NEW PAGE REDIRECTS (301 Permanent)
+# -----------------------------------------------
 
-  # Images & Media - 1 year
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/jpg "access plus 1 year"
-  ExpiresByType image/gif "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
-  ExpiresByType video/mp4 "access plus 1 year"
-  ExpiresByType video/webm "access plus 1 year"
+# Homepage
+Redirect 301 /index.html https://gorido.in/
 
-  # Web Fonts - 1 year
-  ExpiresByType font/ttf "access plus 1 year"
-  ExpiresByType font/otf "access plus 1 year"
-  ExpiresByType font/woff "access plus 1 year"
-  ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType application/font-woff "access plus 1 year"
-  ExpiresByType application/font-woff2 "access plus 1 year"
+# About Us
+Redirect 301 /about-us.html https://gorido.in/about
 
-  # CSS and JavaScript - 1 year (Vite assets have content hash)
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType text/javascript "access plus 1 year"
+# Contact
+Redirect 301 /contact-us.html https://gorido.in/contact
 
-  # HTML - Always validate so updates are instant
-  ExpiresByType text/html "access plus 0 seconds"
-</IfModule>
+# Fleet / Cars
+Redirect 301 /our-fleet.html https://gorido.in/cars
 
-# Security & Cache-Control Headers
-<IfModule mod_headers.c>
-  # Security Headers
-  Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "SAMEORIGIN"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
-  Header set X-XSS-Protection "1; mode=block"
+# Our Presence
+Redirect 301 /ourpresence.html https://gorido.in/our-presence
+Redirect 301 /outstation-routes-in-india.html https://gorido.in/our-presence
 
-  # Immutable caching for hashed Vite assets
-  <FilesMatch "\.(js|css|webp|png|jpg|jpeg|gif|svg|woff|woff2|ttf)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
+# Booking
+Redirect 301 /booking.html https://gorido.in/booking
+Redirect 301 /reservation.html https://gorido.in/booking
+Redirect 301 /offers.html https://gorido.in/booking
 
-  # Do not cache index.html
-  <FilesMatch "^(index\.html)?$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
-  </FilesMatch>
-</IfModule>
+# Partner / List Car
+Redirect 301 /list-your-car.html https://gorido.in/attach-cab
+Redirect 301 /business-partner.html https://gorido.in/partner-with-us
+Redirect 301 /we-are-hiring.html https://gorido.in/partner-with-us
+
+# Thank You pages
+Redirect 301 /thank-you.html https://gorido.in/thank-you
+Redirect 301 /thank-you-contactus.html https://gorido.in/thank-you
+
+# Legal pages
+Redirect 301 /privacy-policy.html https://gorido.in/privacy-policy
+Redirect 301 /terms-of-service.html https://gorido.in/terms-of-service
+
+# Airport
+Redirect 301 /in/airport-cab-india.html https://gorido.in/airports
+Redirect 301 /in/cities/bengaluru/airport-taxi-bangalore.html https://gorido.in/airports
+
+# Outstation / Services
+Redirect 301 /in/outstation-cabs-india.html https://gorido.in/services/outstation-cabs
+Redirect 301 /in/cities/bengaluru/outstation-cabs.html https://gorido.in/services/outstation-cabs
+
+# Corporate
+Redirect 301 /in/corporate-car-india-rental.html https://gorido.in/business-enquiry
+Redirect 301 /in/cities/bengaluru/corporate-car-bangalore-rental.html https://gorido.in/business-enquiry
+
+# Local / Luxury / Wedding → Cars or Services
+Redirect 301 /in/local-cab-india-rental.html https://gorido.in/services
+Redirect 301 /in/luxury-car-rental-india.html https://gorido.in/cars
+Redirect 301 /in/wedding-special-occasion-car-hire-india.html https://gorido.in/services
+Redirect 301 /in/cities/bengaluru/local-taxi-bangalore-rental.html https://gorido.in/booking
+Redirect 301 /in/cities/bengaluru/luxury-car-rental-bangalore.html https://gorido.in/cars
+Redirect 301 /in/cities/bengaluru/wedding-special-occasion-car-rental-bangalore.html https://gorido.in/services
+
+# Bangalore Outstation Routes → Dynamic Route Pages
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-bandipur-cabs.html https://gorido.in/route/bangalore-to-bandipur
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-coorg-cabs.html https://gorido.in/route/bangalore-to-coorg
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-goa-cabs.html https://gorido.in/route/bangalore-to-goa
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-gokarna-cabs.html https://gorido.in/route/bangalore-to-gokarna
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-hampi-cabs.html https://gorido.in/route/bangalore-to-hampi
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-mysore-cabs.html https://gorido.in/route/bangalore-to-mysore
+
+# Blog (old WP blog → new blog)
+Redirect 301 /blog/ https://gorido.in/blog
+Redirect 301 /blog/complete-guide-to-the-gorido.in-multi-dimensional-application/ https://gorido.in/blog
+Redirect 301 /blog/commercial-car-owners-paradise-gorido.in-car-rentals/ https://gorido.in/blog
+Redirect 301 /blog/transportation-system-evolution-in-india/ https://gorido.in/blog
+Redirect 301 /blog/is-driverless-cars-safe-for-commercial-use/ https://gorido.in/blog
+Redirect 301 /blog/some-simple-modification-in-indian-transportation-system/ https://gorido.in/blog
+Redirect 301 /blog/global-positioning-system-ensures-safety/ https://gorido.in/blog
+Redirect 301 /blog/digitally-revolutionizing-the-car-rental-space-across-india-gorido.in/ https://gorido.in/blog
+Redirect 301 /blog/be-part-of-something-revolutionary-gorido.in/ https://gorido.in/blog
+Redirect 301 /blog/tips-tricks-to-remember-before-you-rent-a-car/ https://gorido.in/blog
+Redirect 301 /blog/best-luxury-car-rentals-with-chauffeur/ https://gorido.in/blog
+Redirect 301 /blog/get-a-chauffeur-driven-car-for-your-presentation/ https://gorido.in/blog
+Redirect 301 /blog/why-use-a-chauffeur-driven-cab-in-bangalore/ https://gorido.in/blog
+Redirect 301 /blog/chauffeur-driven-car-rental-in-bangalore-the-best/ https://gorido.in/blog
+Redirect 301 /blog/hire-a-chauffeur-driven-car-in-bangalore/ https://gorido.in/blog
+Redirect 301 /blog/why-break-a-bank-to-hire-a-high-end-cars/ https://gorido.in/blog
+Redirect 301 /blog/what-your-car-rentals-provider-would-never-tell-you/ https://gorido.in/blog
+Redirect 301 /blog/how-can-i-book-a-corporate-cab-in-bangalore/ https://gorido.in/blog
+Redirect 301 /blog/rent-a-luxury-car-in-bangalore/ https://gorido.in/blog
+Redirect 301 /blog/how-to-book-corporate-cabs/ https://gorido.in/blog
+Redirect 301 /blog/why-you-should-use-a-corporate-cab/ https://gorido.in/blog
+Redirect 301 /blog/4-ways-your-car-rental-service-can-rip-you-off-how-to-avoid-them/ https://gorido.in/blog
+Redirect 301 /blog/low-cost-car-rentals-what-you-must-know/ https://gorido.in/blog
+Redirect 301 /blog/intently-article.html https://gorido.in/blog
+
+# Testimonials → About (no testimonials page on new site)
+Redirect 301 /testimonial.html https://gorido.in/about
+Redirect 301 /testimonial-2.html https://gorido.in/about
+
+# -----------------------------------------------
+# React SPA: Route all unknown paths to index.html
+# (needed for client-side routing to work)
+# -----------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [QSA,L]

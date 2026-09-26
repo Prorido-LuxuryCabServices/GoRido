@@ -1,14 +1,13 @@
-# robots.txt for GoRido Car Rental & Mobility
 User-agent: *
 Allow: /
+
+# Block admin and private routes from being indexed
+Disallow: /owner
 Disallow: /owner/
-Disallow: /owner/*
-Disallow: /booking-confirmation/
 Disallow: /my-bookings
-Disallow: /thank-you
+Disallow: /profile
+Disallow: /login
+Disallow: /booking-confirmation/
 
-# Crawl-delay recommendation
-Crawl-delay: 1
-
-# Sitemap Location
+# Sitemap location
 Sitemap: https://gorido.in/sitemap.xml
