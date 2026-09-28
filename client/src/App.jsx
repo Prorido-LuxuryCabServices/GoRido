@@ -111,7 +111,7 @@ const App = () => {
     <>
       {isLoading && <Preloader onFinish={handlePreloaderFinish} />}
 
-      <div className="relative w-full max-w-full overflow-x-hidden min-h-screen">
+      <div className="relative w-full max-w-full overflow-x-clip min-h-screen">
         <ScrollToAnchor />
         <Toaster position="top-right" />
         {showLogin && !isLoggedIn && <Login />}

@@ -319,6 +319,7 @@ const Hero = () => {
  </div>
 
  {/* ================= BOOKING CARD WIDGET ================= */}
+ <span id="booking-widget" className="block scroll-mt-24" aria-hidden="true" />
  <MotionDiv
  id="booking-engine"
  initial={{ opacity: 0, y: 20 }}
