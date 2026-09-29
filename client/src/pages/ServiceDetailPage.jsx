@@ -45,6 +45,7 @@ import { useAppContext } from '../context/AppContext';
 import { getCarDisplayImage } from '../data/carViewImages';
 import AirportTransferPage from './AirportTransferPage';
 import RouteMapStory from '../components/RouteMapStory';
+import { ROUTE_MAP_SERVICE_SLUGS } from '../data/journeyStory';
 
 const iconMap = {
   radar: Radar,
@@ -633,8 +634,8 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
-      {/* Journey story on the route map ("Book Your Cab Now" returns to the form above) */}
-      <RouteMapStory bookingTargetId="quick-booking" />
+      {/* Journey story on the route map, for the "Services & Fares" menu services ("Book Your Cab Now" returns to the form above) */}
+      {ROUTE_MAP_SERVICE_SLUGS.has(service.slug) && <RouteMapStory bookingTargetId="quick-booking" />}
 
       {/* ============================================================ */}
       {/* 3. VEHICLE FLEET TIERS                                       */}

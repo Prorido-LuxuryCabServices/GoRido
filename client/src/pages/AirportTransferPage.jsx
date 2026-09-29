@@ -39,7 +39,7 @@ import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
 import TiltCard from '../components/animations/TiltCard';
-import RouteMapStory from '../components/RouteMapStory';
+import { fallbackOnce } from '../utils/imageFallback';
 
 const AirportTransferPage = () => {
   const navigate = useNavigate();
@@ -252,7 +252,7 @@ const AirportTransferPage = () => {
   }, [currentAirport]);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FF] text-[#0B1C30] relative overflow-clip font-sans selection:bg-blue-100 selection:text-blue-900">
+    <div className="min-h-screen bg-[#F8F9FF] text-[#0B1C30] relative overflow-hidden font-sans selection:bg-blue-100 selection:text-blue-900">
       <SEO
         title="Executive Airport Cabs & Driver Transfers | GoRido"
         description="Luxury cab with driver airport transfers across 100+ major Indian airport hubs. Automated live flight delay tracking, 60-min free grace period, inside-terminal meet & greet, and transparent flat fares."
@@ -299,9 +299,7 @@ const AirportTransferPage = () => {
             src="https://i.pinimg.com/originals/ca/ca/98/caca98f0598bb1190ab25019894c6069.jpg"
             alt="Modern Passenger Airliner Soaring Above Sunset Clouds"
             className="w-full h-full object-cover object-[center_35%] scale-100 opacity-95"
-            onError={(e) => {
-              e.currentTarget.src = 'https://i.pinimg.com/originals/17/45/98/17459866458409dbd5c669e243fd9bbb.jpg';
-            }}
+            onError={fallbackOnce('https://i.pinimg.com/originals/17/45/98/17459866458409dbd5c669e243fd9bbb.jpg')}
           />
           {/* High-visibility responsive contrast overlay:
               - Mobile & Tablet: soft translucent wash so dark text is 100% legible against sunset clouds
@@ -630,9 +628,6 @@ const AirportTransferPage = () => {
         </div>
       </section>
 
-      {/* Journey story on the route map ("Book Your Cab Now" returns to the booking card above) */}
-      <RouteMapStory bookingTargetId="book-transfer" />
-
       {/* 3-COLUMN BENTO EXECUTIVE ASSURANCE */}
       <section className="relative z-10 py-16 bg-white border-y border-blue-100/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -933,9 +928,7 @@ const AirportTransferPage = () => {
                         alt={`${apt.name} (${apt.code})`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.src = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800';
-                        }}
+                        onError={fallbackOnce('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800')}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
 

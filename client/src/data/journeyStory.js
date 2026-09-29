@@ -55,3 +55,46 @@ export const JOURNEY_CHAPTERS = [
 export const JOURNEY_WHATSAPP_URL =
   'https://wa.me/919873041678?text=' +
   encodeURIComponent('Hello GoRido! I would like to book a cab. Please share availability and fare.');
+
+// The one sample airport run both stories show (map, readouts, invoice). Priced with GoRido's airport
+// rule ("Airport Transfer Standard"): flat package incl. 50 km / 2 hrs, ₹18 per extra km,
+// 5% GST on top, tolls and parking at actuals.
+export const SAMPLE_TRIP = {
+  id: 'GR-2481',
+  vehicle: 'Swift Dzire · White',
+  km: 41.5, // doorstep → Terminal 3
+  driveMin: 52,
+  flatFare: 2985,
+  includedKm: 50,
+  includedHours: 2,
+  perExtraKm: 18,
+  tolls: 0,
+  gstPercent: 5,
+};
+
+const rupees = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
+const extraKmCharge = Math.max(0, Math.ceil(SAMPLE_TRIP.km - SAMPLE_TRIP.includedKm)) * SAMPLE_TRIP.perExtraKm;
+const taxable = SAMPLE_TRIP.flatFare + extraKmCharge;
+const gst = Math.round((taxable * SAMPLE_TRIP.gstPercent) / 100);
+
+export const SAMPLE_INVOICE = [
+  { label: `Airport flat fare · ${SAMPLE_TRIP.includedKm} km / ${SAMPLE_TRIP.includedHours} hrs`, value: SAMPLE_TRIP.flatFare },
+  { label: `Extra km · ${SAMPLE_TRIP.km} of ${SAMPLE_TRIP.includedKm} km used`, value: extraKmCharge },
+  { label: 'Tolls, parking & state tax', value: SAMPLE_TRIP.tolls },
+  { label: 'Driver allowance', value: 0 },
+  { label: `GST @ ${SAMPLE_TRIP.gstPercent}% on ${rupees(taxable)}`, value: gst },
+  { label: 'Hidden charges', value: 0, highlight: true },
+];
+export const SAMPLE_INVOICE_TOTAL = SAMPLE_INVOICE.reduce((sum, row) => sum + row.value, 0);
+export const SAMPLE_FARE_SUMMARY = `${rupees(taxable)} flat + ${rupees(gst)} GST`;
+
+// Service pages (by slug) that show the route-map story: the services in the navbar's
+// "Services & Fares" menu
+export const ROUTE_MAP_SERVICE_SLUGS = new Set([
+  'airport-cab-transfer',
+  'intercity-outstation-cabs',
+  'hourly-city-cabs',
+  'wedding-car-rental',
+  'private-group-van-rental',
+  'luxury-group-charter-coach',
+]);

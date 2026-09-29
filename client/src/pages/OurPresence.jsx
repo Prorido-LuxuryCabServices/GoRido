@@ -28,6 +28,7 @@ import {
  BadgeCheck,
  Award
 } from 'lucide-react';
+import { fallbackOnce } from '../utils/imageFallback';
 import SEO from '../components/SEO';
 import PresenceBgPattern from '../components/PresenceBgPattern';
 import { allCitiesData, regionalCategories, executivePromiseList } from '../data/citiesData';
@@ -318,9 +319,7 @@ const OurPresence = () => {
  alt={`${hub.displayName || hub.name} Skyline`}
  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
  loading="lazy"
- onError={(e) => {
- e.currentTarget.src = 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800';
- }}
+ onError={fallbackOnce('https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800')}
  />
  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent" />
 
@@ -484,10 +483,7 @@ const OurPresence = () => {
  alt={`${city.displayName || city.name} Landmark`}
  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
  loading="lazy"
- onError={(e) => {
- e.currentTarget.src =
- 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800';
- }}
+ onError={fallbackOnce('https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800')}
  />
  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 

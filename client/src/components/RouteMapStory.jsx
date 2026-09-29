@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { JOURNEY_CHAPTERS } from '../data/journeyStory';
+import { JOURNEY_CHAPTERS, SAMPLE_FARE_SUMMARY, SAMPLE_INVOICE_TOTAL, SAMPLE_TRIP } from '../data/journeyStory';
 import {
   clamp01,
   formatHMS,
+  inr,
   lerp,
   useHeaderHeight,
   useInViewport,
@@ -27,9 +28,8 @@ const NOTES = [
   '✓ Chauffeur arrived 15 min early',
   '✓ 22°C cabin · 80 km/h steady · 0 harsh brakes',
   '✓ AI 865 on time · 2 slow zones avoided',
-  '✓ GST invoice sent · ₹0 hidden charges',
+  `✓ ${SAMPLE_FARE_SUMMARY} · ₹0 hidden · invoice sent`,
 ];
-const TRIP = { km: 41.5, etaMin: 52 };
 const PROMISE = ['ARRIVED ON TIME.', 'BILLED HONESTLY.'];
 
 /* ------------------------------------------------------------------ */
@@ -175,7 +175,7 @@ function TripStats({ etaRef, kmRef, compact }) {
     <div className={`grid grid-cols-3 ${compact ? 'gap-1.5' : 'mt-3.5 gap-2.5'}`}>
       <div className={box}>
         <b ref={etaRef} className={value}>
-          {TRIP.etaMin}
+          {SAMPLE_TRIP.driveMin}
         </b>
         <span className={label}>ETA min</span>
       </div>
@@ -186,8 +186,8 @@ function TripStats({ etaRef, kmRef, compact }) {
         <span className={label}>km</span>
       </div>
       <div className={box}>
-        <b className={value}>₹2,978</b>
-        <span className={label}>Fixed fare</span>
+        <b className={value}>{inr(SAMPLE_INVOICE_TOTAL)}</b>
+        <span className={label}>Incl. GST</span>
       </div>
     </div>
   );
@@ -236,7 +236,7 @@ function Outro({ active, reduce, bookingTargetId, onFocus }) {
       <div className="w-full max-w-5xl">
         <p className="flex items-center justify-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9CC0FF] md:text-[11px]">
           <span className="hidden h-px w-8 bg-[#4C8DFF] sm:block" />
-          Trip complete · {TRIP.km} km · 0 surprises
+          Trip complete · {SAMPLE_TRIP.km} km · 0 surprises
           <span className="hidden h-px w-8 bg-[#4C8DFF] sm:block" />
         </p>
         <p className="mt-4 font-['Outfit',sans-serif] text-[clamp(28px,5.4vw,80px)] font-black uppercase leading-[0.94] tracking-[-0.035em] text-white">
@@ -415,9 +415,10 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
       if (tripRef.current) {
         tripRef.current.style.opacity = String(local(p, [at(TL.intro, 0.7), TL.c0[0]]) * (1 - local(p, [TL.outro[0], at(TL.outro, 0.2)])));
       }
-      etaRef.current.textContent = String(Math.round(lerp(TRIP.etaMin, 0, r)));
-      kmRef.current.textContent = (r * TRIP.km).toFixed(1);
-      clockRef.current.textContent = formatHMS(r * TRIP.etaMin * 60 + local(p, TL.c0) * 240);
+      etaRef.current.textContent = String(Math.round(lerp(SAMPLE_TRIP.driveMin, 0, r)));
+      kmRef.current.textContent = (r * SAMPLE_TRIP.km).toFixed(1);
+      // drive time + 4 min at the doorstep: 00:56:00 on arrival, same clock as the homepage story
+      clockRef.current.textContent = formatHMS(r * SAMPLE_TRIP.driveMin * 60 + local(p, TL.c0) * 240);
 
       // chapter state (React re-renders only when these change)
       const want = chapterAt(p);
@@ -546,7 +547,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
             <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 md:px-8 md:pt-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B132B]/60 px-3 py-1.5">
                 <LiveDot />
-                {outro ? 'Trip complete' : 'Live trip'} · GR-2481
+                {outro ? 'Trip complete' : 'Live trip'} · {SAMPLE_TRIP.id}
               </span>
               <span>
                 Trip time{' '}
@@ -622,7 +623,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <div className="font-['Outfit',sans-serif] text-[15px] font-bold">Swift Dzire · White</div>
+                        <div className="font-['Outfit',sans-serif] text-[15px] font-bold">{SAMPLE_TRIP.vehicle}</div>
                         <div className="mt-0.5 font-mono text-[11px] text-white/55">Sedan · AC · 4 seats + boot</div>
                       </div>
                       <span className="whitespace-nowrap rounded-full bg-[#10B981]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#6EE7B7]">

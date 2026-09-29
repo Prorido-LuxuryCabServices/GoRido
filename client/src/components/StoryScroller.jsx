@@ -10,7 +10,7 @@ import {
   useVelocity,
 } from 'motion/react';
 import { ArrowDown, Check, Zap } from 'lucide-react';
-import { JOURNEY_CHAPTERS } from '../data/journeyStory';
+import { JOURNEY_CHAPTERS, SAMPLE_INVOICE, SAMPLE_TRIP } from '../data/journeyStory';
 import {
   clamp01,
   formatHMS,
@@ -113,6 +113,12 @@ function chapterAt(p) {
   const i = SEGMENTS.findIndex(([, end]) => p < end);
   return i === -1 ? CHAPTERS.length - 1 : i;
 }
+
+// How far along the sample trip we are: the cab reaches the terminal curb (41.5 km, 56 min incl.
+// 4 min at the doorstep) at the end of chapter 3, and the farewell happens there
+const TRIP_DONE_AT = TL.chapters[2][1];
+const tripAt = (v) => clamp01((v - TL.intro[1]) / (TRIP_DONE_AT - TL.intro[1]));
+const TRIP_SECONDS = (SAMPLE_TRIP.driveMin + 4) * 60;
 
 /* The car cut-out (public/story-journey, built by scripts/build-story-assets.py) */
 const CAR = {
@@ -305,7 +311,7 @@ function SegmentBar({ p, i, className = '' }) {
 }
 
 function TopHud({ p, tab, onJump }) {
-  const trip = useTransform(p, [TL.intro[1], TL.outro[0]], [0, 3 * 3600 + 42 * 60 + 18]);
+  const trip = useTransform(p, (v) => tripAt(v) * TRIP_SECONDS);
   const tripText = useTransform(trip, formatHMS);
   const current = CHAPTERS[tab];
   const done = tab >= CHAPTERS.length;
@@ -322,7 +328,7 @@ function TopHud({ p, tab, onJump }) {
       <div className="mt-2.5 flex items-center justify-between gap-4 md:mt-0">
         <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#0B132B]/50 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/85 md:backdrop-blur-md">
           <LiveDot />
-          <span className="hidden sm:inline">{done ? 'Trip complete' : 'Live trip'} · GR-2481</span>
+          <span className="hidden sm:inline">{done ? 'Trip complete' : 'Live trip'} · {SAMPLE_TRIP.id}</span>
           <span className="sm:hidden">
             {current ? `${current.step}/0${CHAPTERS.length} · ${current.label}` : done ? 'Trip complete' : 'Live trip'}
           </span>
@@ -362,7 +368,7 @@ function TopHud({ p, tab, onJump }) {
 
 function Ruler({ p }) {
   const x = useTransform(p, (v) => `${v * 100}%`);
-  const km = useTransform(p, [TL.intro[1], TL.outro[0]], [0, 124.6]);
+  const km = useTransform(p, (v) => tripAt(v) * SAMPLE_TRIP.km);
   const kmText = useTransform(km, (v) => `${v.toFixed(1)} km`);
 
   return (
@@ -514,8 +520,9 @@ function JourneyPanel({ lp }) {
   );
 }
 
-function DestinationPanel({ lp }) {
-  const dist = useTransform(lp, [0, 0.7], [18.4, 0]);
+function DestinationPanel({ p }) {
+  // counts down in step with the distance ruler: 0.0 km when the cab reaches the curb
+  const dist = useTransform(p, (v) => SAMPLE_TRIP.km * (1 - tripAt(v)));
   const distText = useTransform(dist, (v) => v.toFixed(1));
   return (
     <>
@@ -564,19 +571,14 @@ function DestinationPanel({ lp }) {
   );
 }
 
-const INVOICE = [
-  { label: 'Base fare · 120 km × ₹18', value: 2160 },
-  { label: 'Toll charges', value: 185 },
-  { label: 'Driver allowance', value: 500 },
-  { label: 'State tax', value: 0 },
-  { label: 'GST @ 5%', value: 133 },
-  { label: 'Hidden charges', value: 0, highlight: true },
-];
-const INVOICE_TOTAL = INVOICE.reduce((sum, row) => sum + row.value, 0);
+const ROW_FADE = 0.08;
+const rowStart = (i) => 0.05 + i * ROW_FADE;
+// share of each row already on screen (0..1), in step with its fade-in
+const rowShown = (v, i) => clamp01((v - rowStart(i)) / ROW_FADE);
 
 function InvoiceRow({ lp, start, row }) {
-  const opacity = useTransform(lp, [start, start + 0.08], [0, 1]);
-  const x = useTransform(lp, [start, start + 0.08], [12, 0]);
+  const opacity = useTransform(lp, [start, start + ROW_FADE], [0, 1]);
+  const x = useTransform(lp, [start, start + ROW_FADE], [12, 0]);
   return (
     <MotionDiv
       className={`flex items-center justify-between text-[13px] ${row.highlight ? 'font-bold text-[#34D399]' : 'text-white/80'}`}
@@ -589,15 +591,16 @@ function InvoiceRow({ lp, start, row }) {
 }
 
 function FarewellPanel({ lp }) {
-  const total = useTransform(lp, [0.5, 0.75], [0, INVOICE_TOTAL]);
+  // the total always adds up the rows shown so far, so it can never disagree with them
+  const total = useTransform(lp, (v) => SAMPLE_INVOICE.reduce((sum, row, i) => sum + row.value * rowShown(v, i), 0));
   const totalText = useTransform(total, inr);
   return (
     <>
       <div className="hidden md:block">
-        <PanelShell label="GST invoice · #GR-2481" status="Sent">
+        <PanelShell label={`GST invoice · #${SAMPLE_TRIP.id}`} status="Sent">
           <div className="space-y-2">
-            {INVOICE.map((row, i) => (
-              <InvoiceRow key={row.label} lp={lp} start={0.05 + i * 0.08} row={row} />
+            {SAMPLE_INVOICE.map((row, i) => (
+              <InvoiceRow key={row.label} lp={lp} start={rowStart(i)} row={row} />
             ))}
           </div>
           <div className="mt-3 flex items-end justify-between border-t border-dashed border-white/20 pt-3">
@@ -624,7 +627,7 @@ function ChapterPanel({ index, p }) {
   const [a, b] = TL.chapters[index];
   const lp = useTransform(p, [a, a + (b - a) * 0.85], [0, 1]);
   const Panel = PANELS[index];
-  return <Panel lp={lp} />;
+  return <Panel lp={lp} p={p} />;
 }
 
 /* ------------------------------------------------------------------ */
