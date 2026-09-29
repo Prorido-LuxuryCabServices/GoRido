@@ -9,7 +9,21 @@ import {
   useTransform,
   useVelocity,
 } from 'motion/react';
-import { ArrowRight, Check, Zap } from 'lucide-react';
+import { ArrowDown, Check, Zap } from 'lucide-react';
+import { JOURNEY_CHAPTERS } from '../data/journeyStory';
+import {
+  clamp01,
+  formatHMS,
+  inr,
+  lerp,
+  scrollToTarget,
+  useHeaderHeight,
+  useInViewport,
+  useMediaQuery,
+  useScramble,
+  useTrackProgress,
+} from './story/storyKit';
+import StoryCtas from './story/StoryCtas';
 
 const MotionDiv = motion.div;
 const MotionImg = motion.img;
@@ -27,72 +41,15 @@ const MotionSpan = motion.span;
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const WHATSAPP_URL =
-  'https://wa.me/919873041678?text=' +
-  encodeURIComponent('Hello GoRido! I would like to book a cab. Please share availability and fare.');
-
-const CHAPTERS = [
-  {
-    step: '01',
-    label: 'Arrival',
-    ruler: 'Pickup',
-    title: 'The On-Time Arrival & Chauffeur',
-    badgeIcon: '🟢',
-    badge: 'Verified Chauffeur • Zero Delay Guarantee',
-    heading: 'Your Ride Arrives 15 Mins Early, Stress Arrives Never',
-    description:
-      'Meet your verified, commercially-licensed driver in a spotless, sanitized cab. Polite greeting, assistance with heavy luggage, and zero cancellation anxiety.',
-    image: '/story-journey/step1-arrival.webp',
-    focus: { desktop: '50% 35%', mobile: '60% 50%' },
-    alt: 'Uniformed GoRido chauffeur loading a family’s luggage into the boot of a white sedan outside their home',
-    fx: 'sun-right',
-  },
-  {
-    step: '02',
-    label: 'Journey',
-    ruler: 'Highway',
-    title: 'The Peaceful Family Journey',
-    badgeIcon: '❄️',
-    badge: 'Chilled Rapid AC • Safe Highway Driving',
-    heading: 'Comfort Designed For The People Who Matter Most',
-    description:
-      'Smooth, controlled cruising at safe highway speeds. No harsh braking, no unsolicited phone calls, clean cabin air, and family-first comfort all the way.',
-    image: '/story-journey/step2-comfort.webp',
-    focus: { desktop: '50% 40%', mobile: '62% 50%' },
-    alt: 'Happy Indian family relaxing in the back seat of an air-conditioned cab while the chauffeur drives',
-    fx: 'passing-light',
-  },
-  {
-    step: '03',
-    label: 'Destination',
-    ruler: 'Terminal',
-    title: 'Reaching The Destination & Return',
-    badgeIcon: '✈️',
-    badge: 'Automated Radar Flight Sync • Zero Surge',
-    heading: 'Right On Schedule, Every Single Mile',
-    description:
-      'Whether catching an early 5:00 AM flight at Terminal 3 or reaching your outstation getaway, we track flight schedules and traffic telemetry to ensure you never miss a moment.',
-    image: '/story-journey/step3-destination.webp',
-    focus: { desktop: '50% 35%', mobile: '48% 50%' },
-    alt: 'Family arriving on time at the airport departures terminal while the chauffeur unloads their luggage',
-    fx: 'none',
-  },
-  {
-    step: '04',
-    label: 'Farewell',
-    ruler: 'Farewell',
-    title: 'The Happy Farewell & Total Peace of Mind',
-    badgeIcon: '🛡️',
-    badge: '100% Transparent Tariff • Instant GST Invoice',
-    heading: 'Honest Billing, Fond Goodbyes',
-    description:
-      'What you see is exactly what you pay. Tolls, state tax, and driver allowance crystal clear with instant digital receipt. Step out with a smile.',
-    image: '/story-journey/step4-farewell.webp',
-    focus: { desktop: '50% 35%', mobile: '40% 50%' },
-    alt: 'Passenger shaking hands with the chauffeur while holding a phone that shows a successful payment receipt',
-    fx: 'sun-left',
-  },
+// Per-scene extras on top of the shared chapter copy: ruler label, photo focus point, ambient effect
+const SCENE_EXTRAS = [
+  { ruler: 'Pickup', focus: { desktop: '50% 35%', mobile: '60% 50%' }, fx: 'sun-right' },
+  { ruler: 'Highway', focus: { desktop: '50% 40%', mobile: '62% 50%' }, fx: 'passing-light' },
+  { ruler: 'Terminal', focus: { desktop: '50% 35%', mobile: '48% 50%' }, fx: 'none' },
+  { ruler: 'Farewell', focus: { desktop: '50% 35%', mobile: '40% 50%' }, fx: 'sun-left' },
 ];
+
+const CHAPTERS = JOURNEY_CHAPTERS.map((chapter, i) => ({ ...chapter, ...SCENE_EXTRAS[i] }));
 
 /* ------------------------------------------------------------------ */
 /* Timeline: every beat is a slice of the 0..1 scroll progress         */
@@ -157,9 +114,6 @@ function chapterAt(p) {
   return i === -1 ? CHAPTERS.length - 1 : i;
 }
 
-const clamp01 = (v) => Math.min(1, Math.max(0, v));
-const lerp = (a, b, t) => a + (b - a) * t;
-
 /* The car cut-out (public/story-journey, built by scripts/build-story-assets.py) */
 const CAR = {
   body: '/story-journey/dzire-body.webp',
@@ -191,29 +145,6 @@ function revealEdgeAt(p, W, CW, k) {
   return Math.min(W, Math.max(0, driveX(t, W, CW) + CW * 0.12));
 }
 
-const formatHMS = (s) => {
-  const t = Math.max(0, Math.round(s));
-  const hh = String(Math.floor(t / 3600)).padStart(2, '0');
-  const mm = String(Math.floor((t % 3600) / 60)).padStart(2, '0');
-  const ss = String(t % 60).padStart(2, '0');
-  return `${hh}:${mm}:${ss}`;
-};
-
-const inr = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
-
-const scrollToBooking = (e) => {
-  const target =
-    document.getElementById('booking-widget') ||
-    document.getElementById('booking-engine') ||
-    document.getElementById('hero');
-  if (!target) return;
-  e.preventDefault();
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  if (window.location.hash !== '#booking-widget') {
-    window.history.replaceState(null, '', '#booking-widget');
-  }
-};
-
 const KEYFRAMES = `
 @keyframes gr-story-grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,-6%)}40%{transform:translate(3%,-10%)}60%{transform:translate(8%,5%)}80%{transform:translate(-2%,7%)}}
 @keyframes gr-story-sweep{0%{transform:translateX(-80%) skewX(-16deg)}100%{transform:translateX(320%) skewX(-16deg)}}
@@ -225,99 +156,6 @@ const KEYFRAMES = `
 
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
-
-/* ------------------------------------------------------------------ */
-/* Hooks                                                               */
-/* ------------------------------------------------------------------ */
-
-function useHeaderHeight(fallback = 72) {
-  const [height, setHeight] = useState(fallback);
-  useEffect(() => {
-    const header = document.querySelector('header.fixed') || document.querySelector('header');
-    if (!header) return undefined;
-    const update = () => setHeight(Math.round(header.getBoundingClientRect().height) || fallback);
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(header);
-    return () => ro.disconnect();
-  }, [fallback]);
-  return height;
-}
-
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia(query).matches : false
-  );
-  useEffect(() => {
-    const mql = window.matchMedia(query);
-    const update = () => setMatches(mql.matches);
-    update();
-    mql.addEventListener('change', update);
-    return () => mql.removeEventListener('change', update);
-  }, [query]);
-  return matches;
-}
-
-// Progress through the pinned track (0..1) and of the stage sliding into view (0..1)
-function useTrackProgress(trackRef, stageRef, stickyTop) {
-  const progress = useMotionValue(0);
-  const entrance = useMotionValue(0);
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const track = trackRef.current;
-      const stage = stageRef.current;
-      if (!track || !stage) return;
-      const rect = track.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
-      progress.set(clamp01((stickyTop - rect.top) / scrollable));
-      entrance.set(clamp01((vh - rect.top) / Math.max(1, vh - stickyTop)));
-    };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [trackRef, stageRef, stickyTop, progress, entrance]);
-  return { progress, entrance };
-}
-
-function useScramble(text, play, delay = 0) {
-  const [out, setOut] = useState(text);
-  useEffect(() => {
-    if (!play) {
-      setOut(text);
-      return undefined;
-    }
-    const glyphs = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789₹#/';
-    let raf = 0;
-    let start = 0;
-    const duration = 950;
-    const tick = (now) => {
-      if (!start) start = now + delay;
-      const t = clamp01((now - start) / duration);
-      const settled = Math.floor(t * text.length);
-      setOut(
-        text
-          .split('')
-          .map((ch, i) => (ch === ' ' || i < settled ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]))
-          .join('')
-      );
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [text, play, delay]);
-  return out;
-}
 
 /* ------------------------------------------------------------------ */
 /* Stage layers                                                        */
@@ -368,6 +206,7 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
       <MotionDiv className="absolute inset-0 will-change-transform" style={{ x: innerX }}>
         <MotionImg
           src={load ? chapter.image : undefined}
+          fetchPriority={k === 0 ? 'high' : undefined}
           alt=""
           decoding="async"
           draggable={false}
@@ -874,25 +713,29 @@ function IntroCard({ p, onBegin }) {
       <p className="mt-4 max-w-xl text-sm text-white/75 md:text-base">
         Four moments every GoRido family remembers. Keep scrolling and ride along.
       </p>
-      <button
-        type="button"
-        onClick={onBegin}
-        className="mt-7 inline-flex cursor-pointer items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70 hover:text-white"
-      >
-        <span className="flex h-8 w-5 justify-center rounded-full border border-white/40 pt-1.5">
-          <span className="gr-story-anim h-1.5 w-1 rounded-full bg-white animate-[gr-story-scroll_1.6s_ease-in-out_infinite]" />
-        </span>
-        Scroll to start the ride
-      </button>
+      <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+        {/* The story opens the homepage, so booking stays one tap away */}
+        <a
+          href="#booking-widget"
+          onClick={(e) => scrollToTarget(e, ['booking-widget', 'booking-engine'])}
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#1D61F2] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_30px_-8px_rgba(29,97,242,0.7)] transition hover:-translate-y-0.5 hover:bg-[#2C6EFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <Zap className="h-4 w-4" />
+          Book a cab
+          <ArrowDown className="h-4 w-4" />
+        </a>
+        <button
+          type="button"
+          onClick={onBegin}
+          className="inline-flex cursor-pointer items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70 hover:text-white"
+        >
+          <span className="flex h-8 w-5 justify-center rounded-full border border-white/40 pt-1.5">
+            <span className="gr-story-anim h-1.5 w-1 rounded-full bg-white animate-[gr-story-scroll_1.6s_ease-in-out_infinite]" />
+          </span>
+          Scroll to start the ride
+        </button>
+      </div>
     </MotionDiv>
-  );
-}
-
-function WhatsAppIcon({ className }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41z" />
-    </svg>
   );
 }
 
@@ -928,27 +771,7 @@ function Outro({ active, reduce, onFocus }) {
 
         <div className={`${shown} mt-8 md:mt-12`} style={{ transitionDelay: active ? '450ms' : '0ms' }}>
           <h3 className="text-xl font-extrabold tracking-tight text-white md:text-3xl">Convinced? Your Chauffeur Is Waiting</h3>
-          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#booking-widget"
-              onClick={scrollToBooking}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1D61F2] px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_-8px_rgba(29,97,242,0.7)] transition hover:-translate-y-0.5 hover:bg-[#2C6EFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
-            >
-              <Zap className="h-4 w-4" />
-              Book Your Cab Now
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold">Instant Confirm</span>
-              <ArrowRight className="hidden h-4 w-4 sm:block" />
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.55)] transition hover:-translate-y-0.5 hover:bg-[#1EBE5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Chat On WhatsApp
-            </a>
-          </div>
+          <StoryCtas bookingTargetId="booking-widget" className="mt-6" />
           <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
             Verified chauffeurs · Zero surge · Instant GST invoice
           </p>
@@ -975,25 +798,7 @@ export default function StoryScroller() {
 
   // Start loading every scene and the car well before the story reaches the screen: the layers
   // are clipped or parked off-screen until their moment, so native lazy-loading would start too late
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || typeof IntersectionObserver === 'undefined') {
-      setNear(true);
-      return undefined;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setNear(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '1500px 0px' }
-    );
-    io.observe(track);
-    return () => io.disconnect();
-  }, []);
+  const near = useInViewport(trackRef, { rootMargin: '1500px 0px', once: true });
   const smooth = useSpring(progress, { stiffness: 140, damping: 30, mass: 0.6, restDelta: 0.00005 });
   const p = reduce ? progress : smooth;
 

@@ -69,11 +69,11 @@ const Home = () => {
  schema={schema}
  />
 
+      {/* Front banner: customer journey story (4 chapters + CTA; its "Book a cab" button jumps to the booking form below) */}
+      <StoryScroller />
+
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
-
-      {/* Customer Journey Story Scroller (4 beats + CTA bridge) */}
-      <StoryScroller />
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />

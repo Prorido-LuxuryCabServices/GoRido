@@ -44,6 +44,7 @@ import { allAirportsData } from '../data/airportsData';
 import { useAppContext } from '../context/AppContext';
 import { getCarDisplayImage } from '../data/carViewImages';
 import AirportTransferPage from './AirportTransferPage';
+import RouteMapStory from '../components/RouteMapStory';
 
 const iconMap = {
   radar: Radar,
@@ -196,7 +197,7 @@ const ServiceDetailPage = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-800 overflow-hidden">
+    <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-800 overflow-clip">
       <SEO
         title={`${service.name} — Premium driver & Cab Service | GoRido`}
         description={service.heroDescription}
@@ -631,6 +632,9 @@ const ServiceDetailPage = () => {
           </form>
         </div>
       </section>
+
+      {/* Journey story on the route map ("Book Your Cab Now" returns to the form above) */}
+      <RouteMapStory bookingTargetId="quick-booking" />
 
       {/* ============================================================ */}
       {/* 3. VEHICLE FLEET TIERS                                       */}

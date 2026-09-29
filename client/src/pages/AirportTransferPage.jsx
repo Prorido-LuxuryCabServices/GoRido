@@ -39,6 +39,7 @@ import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
 import TiltCard from '../components/animations/TiltCard';
+import RouteMapStory from '../components/RouteMapStory';
 
 const AirportTransferPage = () => {
   const navigate = useNavigate();
@@ -251,7 +252,7 @@ const AirportTransferPage = () => {
   }, [currentAirport]);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FF] text-[#0B1C30] relative overflow-hidden font-sans selection:bg-blue-100 selection:text-blue-900">
+    <div className="min-h-screen bg-[#F8F9FF] text-[#0B1C30] relative overflow-clip font-sans selection:bg-blue-100 selection:text-blue-900">
       <SEO
         title="Executive Airport Cabs & Driver Transfers | GoRido"
         description="Luxury cab with driver airport transfers across 100+ major Indian airport hubs. Automated live flight delay tracking, 60-min free grace period, inside-terminal meet & greet, and transparent flat fares."
@@ -628,6 +629,9 @@ const AirportTransferPage = () => {
         </div>
         </div>
       </section>
+
+      {/* Journey story on the route map ("Book Your Cab Now" returns to the booking card above) */}
+      <RouteMapStory bookingTargetId="book-transfer" />
 
       {/* 3-COLUMN BENTO EXECUTIVE ASSURANCE */}
       <section className="relative z-10 py-16 bg-white border-y border-blue-100/80">
