@@ -32,7 +32,8 @@ import {
   Check,
   Plane,
   Navigation,
-  ArrowLeftRight
+  ArrowLeftRight,
+  MessageCircle
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import ServiceBgPattern from '../components/ServiceBgPattern';
