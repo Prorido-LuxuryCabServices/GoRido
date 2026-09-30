@@ -3,6 +3,7 @@ import PricingRule from "../models/PricingRule.js";
 import Coupon from "../models/Coupon.js";
 import Car from "../models/Car.js";
 import Airport from "../models/Airport.js";
+import { isHomeStateLocation } from "../utils/gstUtils.js";
 
 // Helper to parse date and time strings accurately
 export const parseDateTime = (dateStr, timeStr) => {
@@ -275,7 +276,13 @@ export const computeFareBreakdown = async ({
         }
     }
 
-    const subtotal = basePrice + extraKmCharges + durationCharges + allowance + nightCharges + peakSurgeCharges;
+    // Toll / parking / inter-state permit set by admin on the pricing rule (itemised, never hidden)
+    const tollCharges = Number(rule?.tollCharge) || 0;
+    const parkingCharges = Number(rule?.parkingCharge) || 0;
+    const permitCharges = Number(rule?.permitCharge) || 0;
+
+    const subtotal = basePrice + extraKmCharges + durationCharges + allowance + nightCharges + peakSurgeCharges
+        + tollCharges + parkingCharges + permitCharges;
 
     // Coupon discount calculation
     let discountAmount = 0;
@@ -302,8 +309,7 @@ export const computeFareBreakdown = async ({
     const taxAmount = Math.round((taxableAmount * gstPercentage) / 100);
     const totalPrice = Math.round(taxableAmount + taxAmount);
 
-    const locStr = (pickupLocation || matchedCity || "").toLowerCase();
-    const isUttarakhand = locStr.includes("uttarakhand") || locStr.includes("dehradun") || locStr.includes("haridwar") || locStr.includes("rishikesh") || locStr.includes("mussoorie");
+    const isUttarakhand = isHomeStateLocation(pickupLocation, matchedCity);
     const halfTax = Math.round((taxAmount / 2) * 100) / 100;
     const taxBreakup = isUttarakhand ? {
         taxType: "Intra-state (Uttarakhand)",
@@ -340,6 +346,9 @@ export const computeFareBreakdown = async ({
         isPeakDate,
         peakSeasonName,
         peakSurgeCharges,
+        tollCharges,
+        parkingCharges,
+        permitCharges,
         subtotal: Math.round(subtotal),
         discountAmount: Math.round(discountAmount),
         taxAmount: Math.round(taxAmount),
@@ -609,6 +618,9 @@ export const getPricingRules = async (req, res) => {
 export const savePricingRule = async (req, res) => {
     try {
         const { id, serviceType, vehicleCategory, city = "All", title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, peakDateRanges = [], isActive, description } = req.body;
+        const tollCharge = Number(req.body.tollCharge) || 0;
+        const parkingCharge = Number(req.body.parkingCharge) || 0;
+        const permitCharge = Number(req.body.permitCharge) || 0;
 
         if (!serviceType || !title || baseFare === undefined || perKmRate === undefined) {
             return res.json({ success: false, message: "Please fill all required pricing fields" });
@@ -618,12 +630,12 @@ export const savePricingRule = async (req, res) => {
         if (id) {
             rule = await PricingRule.findByIdAndUpdate(
                 id,
-                { serviceType, vehicleCategory, city: (city || "All").trim(), title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, peakDateRanges, isActive, description },
+                { serviceType, vehicleCategory, city: (city || "All").trim(), title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, tollCharge, parkingCharge, permitCharge, peakDateRanges, isActive, description },
                 { new: true }
             );
         } else {
             rule = await PricingRule.create({
-                serviceType, vehicleCategory, city: (city || "All").trim(), title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, peakDateRanges, isActive, description
+                serviceType, vehicleCategory, city: (city || "All").trim(), title, baseFare, includedKm, perKmRate, perHourRate, driverAllowance, nightCharge, gstPercentage, tollCharge, parkingCharge, permitCharge, peakDateRanges, isActive, description
             });
         }
 

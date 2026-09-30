@@ -24,6 +24,7 @@ const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const CancellationRefund = lazy(() => import('./pages/CancellationRefund'));
 const ThankYou = lazy(() => import('./pages/ThankYou'));
 const RouteLandingPage = lazy(() => import('./pages/RouteLandingPage'));
+const CityLandingPage = lazy(() => import('./pages/CityLandingPage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const AirportTransferPage = lazy(() => import('./pages/AirportTransferPage'));
 const OurPresence = lazy(() => import('./pages/OurPresence'));
@@ -148,9 +149,11 @@ const App = () => {
               <Route path="/about" element={<About />} />
               <Route path="/faq" element={<Faq />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<Blog />} />
               <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
               <Route path="/thank-you" element={<ThankYou />} />
               <Route path="/route/:slug" element={<RouteLandingPage />} />
+              <Route path="/cabs-from/:cityKey" element={<CityLandingPage />} />
               <Route path="/pay-estimate/:token" element={<EstimatePayment />} />
 
               {/* Legal Pages */}

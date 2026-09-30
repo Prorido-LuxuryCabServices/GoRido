@@ -69,7 +69,7 @@ const CancellationRefund = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">4. How to Request a Cancellation</h2>
             <p>
-              You can cancel your booking directly from your <strong>My Bookings</strong> dashboard with a single click, or contact our 24/7 support hotline at <span className="text-primary font-semibold">+91 9873041678</span> or email <span className="text-primary font-semibold">cs@gorido.in</span>.
+              You can cancel your booking directly from your <strong>My Bookings</strong> dashboard with a single click, or message us on <a href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20want%20to%20cancel%20my%20booking." target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">WhatsApp</a> (24x7) or email <span className="text-primary font-semibold">cs@gorido.in</span>.
             </p>
           </section>
         </div>

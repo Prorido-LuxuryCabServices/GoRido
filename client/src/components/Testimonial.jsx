@@ -306,7 +306,7 @@ const Testimonial = () => {
  </div>
  <div className="flex items-center gap-1.5">
  <Star size={16} className="text-amber-500 fill-amber-500" />
- <span>4.9 / 5 Average Rating</span>
+ <span>Reviews from real trips</span>
  </div>
  <div className="flex items-center gap-1.5">
  <Car size={16} className="text-blue-600" />

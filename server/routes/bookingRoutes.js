@@ -13,18 +13,21 @@ import {
     downloadInvoice
 } from "../controllers/bookingController.js";
 import { assignDriver, assignVendor, createManualBooking } from "../controllers/ownerController.js";
-import { protect, protectOptional } from "../middleware/auth.js";
+import { protect, protectOptional, authorizeRoles } from "../middleware/auth.js";
+
+// Admin panel endpoints: logged in AND owner/admin role
+const adminOnly = [protect, authorizeRoles("owner", "admin")];
 
 const bookingRouter = express.Router();
 
 bookingRouter.post('/check-availability', checkAvailabilityOfCar);
 bookingRouter.post('/create', protectOptional, createBooking);
-bookingRouter.post('/manual-create', protect, createManualBooking);
+bookingRouter.post('/manual-create', adminOnly, createManualBooking);
 bookingRouter.get('/user', protect, getUserBookings);
-bookingRouter.get('/owner', protect, getOwnerBookings);
-bookingRouter.post('/change-status', protect, changeBookingStatus);
-bookingRouter.post('/assign-driver', protect, assignDriver);
-bookingRouter.post('/assign-vendor', protect, assignVendor);
+bookingRouter.get('/owner', adminOnly, getOwnerBookings);
+bookingRouter.post('/change-status', adminOnly, changeBookingStatus);
+bookingRouter.post('/assign-driver', adminOnly, assignDriver);
+bookingRouter.post('/assign-vendor', adminOnly, assignVendor);
 bookingRouter.post('/cancel', protect, cancelUserBooking);
 bookingRouter.post('/review', protect, submitReview);
 bookingRouter.post('/modify', protect, modifyBooking);

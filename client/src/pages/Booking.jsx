@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
 import { Search, LocateFixed, Plane as LucidePlane, ChevronDown, ArrowLeftRight, X, CreditCard, ShieldCheck, CheckCircle } from 'lucide-react';
@@ -13,6 +13,9 @@ import DatePicker from '../components/DatePicker';
 import { getEstimatedDistance } from '../data/cityDistances';
 import { FLEET_SEGMENTS } from '../data/fleetSegmentsData';
 import { getCarDisplayImage } from '../data/carViewImages';
+
+// Totals include 5% GST exactly like the server (tax rounded, then added)
+const withGst = (subtotal) => Math.round(subtotal) + Math.round(Math.round(subtotal) * 0.05);
 
 const MotionDiv = motion.div;
 
@@ -387,7 +390,6 @@ const Booking = () => {
   // Passenger count
   const [passengerCount, setPassengerCount] = useState(parseInt(searchParams.get('passengers') || '1', 10));
 
-  const [selectedColor, setSelectedColor] = useState('Any');
 
 
  const isPeakSeason = useMemo(() => {
@@ -526,15 +528,15 @@ const Booking = () => {
         }
       }
 
-      return Math.round(base + extraKmFare + da + extraHourCharges);
+      return withGst(base + extraKmFare + da + extraHourCharges);
     }
     if (serviceType === 'local_hourly') {
       const h = selectedPackage?.hours || 8;
-      if (h <= 4) return Math.round((car.city_base_price_1 || 2800) * 0.65);
-      if (h <= 8) return car.city_base_price_1 || 2800;
-      if (h <= 10) return car.city_base_price_2 || 3640;
-      if (h <= 12) return car.city_base_price_3 || 4480;
-      return car.city_full_day_price || 5400;
+      if (h <= 4) return withGst(Math.round((car.city_base_price_1 || 2800) * 0.65));
+      if (h <= 8) return withGst(car.city_base_price_1 || 2800);
+      if (h <= 10) return withGst(car.city_base_price_2 || 3640);
+      if (h <= 12) return withGst(car.city_base_price_3 || 4480);
+      return withGst(car.city_full_day_price || 5400);
     }
     return car.pricePerDay || car.city_full_day_price || 4999;
   }, [serviceType, estimatedDistance, pickupDate, returnDate, todayStr, pickupTime, dropTime, selectedPackage?.hours]);
@@ -579,123 +581,123 @@ const Booking = () => {
     const tiers = [
       {
         tierId: 'standard',
-        name: 'Standard Sedan / SUV',
+        name: 'Sedan',
         models: 'Amaze, City, Ciaz, Dzire or equivalent',
-        seats: '4 Seats Guaranteed',
+        seats: '4 passengers',
         maxSeats: 4,
-        luggage: '2-3 Bags',
-        ac: 'All-Weather AC',
-        badge: 'Best Value',
+        luggage: '2-3 bags',
+        ac: 'AC',
+        badge: 'Economy · Best Value',
         badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 ',
         car: std.car,
         getPrice: () => std.minPrice,
-        inclusions: 'Tolls, Fuel & Verified Driver Included',
+        inclusions: 'Most booked: fits a small family and their bags',
         availableFleetCount: std.availableFleetCount
       },
       {
         tierId: 'premium',
-        name: 'Premium Sedan / SUV',
+        name: 'SUV / MUV',
         models: 'Fortuner, Camry, Kia Carnival, Hycross or equivalent',
-        seats: '6-7 Seats Guaranteed',
+        seats: '6-7 passengers',
         maxSeats: 7,
-        luggage: '4-5 Bags',
-        ac: 'Climate Control Dual AC',
-        badge: 'Most Popular',
+        luggage: '4-5 bags',
+        ac: 'AC with rear vents',
+        badge: 'Spacious',
         badgeColor: 'bg-blue-50 text-blue-700 border-blue-200 ',
         car: prem.car,
         getPrice: () => prem.minPrice,
-        inclusions: 'Captain Seats, Luggage Boot & Highway Tolls Included',
+        inclusions: 'Extra legroom and boot space for family road trips',
         availableFleetCount: prem.availableFleetCount
       },
       {
-        tierId: 'executive-luxury',
-        name: 'Executive Luxury Sedan / SUV',
-        models: 'Mercedes S/E Class, GLE/GLS, BMW X7/X5 or equivalent',
-        seats: '4-5 Seats Guaranteed',
+        tierId: 'electric-ev',
+        name: 'Electric Car',
+        models: 'BYD EV, BMW i4 / i7 / iX, Mercedes EQS S or equivalent',
+        seats: '4-5 passengers',
         maxSeats: 5,
-        luggage: '3 Bags',
-        ac: 'Multi-zone Climate Control',
-        badge: 'Corporate VIP',
+        luggage: '3 bags',
+        ac: 'AC',
+        badge: 'Electric',
+        badgeColor: 'bg-green-50 text-green-700 border-green-200 ',
+        car: ev.car,
+        getPrice: () => ev.minPrice,
+        inclusions: 'Quiet, zero-emission rides within city range',
+        availableFleetCount: ev.availableFleetCount
+      },
+      {
+        tierId: 'luxury-van',
+        name: 'Van / Tempo Traveller',
+        models: 'Mercedes V Class, Toyota Vellfire, MG M9 or equivalent',
+        seats: '7-15 passengers',
+        maxSeats: 15,
+        luggage: '6-10 bags',
+        ac: 'Roof AC',
+        badge: 'Group Travel',
+        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200 ',
+        car: van.car,
+        getPrice: () => van.minPrice,
+        inclusions: 'One vehicle for the whole group',
+        availableFleetCount: van.availableFleetCount
+      },
+      {
+        tierId: 'luxury-coach',
+        name: 'Bus / Coach',
+        models: 'Mercedes, Scania, Volvo Coaches or equivalent',
+        seats: '20-55 passengers',
+        maxSeats: 55,
+        luggage: '25+ bags',
+        ac: 'AC',
+        badge: 'Big Groups',
+        badgeColor: 'bg-sky-50 text-sky-800 border-sky-200 ',
+        car: coach.car,
+        getPrice: () => coach.minPrice,
+        inclusions: 'Weddings, tours and company outings',
+        availableFleetCount: coach.availableFleetCount
+      },
+      {
+        tierId: 'executive-luxury',
+        name: 'Premium Sedan / SUV',
+        models: 'Mercedes S/E Class, GLE/GLS, BMW X7/X5 or equivalent',
+        seats: '4-5 passengers',
+        maxSeats: 5,
+        luggage: '3 bags',
+        ac: 'Climate control',
+        badge: 'Premium',
         badgeColor: 'bg-purple-50 text-purple-700 border-purple-200 ',
         car: exec.car,
         getPrice: () => exec.minPrice,
-        inclusions: 'Professional Driver, Tolls & VIP Protocol',
+        inclusions: 'Business trips and special occasions',
         availableFleetCount: exec.availableFleetCount
       },
       {
         tierId: 'mid-luxury',
-        name: 'Mid-Range Luxury Sedan / SUV',
+        name: 'Luxury Sedan / SUV',
         models: 'Maybach, Range Rovers, G Wagon, Defender or equivalent',
-        seats: '4-5 Seats Guaranteed',
+        seats: '4-5 passengers',
         maxSeats: 5,
-        luggage: '4 Bags',
-        ac: 'Airmatic Acoustic Cabin AC',
-        badge: 'Statement Tier',
+        luggage: '4 bags',
+        ac: 'Climate control',
+        badge: 'Luxury',
         badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200 ',
         car: midLux.car,
         getPrice: () => midLux.minPrice,
-        inclusions: 'Airmatic Suspension, Panoramic Vista & Experienced Driver',
+        inclusions: 'Weddings and events',
         availableFleetCount: midLux.availableFleetCount
       },
       {
         tierId: 'ultra-luxury',
         name: 'Ultra Luxury Sedan / SUV',
         models: 'Rolls Royce, Lexus LX570, Bentley or equivalent',
-        seats: '4 Seats Guaranteed',
+        seats: '4 passengers',
         maxSeats: 4,
-        luggage: '3-4 Bags',
-        ac: 'Quad-zone Luxury AC',
-        badge: 'Royal Grandeur',
+        luggage: '3-4 bags',
+        ac: 'Climate control',
+        badge: 'Ultra Luxury',
         badgeColor: 'bg-amber-50 text-amber-800 border-amber-300 ',
         car: ultraLux.car,
         getPrice: () => ultraLux.minPrice,
-        inclusions: 'Professional Driver, Red Carpet & Route Concierge',
+        inclusions: 'On request, subject to availability',
         availableFleetCount: ultraLux.availableFleetCount
-      },
-      {
-        tierId: 'luxury-van',
-        name: 'Luxury Van & Commuters',
-        models: 'Mercedes V Class, Toyota Vellfire, MG M9 or equivalent',
-        seats: '7-15 Seats Guaranteed',
-        maxSeats: 15,
-        luggage: '6-10 Bags',
-        ac: 'Roof AC & Lounge Recliners',
-        badge: 'VIP Group Lounge',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200 ',
-        car: van.car,
-        getPrice: () => van.minPrice,
-        inclusions: 'Ottoman Captain Seats, Luggage Porter & Lounge Setup',
-        availableFleetCount: van.availableFleetCount
-      },
-      {
-        tierId: 'luxury-coach',
-        name: 'Luxury Coaches / Bus',
-        models: 'Mercedes, Scania, Volvo Coaches or equivalent',
-        seats: '20-55 Seats Guaranteed',
-        maxSeats: 55,
-        luggage: '25+ Bags',
-        ac: 'Central High-Capacity AC',
-        badge: 'Grand Charter',
-        badgeColor: 'bg-sky-50 text-sky-800 border-sky-200 ',
-        car: coach.car,
-        getPrice: () => coach.minPrice,
-        inclusions: 'Air Suspension, PA Audio System & Dedicated Luggage Porter',
-        availableFleetCount: coach.availableFleetCount
-      },
-      {
-        tierId: 'electric-ev',
-        name: 'Electric Sedan / SUV / Bus',
-        models: 'BYD EV, BMW i4 / i7 / iX, Mercedes EQS S or equivalent',
-        seats: '4-5 Seats Guaranteed',
-        maxSeats: 5,
-        luggage: '3 Bags',
-        ac: 'Eco Silent Climate Control',
-        badge: '100% Green EV',
-        badgeColor: 'bg-green-50 text-green-700 border-green-200 ',
-        car: ev.car,
-        getPrice: () => ev.minPrice,
-        inclusions: 'Zero Emissions, Whispering Silent Ride & Tolls Included',
-        availableFleetCount: ev.availableFleetCount
       }
     ];
 
@@ -851,6 +853,10 @@ const Booking = () => {
               durationCharges: data.durationCharges,
               driverAllowance: data.driverAllowance,
               nightCharges: data.nightCharges,
+              tollCharges: data.tollCharges,
+              parkingCharges: data.parkingCharges,
+              permitCharges: data.permitCharges,
+              taxAmount: data.taxAmount,
               subtotal: data.subtotal,
               discount: data.discountAmount,
               totalPayable: data.totalPrice,
@@ -1013,7 +1019,7 @@ const Booking = () => {
  return appliedCoupon ? Math.max(0, base - appliedCoupon.discount) : base;
  };
 
-  // Universal online payment handler for Razorpay, PhonePe, GPay, and OpenBook
+  // Online payment via Razorpay checkout (UPI incl. GPay/PhonePe, cards, NetBanking)
   const handleOnlinePayment = async (bookingId, amount, gateway) => {
     if (gateway === 'razorpay') {
       const loaded = await loadRazorpayScript();
@@ -1078,48 +1084,9 @@ const Booking = () => {
         toast.error('Payment setup failed: ' + (err.message || 'Unknown error'));
         return false;
       }
-    } else {
-      // PhonePe, GPay, OpenBook Flow
-      try {
-        toast.loading(`Connecting to ${gateway.toUpperCase()} Gateway...`, { id: 'online-pay' });
-        const { data: orderData } = await axios.post('/api/payment/create-order', {
-          bookingId,
-          amount,
-          gateway
-        });
-        toast.dismiss('online-pay');
-
-        if (!orderData.success) {
-          toast.error(orderData.message || `Could not initialize ${gateway} payment`);
-          return false;
-        }
-
-        // Open UPI deep-link if on mobile / device supports it
-        if (orderData.upiUrl && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
-          window.location.href = orderData.upiUrl;
-        }
-
-        // Verify transaction with gateway
-        const { data: verifyData } = await axios.post('/api/payment/verify', {
-          bookingId,
-          gateway,
-          gatewayOrderId: orderData.orderId,
-          gatewayPaymentId: `pay_${gateway}_${Date.now()}`
-        });
-
-        if (verifyData.success) {
-          toast.success(`Payment confirmed via ${gateway.toUpperCase()}! 🎉`);
-          return true;
-        } else {
-          toast.error('Payment verification failed. Contact support.');
-          return false;
-        }
-      } catch (err) {
-        toast.dismiss('online-pay');
-        toast.error('Payment processing failed: ' + (err.response?.data?.message || err.message));
-        return false;
-      }
     }
+    toast.error('This payment option is not available. Please pay with UPI, card or NetBanking, or choose Pay on Pickup.');
+    return false;
   };
 
   const handleConfirmBooking = async (e) => {
@@ -1171,10 +1138,11 @@ const Booking = () => {
         flightNumber: flightNumber || 'N/A',
         pickupLocation: pickupLoc, dropLocation: dropLoc,
         pickupDate, returnDate: serviceType === 'outstation_roundtrip' ? returnDate : pickupDate,
-        pickupTime, passengerCount,
+        pickupTime, dropTime, passengerCount,
+        distanceKm: serviceType.startsWith('outstation') ? (Number(estimatedDistance) || 0) : undefined,
+        packageHours: serviceType === 'local_hourly' ? (selectedPackage?.hours || 8) : undefined,
         customerName, customerPhone, customerEmail: customerEmail || 'guest@gorido.in',
         isTraveller: true,
-        selectedColor,
         passengerDetails: { name: customerName, phone: customerPhone, email: customerEmail },
         additionalRequirements: driverNotes,
         paymentMethod: chosenMethod,
@@ -1205,16 +1173,10 @@ const Booking = () => {
 
   const confirmBtnText = () => {
     if (isSubmitting) {
-      return paymentMethod === 'online' ? `Processing with ${selectedGateway.toUpperCase()}...` : 'Securing Your Driver...';
+      return paymentMethod === 'online' ? 'Opening secure payment...' : 'Securing Your Driver...';
     }
     if (paymentMethod === 'online') {
-      const gwMap = {
-        razorpay: 'Razorpay (Cards/UPI)',
-        phonepe: 'PhonePe UPI',
-        gpay: 'Google Pay',
-        openbook: 'OpenBook GST'
-      };
-      return `Pay Online via ${gwMap[selectedGateway] || 'Gateway'} • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
+      return `Pay Online (UPI / Card) • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
     }
     return `Confirm Ride • ${currency}${getFinalPrice().toLocaleString('en-IN')} (Pay on Pickup)`;
   };
@@ -1234,7 +1196,7 @@ const Booking = () => {
  <div className="flex items-center gap-2 text-slate-700 font-normal">
  <Icons.Shield className="w-4 h-4 text-emerald-600 shrink-0" />
  <span>
- <span className="font-semibold text-slate-800 ">Fixed Fares:</span> Zero surge pricing • All inclusive of tolls and fuel
+ <span className="font-semibold text-slate-800 ">Clear fares:</span> per-km rate + driver allowance, tolls at actuals
  </span>
  </div>
  <div className="flex items-center gap-2 shrink-0">
@@ -1792,7 +1754,7 @@ const Booking = () => {
  <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-3.5">
  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
  <div>
- <h2 className="text-base sm:text-lg font-bold text-slate-800 ">Available Cabs & Fixed Fares</h2>
+ <h2 className="text-base sm:text-lg font-bold text-slate-800 ">Choose Your Cab</h2>
  <p className="text-xs text-slate-500 font-normal">
  {serviceType === 'airport_transfer'
  ? 'Real-time tariff including terminal parking, FastTag toll, and flight delay tracking.'
@@ -1802,7 +1764,7 @@ const Booking = () => {
  </p>
  </div>
  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0 self-start sm:self-auto">
- <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>On-Time Pickup, Tracked Live</span>
+ <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>Driver details before pickup</span>
  </span>
  </div>
 
@@ -1822,7 +1784,7 @@ const Booking = () => {
  : 'text-slate-600 hover:text-slate-900 '
  }`}
  >
- Category Booking (8 Segments)
+ By Car Type
  </button>
  <button
  type="button"
@@ -1833,7 +1795,7 @@ const Booking = () => {
  : 'text-slate-600 hover:text-slate-900 '
  }`}
  >
- Individual Car Booking ({cars.length} Fleet Models)
+ By Car Model ({cars.length})
  </button>
  </div>
  </div>
@@ -1900,12 +1862,20 @@ const Booking = () => {
  )}
  </div>
  <p className="text-[10px] text-emerald-600 mt-1 font-medium">{tier.inclusions}</p>
+ {serviceType !== 'airport_transfer' && (
+ <p className="mt-2 inline-flex items-baseline gap-1 rounded-lg bg-blue-50 border border-blue-100 px-2 py-1">
+ <span className="text-sm font-extrabold text-primary">{currency}{tier.car?.extra_km_rate || tier.car?.pricePerKm || 18}/km</span>
+ <span className="text-[10px] text-slate-500">{serviceType === 'local_hourly' ? 'beyond package' : '+ driver allowance'}</span>
+ </p>
+ )}
  </div>
  </div>
 
  <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 gap-2 shrink-0">
  <div className="text-left sm:text-right">
- <span className="text-[10px] text-slate-400 font-normal uppercase tracking-wider block">Starting from</span>
+ <span className="text-[10px] text-slate-400 font-normal uppercase tracking-wider block">
+ {serviceType === 'airport_transfer' ? 'Airport fare' : serviceType === 'local_hourly' ? 'Package fare' : 'Est. total for this trip'}
+ </span>
  {liveFaresLoading && serviceType === 'airport_transfer' ? (
  <div className="h-7 w-24 bg-slate-200 animate-pulse rounded-lg my-0.5 sm:ml-auto" />
  ) : (
@@ -1915,8 +1885,8 @@ const Booking = () => {
  )}
  <span className="text-[10px] text-emerald-600 font-medium block">
  {serviceType === 'airport_transfer' && tierFare
- ? 'All-Inclusive (Toll & Parking incl.)'
- : 'All-Inclusive Fixed Fare'}
+ ? 'Incl. GST · toll & parking itemised'
+ : serviceType === 'airport_transfer' ? 'Incl. GST' : 'Incl. GST · tolls at actuals'}
  </span>
  </div>
  <button
@@ -1928,7 +1898,7 @@ const Booking = () => {
  : 'bg-primary hover:bg-primary-dull text-white'
  }`}
  >
- <span>{isCapacityExceeded ? 'Exceeds Capacity' : 'Book Category'}</span>
+ <span>{isCapacityExceeded ? 'Exceeds Capacity' : 'Book Now'}</span>
  <Icons.ArrowRight className={`w-3.5 h-3.5 ${isCapacityExceeded ? 'text-slate-500' : 'text-white'}`} />
  </button>
  </div>
@@ -2172,7 +2142,7 @@ const Booking = () => {
  <div className="flex items-center justify-between text-xs font-semibold text-slate-700 ">
  <span>Itemized Fare Breakdown & Inclusions</span>
  <span className="text-[11px] font-normal text-emerald-600 flex items-center gap-1">
- <Icons.Check className="w-3 h-3 text-emerald-600 " /> Transparent All-Inclusive Rate
+ <Icons.Check className="w-3 h-3 text-emerald-600 " /> Every charge listed
  </span>
  </div>
  <div className="bg-slate-50/70 rounded-xl p-3 border border-slate-100 space-y-2 text-xs">
@@ -2205,7 +2175,7 @@ const Booking = () => {
  </div>
  )}
  <div className="border-t border-slate-200/80 pt-2 flex justify-between items-center text-xs font-bold text-slate-900 ">
- <span>Total All-Inclusive Amount</span>
+ <span>Total Amount</span>
  <span className="text-sm font-black text-primary">{currency}{getFinalPrice().toLocaleString('en-IN')}</span>
  </div>
  </div>
@@ -2218,7 +2188,7 @@ const Booking = () => {
  <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
  <span>Itemized Fleet Tariff & Package Details</span>
  <span className="text-[11px] font-normal text-emerald-600 flex items-center gap-1">
- <Icons.Check className="w-3 h-3 text-emerald-600" /> Transparent Pricing Guarantee
+ <Icons.Check className="w-3 h-3 text-emerald-600" /> Full fare breakup
  </span>
  </div>
  <div className="bg-slate-50/70 rounded-xl p-3 border border-slate-100 space-y-2 text-xs">
@@ -2251,109 +2221,86 @@ const Booking = () => {
  </>
  )}
 
- {serviceType.startsWith('outstation') && (
- <>
- <div className="flex justify-between items-center text-slate-600">
- <span>Daily Package Tariff ({currency}{(selectedCar?.outstation_base_price || 5400).toLocaleString('en-IN')}/day)</span>
- <span className="font-medium text-slate-800">
- {currency}{((selectedCar?.outstation_base_price || 5400) * totalTripDays).toLocaleString('en-IN')} ({totalTripDays} day{totalTripDays > 1 ? 's' : ''})
- </span>
- </div>
- <div className="flex justify-between items-center text-slate-600">
- <span>Included KM Allowance ({selectedCar?.outstation_included_km || 300} km/day)</span>
- <span className="font-medium text-slate-800">
- {(selectedCar?.outstation_included_km || 300) * totalTripDays} KM
- </span>
- </div>
- <div className="flex justify-between items-center text-slate-600">
- <span>Estimated Road Distance (Round-Trip)</span>
- <span className="font-medium text-slate-800">~{estimatedDistance * 2} KM</span>
- </div>
- <div className="flex justify-between items-center text-slate-600">
- <span>Garage-to-Garage Travel Buffer</span>
- <span className="font-medium text-slate-800 font-semibold">+30 KM included (15 km pickup + 15 km drop)</span>
- </div>
- <div className="flex justify-between items-center text-slate-600">
- <span>Total Operational Distance</span>
- <span className="font-medium text-slate-800 font-semibold">~{(estimatedDistance * 2) + 30} KM</span>
- </div>
- {((estimatedDistance * 2) + 30) > ((selectedCar?.outstation_included_km || 300) * totalTripDays) && (
- <div className="flex justify-between items-center text-slate-600">
- <span>
- Extra Distance ({((estimatedDistance * 2) + 30) - ((selectedCar?.outstation_included_km || 300) * totalTripDays)} KM × {currency}{selectedCar?.extra_km_rate || 18}/km)
- </span>
- <span className="font-medium text-slate-800 font-semibold">
- +{currency}{((((estimatedDistance * 2) + 30) - ((selectedCar?.outstation_included_km || 300) * totalTripDays)) * (selectedCar?.extra_km_rate || 18)).toLocaleString('en-IN')}
- </span>
- </div>
- )}
-
- {(() => {
-   let tripHours = 0;
-   let extraHours = 0;
-   let durationFare = 0;
+ {serviceType.startsWith('outstation') && (() => {
+   // Same rules as the server fare: round trip, minimum km per day, per-km beyond it, driver allowance per day
+   const rate = selectedCar?.extra_km_rate || selectedFareBreakdown?.perKmRate || 18;
+   const minKm = (selectedCar?.outstation_included_km || 300) * totalTripDays;
+   const tripKm = (estimatedDistance * 2) + 30;
+   const billedKm = Math.max(tripKm, minKm);
+   const da = (selectedCar?.driver_allowance_day || 500) * totalTripDays;
    const allowedHours = (totalTripDays * 12) + 2;
+   let extraHours = 0;
    if (pickupDate && pickupTime) {
      try {
        const startDt = parseDateTime(pickupDate, pickupTime);
        const endDt = parseDateTime(returnDate || pickupDate, dropTime || '08:00 PM');
        const diff = Math.max(0, (endDt.getTime() - startDt.getTime()) / (1000 * 60 * 60));
-       tripHours = Math.round(diff * 10) / 10;
-       if (tripHours > allowedHours) {
-         extraHours = Math.ceil(tripHours - allowedHours);
-         durationFare = extraHours * (selectedCar?.extra_hour_rate || 240);
-       }
-     } catch (e) {}
+       if (diff > allowedHours) extraHours = Math.ceil(diff - allowedHours);
+     } catch {
+       // ignore parse errors
+     }
    }
-
+   const hourRate = selectedCar?.extra_hour_rate || 240;
+   const extraCharges = [
+     ['Toll charges', selectedFareBreakdown?.tollCharges],
+     ['Parking charges', selectedFareBreakdown?.parkingCharges],
+     ['Inter-state permit', selectedFareBreakdown?.permitCharges],
+   ].filter(([, v]) => v > 0);
+   const row = 'flex justify-between items-center text-slate-600';
    return (
      <>
-       <div className="flex justify-between items-center text-slate-600">
-         <span>Operational Duty Window (12h/day + 2h buffer)</span>
-         <span className="font-medium text-slate-800">{allowedHours} Hours</span>
+       <div className={row}>
+         <span>Per-km rate</span>
+         <span className="font-semibold text-slate-800">{currency}{rate}/km</span>
        </div>
-       <div className="flex justify-between items-center text-slate-600">
-         <span>Scheduled Trip Duration ({pickupTime} ➔ {dropTime})</span>
-         <span className="font-medium text-slate-800 font-semibold">{tripHours} Hours</span>
+       <div className={row}>
+         <span>Round-trip distance ({fromCity} ⇄ {toCity})</span>
+         <span className="font-medium text-slate-800">~{tripKm.toLocaleString('en-IN')} km</span>
        </div>
-       {extraHours > 0 ? (
-         <div className="flex justify-between items-center text-slate-600">
-           <span>Extra Duration ({extraHours} hrs beyond buffer × {currency}{selectedCar?.extra_hour_rate || 240}/hr)</span>
-           <span className="font-medium text-slate-800 font-semibold">+{currency}{durationFare.toLocaleString('en-IN')}</span>
-         </div>
-       ) : (
-         <div className="flex justify-between items-center text-slate-600">
-           <span>Operational Time Buffer (2 Hours)</span>
-           <span className="font-medium text-emerald-600 font-semibold">Included (Within duty window)</span>
+       {billedKm > tripKm && (
+         <div className={row}>
+           <span>Minimum billing ({selectedCar?.outstation_included_km || 300} km/day × {totalTripDays} day{totalTripDays > 1 ? 's' : ''})</span>
+           <span className="font-medium text-slate-800">{minKm.toLocaleString('en-IN')} km</span>
          </div>
        )}
+       <div className={row}>
+         <span>Distance fare ({billedKm.toLocaleString('en-IN')} km × {currency}{rate})</span>
+         <span className="font-semibold text-slate-800">{currency}{(billedKm * rate).toLocaleString('en-IN')}</span>
+       </div>
+       <div className={row}>
+         <span>Driver allowance ({currency}{selectedCar?.driver_allowance_day || 500}/day × {totalTripDays})</span>
+         <span className="font-semibold text-slate-800">{currency}{da.toLocaleString('en-IN')}</span>
+       </div>
+       {extraHours > 0 && (
+         <div className={row}>
+           <span>Extra hours ({extraHours} hr × {currency}{hourRate})</span>
+           <span className="font-semibold text-slate-800">{currency}{(extraHours * hourRate).toLocaleString('en-IN')}</span>
+         </div>
+       )}
+       {extraCharges.map(([label, v]) => (
+         <div key={label} className={row}>
+           <span>{label}</span>
+           <span className="font-semibold text-slate-800">{currency}{v.toLocaleString('en-IN')}</span>
+         </div>
+       ))}
+       {selectedFareBreakdown?.taxAmount > 0 && (
+         <div className={row}>
+           <span>GST (5%)</span>
+           <span className="font-medium text-slate-800">{currency}{selectedFareBreakdown.taxAmount.toLocaleString('en-IN')}</span>
+         </div>
+       )}
+       <div className="p-2.5 bg-blue-50/60 rounded-xl border border-blue-200/60 text-[11px] text-blue-900 space-y-1 mt-1">
+         <p>• Night driving (10 PM to 6 AM) adds {currency}{selectedCar?.driver_allowance_night || 500} per night.</p>
+         {extraCharges.length === 0 && <p>• Tolls, state permits and parking are paid as per actual receipts.</p>}
+         <p>• How distance and time are counted: see our <Link to="/terms-of-service" className="underline font-semibold">Terms</Link>.</p>
+       </div>
      </>
    );
  })()}
 
  <div className="flex justify-between items-center text-slate-600">
- <span>Driver Day Allowance (Day DA × {totalTripDays} day{totalTripDays > 1 ? 's' : ''})</span>
- <span className="font-medium text-emerald-700">
- +{currency}{(selectedCar?.driver_allowance_day || 500) * totalTripDays}
- </span>
- </div>
- <div className="flex justify-between items-center text-slate-600">
- <span>Driver Night Allowance (Night DA: 10 PM - 6 AM)</span>
- <span className="font-medium text-slate-700">
- {currency}{selectedCar?.driver_allowance_night || 500}/night (Applicable if night travel)
- </span>
- </div>
- <div className="p-2.5 bg-blue-50/60 rounded-xl border border-blue-200/60 text-[11px] text-blue-900 space-y-1 mt-1">
- <p className="font-bold text-slate-800">Operational Breakdown Notes:</p>
- <p>• Standard 30 km (15 km pickup + 15 km drop) and 2-hour garage-to-garage transit buffer is factored into outstation routing.</p>
- <p>• Expressway FastTag tolls, state entry permits, and designated parking fees are payable as per actual government slips/receipts.</p>
- </div>
- </>
- )}
-
- <div className="flex justify-between items-center text-slate-600">
- <span>Fuel & Verified Driver</span>
- <span className="font-medium text-emerald-600">100% Included</span>
+ <span>Fuel & driver</span>
+ <span className="font-medium text-emerald-600">Included</span>
  </div>
 
  {selectedFareBreakdown?.discount > 0 && (
@@ -2381,7 +2328,7 @@ const Booking = () => {
  <span>Included Airport Privileges</span>
  </span>
  <span className="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-300 ">
- {liveFares[vehicleTiers.find(t => t.car?._id === selectedCar._id)?.tierId]?.airport?.free_wait || 45} Mins Complimentary Wait
+ {liveFares[vehicleTiers.find(t => t.car?._id === selectedCar._id)?.tierId]?.airport?.free_wait || 30} Mins Complimentary Wait
  </span>
  </div>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-emerald-800 font-medium">
@@ -2510,7 +2457,7 @@ const Booking = () => {
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-semibold text-slate-800">Payment Option</label>
                     <span className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
-                      <Icons.Shield className="w-3 h-3" /> 100% Secure & Regulated
+                      <Icons.Shield className="w-3 h-3" /> Secure payment
                     </span>
                   </div>
 
@@ -2554,7 +2501,7 @@ const Booking = () => {
                         <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">GST Invoice</span>
                       </div>
                       <span className="text-[11px] text-slate-500 mt-1 font-normal">
-                        Instant driver priority, instant digital GST invoice & 100% refund guarantee.
+                        Pay by UPI, card or NetBanking. Refunds follow our cancellation policy.
                       </span>
                     </button>
                   </div>
@@ -2576,7 +2523,7 @@ const Booking = () => {
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-slate-700 font-medium">Selected:</span>
                           <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs">
-                            {selectedGateway === 'razorpay' ? 'Razorpay (Cards, NetBanking, UPI)' : selectedGateway === 'phonepe' ? 'PhonePe UPI & QR' : 'Google Pay Direct UPI'}
+                            Razorpay (UPI, Cards, NetBanking)
                           </span>
                         </div>
                         <button
@@ -2645,7 +2592,7 @@ const Booking = () => {
  },
  {
  q: "Are toll taxes, parking fees, and driver allowances included?",
- a: "Our pricing is 100% transparent with clear itemized breakups. Driver day allowances are included in your tariff. Highway expressway tolls, state permits, and airport parking fees are payable as per actual government slips and FastTag records with zero markup."
+ a: "Every fare has a clear itemised breakup. Driver day allowances are included in your tariff. Highway expressway tolls, state permits, and airport parking fees are payable as per actual government slips and FastTag records with zero markup."
  }
  ]}
  />
@@ -2665,7 +2612,7 @@ const Booking = () => {
                     Select Online Payment Method
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Amount Payable: <span className="font-extrabold text-blue-600">{currency}{getFinalPrice().toLocaleString('en-IN')}</span> (100% Refundable)
+                    Amount Payable: <span className="font-extrabold text-blue-600">{currency}{getFinalPrice().toLocaleString('en-IN')}</span> (refunds as per cancellation policy)
                   </p>
                 </div>
               </div>
@@ -2732,73 +2679,9 @@ const Booking = () => {
                 </div>
               </div>
 
-              {/* Option 2: Direct UPI (GPay / PhonePe / QR) */}
-              <div
-                onClick={() => setSelectedGateway('gpay')}
-                className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex items-start justify-between ${
-                  selectedGateway === 'gpay'
-                    ? 'border-emerald-600 bg-emerald-50/40 ring-1 ring-emerald-500 shadow-xs'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
-                    <img src="/payment-logos/upi.svg" alt="UPI" className="h-4 w-auto max-w-[28px] object-contain" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900">Direct UPI (Google Pay, PhonePe, Paytm)</span>
-                      <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded">Instant 0% Fee</span>
-                    </div>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Fast 1-click mobile authorization or scan dynamic QR code.
-                    </p>
-                    <div className="flex items-center gap-1.5 mt-2">
-                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
-                        <img src="/payment-logos/gpay.svg" alt="GPay" className="h-3 w-auto object-contain" />
-                      </div>
-                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
-                        <img src="/payment-logos/phonepe.svg" alt="PhonePe" className="h-3 w-auto object-contain" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
-                  selectedGateway === 'gpay' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'
-                }`}>
-                  {selectedGateway === 'gpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                </div>
-              </div>
-
-              {/* Option 3: PhonePe Direct PG */}
-              <div
-                onClick={() => setSelectedGateway('phonepe')}
-                className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex items-start justify-between ${
-                  selectedGateway === 'phonepe'
-                    ? 'border-purple-600 bg-purple-50/40 ring-1 ring-purple-500 shadow-xs'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
-                    <img src="/payment-logos/phonepe.svg" alt="PhonePe" className="h-4 w-auto max-w-[28px] object-contain" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900">PhonePe Gateway</span>
-                      <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">UPI Auto-Detect</span>
-                    </div>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Directly opens PhonePe on mobile or shows instant QR on desktop.
-                    </p>
-                  </div>
-                </div>
-                <div className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
-                  selectedGateway === 'phonepe' ? 'border-purple-600 bg-purple-600 text-white' : 'border-slate-300'
-                }`}>
-                  {selectedGateway === 'phonepe' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                </div>
-              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Google Pay, PhonePe, Paytm and every other UPI app work inside the Razorpay checkout.
+              </p>
             </div>
 
             {/* Modal Footer */}
@@ -2810,11 +2693,11 @@ const Booking = () => {
                 type="button"
                 onClick={() => {
                   setShowPaymentModal(false);
-                  toast.success(`Selected ${selectedGateway.toUpperCase()} payment method`);
+                  toast.success('Razorpay selected: pay by UPI, card or NetBanking');
                 }}
                 className="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
               >
-                Continue with {selectedGateway === 'razorpay' ? 'Razorpay' : selectedGateway === 'phonepe' ? 'PhonePe' : 'Google Pay'}
+                Continue with Razorpay
               </button>
             </div>
           </div>

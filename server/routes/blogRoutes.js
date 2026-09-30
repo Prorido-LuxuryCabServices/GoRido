@@ -6,7 +6,10 @@ import {
     saveBlog,
     deleteBlog
 } from "../controllers/blogController.js";
-import { protect } from "../middleware/auth.js";
+import { protect, authorizeRoles } from "../middleware/auth.js";
+
+// Admin panel endpoints: logged in AND owner/admin role
+const adminOnly = [protect, authorizeRoles("owner", "admin")];
 
 const blogRouter = express.Router();
 
@@ -15,8 +18,8 @@ blogRouter.get("/", getPublishedBlogs);
 blogRouter.get("/post/:slug", getBlogBySlug);
 
 // Admin routes
-blogRouter.get("/admin/all", protect, getAllBlogs);
-blogRouter.post("/admin/save", protect, saveBlog);
-blogRouter.delete("/admin/:id", protect, deleteBlog);
+blogRouter.get("/admin/all", adminOnly, getAllBlogs);
+blogRouter.post("/admin/save", adminOnly, saveBlog);
+blogRouter.delete("/admin/:id", adminOnly, deleteBlog);
 
 export default blogRouter;

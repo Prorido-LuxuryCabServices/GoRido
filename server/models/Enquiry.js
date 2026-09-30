@@ -9,6 +9,8 @@ const enquirySchema = new mongoose.Schema({
     subject: { type: String, required: true },
     message: { type: String, required: true },
     serviceType: { type: String, default: "general" },
+    // Page the form was sent from (e.g. /contact, /business-enquiry), shown in the admin panel
+    sourcePage: { type: String, default: "" },
     status: {
         type: String,
         enum: ["new", "in_review", "contacted", "estimate_sent", "converted", "resolved"],

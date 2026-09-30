@@ -435,7 +435,7 @@ const Login = () => {
                   </p>
                   <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>100% Commercial Tourist Cab Guarantee</span>
+                    <span>Commercial tourist-permit cabs</span>
                   </div>
                 </motion.div>
               )}

@@ -113,7 +113,7 @@ const Influencers = () => {
         message: `Creator: ${form.creatorName} | Platform: ${form.platform} | Handle: ${form.socialHandle} | Followers: ${form.followerCount} | Niche: ${form.niche} | City: ${form.city} | Collaboration Pitch: ${form.pitch || 'N/A'}`
       };
 
-      const { data } = await axios.post('/api/enquiry/create', payload);
+      const { data } = await axios.post('/api/enquiry/create', { ...payload, sourcePage: window.location.pathname });
       if (data.success) {
         toast.success(data.message || 'Collaboration request submitted! Our brand partnerships team will review your profile and reach out.');
         setForm(initialForm);

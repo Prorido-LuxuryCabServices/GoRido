@@ -32,6 +32,7 @@ import { fallbackOnce } from '../utils/imageFallback';
 import SEO from '../components/SEO';
 import PresenceBgPattern from '../components/PresenceBgPattern';
 import { allCitiesData, regionalCategories, executivePromiseList } from '../data/citiesData';
+import { ROUTE_CITIES_BY_STATE, cityName, cityPagePath, routesFrom } from '../data/routeCatalog';
 import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
@@ -159,7 +160,7 @@ const OurPresence = () => {
  return (
  <div className="w-full bg-slate-50/50 min-h-screen font-sans text-slate-900 antialiased selection:bg-primary selection:text-white">
  <SEO
- title="Cities We Serve - 100 Cities | Pan-India Executive Mobility"
+ title="Cities We Serve - 100 Cities | GoRido Cabs with Driver"
  description="Explore GoRido's executive driver network operating across 100 premier cities in India. Verified drivers, luxury fleets, and transparent pricing nationwide."
  keywords="GoRido cities, car rental India, outstation cabs 100 cities, airport transfers Bengaluru Mumbai Delhi, corporate driver India"
  />
@@ -280,7 +281,7 @@ const OurPresence = () => {
  </section>
 
  {/* =========================================================================
- SECTION 2: PRIMARY TIER-1 CHAUFFEUR HUBS (6 Hero Hub Cards)
+ SECTION 2: PRIMARY TIER-1 DRIVER HUBS (6 Hero Hub Cards)
  ========================================================================= */}
  <section className="w-full bg-slate-100/60 py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200 ">
  <div className="max-w-7xl mx-auto space-y-8">
@@ -377,6 +378,30 @@ const OurPresence = () => {
  </div>
  </TiltCard>
  </BlurRevealItem>
+ ))}
+ </div>
+ </div>
+ </section>
+
+ {/* =========================================================================
+ BROWSE BY STATE: India → state → city → routes (every city links to its routes page)
+ ========================================================================= */}
+ <section id="cities-by-state" className="w-full py-14 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200/70">
+ <div className="max-w-7xl mx-auto">
+ <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Outstation Cabs by State</h2>
+ <p className="text-sm text-slate-600 mt-1.5">Pick your pickup city to see every round trip we run from it.</p>
+ <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+ {Object.entries(ROUTE_CITIES_BY_STATE).map(([state, cities]) => (
+ <div key={state}>
+ <h3 className="text-xs font-bold uppercase tracking-wider text-[#1D61F2]">{state}</h3>
+ <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5">
+ {cities.map((key) => (
+ <Link key={key} to={cityPagePath(key)} className="text-sm text-slate-700 hover:text-primary hover:underline">
+ {cityName(key)} <span className="text-slate-400">({routesFrom(key).length})</span>
+ </Link>
+ ))}
+ </div>
+ </div>
  ))}
  </div>
  </div>
@@ -583,7 +608,7 @@ const OurPresence = () => {
  </div>
  <div>
  <h4 className="font-bold text-base text-white">Uniform Nationwide Fares</h4>
- <p className="text-xs text-slate-300 mt-1">Zero peak surges. Fixed corporate and airport transit fares in all 100 connected cities.</p>
+ <p className="text-xs text-slate-300 mt-1">No rush-hour surges. Fares are fixed once you book, for corporate and airport trips in all 100 connected cities.</p>
  </div>
  </div>
  <div className="flex items-start gap-4">
@@ -623,15 +648,14 @@ const OurPresence = () => {
  <div className="lg:col-span-7 space-y-6">
  <div>
  <span className="text-xs font-bold uppercase tracking-wider text-primary ">
- Uniform Service Guarantee
+ Same Service in Every City
  </span>
  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
  The GoRido National Executive Promise
  </h2>
  <p className="text-sm text-slate-600 mt-2 leading-relaxed">
- Whether arriving on an international redeye into Mumbai or stepping out from a
- business roundtable in Gurugram, our service blueprint guarantees absolute
- parity across all 100 cities.
+ Whether you land late at night in Mumbai or leave an office in Gurugram, you get
+ the same verified drivers, clean cabs and clear fares in all 100 cities.
  </p>
  </div>
 
@@ -655,7 +679,7 @@ const OurPresence = () => {
  <div>
  <h4 className="text-sm font-bold text-slate-900 ">Uniformed Drivers</h4>
  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
- 100% background-checked, English-fluent drivers in executive attire with signboards.
+ Background-checked, experienced drivers in executive attire with signboards.
  </p>
  </div>
  </BlurRevealItem>
@@ -677,7 +701,7 @@ const OurPresence = () => {
  <Sparkles size={20} />
  </div>
  <div>
- <h4 className="text-sm font-bold text-slate-900 ">Pristine Sanitized Fleet</h4>
+ <h4 className="text-sm font-bold text-slate-900 ">Pristine Clean Fleet</h4>
  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
  Bottled spring water, wet tissues, Wi-Fi hotspots, and phone cables.
  </p>
@@ -713,7 +737,7 @@ const OurPresence = () => {
  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-all shadow-md active:scale-98"
  >
  <MessageCircle size={18} />
- <span>Chat with WhatsApp VIP Concierge</span>
+ <span>Chat on WhatsApp</span>
  </a>
 
  <Link
@@ -725,12 +749,14 @@ const OurPresence = () => {
  </Link>
 
  <p className="text-center text-xs text-slate-400 pt-1">
- Direct concierge phone:{' '}
+ Questions?{' '}
  <a
- href="tel:+919873041678"
+ href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking."
+ target="_blank"
+ rel="noopener noreferrer"
  className="text-blue-400 hover:underline font-semibold"
  >
- +91 9873041678
+ Chat on WhatsApp
  </a>
  </p>
  </div>

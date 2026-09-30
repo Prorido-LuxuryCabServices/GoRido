@@ -44,6 +44,9 @@ const ManagePricing = () => {
     driverAllowance: 300,
     nightCharge: 250,
     gstPercentage: 5,
+    tollCharge: 0,
+    parkingCharge: 0,
+    permitCharge: 0,
     description: '',
     isActive: true
   };
@@ -127,7 +130,10 @@ const ManagePricing = () => {
         perHourRate: Number(ruleForm.perHourRate),
         driverAllowance: Number(ruleForm.driverAllowance),
         nightCharge: Number(ruleForm.nightCharge),
-        gstPercentage: Number(ruleForm.gstPercentage)
+        gstPercentage: Number(ruleForm.gstPercentage),
+        tollCharge: Number(ruleForm.tollCharge) || 0,
+        parkingCharge: Number(ruleForm.parkingCharge) || 0,
+        permitCharge: Number(ruleForm.permitCharge) || 0
       };
 
       const { data } = await axios.post('/api/pricing/rules/save', payload);
@@ -1011,6 +1017,39 @@ const ManagePricing = () => {
                     type="number"
                     value={ruleForm.nightCharge}
                     onChange={(e) => setRuleForm({ ...ruleForm, nightCharge: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-borderColor text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Toll Charges per Trip ({currency})</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={ruleForm.tollCharge ?? 0}
+                    onChange={(e) => setRuleForm({ ...ruleForm, tollCharge: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-borderColor text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Parking Charges per Trip ({currency})</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={ruleForm.parkingCharge ?? 0}
+                    onChange={(e) => setRuleForm({ ...ruleForm, parkingCharge: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-borderColor text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Inter-State Permit per Trip ({currency})</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={ruleForm.permitCharge ?? 0}
+                    onChange={(e) => setRuleForm({ ...ruleForm, permitCharge: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-borderColor text-xs"
                   />
                 </div>

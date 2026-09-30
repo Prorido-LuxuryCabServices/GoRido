@@ -8,7 +8,7 @@ export const cityRoutes = [
     expressway: 'Yamuna Expressway (6-lane speedway)',
     tollEstimate: '₹415 (Yamuna Expressway one-way)',
     overview:
-      'Book a reliable and comfortable Delhi to Agra 2-way round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with standard 300 km/day base, 30 km garage buffer, verified commercial drivers, and instant confirmation.',
+      'Book a reliable and comfortable Delhi to Agra 2-way round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with standard 300 km/day base, verified commercial drivers, and instant confirmation.',
     startingPrice: 5400,
     tariffs: [
       { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', rate: 18, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
@@ -25,11 +25,11 @@ export const cityRoutes = [
     faqs: [
       {
         q: 'How is the fare calculated for Delhi to Agra round-trip cab?',
-        a: 'GoRido outstation packages follow standard 2-way round-trip calculation (2 × 230 km = 460 km + 30 km garage buffer = 490 km total). Sedan base starts at ₹18/km with standard 300 km/day package and ₹500 Day Driver Allowance.',
+        a: 'GoRido outstation packages follow standard 2-way round-trip calculation (2 × 230 km = 460 km road distance, plus local pickup and drop). Sedan rate is ₹18/km with standard 300 km/day package and ₹500 Day Driver Allowance.',
       },
       {
         q: 'Is toll tax included in the fare?',
-        a: 'Base fares cover the vehicle, included package kilometers, garage buffer, and driver allowance. Yamuna Expressway and state entrance tolls are itemized transparently during booking.',
+        a: 'The fare covers the car, fuel, kilometres and driver allowance. Yamuna Expressway and state entrance tolls are itemized transparently during booking.',
       },
       {
         q: 'Can I request a pickup directly from Delhi Airport (DEL)?',
@@ -46,7 +46,7 @@ export const cityRoutes = [
     expressway: 'Delhi-Mumbai Expressway / NH 48',
     tollEstimate: '₹550',
     overview:
-      'Experience royal Rajasthan with GoRido’s 2-way round-trip cab service from Delhi to Jaipur. Cruise on the new Delhi-Mumbai Expressway with door-to-door pickup and drop-off, 30 km garage buffer, and 2-hour duty window.',
+      'Experience royal Rajasthan with GoRido’s 2-way round-trip cab service from Delhi to Jaipur. Cruise on the new Delhi-Mumbai Expressway with door-to-door pickup and drop-off.',
     startingPrice: 5400,
     tariffs: [
       { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', rate: 18, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
@@ -67,7 +67,7 @@ export const cityRoutes = [
       },
       {
         q: 'Can I book a same-day or multi-day round trip?',
-        a: 'Yes! GoRido offers 2-way round-trip packages with standard 300 km/day quota, 30 km garage buffer, and flexible local sightseeing.',
+        a: 'Yes! GoRido offers 2-way round-trip packages with a standard 300 km/day minimum and flexible local sightseeing.',
       },
     ],
   },
@@ -97,7 +97,7 @@ export const cityRoutes = [
     faqs: [
       {
         q: 'How is the Mumbai to Pune round-trip taxi fare calculated?',
-        a: 'Mumbai to Pune round-trip covers 2 × 155 km = 310 km + 30 km garage buffer = 340 km. Billed at 300 km/day base plus 40 extra km and driver allowance.',
+        a: 'Mumbai to Pune round trip is 2 × 155 km = 310 km of road distance plus local pickup and drop, billed per km (minimum 300 km/day) plus driver allowance.',
       },
       {
         q: 'Do you offer pickup from Mumbai Airport (BOM)?',

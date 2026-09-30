@@ -19,7 +19,9 @@ import {
     deleteVendor,
     toggleVendorWhitelist,
     bulkImportVendors,
-    toggleCustomerWhitelist
+    toggleCustomerWhitelist,
+    addCustomer,
+    bulkImportCustomers
 } from "../controllers/ownerController.js";
 import { protect, authorizeRoles } from "../middleware/auth.js";
 import upload from "../middleware/multer.js";
@@ -34,6 +36,8 @@ ownerRouter.post('/vendors/delete', protect, authorizeRoles('owner', 'admin'), d
 ownerRouter.post('/vendors/toggle-whitelist', protect, authorizeRoles('owner', 'admin'), toggleVendorWhitelist);
 ownerRouter.post('/vendors/bulk-import', protect, authorizeRoles('owner', 'admin'), bulkImportVendors);
 ownerRouter.post('/customers/toggle-whitelist', protect, authorizeRoles('owner', 'admin'), toggleCustomerWhitelist);
+ownerRouter.post('/customers/add', protect, authorizeRoles('owner', 'admin'), addCustomer);
+ownerRouter.post('/customers/bulk-import', protect, authorizeRoles('owner', 'admin'), bulkImportCustomers);
 
 // Access Request Routes (any authenticated user can request)
 ownerRouter.post('/request-access', protect, requestOwnerAccess);

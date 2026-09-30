@@ -95,7 +95,7 @@ const AIChatBooking = () => {
           ...prev,
           {
             sender: 'ai',
-            text: res.data?.message || 'Sorry, I could not complete your request. Please try again or reach our team at +91 9873041678.'
+            text: res.data?.message || 'Sorry, I could not complete your request. Please try again or message us on WhatsApp.'
           }
         ]);
       }
@@ -191,12 +191,12 @@ const AIChatBooking = () => {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 hover:from-primary-dull hover:to-blue-700 text-white rounded-full shadow-xl shadow-primary/30 border border-white/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          aria-label="Toggle GoRido Trip Concierge"
+          aria-label="Toggle GoRido chat assistant"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
           <MessageSquare size={16} className="text-white" />
           <span className="text-xs font-semibold tracking-wide hidden sm:inline">
-            {isOpen ? 'Close Concierge' : '24x7 Trip Concierge'}
+            {isOpen ? 'Close Chat' : 'Ask GoRido'}
           </span>
           <span className="text-xs font-semibold tracking-wide sm:hidden">
             {isOpen ? 'Close' : 'Trip Helpdesk'}
@@ -222,7 +222,7 @@ const AIChatBooking = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-xs font-bold text-white tracking-wide">GoRido Trip Concierge</h3>
+                    <h3 className="text-xs font-bold text-white tracking-wide">GoRido Trip Help</h3>
                     <span className="text-[9px] px-1.5 py-0.5 bg-emerald-500/80 text-white font-semibold rounded-full tracking-wider">
                       24/7 Live
                     </span>

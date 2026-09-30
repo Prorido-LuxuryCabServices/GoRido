@@ -214,7 +214,7 @@ const CarDetails = () => {
                     {car.brand} {car.model}
                   </h1>
                   <p className="mt-1 text-sm text-gray-500 font-normal">
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mr-2">✓ Sanitized &amp; AC Guaranteed</span> {segment.tagline}
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mr-2">✓ Clean &amp; AC</span> {segment.tagline}
                   </p>
                 </div>
               );
@@ -270,7 +270,7 @@ const CarDetails = () => {
                     {currency}{car.airport_base_price || (car.category === 'Sedan' ? 2985 : car.category === 'SUV' ? 3485 : 4285)}
                   </p>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">All-Inclusive</span>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Incl. GST</span>
               </div>
               <div className="mt-2.5 text-xs text-primary font-semibold flex items-center justify-between">
                 <span>Round-Trip Outstation:</span>
@@ -307,7 +307,7 @@ const CarDetails = () => {
               <div className="p-3.5 rounded-xl bg-light/60 text-xs text-gray-600 space-y-1.5 border border-borderColor/60">
                 <div className="flex justify-between">
                   <span>Driver & Fuel:</span>
-                  <span className="font-semibold text-emerald-700">100% Included</span>
+                  <span className="font-semibold text-emerald-700">Included</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Toll & Taxes:</span>

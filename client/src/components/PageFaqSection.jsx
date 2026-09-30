@@ -85,17 +85,19 @@ const PageFaqSection = ({
         <div className="text-center sm:text-left">
           <p className="font-bold text-sm text-slate-900">Still have questions?</p>
           <p className="text-xs text-slate-500 mt-0.5">
-            Our 24/7 dedicated mobility concierge desk is always available to help.
+            Our booking team is on WhatsApp 24x7.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href="tel:+919873041678"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50 hover:border-blue-300 transition shadow-2xs"
+            href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50 hover:border-emerald-300 transition shadow-2xs"
           >
-            <Phone className="w-3.5 h-3.5 text-blue-600" />
-            <span>Call +91 98765 43210</span>
+            <Phone className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Chat on WhatsApp</span>
           </a>
           <Link
             to={ctaLink}

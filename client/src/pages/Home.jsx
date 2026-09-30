@@ -1,15 +1,10 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
 import StoryScroller from '../components/StoryScroller';
-import HowItWorks from '../components/HowItWorks';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
-import PopularRoutesAirports from '../components/PopularRoutesAirports';
-import ServiceCards from '../components/ServiceCards';
 import FeaturedSection from '../components/FeaturedSection';
-import FleetSegmentsShowcase from '../components/FleetSegmentsShowcase';
-import Testimonial from '../components/Testimonial';
 import HomeFaqSection from '../components/HomeFaqSection';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
@@ -81,11 +76,8 @@ const Home = () => {
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
  <HomeTrustFeatures />
 
- {/* 8-Segment Fleet Hierarchy Showcase */}
- <FleetSegmentsShowcase />
-
  {/* Transparent Pricing Engine Section */}
- <section id="pricing" className="relative scroll-mt-28 py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-slate-50/70 via-blue-50/20 to-white border-y border-slate-100 ">
+ <section id="pricing" className="relative scroll-mt-28 py-12 lg:py-16 overflow-hidden bg-gradient-to-b from-slate-50/70 via-blue-50/20 to-white border-y border-slate-100 ">
  <span id="pricing-engine" className="absolute -top-28 left-0 opacity-0 pointer-events-none" aria-hidden="true" />
  {/* ============================================================ */}
  {/* TOP-LEFT BACKGROUND PATTERN: Financial Clarity & Gauge Arcs */}
@@ -228,15 +220,15 @@ const Home = () => {
  </div>
  </BlurRevealItem>
 
- {/* Card 2: Free Kilometres Included */}
+ {/* Card 2: Minimum billing explained */}
  <BlurRevealItem index={1} className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-blue-200/50 transition-all">
  <div className="w-11 h-11 rounded-2xl bg-blue-100/80 flex items-center justify-center shrink-0 text-[#1D61F2] ">
  <MapPin size={20} className="fill-[#1D61F2] text-[#1D61F2] " />
  </div>
  <div>
- <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Free Kilometres Included</h3>
+ <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">300 km/day Minimum, Stated Upfront</h3>
  <p className="text-xs sm:text-[13px] text-slate-500 mt-1 leading-relaxed">
- Every package comes with free distance upfront. Extra km rates only apply if you travel further.
+ Outstation trips bill at least 300 km per day. Beyond that you pay the same per-km rate, nothing extra.
  </p>
  </div>
  </BlurRevealItem>
@@ -287,7 +279,7 @@ const Home = () => {
  <div className="flex items-center justify-between gap-4 mb-6">
  <div>
  <h3 className="font-extrabold text-slate-900 text-xl sm:text-2xl tracking-tight">
- Fixed Outstation Fare Card
+ Outstation Rate Card
  </h3>
  <p className="text-xs sm:text-[13px] text-slate-400 mt-1 font-medium">
  Fixed per-km rate &amp; driver allowance (Day DA &amp; Night DA)
@@ -364,20 +356,6 @@ const Home = () => {
  </div>
  </div>
  </section>
-
- {/* Services Grid Showcase */}
- <ServiceCards />
-
- {/* Popular Intercity Routes & Airport Hubs */}
- <PopularRoutesAirports />
-
- {/* How It Works - 4 Simple Steps */}
- <HowItWorks />
-
- {/* Customer Testimonials */}
- <div id="testimonials" className="scroll-mt-24">
- <Testimonial />
- </div>
 
  {/* Frequently Asked Questions */}
  <div id="faq" className="scroll-mt-24">

@@ -49,7 +49,7 @@ const About = () => {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About GoRido Premium Cabs",
-    "description": "GoRido Premium Cabs was founded to make outstation and city travel reliable, comfortable, and 100% transparent. No hidden surge fees, no dead-mileage markups."
+    "description": "GoRido Premium Cabs was founded to make outstation and city travel reliable, comfortable, and transparent. No hidden surge fees, no dead-mileage markups."
   };
 
   return (
@@ -102,7 +102,7 @@ const About = () => {
                     Designed for Travelers Who Value Comfort &amp; Time.
                   </h3>
                   <p className="text-xs sm:text-sm text-[#334155] font-medium mt-2 leading-relaxed">
-                    Every GoRido trip is backed by verified professional highway drivers, sanitized vehicles, live GPS monitoring, and round-the-clock concierge support.
+                    Every GoRido trip is backed by verified professional highway drivers, clean vehicles, live GPS monitoring, and round-the-clock concierge support.
                   </p>
                 </div>
 
@@ -175,7 +175,7 @@ const About = () => {
 
                 {/* Subtitle */}
                 <p className="text-xs sm:text-sm text-[#334155] font-medium leading-relaxed mb-4 font-['Inter',sans-serif]">
-                  GoRido was founded with a singular purpose: to make outstation and city travel reliable, comfortable, and 100% transparent. No hidden surge fees, no dead-mileage markups.
+                  GoRido was founded with a singular purpose: to make outstation and city travel reliable, comfortable, and transparent. No hidden surge fees, no dead-mileage markups.
                 </p>
 
                 {/* 4 Executive Assurance Pills - Fills the card with high-value info */}
@@ -190,7 +190,7 @@ const About = () => {
                   </div>
                   <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
                     <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
-                    <span>Sanitized Executive Fleet</span>
+                    <span>Clean Executive Fleet</span>
                   </div>
                   <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/60 backdrop-blur-md border border-white/70 text-xs font-semibold text-slate-800 shadow-2xs">
                     <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
@@ -223,7 +223,7 @@ const About = () => {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#006c49]"></span>
                     </span>
-                    <span>Zero Surge Guarantee</span>
+                    <span>Fare Fixed at Booking</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="text-[#006c49] w-4 h-4" />
@@ -289,11 +289,11 @@ const About = () => {
               </div>
             </div>
 
-            {/* Bento Card 2 (Featured with Zero Cancellation Badge) */}
+            {/* Bento Card 2 (Featured) */}
             <div className="bg-gradient-to-b from-[#EEF4FF] to-white rounded-3xl p-8 border-2 border-blue-200 shadow-ambient-blue relative overflow-hidden hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
               <div className="absolute top-4 right-4 bg-[#006c49] text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Zero Cancellation</span>
+                <span>Clear Policy</span>
               </div>
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-[#2563eb] text-white flex items-center justify-center mb-6 shadow-md shadow-blue-500/20">
@@ -462,7 +462,7 @@ const About = () => {
                   </div>
                 </div>
                 <h3 className="text-xl font-bold text-[#131b2e] mb-3 font-['Plus_Jakarta_Sans',sans-serif]">
-                  Sanitized & Maintained Fleet
+                  Clean & Maintained Fleet
                 </h3>
                 <p className="text-sm text-[#434655] mb-6 leading-relaxed">
                   Every vehicle is inspected before every trip, so you always get a clean, safe, and well-maintained cab.
@@ -475,7 +475,7 @@ const About = () => {
                 </li>
                 <li className="flex items-center gap-2 text-sm">
                   <Check className="text-[#006c49] w-4 h-4 shrink-0" />
-                  <span>Deep pre-trip cabin sanitization</span>
+                  <span>Cabin cleaned before every trip</span>
                 </li>
                 <li className="flex items-center gap-2 text-sm">
                   <Check className="text-[#006c49] w-4 h-4 shrink-0" />
@@ -705,11 +705,13 @@ const About = () => {
                 Book Outstation Cab
               </Link>
               <a
-                href="tel:+919873041678"
+                href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking."
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-6 py-4 rounded-xl border border-white/40 text-white font-bold text-sm hover:bg-white/10 transition-all duration-200 flex items-center gap-2"
               >
                 <Phone className="w-4 h-4" />
-                <span>+91 9873041678</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

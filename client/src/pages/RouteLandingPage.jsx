@@ -1,21 +1,26 @@
 import React, { useMemo } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
-import { cityRoutes } from '../data/cityRoutesData';
 import { useAppContext } from '../context/AppContext';
 import { RouteCorridorPattern } from '../components/ContextualBgPatterns';
 import { calculateOutstationFare } from '../utils/pricingEngine';
+import { findRoute, routesFrom, cityName, cityPagePath } from '../data/routeCatalog';
+import NotFound from './NotFound';
 
 const RouteLandingPage = () => {
   const { slug } = useParams();
+  const route = useMemo(() => findRoute(slug), [slug]);
+  // Unknown routes get a real 404 instead of silently showing another route's page
+  if (!route) return <NotFound />;
+  // Old spellings (bangalore-to-mysore, agra-to-delhi) land on the one canonical URL
+  if (route.slug !== slug) return <Navigate to={`/route/${route.slug}`} replace />;
+  return <RoutePage route={route} />;
+};
+
+const RoutePage = ({ route }) => {
   const navigate = useNavigate();
   const { currency } = useAppContext();
-
-  const route = useMemo(() => {
-    return cityRoutes.find((r) => r.slug === slug) || cityRoutes[0];
-  }, [slug]);
 
   const breadcrumbs = [
     { name: 'Services', url: '/services' },
@@ -60,7 +65,7 @@ const RouteLandingPage = () => {
     return [serviceSchema, faqSchema];
   }, [route]);
 
-  const handleBookNow = (categoryName) => {
+  const handleBookNow = () => {
     navigate(
       `/booking?serviceType=outstation_roundtrip&from=${encodeURIComponent(
         route.fromCity
@@ -72,8 +77,8 @@ const RouteLandingPage = () => {
     <main className="relative overflow-hidden bg-light/30 pb-20">
       <RouteCorridorPattern />
       <SEO
-        title={`${route.fromCity} to ${route.toCity} 2-Way Cab Booking from ${currency}${route.startingPrice} | GoRido`}
-        description={`Book verified 2-way round-trip cabs from ${route.fromCity} to ${route.toCity} via ${route.expressway}. Transparent billing with 30 km garage buffer, 2-hour duty buffer, and commercial yellow-plate fleet.`}
+        title={`${route.fromCity} to ${route.toCity} Cab (Round Trip) from ₹18/km | GoRido`}
+        description={`Book a ${route.fromCity} to ${route.toCity} round-trip cab with driver. Per-km fare from ₹18/km, 300 km/day minimum, driver allowance shown upfront, tolls at actuals.`}
         breadcrumbs={breadcrumbs}
         schema={schemas}
       />
@@ -85,7 +90,7 @@ const RouteLandingPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mt-6">
           <div className="lg:col-span-7">
             <span className="text-primary text-xs font-bold uppercase tracking-widest px-3 py-1 bg-primary/10 rounded-full inline-block">
-              Expressway Outstation Corridor
+              Outstation Round Trip
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mt-3 leading-tight">
               {route.fromCity} to <span className="text-primary">{route.toCity} Cab</span>
@@ -97,7 +102,7 @@ const RouteLandingPage = () => {
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8">
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">
-                <span className="text-xs text-gray-400 block font-medium">Highway Distance</span>
+                <span className="text-xs text-gray-400 block font-medium">One-way Distance</span>
                 <span className="text-base font-extrabold text-gray-900">{route.distanceKm} KM</span>
               </div>
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">
@@ -109,8 +114,8 @@ const RouteLandingPage = () => {
                 <span className="text-base font-extrabold text-primary">{currency}{route.startingPrice}</span>
               </div>
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">
-                <span className="text-xs text-gray-400 block font-medium">Garage Buffer</span>
-                <span className="text-base font-extrabold text-emerald-600">+30 KM / 2 HR</span>
+                <span className="text-xs text-gray-400 block font-medium">Sedan Rate</span>
+                <span className="text-base font-extrabold text-emerald-600">{currency}18 / km</span>
               </div>
             </div>
 
@@ -119,32 +124,32 @@ const RouteLandingPage = () => {
                 onClick={() => handleBookNow()}
                 className="px-7 py-3.5 bg-primary hover:bg-primary-dull text-white text-sm font-bold rounded-xl shadow-lg transition duration-200 cursor-pointer"
               >
-                Instant Book This Route ➔
+                Book This Round Trip ➔
               </button>
               <Link
-                to="/services"
+                to={cityPagePath(route.fromKey)}
                 className="px-6 py-3.5 bg-white border border-borderColor hover:border-primary text-gray-700 hover:text-primary text-sm font-semibold rounded-xl transition"
               >
-                Explore Other Cities
+                More Cabs from {cityName(route.fromKey)}
               </Link>
             </div>
           </div>
 
           {/* Highlights Card */}
           <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-borderColor shadow-lg">
-            <h3 className="text-base font-bold text-gray-900 mb-4">Route Highlights & Expressway Info</h3>
+            <h3 className="text-base font-bold text-gray-900 mb-4">Route Info</h3>
             <ul className="space-y-3.5 text-xs sm:text-sm text-gray-600">
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">🛣️</span>
-                <span><strong>Expressway:</strong> {route.expressway}</span>
+                <span><strong>Road:</strong> {route.expressway}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">🏷️</span>
-                <span><strong>Toll Estimate:</strong> {route.tollEstimate}</span>
+                <span><strong>Tolls:</strong> {route.tollEstimate}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">⭐</span>
-                <span><strong>Drivers:</strong> Commercial highway certified & GPS tracked 24/7</span>
+                <span><strong>Drivers:</strong> Verified, experienced highway drivers</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-primary font-bold">🛡️</span>
@@ -152,9 +157,10 @@ const RouteLandingPage = () => {
               </li>
             </ul>
 
+            {route.popularStops?.length > 0 && (
             <div className="mt-6 pt-4 border-t border-borderColor">
               <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-2">
-                Popular Sightseeing Stops Along Route
+                Popular Stops Along the Way
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {route.popularStops.map((stop, i) => (
@@ -167,6 +173,7 @@ const RouteLandingPage = () => {
                 ))}
               </div>
             </div>
+            )}
           </div>
         </div>
       </section>
@@ -175,10 +182,10 @@ const RouteLandingPage = () => {
       <section className="px-6 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-            {route.fromCity} to {route.toCity} <span className="text-primary">Taxi Fare Card</span>
+            {route.fromCity} to {route.toCity} <span className="text-primary">Fare Card</span>
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-2">
-            Deterministic 2-way round-trip fares with standard 300 km/day base, +30 km garage buffer, and +2 hour operational window.
+            Estimated round-trip fares ({route.days} day{route.days > 1 ? 's' : ''}): per-km rate with a 300 km/day minimum, plus driver allowance and 5% GST. Tolls are paid at actuals.
           </p>
         </div>
 
@@ -191,8 +198,10 @@ const RouteLandingPage = () => {
                 driver_allowance_day: t.dayDA || 500,
               },
               distanceKm: route.distanceKm,
-              days: 1,
+              days: route.days,
             });
+            // same rounding as the server: GST on the subtotal, added on top
+            const estimate = calculated.subtotal + Math.round(calculated.subtotal * 0.05);
 
             return (
               <div
@@ -221,11 +230,11 @@ const RouteLandingPage = () => {
                     {t.features}
                   </div>
                   <div className="text-2xl font-extrabold text-primary">
-                    {currency}{calculated.subtotal.toLocaleString('en-IN')}
-                    <span className="text-xs font-normal text-gray-400"> / est. round-trip</span>
+                    {currency}{estimate.toLocaleString('en-IN')}
+                    <span className="text-xs font-normal text-gray-400"> / est. round trip</span>
                   </div>
                   <p className="text-[11px] text-gray-400 mt-1">
-                    Covers {calculated.totalKmWithGarage} KM (2-Way + 30 km garage) + DA
+                    {calculated.billableKm} km × {currency}{t.rate} + driver allowance + GST
                   </p>
                 </div>
 
@@ -233,7 +242,7 @@ const RouteLandingPage = () => {
                   onClick={() => handleBookNow(t.category)}
                   className="mt-6 w-full py-2.5 bg-light hover:bg-primary hover:text-white border border-borderColor hover:border-primary text-gray-800 text-xs font-bold rounded-xl transition cursor-pointer"
                 >
-                  Select & Book ➔
+                  Book Now ➔
                 </button>
               </div>
             );
@@ -266,42 +275,48 @@ const RouteLandingPage = () => {
               <span>🛣️ More Cabs from {route.fromCity}</span>
             </h3>
             <div className="space-y-2.5">
-              {cityRoutes
+              {routesFrom(route.fromKey)
                 .filter((r) => r.slug !== route.slug)
-                .slice(0, 4)
+                .slice(0, 6)
                 .map((r) => (
                   <Link
                     key={r.slug}
                     to={`/route/${r.slug}`}
                     className="flex items-center justify-between p-2.5 rounded-xl bg-light/50 hover:bg-primary/10 hover:text-primary transition group text-xs font-semibold text-gray-700"
                   >
-                    <span>{r.fromCity} ➔ {r.toCity} Cab</span>
-                    <span className="text-gray-400 group-hover:text-primary">➔</span>
+                    <span>{cityName(r.from)} ➔ {cityName(r.to)} Cab</span>
+                    <span className="text-gray-400 group-hover:text-primary">{r.km} km</span>
                   </Link>
                 ))}
+              <Link to={cityPagePath(route.fromKey)} className="block pt-1 text-xs font-bold text-primary hover:underline">
+                All cabs from {cityName(route.fromKey)} ➔
+              </Link>
             </div>
           </div>
 
           {/* Spoke 2: Airport Transfer Connectivity */}
           <div className="bg-white p-6 rounded-3xl border border-borderColor shadow-xs">
             <h3 className="font-extrabold text-gray-900 text-sm sm:text-base mb-3 flex items-center gap-2">
-              <span>✈️ Connected Airport Transfers</span>
+              <span>🛣️ Cabs from {cityName(route.toKey)}</span>
             </h3>
-            <p className="text-xs text-gray-500 mb-3">
-              Need on-time transit to catch your flight? Book flat-rate airport cabs with live tail tracking.
-            </p>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
+              {routesFrom(route.toKey)
+                .slice(0, 5)
+                .map((r) => (
+                  <Link
+                    key={r.slug}
+                    to={`/route/${r.slug}`}
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-light/50 hover:bg-primary/10 hover:text-primary transition group text-xs font-semibold text-gray-700"
+                  >
+                    <span>{cityName(r.from)} ➔ {cityName(r.to)} Cab</span>
+                    <span className="text-gray-400 group-hover:text-primary">{r.km} km</span>
+                  </Link>
+                ))}
               <Link
-                to="/services/airport-transfers"
+                to="/airports"
                 className="block p-3 rounded-xl bg-blue-50/70 hover:bg-blue-100 text-[#1D61F2] font-bold text-xs transition border border-blue-200/60"
               >
-                100+ Indian Airport Transfers ➔
-              </Link>
-              <Link
-                to="/booking?serviceType=airport_transfer"
-                className="block p-3 rounded-xl bg-light hover:bg-slate-200 text-gray-700 font-semibold text-xs transition border border-borderColor"
-              >
-                Instant Airport Fare Engine ➔
+                Airport cabs at 100+ airports ➔
               </Link>
             </div>
           </div>
@@ -309,23 +324,23 @@ const RouteLandingPage = () => {
           {/* Spoke 3: Curated Travel Guides & Itineraries */}
           <div className="bg-white p-6 rounded-3xl border border-borderColor shadow-xs">
             <h3 className="font-extrabold text-gray-900 text-sm sm:text-base mb-3 flex items-center gap-2">
-              <span>📖 Expressway Travel Itineraries</span>
+              <span>📖 Travel Guides</span>
             </h3>
             <p className="text-xs text-gray-500 mb-3">
-              Read highway toll guides, pit-stops, and packing tips from GoRido travel writers.
+              Road trip tips, toll guides and packing lists.
             </p>
             <div className="space-y-2">
               <Link
                 to="/blog"
                 className="block p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition border border-emerald-200/60"
               >
-                GoRido Road Trip Blog & Travel Guides ➔
+                GoRido Travel Blog ➔
               </Link>
               <Link
                 to="/cars"
                 className="block p-3 rounded-xl bg-light hover:bg-slate-200 text-gray-700 font-semibold text-xs transition border border-borderColor"
               >
-                Browse Fleet (Sedans, SUVs & Urbania) ➔
+                See All Cars ➔
               </Link>
             </div>
           </div>

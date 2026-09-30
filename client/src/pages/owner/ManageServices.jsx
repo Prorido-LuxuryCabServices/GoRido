@@ -276,7 +276,7 @@ const ManageServices = () => {
                   type="text"
                   value={form.tagline}
                   onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-                  placeholder="e.g. Comfortable intercity one-way travel..."
+                  placeholder="e.g. Comfortable round-trip outstation travel..."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-borderColor text-sm outline-none focus:border-primary"
                 />
               </div>

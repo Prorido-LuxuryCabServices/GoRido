@@ -8,10 +8,13 @@ Disallow: /my-bookings
 Disallow: /profile
 Disallow: /login
 Disallow: /booking-confirmation/
+Disallow: /estimate/
+Disallow: /pay-estimate/
 
 # Sitemaps
 Sitemap: https://gorido.in/sitemap.xml
 Sitemap: https://gorido.in/sitemap-pages.xml
 Sitemap: https://gorido.in/sitemap-services.xml
 Sitemap: https://gorido.in/sitemap-routes.xml
+Sitemap: https://gorido.in/sitemap-cities.xml
 Sitemap: https://gorido.in/sitemap-blogs.xml

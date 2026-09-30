@@ -4,7 +4,7 @@ const defaultTitle = 'GoRido | Car Rental, Outstation Cabs & Airport Transfers';
 const defaultDescription =
   'Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers.';
 const defaultKeywords =
-  'car rental, outstation cabs, airport taxi, hourly car hire, GoRido, driver drive, round trip taxi, intercity cab service, luxury car rental, self drive';
+  'car rental, outstation cabs, airport taxi, hourly car hire, GoRido, driver drive, round trip taxi, intercity cab service, cab with driver';
 const defaultImage = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200';
 
 const SEO = ({
@@ -19,7 +19,8 @@ const SEO = ({
 }) => {
   useEffect(() => {
     // 1. Page Title
-    const formattedTitle = title ? `${title} | GoRido` : defaultTitle;
+    // add the brand once, unless the page title already carries it
+    const formattedTitle = title ? (/GoRido/.test(title) ? title : `${title} | GoRido`) : defaultTitle;
     document.title = formattedTitle;
 
     // Helper to create or update meta tag

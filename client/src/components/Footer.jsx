@@ -24,17 +24,18 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.5, delay },
 });
 
+// Links go to the route pages (good for visitors and for search engines); all exist in routeCatalog
 const popularRoutes = [
-  { name: "Delhi to Agra Cabs", from: "Delhi", to: "Agra" },
-  { name: "Delhi to Jaipur Cabs", from: "Delhi", to: "Jaipur" },
-  { name: "Delhi to Dehradun Cabs", from: "Delhi", to: "Dehradun" },
-  { name: "Mumbai to Pune Cabs", from: "Mumbai", to: "Pune" },
-  { name: "Mumbai to Shirdi Cabs", from: "Mumbai", to: "Shirdi" },
-  { name: "Bangalore to Mysore Cabs", from: "Bangalore", to: "Mysore" },
-  { name: "Bangalore to Coorg Cabs", from: "Bangalore", to: "Coorg" },
-  { name: "Chandigarh to Shimla Cabs", from: "Chandigarh", to: "Shimla" },
-  { name: "Chennai to Pondicherry Cabs", from: "Chennai", to: "Pondicherry" },
-  { name: "Hyderabad to Vijayawada Cabs", from: "Hyderabad", to: "Vijayawada" },
+  { name: "Delhi to Agra Cabs", slug: "delhi-to-agra-cab" },
+  { name: "Delhi to Jaipur Cabs", slug: "delhi-to-jaipur-cab" },
+  { name: "Delhi to Dehradun Cabs", slug: "delhi-to-dehradun-cab" },
+  { name: "Mumbai to Pune Cabs", slug: "mumbai-to-pune-cab" },
+  { name: "Mumbai to Shirdi Cabs", slug: "mumbai-to-shirdi-cab" },
+  { name: "Bangalore to Mysore Cabs", slug: "bangalore-to-mysore-cab" },
+  { name: "Bangalore to Ooty Cabs", slug: "bengaluru-to-ooty-cab" },
+  { name: "Chandigarh to Shimla Cabs", slug: "chandigarh-to-shimla-cab" },
+  { name: "Chennai to Pondicherry Cabs", slug: "chennai-to-puducherry-cab" },
+  { name: "Hyderabad to Vijayawada Cabs", slug: "hyderabad-to-vijayawada-cab" },
 ];
 
 const scrollToTop = () => {
@@ -59,7 +60,7 @@ const Footer = () => {
             <div className="space-y-2 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold">
                 <Sparkles size={13} className="text-blue-400" />
-                <span>Pan-India Executive Mobility</span>
+                <span>Cabs with Driver · 100+ Cities</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Ready for your next journey across 100+ cities?
@@ -87,13 +88,13 @@ const Footer = () => {
                 <MessageCircle size={15} />
                 <span>WhatsApp Desk</span>
               </a>
-              <a
-                href="tel:+919873041678"
+              <Link
+                to="/contact"
                 className="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition flex items-center gap-2 hover:border-slate-600"
               >
                 <Phone size={15} className="text-emerald-400" />
-                <span>+91 9873041678</span>
-              </a>
+                <span>Contact Us</span>
+              </Link>
             </div>
           </div>
         </motion.div>
@@ -126,7 +127,7 @@ const Footer = () => {
             <div className="space-y-2 pt-1">
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <ShieldCheck size={15} className="text-blue-400 shrink-0" />
-                <span>100% Commercial Tourist Cabs & GST Invoices</span>
+                <span>Commercial Tourist Cabs & GST Invoices</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <Clock size={15} className="text-emerald-400 shrink-0" />
@@ -272,7 +273,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/directory" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/our-presence#cities-by-state" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Intercity Routes</span>
                 </Link>
@@ -336,10 +337,12 @@ const Footer = () => {
               <div className="flex items-center gap-2.5">
                 <Phone size={15} className="text-emerald-400 shrink-0" />
                 <a
-                  href="tel:+919873041678"
+                  href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking."
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-slate-200 hover:text-white font-semibold transition"
                 >
-                  +91 9873041678
+                  Chat on WhatsApp
                 </a>
               </div>
 
@@ -375,7 +378,7 @@ const Footer = () => {
               Popular Intercity Routes
             </span>
             <Link
-              to="/directory"
+              to="/our-presence#cities-by-state"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-blue-400 hover:text-blue-300 font-semibold inline-flex items-center gap-1"
@@ -388,9 +391,7 @@ const Footer = () => {
             {popularRoutes.map((route, i) => (
               <Link
                 key={i}
-                to={`/booking?pickup=${encodeURIComponent(route.from)}&destination=${encodeURIComponent(route.to)}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                to={`/route/${route.slug}`}
                 className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800/80 hover:border-blue-500/50 hover:bg-slate-900 text-xs text-slate-300 hover:text-white transition-all duration-150"
               >
                 {route.name}

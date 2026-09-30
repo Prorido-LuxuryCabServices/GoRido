@@ -53,7 +53,7 @@ const fallbackServices = [
       "Live flight delay & arrival tracking",
       "15 mins complimentary waiting time",
       "Meet & Greet service with personalized nameboard",
-      "Clean, sanitized AC cabin with generous luggage boot"
+      "Clean AC cabin with generous luggage boot"
     ],
     vehicleTiers: [
       { name: "Airport Sedan (Dzire / Etios / Aura)", price: "₹2,985 flat (incl 50 km / 2 hrs)", seats: "4 Seats", luggage: "3 Bags" },
@@ -70,12 +70,11 @@ const fallbackServices = [
     icon: MapPin,
     badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
     tagline: "Dedicated 2-way round-trip road trips across 100+ cities with 300 km/day base and 30km + 2h buffer",
-    description: "Enjoy verified, polite drivers for your outstation travel. Fixed daily 300 km packages, vetted highway drivers, 30 km garage buffer, 2-hour duty buffer, and transparent billing.",
+    description: "Enjoy verified, polite drivers for your outstation travel. 300 km/day minimum, vetted highway drivers and a clear per-km fare breakup.",
     startingPrice: 5400,
     pricingUnit: "per day (300 km base)",
     features: [
       "Fixed 300 km/day round-trip packages",
-      "Includes 30 km garage buffer & 2-hour duty buffer",
       "Doorstep pickup & drop in 100+ Indian cities",
       "GPS tracking & verified commercial drivers"
     ],
@@ -196,7 +195,7 @@ const fallbackServices = [
     features: [
       "Trained professional drivers",
       "Mercedes, BMW, Audi & Fortuner options",
-      "Complimentary refreshments & clean sanitized interiors",
+      "Complimentary refreshments & clean interiors",
       "Executive security transit available"
     ],
     vehicleTiers: [
@@ -471,7 +470,7 @@ const Services = () => {
               "Verified Professional driver",
               "Transparent Per-KM Fare Breakdown",
               "24/7 Customer Support & GPS",
-              "Sanitized Air-Conditioned Fleet"
+              "Clean Air-Conditioned Fleet"
             ];
             const startingPrice = service.startingPrice || 12;
             const pricingUnit = service.pricingUnit || "per km";
@@ -720,7 +719,7 @@ const Services = () => {
           },
           {
             q: "Do you provide GST tax invoices for corporate input credit?",
-            a: "Yes, 100% of our bookings generate digital, GST-compliant invoices containing your enterprise name, GSTIN number, route details, and categorized expense items for effortless accounting audit."
+            a: "Yes, every booking gets a digital GST invoice containing your enterprise name, GSTIN number, route details, and categorized expense items for effortless accounting audit."
           },
           {
             q: "What benefits are included with the Airport Cab Transfer service?",

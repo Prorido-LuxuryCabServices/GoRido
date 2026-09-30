@@ -5,7 +5,10 @@ import {
     saveService,
     deleteService
 } from "../controllers/serviceController.js";
-import { protect } from "../middleware/auth.js";
+import { protect, authorizeRoles } from "../middleware/auth.js";
+
+// Admin panel endpoints: logged in AND owner/admin role
+const adminOnly = [protect, authorizeRoles("owner", "admin")];
 
 const serviceRouter = express.Router();
 
@@ -13,8 +16,8 @@ const serviceRouter = express.Router();
 serviceRouter.get("/", getServices);
 
 // Admin routes
-serviceRouter.get("/admin/all", protect, getAllServicesAdmin);
-serviceRouter.post("/admin/save", protect, saveService);
-serviceRouter.delete("/admin/:id", protect, deleteService);
+serviceRouter.get("/admin/all", adminOnly, getAllServicesAdmin);
+serviceRouter.post("/admin/save", adminOnly, saveService);
+serviceRouter.delete("/admin/:id", adminOnly, deleteService);
 
 export default serviceRouter;

@@ -179,7 +179,7 @@ const EstimateView = () => {
         )}
 
         <p className="text-center text-xs text-gray-400 mt-4">
-          Questions about this estimate? WhatsApp us at +91 9873041678.
+          Questions about this estimate? Message us on WhatsApp.
         </p>
       </div>
     </main>

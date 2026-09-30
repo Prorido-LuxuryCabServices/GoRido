@@ -36,7 +36,7 @@ const MotionSpan = motion.span;
  *
  * One sticky stage stays on screen while the page scrolls through a tall track.
  * Scroll progress (0 → 1) drives everything: a slow camera move on each scene,
- * a white Dzire that drives across between chapters and pulls the next scene in
+ * a white sedan that drives across between chapters and pulls the next scene in
  * behind it (wheels spin with scroll), live trip readouts, a timeline ruler and a
  * closing statement + CTA.
  */
@@ -47,8 +47,8 @@ const EASE = [0.22, 1, 0.36, 1];
 const SCENE_EXTRAS = [
   { ruler: 'Pickup', focus: { desktop: '50% 35%', mobile: '60% 50%' }, fx: 'sun-right' },
   { ruler: 'Highway', focus: { desktop: '50% 40%', mobile: '62% 50%' }, fx: 'passing-light' },
-  { ruler: 'Terminal', focus: { desktop: '50% 35%', mobile: '48% 50%' }, fx: 'none' },
-  { ruler: 'Farewell', focus: { desktop: '50% 35%', mobile: '40% 50%' }, fx: 'sun-left' },
+  { ruler: 'Agra & back', focus: { desktop: '50% 55%', mobile: '50% 60%' }, fx: 'none' },
+  { ruler: 'Home', focus: { desktop: '50% 35%', mobile: '40% 50%' }, fx: 'sun-left' },
 ];
 
 const CHAPTERS = JOURNEY_CHAPTERS.map((chapter, i) => ({ ...chapter, ...SCENE_EXTRAS[i] }));
@@ -125,11 +125,12 @@ const AUTOPLAY_STOPS = [
 ];
 const AUTOPLAY_TARGETS = ['booking-widget', 'booking-engine'];
 
-// How far along the sample trip we are: the cab reaches the terminal curb (41.5 km, 56 min incl.
-// 4 min at the doorstep) at the end of chapter 3, and the farewell happens there
+// How far along the sample round trip we are: the meter starts once the bags are loaded (end of
+// chapter 1) and the family is back at their door (490 km, 13 hrs) at the end of chapter 3
+const TRIP_START_AT = TL.chapters[0][1];
 const TRIP_DONE_AT = TL.chapters[2][1];
-const tripAt = (v) => clamp01((v - TL.intro[1]) / (TRIP_DONE_AT - TL.intro[1]));
-const TRIP_SECONDS = (SAMPLE_TRIP.driveMin + 4) * 60;
+const tripAt = (v) => clamp01((v - TRIP_START_AT) / (TRIP_DONE_AT - TRIP_START_AT));
+const TRIP_SECONDS = SAMPLE_TRIP.hours * 3600;
 
 /* The car cut-out (public/story-journey, built by scripts/build-story-assets.py) */
 const CAR = {
@@ -166,7 +167,6 @@ const KEYFRAMES = `
 @keyframes gr-story-grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,-6%)}40%{transform:translate(3%,-10%)}60%{transform:translate(8%,5%)}80%{transform:translate(-2%,7%)}}
 @keyframes gr-story-sweep{0%{transform:translateX(-80%) skewX(-16deg)}100%{transform:translateX(320%) skewX(-16deg)}}
 @keyframes gr-story-flare{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}
-@keyframes gr-story-radar{to{transform:rotate(360deg)}}
 @keyframes gr-story-scroll{0%{transform:translateY(0);opacity:1}75%{transform:translateY(9px);opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.gr-story-anim{animation:none!important}}
 `;
@@ -450,28 +450,29 @@ function CheckRow({ lp, start, children }) {
 }
 
 function ArrivalPanel({ lp }) {
-  const early = useTransform(lp, (v) => Math.round(clamp01(v / 0.6) * 15));
+  // counts down to the pickup time: the car is at the gate before 6:00 AM
+  const toGo = useTransform(lp, (v) => Math.round((1 - clamp01(v / 0.6)) * 10));
   return (
     <>
       <div className="hidden md:block">
-        <PanelShell label="Pickup status">
+        <PanelShell label="Pickup · 6:00 AM" status="At your gate">
           <div className="flex items-end gap-2">
-            <MotionSpan className="text-6xl font-extrabold leading-none tabular-nums">{early}</MotionSpan>
-            <span className="pb-1.5 text-sm font-semibold text-white/70">min early</span>
+            <MotionSpan className="text-6xl font-extrabold leading-none tabular-nums">{toGo}</MotionSpan>
+            <span className="pb-1.5 text-sm font-semibold text-white/70">min to pickup</span>
           </div>
           <div className="mt-5 space-y-2.5">
-            <CheckRow lp={lp} start={0.12}>Chauffeur ID &amp; licence verified</CheckRow>
-            <CheckRow lp={lp} start={0.38}>Cab sanitised, AC pre-cooled</CheckRow>
-            <CheckRow lp={lp} start={0.64}>Luggage loaded by chauffeur</CheckRow>
+            <CheckRow lp={lp} start={0.12}>Driver name, mobile &amp; car number sent</CheckRow>
+            <CheckRow lp={lp} start={0.38}>Verified driver, in uniform</CheckRow>
+            <CheckRow lp={lp} start={0.64}>Bags loaded by the driver</CheckRow>
           </div>
         </PanelShell>
       </div>
       <div className="md:hidden">
         <Compact>
           <span>
-            <MotionSpan className="text-lg font-extrabold tabular-nums">{early}</MotionSpan> min early
+            <MotionSpan className="text-lg font-extrabold tabular-nums">{toGo}</MotionSpan> min to pickup
           </span>
-          <span className="text-white/60">· Chauffeur verified</span>
+          <span className="text-white/60">· Driver verified</span>
         </Compact>
       </div>
     </>
@@ -494,7 +495,7 @@ function JourneyPanel({ lp }) {
                 <MotionSpan className="text-5xl font-extrabold leading-none tabular-nums">{tempText}</MotionSpan>
                 <span className="ml-1 text-lg font-bold text-white/70">°C</span>
               </div>
-              <p className="mt-1.5 text-xs text-white/60">Cabin · rapid AC</p>
+              <p className="mt-1.5 text-xs text-white/60">Cabin · AC on</p>
             </div>
             <div>
               <div className="flex items-end gap-1">
@@ -531,51 +532,45 @@ function JourneyPanel({ lp }) {
   );
 }
 
-function DestinationPanel({ p }) {
-  // counts down in step with the distance ruler: 0.0 km when the cab reaches the curb
-  const dist = useTransform(p, (v) => SAMPLE_TRIP.km * (1 - tripAt(v)));
-  const distText = useTransform(dist, (v) => v.toFixed(1));
+function RoundTripPanel({ p }) {
+  // in step with the distance ruler: out to the destination, then back home
+  const covered = useTransform(p, (v) => SAMPLE_TRIP.km * tripAt(v));
+  const coveredText = useTransform(covered, (v) => Math.round(v));
+  const back = useTransform(covered, (v) => v > SAMPLE_TRIP.km / 2);
+  const legText = useTransform(back, (b) => (b ? `Heading home to ${SAMPLE_TRIP.from}` : `On the way to ${SAMPLE_TRIP.to}`));
+  const bar = useTransform(p, (v) => tripAt(v));
   return (
     <>
       <div className="hidden md:block">
-        <PanelShell label="Flight sync · radar" status="On time">
+        <PanelShell label={`Round trip · ${SAMPLE_TRIP.route}`} status="On route">
           <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5">
             <div>
-              <p className="font-mono text-[11px] font-bold tracking-widest text-white">AI 865</p>
-              <p className="text-[11px] text-white/55">Terminal 3 · Departures</p>
+              <p className="text-[13px] font-bold text-white">{SAMPLE_TRIP.vehicle}</p>
+              <MotionSpan className="block text-[11px] text-white/55">{legText}</MotionSpan>
             </div>
-            <span className="rounded-full bg-[#10B981]/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#34D399]">On time</span>
+            <span className="rounded-full bg-[#10B981]/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#34D399]">Same driver</span>
           </div>
-          <div className="mt-4 flex items-center justify-between">
-            <div>
-              <div className="flex items-end gap-1.5">
-                <MotionSpan className="text-5xl font-extrabold leading-none tabular-nums">{distText}</MotionSpan>
-                <span className="pb-1 text-xs font-bold text-white/70">km</span>
-              </div>
-              <p className="mt-1.5 text-xs text-white/60">to your terminal curb</p>
-            </div>
-            <div className="relative h-16 w-16 overflow-hidden rounded-full border border-[#4C8DFF]/40 bg-[#4C8DFF]/5">
-              <div className="absolute inset-3 rounded-full border border-[#4C8DFF]/25" />
-              <div className="gr-story-anim absolute inset-0 animate-[gr-story-radar_2.4s_linear_infinite] bg-[conic-gradient(from_0deg,rgba(76,141,255,0.55),transparent_28%)]" />
-              <span className="absolute left-[62%] top-[30%] h-1.5 w-1.5 rounded-full bg-[#34D399] shadow-[0_0_8px_2px_rgba(52,211,153,0.8)]" />
-            </div>
+          <div className="mt-4 flex items-end gap-1.5">
+            <MotionSpan className="text-5xl font-extrabold leading-none tabular-nums">{coveredText}</MotionSpan>
+            <span className="pb-1 text-xs font-bold text-white/70">of {SAMPLE_TRIP.km} km</span>
           </div>
-          <div className="mt-4 flex justify-between text-xs text-white/70">
-            <span>
-              Slow zones avoided <b className="text-white">2</b>
-            </span>
-            <span>
-              Surge <b className="text-[#34D399]">₹0</b>
-            </span>
+          <div className="relative mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <MotionDiv className="h-full origin-left rounded-full bg-gradient-to-r from-[#4C8DFF] to-[#10B981]" style={{ scaleX: bar }} />
+            <span className="absolute left-1/2 top-0 h-full w-px bg-white/40" />
+          </div>
+          <div className="mt-2 flex justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-white/55">
+            <span>{SAMPLE_TRIP.from}</span>
+            <span>{SAMPLE_TRIP.to}</span>
+            <span>{SAMPLE_TRIP.from}</span>
           </div>
         </PanelShell>
       </div>
       <div className="md:hidden">
         <Compact>
           <span>
-            <MotionSpan className="text-lg font-extrabold tabular-nums">{distText}</MotionSpan> km to T3
+            <MotionSpan className="text-lg font-extrabold tabular-nums">{coveredText}</MotionSpan> of {SAMPLE_TRIP.km} km
           </span>
-          <span className="text-white/60">· AI 865 on time</span>
+          <span className="text-white/60">· {SAMPLE_TRIP.route}</span>
         </Compact>
       </div>
     </>
@@ -608,7 +603,7 @@ function FarewellPanel({ lp }) {
   return (
     <>
       <div className="hidden md:block">
-        <PanelShell label={`GST invoice · #${SAMPLE_TRIP.id}`} status="Sent">
+        <PanelShell label={`Your invoice · #${SAMPLE_TRIP.id}`} status="Paid">
           <div className="space-y-2">
             {SAMPLE_INVOICE.map((row, i) => (
               <InvoiceRow key={row.label} lp={lp} start={rowStart(i)} row={row} />
@@ -625,14 +620,14 @@ function FarewellPanel({ lp }) {
           <span>
             Total <MotionSpan className="text-lg font-extrabold tabular-nums">{totalText}</MotionSpan>
           </span>
-          <span className="text-[#34D399]">· ₹0 hidden charges</span>
+          <span className="text-[#34D399]">· every line itemised</span>
         </Compact>
       </div>
     </>
   );
 }
 
-const PANELS = [ArrivalPanel, JourneyPanel, DestinationPanel, FarewellPanel];
+const PANELS = [ArrivalPanel, JourneyPanel, RoundTripPanel, FarewellPanel];
 
 function ChapterPanel({ index, p }) {
   const [a, b] = TL.chapters[index];
@@ -722,10 +717,10 @@ function IntroCard({ p, onBegin }) {
         id="customer-story-title"
         className="mt-4 max-w-4xl text-[40px] font-extrabold leading-[1.02] tracking-tight text-white [text-shadow:0_2px_30px_rgba(11,19,43,0.5)] md:text-[64px] lg:text-[80px]"
       >
-        From Doorstep To Destination, <span className="whitespace-nowrap text-[#6FA0FF]">Worry-Free.</span>
+        There And Back, <span className="whitespace-nowrap text-[#6FA0FF]">Worry-Free.</span>
       </h2>
       <p className="mt-4 max-w-xl text-sm text-white/75 md:text-base">
-        Four moments every GoRido family remembers. Keep scrolling and ride along.
+        One family's day trip from Delhi to Agra and back, with a GoRido cab and driver. Scroll and ride along.
       </p>
       <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
         {/* The story opens the homepage, so booking stays one tap away */}
@@ -753,7 +748,7 @@ function IntroCard({ p, onBegin }) {
   );
 }
 
-const PROMISE = ['ON TIME, EVERY MILE.', 'HONEST, EVERY RUPEE.'];
+const PROMISE = ['THERE AND BACK,', 'CLEAR EVERY RUPEE.'];
 
 function Outro({ active, reduce, onFocus }) {
   const line1 = useScramble(PROMISE[0], active && !reduce);
@@ -784,10 +779,10 @@ function Outro({ active, reduce, onFocus }) {
         </p>
 
         <div className={`${shown} mt-8 md:mt-12`} style={{ transitionDelay: active ? '450ms' : '0ms' }}>
-          <h3 className="text-xl font-extrabold tracking-tight text-white md:text-3xl">Convinced? Your Chauffeur Is Waiting</h3>
+          <h3 className="text-xl font-extrabold tracking-tight text-white md:text-3xl">Convinced? Your Driver Is Waiting</h3>
           <StoryCtas bookingTargetId="booking-widget" className="mt-6" />
           <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
-            Verified chauffeurs · Zero surge · Instant GST invoice
+            Verified drivers · Per-km fares · Round trips
           </p>
         </div>
       </div>

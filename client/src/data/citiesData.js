@@ -1,4 +1,4 @@
-// Structured data for all 100 cities served by GoRido Pan-India Chauffeur Network
+// Structured data for all 100 cities served by GoRido Pan-India cab network
 // Includes verified airports, key business/leisure corridors, base transfer fares, regional categories (North, South, East, West, Central), and authentic landmark imagery.
 
 export const allCitiesData = [
@@ -2067,7 +2067,7 @@ export const executivePromiseList = [
   {
     "icon": "ShieldCheck",
     "title": "Uniformed Verified Drivers",
-    "desc": "100% background-checked, English-fluent drivers in executive attire with personalized name signboards."
+    "desc": "Background-checked, experienced drivers in executive attire with personalized name signboards."
   },
   {
     "icon": "FileText",
@@ -2076,7 +2076,7 @@ export const executivePromiseList = [
   },
   {
     "icon": "Sparkles",
-    "title": "Pristine Sanitized Fleet",
+    "title": "Pristine Clean Fleet",
     "desc": "Packaged mineral water, wet tissues, onboard Wi-Fi hotspot, and multi-phone charging cables in every car."
   }
 ];

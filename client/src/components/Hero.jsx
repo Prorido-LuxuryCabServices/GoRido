@@ -271,7 +271,7 @@ const Hero = () => {
  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1D61F2] text-xs font-bold tracking-wide shadow-2xs mb-3.5"
  >
  <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
- <span>Trusted by 10 Lakh+ Happy Travellers Across India</span>
+ <span>Outstation · Airport · Hourly cabs with driver</span>
  </MotionDiv>
 
  <MotionDiv
@@ -280,8 +280,8 @@ const Hero = () => {
  transition={{ duration: 0.4, delay: 0.1 }}
  >
  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight sm:leading-tight">
- India&apos;s Trusted <span className="text-[#1D61F2]">Cab Service</span>.<br />
- <span className="text-slate-800 font-bold text-2xl sm:text-3xl lg:text-4xl">Clean Cars. Honest Fares. On-Time.</span>
+ Book a <span className="text-[#1D61F2]">Cab with Driver</span>.<br />
+ <span className="text-slate-800 font-bold text-2xl sm:text-3xl lg:text-4xl">Clean Cars. Clear Fares.</span>
  </h1>
  </MotionDiv>
 
@@ -291,7 +291,7 @@ const Hero = () => {
  transition={{ duration: 0.4, delay: 0.2 }}
  >
  <p className="mt-3 text-slate-600 font-normal text-xs sm:text-sm md:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
- Book clean commercial cabs for intercity travel, airport pickups, and hourly rentals with verified drivers and zero hidden charges.
+ Book clean commercial cabs for intercity travel, airport pickups, and hourly rentals with verified drivers. You see the per-km rate and full breakup before you book.
  </p>
  </MotionDiv>
 
@@ -308,11 +308,11 @@ const Hero = () => {
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/80 shadow-2xs">
                 <Tag className="w-3.5 h-3.5 text-emerald-600 " />
-                <span>Transparent Breakup &amp; Fixed KM</span>
+                <span>Per-km Rate Shown Upfront</span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-semibold border border-indigo-200/80 shadow-2xs">
                 <Zap className="w-3.5 h-3.5 text-indigo-600 " />
-                <span>24×7 Active Fleet Dispatch</span>
+                <span>24x7 WhatsApp Help</span>
               </div>
  </MotionDiv>
  </div>

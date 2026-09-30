@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { BookOpen, Sparkles, Car, Route, Lightbulb, ArrowRight, Calendar, Clock } from 'lucide-react';
 import axios from 'axios';
@@ -64,7 +64,7 @@ const articles = [
     readTime: '6 min read',
     image: assets.blog_airport_transfer,
     summary: 'Everything you need to know about flight scheduling, pickup timing, luggage assistance, and choosing the right cab for a stress-free airport transfer.',
-    content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido guarantees on-time driver dispatch.
+    content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido means your driver is assigned in advance.
     
     **How Flight Tracking Works:**
     When you provide your flight number during booking, our dispatch software monitors live radar flight statuses. If your incoming flight is delayed, your driver automatically adjusts their arrival time, with 15 minutes of complimentary terminal wait time included after touchdown.
@@ -82,7 +82,7 @@ const articles = [
     readTime: '4 min read',
     image: assets.blog_chauffeur_city,
     summary: 'Why booking an 8hr/80km dedicated driver cab is superior to calling multiple on-demand rides for multi-stop days.',
-    content: `When you have back-to-back client meetings, wedding shopping, or doctor appointments across town, summoning individual rides after every stop creates unnecessary friction and surge surge pricing.
+    content: `When you have back-to-back client meetings, wedding shopping, or doctor appointments across town, summoning individual rides after every stop creates unnecessary friction and surge pricing.
     
     An hourly package (4hr/40km or 8hr/80km) gives you a dedicated driver on standby. Leave your shopping bags or files securely in the car while you attend to your engagements.`
   },
@@ -121,7 +121,11 @@ const Blog = () => {
   const [blogList, setBlogList] = useState(articles);
   const [selectedCategory, setSelectedCategory] = useState('All Articles');
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedArticle, setSelectedArticle] = useState(null);
+  // Each post has its own URL (/blog/:slug) so it can be shared and indexed
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const selectedArticle = useMemo(() => (slug ? blogList.find((a) => a.id === slug) || null : null), [slug, blogList]);
+  const setSelectedArticle = (article) => navigate(article ? `/blog/${article.id}` : '/blog');
 
   useEffect(() => {
     const fetchApiBlogs = async () => {
@@ -179,8 +183,11 @@ const Blog = () => {
   return (
     <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative overflow-hidden bg-[#F3F6FF] pb-20">
       <SEO
-        title="Travel Guides, Road Trip Tips & Mobility Insights"
-        description="Read the latest articles on outstation travel, round-trip pricing explained, airport transfer flight delay tips, and dynamic pricing transparency."
+        title={selectedArticle ? `${selectedArticle.title} | GoRido Blog` : 'Travel Guides, Road Trip Tips & Cab Fare Guides'}
+        description={
+          selectedArticle?.summary ||
+          'Read the latest articles on outstation travel, round-trip pricing explained, airport transfer tips and how cab fares are calculated.'
+        }
         schema={schema}
       />
 
@@ -450,7 +457,7 @@ const Blog = () => {
               <div className="mt-6 p-4 rounded-xl bg-blue-50/80 border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-center sm:text-left">
                   <p className="font-bold text-xs sm:text-sm text-slate-800">Heading on a road trip?</p>
-                  <p className="text-[11px] text-slate-500">Book a comfortable sanitized cab with an experienced highway driver.</p>
+                  <p className="text-[11px] text-slate-500">Book a comfortable clean cab with an experienced highway driver.</p>
                 </div>
                 <Link
                   to="/booking?serviceType=outstation_roundtrip"

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { JOURNEY_CHAPTERS, SAMPLE_FARE_SUMMARY, SAMPLE_INVOICE_TOTAL, SAMPLE_TRIP } from '../data/journeyStory';
+import { JOURNEY_CHAPTERS, SAMPLE_INVOICE_TOTAL, SAMPLE_TRIP } from '../data/journeyStory';
 import {
   clamp01,
   formatHMS,
@@ -18,28 +18,28 @@ import AutoplaySkip from './story/AutoplaySkip';
 import { MAP_H, WAYPOINTS, drawMapFrame, pointAt, renderBaseMap } from './story/routeMap';
 
 /*
- * Service-page story: the four journey chapters told as one live airport run on a tilted
- * night map. The section pins while the page scrolls through a tall track; scroll progress
+ * Service-page story: the four journey chapters told as one outstation round trip
+ * (Delhi → Agra → Delhi) on a tilted night map. The section pins while the page scrolls through a tall track; scroll progress
  * drives the cab along the route, the camera, the chapter copy + photo callouts, the trip
  * readouts and the closing CTA. The map is a canvas redrawn per frame, and per-frame values
  * are written straight to the DOM, so React only re-renders when a chapter changes.
  */
 
-const PLACES = ['Pickup · Home', 'NH-48 Expressway', 'Terminal 3 · Departures', 'Drop · Farewell'];
+const PLACES = ['Pickup · Home, Delhi', 'Yamuna Expressway', 'Agra · Driver waits', 'Back home · Delhi'];
 const NOTES = [
-  '✓ Chauffeur arrived 15 min early',
-  '✓ 22°C cabin · 80 km/h steady · 0 harsh brakes',
-  '✓ AI 865 on time · 2 slow zones avoided',
-  `✓ ${SAMPLE_FARE_SUMMARY} · ₹0 hidden · invoice sent`,
+  '✓ Driver name, mobile & car number sent before pickup',
+  '✓ AC cabin · steady highway driving · stops when you need',
+  '✓ Same car, same driver for the drive back',
+  `✓ ₹${SAMPLE_TRIP.perKm}/km × ${SAMPLE_TRIP.km} km + driver + GST · tolls at actuals`,
 ];
-const PROMISE = ['ARRIVED ON TIME.', 'BILLED HONESTLY.'];
+const PROMISE = ['THERE AND BACK,', 'CLEAR EVERY RUPEE.'];
 
 /* ------------------------------------------------------------------ */
 /* Timeline: every beat is a slice of the 0..1 scroll progress         */
 /* ------------------------------------------------------------------ */
 
 const TL = (() => {
-  const segments = [['intro', 0.8], ['c0', 1], ['d0', 0.8], ['c1', 1], ['d1', 0.8], ['c2', 1], ['d2', 0.5], ['c3', 1], ['outro', 1.2]];
+  const segments = [['intro', 0.8], ['c0', 1], ['d0', 0.8], ['c1', 1], ['d1', 0.8], ['c2', 1], ['d2', 0.8], ['c3', 1], ['outro', 1.2]];
   let t = 0;
   const spans = {};
   segments.forEach(([name, len]) => {
@@ -63,8 +63,8 @@ const OUTRO_AT = at(TL.outro, 0.3);
 const AUTOPLAY_STOPS = [
   [1.4, 2800, 2200], [2.6, 2300, 0],
   [3.1, 1400, 2200], [4.4, 2300, 0],
-  [4.9, 1400, 2200], [5.9, 1800, 0],
-  [6.4, 1300, 2400], [7.7, 2400, 2800],
+  [4.9, 1400, 2200], [6.2, 2400, 0],
+  [6.7, 1300, 2400], [8.0, 2400, 2800],
 ];
 
 // A chapter's copy shows from just before the cab reaches its stop until the cab drives off again
@@ -74,16 +74,20 @@ const COPY_WINDOWS = CHAPTER_SPANS.map((span, k) => [
 ]);
 const chapterAt = (p) => COPY_WINDOWS.findIndex(([a, b]) => p >= a && p < b);
 
-// Route fraction driven: quick (eased) during drives, a slow creep while a chapter is read
+// Route fraction (0 = home, 1 = Agra): quick (eased) during drives, a slow creep while a chapter
+// is read. The last drive is the return leg, back along the same road to the door.
 const ROUTE_KEYS = [
   [TL.c0[0], 0],
   [TL.c0[1], 0.02],
   [TL.d0[1], WAYPOINTS[1].r],
   [TL.c1[1], 0.47],
   [TL.d1[1], WAYPOINTS[2].r],
-  [TL.c2[1], 0.9],
-  [TL.d2[1], 1],
+  [TL.c2[1], 1],
+  [TL.d2[1], 0],
 ];
+const RETURN_FROM = TL.c2[1];
+// Share of the whole round trip done (0..1): out to Agra is the first half, the drive back the second
+const tripShare = (p, r) => (p > RETURN_FROM ? 1 - r / 2 : r / 2);
 function routeAt(p) {
   if (p <= ROUTE_KEYS[0][0]) return 0;
   for (let i = 1; i < ROUTE_KEYS.length; i++) {
@@ -95,7 +99,8 @@ function routeAt(p) {
       return lerp(ra, rb, isDrive ? easeInOut(t) : t);
     }
   }
-  return 1;
+  // after the return leg the cab stays parked at home
+  return ROUTE_KEYS[ROUTE_KEYS.length - 1][1];
 }
 
 /* ------------------------------------------------------------------ */
@@ -185,19 +190,19 @@ function TripStats({ etaRef, kmRef, compact }) {
     <div className={`grid grid-cols-3 ${compact ? 'gap-1.5' : 'mt-3.5 gap-2.5'}`}>
       <div className={box}>
         <b ref={etaRef} className={value}>
-          {SAMPLE_TRIP.driveMin}
+          0
         </b>
-        <span className={label}>ETA min</span>
+        <span className={label}>hrs</span>
       </div>
       <div className={box}>
         <b ref={kmRef} className={value}>
-          0.0
+          0
         </b>
-        <span className={label}>km</span>
+        <span className={label}>of {SAMPLE_TRIP.km} km</span>
       </div>
       <div className={box}>
         <b className={value}>{inr(SAMPLE_INVOICE_TOTAL)}</b>
-        <span className={label}>Incl. GST</span>
+        <span className={label}>Incl. GST &amp; tolls</span>
       </div>
     </div>
   );
@@ -246,7 +251,7 @@ function Outro({ active, reduce, bookingTargetId, onFocus }) {
       <div className="w-full max-w-5xl">
         <p className="flex items-center justify-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9CC0FF] md:text-[11px]">
           <span className="hidden h-px w-8 bg-[#4C8DFF] sm:block" />
-          Trip complete · {SAMPLE_TRIP.km} km · 0 surprises
+          Round trip complete · {SAMPLE_TRIP.km} km · 0 surprises
           <span className="hidden h-px w-8 bg-[#4C8DFF] sm:block" />
         </p>
         <p className="mt-4 font-['Outfit',sans-serif] text-[clamp(28px,5.4vw,80px)] font-black uppercase leading-[0.94] tracking-[-0.035em] text-white">
@@ -260,11 +265,11 @@ function Outro({ active, reduce, bookingTargetId, onFocus }) {
         </p>
         <div className="rms-late mt-8 md:mt-10">
           <h3 className="font-['Outfit',sans-serif] text-xl font-bold tracking-tight text-white md:text-3xl">
-            Convinced? Your Chauffeur Is Waiting
+            Convinced? Your Driver Is Waiting
           </h3>
           <StoryCtas bookingTargetId={bookingTargetId} className="mt-6" />
           <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">
-            Verified chauffeurs · Zero surge · Instant GST invoice
+            Verified drivers · Per-km fares · Round trips
           </p>
         </div>
       </div>
@@ -384,7 +389,11 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
 
     const renderFrame = (p, time) => {
       const r = routeAt(p);
-      const car = pointAt(r);
+      const returning = p > RETURN_FROM;
+      const onRoute = pointAt(r);
+      // on the way back the cab faces home
+      const car = returning ? { ...onRoute, angle: onRoute.angle + Math.PI } : onRoute;
+      const share = tripShare(p, r);
       // 0 = city overview (intro/outro), 1 = following the cab; reduced motion keeps the static overview
       const inTrip = easeInOut(local(p, [at(TL.intro, 0.4), at(TL.c0, 0.2)])) * (1 - easeInOut(local(p, [TL.outro[0], at(TL.outro, 0.35)])));
       const follow = reduce ? 0 : inTrip;
@@ -417,7 +426,8 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
         camX,
         camY,
         zoom,
-        travelled: p >= TL.outro[0] ? 1 : r,
+        travelled: p >= TL.d1[1] ? 1 : r,
+        backHome: p >= TL.d2[1],
         car,
         time,
         pulses: !reduce,
@@ -437,10 +447,10 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
       if (tripRef.current) {
         tripRef.current.style.opacity = String(local(p, [at(TL.intro, 0.7), TL.c0[0]]) * (1 - local(p, [TL.outro[0], at(TL.outro, 0.2)])));
       }
-      etaRef.current.textContent = String(Math.round(lerp(SAMPLE_TRIP.driveMin, 0, r)));
-      kmRef.current.textContent = (r * SAMPLE_TRIP.km).toFixed(1);
-      // drive time + 4 min at the doorstep: 00:56:00 on arrival, same clock as the homepage story
-      clockRef.current.textContent = formatHMS(r * SAMPLE_TRIP.driveMin * 60 + local(p, TL.c0) * 240);
+      etaRef.current.textContent = String(Math.round(share * SAMPLE_TRIP.hours));
+      kmRef.current.textContent = String(Math.round(share * SAMPLE_TRIP.km));
+      // same trip clock as the homepage story: 13:00:00 when the family is back home
+      clockRef.current.textContent = formatHMS(share * SAMPLE_TRIP.hours * 3600);
 
       // chapter state (React re-renders only when these change)
       const want = chapterAt(p);
@@ -539,7 +549,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
 
       {/* Full story for screen readers and search engines */}
       <div className="sr-only">
-        <p>A GoRido airport ride, from the doorstep to the terminal, in four chapters.</p>
+        <p>A GoRido outstation round trip from Delhi to Agra and back, in four chapters.</p>
         <ol>
           {JOURNEY_CHAPTERS.map((c) => (
             <li key={c.step}>
@@ -598,7 +608,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
                 <span className="text-[#4C8DFF]">on the map.</span>
               </h2>
               <p className="mt-4 max-w-[520px] text-sm text-white/70 md:text-base">
-                Follow one real airport ride from the doorstep to the terminal curb. Keep scrolling to start the trip.
+                Follow one family's round trip from Delhi to Agra and back. Keep scrolling to start the trip.
               </p>
             </div>
 
@@ -646,7 +656,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <div className="font-['Outfit',sans-serif] text-[15px] font-bold">{SAMPLE_TRIP.vehicle}</div>
-                        <div className="mt-0.5 font-mono text-[11px] text-white/55">Sedan · AC · 4 seats + boot</div>
+                        <div className="mt-0.5 font-mono text-[11px] text-white/55">{SAMPLE_TRIP.route} · AC · 4 seats + boot</div>
                       </div>
                       <span className="whitespace-nowrap rounded-full bg-[#10B981]/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#6EE7B7]">
                         ✓ Verified

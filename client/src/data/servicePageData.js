@@ -47,13 +47,13 @@ export const servicePageList = [
       { label: "On-Time Rate", value: "99.8%" },
       { label: "Complimentary Wait", value: "15 Mins" },
       { label: "Airports Served", value: "100+ Hubs" },
-      { label: "Verified Drivers", value: "100% Commercial" },
+      { label: "Verified Drivers", value: "Commercial Licence" },
     ],
     features: [
       "Real-time flight arrival & delay synchronization",
       "Complimentary 15-minute terminal waiting time",
       "Meet & Greet service with personalized passenger placard",
-      "Clean, sanitized AC cabin with generous boot space",
+      "Clean AC cabin with generous boot space",
       "Assistance with luggage loading and terminal drop-off",
       "Transparent toll & airport parking billing"
     ],
@@ -119,8 +119,8 @@ export const servicePageList = [
         icon: "userCheck"
       },
       {
-        title: "Zero Surge & Transparent Tariffs",
-        desc: "Late-night landing or peak holiday rush, your booked price stays 100% transparent with itemized airport invoice.",
+        title: "Fare Fixed Once You Book",
+        desc: "Late-night landing or peak holiday rush, your booked price stays the same, with an itemised airport invoice.",
         icon: "shield"
       },
       {
@@ -140,11 +140,11 @@ export const servicePageList = [
       },
       {
         q: "Are airport parking fees and expressway tolls included in the fare?",
-        a: "Our flat airport transfer quotes are 100% transparent. Mandatory state/expressway tolls and airport pickup parking charges are clearly outlined in your booking breakdown with no surprise hidden additions."
+        a: "Our airport transfer quotes show every charge. Mandatory state/expressway tolls and airport pickup parking charges are clearly outlined in your booking breakdown with no surprise hidden additions."
       },
       {
         q: "Can I book an airport drop-off cab for 3:00 AM?",
-        a: "Yes, our airport transfer operations run 24 hours a day, 365 days a year, including late night or early morning flights. We guarantee on-time pickup for every booking."
+        a: "Yes, our airport transfer operations run 24 hours a day, 365 days a year, including late night or early morning flights. Your driver is assigned in advance and you get their details before pickup."
       },
       {
         q: "How many bags can fit in the Airport Sedan vs SUV?",
@@ -163,7 +163,7 @@ export const servicePageList = [
     tagline: "Dedicated 2-way round-trip highway cabs across 100+ cities with 300 km/day base and 30km + 2hr operational buffer",
     heroTitle: "Reliable 2-Way Round-Trip Intercity Cabs",
     heroDescription:
-      "Travel between cities in complete peace of mind. Every outstation booking includes a transparent 2-way round-trip tariff with standard 300 km/day base, 30 km garage buffer, 2-hour duty window buffer, and vetted highway drivers who know every highway shortcut and clean food stop.",
+      "Travel between cities in complete peace of mind. Every outstation booking includes a transparent 2-way round-trip tariff with standard 300 km/day minimum and vetted highway drivers who know every highway shortcut and clean food stop.",
     startingPrice: "₹5,400 / day",
     pricingUnit: "2-Way Round-Trip (300 km included)",
     bgPatternType: "outstation",
@@ -188,8 +188,6 @@ export const servicePageList = [
     ],
     features: [
       "Strictly transparent 2-way round-trip pricing (Min 300 km/day base)",
-      "Includes standard 30 km (15 km pickup + 15 km drop) garage travel buffer",
-      "Includes 2 hours (1 hr pickup + 1 hr drop) operational duty window buffer",
       "Doorstep pickup and drop to your exact address / flat",
       "Experienced highway drivers with verified commercial credentials",
       "Transparent toll, interstate tax, and driver allowance breakdown (Day DA & Night DA)"
@@ -247,7 +245,7 @@ export const servicePageList = [
     whyChooseUs: [
       {
         title: "Transparent 2-Way Round-Trip Billing",
-        desc: "Clear upfront billing with 300 km/day standard base, 30 km garage buffer, 2-hour duty buffer, and zero hidden markups.",
+        desc: "Clear upfront billing: per-km rate, 300 km/day minimum and driver allowance, with no hidden markups.",
         icon: "badgePercent"
       },
       {
@@ -269,7 +267,7 @@ export const servicePageList = [
     faqs: [
       {
         q: "How is outstation pricing calculated on GoRido?",
-        a: "All outstation journeys in India are operated as 2-way round-trips with a minimum billing of 300 km/day. We include a standard 30 km operational garage-to-garage travel buffer (15 km pickup + 15 km drop) and a 2-hour buffer in the operational duty schedule."
+        a: "All outstation journeys in India are operated as 2-way round-trips with a minimum billing of 300 km/day. The car and driver stay with you and bring you back; how distance and time are counted is explained in our Terms."
       },
       {
         q: "Are toll taxes and state border permits included?",
@@ -289,7 +287,7 @@ export const servicePageList = [
   {
     id: "hourly-cabs",
     slug: "hourly-city-cabs",
-    aliases: ["hourly", "local-hourly", "hourly-rental", "hourly-cabs"],
+    aliases: ["hourly", "local-hourly", "hourly-rental", "hourly-rentals", "hourly-cabs"],
     serviceType: "local_hourly",
     name: "Hourly City Cabs",
     categoryBadge: "Flexible Local Hourly Packages",
@@ -325,7 +323,7 @@ export const servicePageList = [
       "Dedicated driver stays with you through all stops",
       "Clean air-conditioned car waiting while you attend meetings",
       "Affordable per-km and per-hour extension rates",
-      "No surge pricing during rain, rush hour, or festival rush"
+      "No rain or rush-hour surge: your fare is fixed once you book"
     ],
     fleet: [
       {
@@ -385,7 +383,7 @@ export const servicePageList = [
       },
       {
         title: "Deterministic Hourly Billing",
-        desc: "Zero surge multipliers regardless of rainfall, peak hour logjams, or local festivals.",
+        desc: "No surge for rain or rush hour. The fare you book is the fare you pay, plus tolls and parking at actuals.",
         icon: "badgeCheck"
       },
       {
@@ -447,7 +445,7 @@ export const servicePageList = [
     heroVideo: getCloudinaryUrl("/videos/executive_commercial.mp4"),
     heroStats: [
       { label: "Corporate Clients", value: "250+ Firms" },
-      { label: "GST Compliant", value: "100% Digital" },
+      { label: "GST Invoice", value: "Digital" },
       { label: "Priority Dispatch", value: "< 15 Mins" },
       { label: "SLA Adherence", value: "99.9%" },
     ],
@@ -494,7 +492,7 @@ export const servicePageList = [
         ac: "Executive Quiet Cabin",
         tag: "Board of Directors",
         image: fleetLuxury,
-        features: ["Trained protocol driver", "Sanitized cabin", "Bottled Perrier"]
+        features: ["Trained protocol driver", "Clean cabin", "Bottled Perrier"]
       },
       {
         name: "Employee Commute Shuttle",
@@ -534,7 +532,7 @@ export const servicePageList = [
     faqs: [
       {
         q: "How does the corporate billing and invoicing model work?",
-        a: "We offer tailored 30-day credit cycles with itemized GST invoices showing trip date, passenger name, department cost code, route, and toll vouchers for 100% audit clarity."
+        a: "We offer tailored 30-day credit cycles with itemized GST invoices showing trip date, passenger name, department cost code, route, and toll vouchers for easy audits."
       },
       {
         q: "Can GoRido handle transportation for large corporate conferences and summits?",
@@ -675,7 +673,7 @@ export const servicePageList = [
       },
       {
         q: "Are fuel, driver charges, and state taxes included?",
-        a: "We offer customized all-inclusive packages (including fuel, driver beta, and tolls) as well as standardized per-km tariff models based on your exact itinerary."
+        a: "We quote per-km rates with a clear breakup (distance, driver allowance, tolls and permits at actuals), based on your exact itinerary."
       },
       {
         q: "Can we connect our phones to play music on board?",
@@ -804,7 +802,7 @@ export const servicePageList = [
       },
       {
         q: "Is floral decoration included in the wedding package price?",
-        a: "We offer both options: comprehensive packages that include professionally installed fresh floral bouquets and ribbons, or plain sanitized cars if you wish to have your own decorator style the vehicle."
+        a: "We offer both options: comprehensive packages that include professionally installed fresh floral bouquets and ribbons, or plain clean cars if you wish to have your own decorator style the vehicle."
       },
       {
         q: "Can you manage airport transfers and hotel transit for all outstation wedding guests?",
@@ -846,14 +844,14 @@ export const servicePageList = [
     heroVideo: getCloudinaryUrl("/videos/driver_driving.mp4"),
     heroStats: [
       { label: "Luxury Fleet", value: "Mercedes / BMW / Audi" },
-      { label: "Driver Vetting", value: "100% Background-Checked" },
-      { label: "Cabin Experience", value: "Silent & Sanitized" },
+      { label: "Driver Vetting", value: "Background-Checked" },
+      { label: "Cabin Experience", value: "Silent & Clean" },
       { label: "VIP Confidentiality", value: "Tinted & Soundproofed" },
     ],
     features: [
       "White-glove executive drivers trained in diplomatic etiquette",
       "Mercedes-Benz E & S-Class, BMW 5 & 7 Series, Audi A6 & Fortuner",
-      "Complimentary bottled water, daily mints, and sanitized warm wipes",
+      "Complimentary bottled water, daily mints, and wet wipes",
       "Total privacy with tinted windows and acoustic sound-dampened cabins",
       "Executive security convoy and armed escort coordination available",
       "Flexible hourly retainers and interstate VIP touring options"
@@ -916,7 +914,7 @@ export const servicePageList = [
       },
       {
         title: "Meticulous Showroom Detailing",
-        desc: "Every luxury car is washed, clay-bar cleaned, and interior-sanitized before every assignment without exception.",
+        desc: "Every luxury car is washed, clay-bar cleaned, and interior-cleaned before every assignment without exception.",
         icon: "sparkles"
       },
       {
@@ -941,7 +939,7 @@ export const servicePageList = [
       },
       {
         q: "Do the luxury cars have commercial yellow license plates and permits?",
-        a: "Yes, 100% of our luxury fleet is legally registered as commercial transport vehicles with valid interstate all-India tourist permits, commercial insurance, and fitness certificates."
+        a: "Yes, every car in our luxury fleet is legally registered as commercial transport vehicles with valid interstate all-India tourist permits, commercial insurance, and fitness certificates."
       },
       {
         q: "Can we request specialized amenities inside the vehicle?",

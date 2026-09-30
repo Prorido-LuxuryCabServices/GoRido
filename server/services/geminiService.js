@@ -10,7 +10,7 @@ Company Information:
 - Brand Name: GoRido
 - Services Offered: Airport Transfers, Outstation (always round-trip; billed as double the one-way distance plus a 30km/2hr pickup-drop buffer), Local Hourly Rentals (4h/40km, 8h/80km, 12h/120km), Daily Rentals, Driver-driven & Luxury cars.
 - IMPORTANT: GoRido does not offer one-way outstation trips. If asked, explain that outstation trips are always round-trip and quoted with a full per-km breakup.
-- 24/7 Helpline / WhatsApp: +91 9873041678
+- 24/7 help is on WhatsApp (do not share a phone number; point customers to WhatsApp or the Contact page)
 - Website features: Transparent pricing, verified drivers, instant confirmation.
 
 Tone & Style:
@@ -217,11 +217,11 @@ async function executeTool(name, args) {
     if (name === "getGoRidoPolicies") {
       const policies = {
         cancellation: "Cancellation Policy: Cancellations made more than 4 hours before scheduled pickup receive a 100% refund. Cancellations 2-4 hours before pickup receive an 80% refund. Cancellations under 2 hours before pickup, or after the driver is dispatched, receive a 50% refund. No-shows are non-refundable.",
-        fuel_and_tolls: "Fuel & Toll Policy: For Driver-driven Airport Transfers & Fixed Outstation trips, fuel and tolls are typically inclusive as indicated in the booking summary. For Daily Self-Drive rentals, fuel is on a 'same-to-same' level basis.",
-        security_deposit: "Security Deposit: ₹0 (Zero) security deposit for all driver-driven cab bookings. For Self-Drive rentals, a refundable security deposit of ₹3,000 - ₹10,000 (depending on car category) is held and refunded within 48 hours after vehicle inspection.",
-        documents_required: "Documents Required: (1) Valid original Driver's License (for self-drive, minimum 1 year old), (2) Govt ID (Aadhaar Card, Passport, or Voter ID). Minimum age requirement is 21 years.",
-        driver_allowance: "Driver Allowance & Night Charges: Driver day allowance is included in daily rates. Night allowance of ₹600 applies if the vehicle is driven between 10:00 PM and 06:00 AM.",
-        general: "GoRido offers 24/7 roadside assistance, sanitized fleet, GPS-tracked vehicles, and transparent billing with no hidden surprises."
+        fuel_and_tolls: "Fuel & Toll Policy: Fuel is included in every fare. Outstation tolls, state permits and parking are paid at actuals as per receipts. Airport fares list toll and parking as separate lines.",
+        security_deposit: "Security Deposit: ₹0 (Zero) security deposit for all driver-driven cab bookings.",
+        documents_required: "Documents Required: No documents are needed to book a cab with driver. Please carry a government photo ID (Aadhaar, Passport or Voter ID) while travelling.",
+        driver_allowance: "Driver Allowance & Night Charges: Driver day allowance is shown as a separate line (₹500/day for a sedan). Night allowance applies if the vehicle is driven between 10:00 PM and 06:00 AM.",
+        general: "GoRido offers verified drivers, clean AC cabs, GPS-tracked vehicles and a clear per-km fare breakup. Outstation trips are always round trips."
       };
       return { topic: args.topic, policy: policies[args.topic] || policies.general };
     }
@@ -257,12 +257,12 @@ async function fallbackChatHandler(userMessage = "") {
       if (bookingResult.found && bookingResult.booking) {
         const b = bookingResult.booking;
         return {
-          text: `Here is the current status of your booking:\n\n* **Booking ID**: \`${b.id}\`\n* **Vehicle**: **${b.carName}**\n* **Service**: ${b.serviceType?.toUpperCase() || "Rental"}\n* **Scheduled Pickup**: ${b.pickupDate} at ${b.pickupTime || "Scheduled"}\n* **Route**: ${b.pickupLocation} ➔ ${b.dropLocation}\n* **Total Amount**: ₹${Number(b.totalPrice || 0).toLocaleString("en-IN")}\n* **Booking Status**: **${b.status?.toUpperCase()}**\n* **Payment Status**: ${b.paymentStatus?.toUpperCase() || "PENDING"}\n\nOur dispatch desk has logged your itinerary. If you need any timing modifications, feel free to call our 24/7 hotline at **+91 9873041678**.`,
+          text: `Here is the current status of your booking:\n\n* **Booking ID**: \`${b.id}\`\n* **Vehicle**: **${b.carName}**\n* **Service**: ${b.serviceType?.toUpperCase() || "Rental"}\n* **Scheduled Pickup**: ${b.pickupDate} at ${b.pickupTime || "Scheduled"}\n* **Route**: ${b.pickupLocation} ➔ ${b.dropLocation}\n* **Total Amount**: ₹${Number(b.totalPrice || 0).toLocaleString("en-IN")}\n* **Booking Status**: **${b.status?.toUpperCase()}**\n* **Payment Status**: ${b.paymentStatus?.toUpperCase() || "PENDING"}\n\nOur dispatch desk has logged your itinerary. If you need any timing modifications, feel free to message our 24/7 team on WhatsApp.`,
           recommendedCars: []
         };
       } else {
         return {
-          text: `I could not locate an active booking matching **"${phoneMatch ? phoneMatch[0] : (objectIdMatch ? objectIdMatch[0] : text)}"**.\n\n* Please verify your **10-digit mobile number** or 24-character **Booking ID**.\n* If you booked recently, our dispatch team may still be generating your confirmation.\n* You can also connect directly with our support team on WhatsApp or call **+91 9873041678**.`,
+          text: `I could not locate an active booking matching **"${phoneMatch ? phoneMatch[0] : (objectIdMatch ? objectIdMatch[0] : text)}"**.\n\n* Please verify your **10-digit mobile number** or 24-character **Booking ID**.\n* If you booked recently, our dispatch team may still be generating your confirmation.\n* You can also connect directly with our support team on WhatsApp.`,
           recommendedCars: []
         };
       }
@@ -273,7 +273,7 @@ async function fallbackChatHandler(userMessage = "") {
       const carResult = await executeTool("searchCars", { minSeats: 6 });
       const cars = carResult.cars || [];
       return {
-        text: `Here are our top **6 and 7-seater family & group vehicles** available in the GoRido fleet:\n\n* **Ample Seating & Reclining Comfort**: Spacious cabin layouts ideal for family vacations, airport transfers, and long highway journeys.\n* **Generous Luggage Capacity**: Dedicated boot space for multiple large suitcases and travel gear.\n* **Transparent Pricing & Verified Chauffeurs**: Includes sanitized vehicle, GPS tracking, and experienced commercial chauffeurs.\n\nClick **Book** below on any vehicle card to customize your travel dates and route:`,
+        text: `Here are our top **6 and 7-seater family & group vehicles** available in the GoRido fleet:\n\n* **Ample Seating & Reclining Comfort**: Spacious cabin layouts ideal for family vacations, airport transfers, and long highway journeys.\n* **Generous Luggage Capacity**: Dedicated boot space for multiple large suitcases and travel gear.\n* **Transparent Pricing & Verified Drivers**: Includes clean vehicle, GPS tracking, and experienced commercial drivers.\n\nClick **Book** below on any vehicle card to customize your travel dates and route:`,
         recommendedCars: cars
       };
     }
@@ -287,7 +287,7 @@ async function fallbackChatHandler(userMessage = "") {
         cars = fallback.cars || [];
       }
       return {
-        text: `GoRido provides dedicated **Airport Transfer Services** (Pickups & Drops) designed for zero stress:\n\n* **Transparent Fixed Pricing**: Airport cab transfers starting from **₹1,299** with zero unexpected surge pricing.\n* **Flight Tracking & Complimentary Wait**: We track live flight status; enjoy up to **60 minutes free waiting time** after landing.\n* **Terminal Meet & Greet**: Our courteous chauffeur greets you right at the arrival gate with your name placard and assists with luggage.\n* **Punctual & Guaranteed**: On-time pickup guaranteed for early morning or late night flights.\n\nSelect a vehicle below to lock in your airport transfer:`,
+        text: `GoRido provides dedicated **Airport Transfer Services** (Pickups & Drops) designed for zero stress:\n\n* **Transparent Fixed Pricing**: Airport transfers start from **₹2,985** for a sedan (50 km / 2 hrs included), with toll and parking itemised.\n* **Flight Tracking & Complimentary Wait**: We track live flight status; enjoy up to **60 minutes free waiting time** after landing.\n* **Terminal Meet & Greet**: Our courteous driver greets you right at the arrival gate with your name placard and assists with luggage.\n* **Punctual & Guaranteed**: On-time pickup guaranteed for early morning or late night flights.\n\nSelect a vehicle below to lock in your airport transfer:`,
         recommendedCars: cars
       };
     }
@@ -297,7 +297,7 @@ async function fallbackChatHandler(userMessage = "") {
       const carResult = await executeTool("searchCars", {});
       const cars = carResult.cars || [];
       return {
-        text: `Here is everything you need to know about GoRido **Outstation Travel**:\n\n* **Transparent Round-Trip Policy**: All GoRido outstation bookings are transparent round-trips (calculated as double the one-way distance plus a 30km/2hr city pickup-drop buffer).\n* **Per-KM Pricing**: Fares start from **₹12/km** (Sedans) to **₹18 - ₹22/km** (Premium SUVs like Innova Crysta & Fortuner).\n* **Driver Allowance**: Day allowance is included in daily rates. A night allowance of **₹600** applies only if traveling between 10:00 PM and 06:00 AM.\n* **Zero Hidden Extras**: State taxes, highway tolls, and parking receipts are settled transparently at actual costs.\n\nExplore our most popular highway tourers below:`,
+        text: `Here is everything you need to know about GoRido **Outstation Travel**:\n\n* **Transparent Round-Trip Policy**: All GoRido outstation bookings are transparent round-trips (calculated as double the one-way distance plus a 30km/2hr city pickup-drop buffer).\n* **Per-KM Pricing**: Sedans are **₹18/km**, SUVs like Ertiga **₹24/km** and Innova Hycross **₹30/km**, with a minimum of 300 km per day.\n* **Driver Allowance**: Driver day allowance is a separate line (₹500/day for a sedan). A night allowance applies only if travelling between 10:00 PM and 06:00 AM.\n* **Zero Hidden Extras**: State taxes, highway tolls, and parking receipts are settled transparently at actual costs.\n\nExplore our most popular highway tourers below:`,
         recommendedCars: cars
       };
     }
@@ -313,7 +313,7 @@ async function fallbackChatHandler(userMessage = "") {
 
       const policyResult = await executeTool("getGoRidoPolicies", { topic });
       return {
-        text: `**GoRido Official Rental Policies & Terms**:\n\n* **Cancellation & Refunds**: Cancellations made >4 hours before scheduled pickup receive a **100% full refund**. Cancellations 2-4 hours before pickup receive an **80% refund**. Cancellations under 2 hours receive a **50% refund**.\n* **Security Deposit**: **₹0 (Zero) Deposit** on all chauffeur-driven cab bookings. For self-drive rentals, a refundable ₹3,000 - ₹10,000 deposit is inspected and refunded within 48 hours.\n* **Required Documents**: Valid Driver's License (min 1 year old for self-drive) + Government Photo ID (Aadhaar, Passport, or Voter ID).\n* **Driver & Fuel**: Fuel and tolls are inclusive on airport and fixed outstation packages. Driver night allowance (₹600) only applies between 10:00 PM and 06:00 AM.\n\nOur 24/7 team is also reachable on WhatsApp or call at **+91 9873041678**.`,
+        text: `**GoRido Official Rental Policies & Terms**:\n\n* **Cancellation & Refunds**: Cancellations made >4 hours before scheduled pickup receive a **100% full refund**. Cancellations 2-4 hours before pickup receive an **80% refund**. Cancellations under 2 hours receive a **50% refund**.\n* **Security Deposit**: **₹0 (Zero) Deposit** on all driver-driven cab bookings.\n* **Documents**: Just carry a government photo ID (Aadhaar, Passport, or Voter ID).\n* **Fuel & Tolls**: Fuel is included. Tolls, state permits and parking are paid at actuals. Driver night allowance only applies between 10:00 PM and 06:00 AM.\n\nOur 24/7 team is also reachable on WhatsApp.`,
         recommendedCars: []
       };
     }
@@ -329,7 +329,7 @@ async function fallbackChatHandler(userMessage = "") {
       const cars = carResult.cars || [];
 
       return {
-        text: `Here are the matching vehicles found for **"${matchedKeyword.toUpperCase()}"** in the GoRido fleet:\n\n* Sanitized and commercially registered vehicles with GPS tracking.\n* Real-time pricing, seating capacity, and fuel/transmission specs are listed below.\n* Click **Book** to reserve or configure your trip itinerary:`,
+        text: `Here are the matching vehicles found for **"${matchedKeyword.toUpperCase()}"** in the GoRido fleet:\n\n* Clean and commercially registered vehicles with GPS tracking.\n* Real-time pricing, seating capacity, and fuel/transmission specs are listed below.\n* Click **Book** to reserve or configure your trip itinerary:`,
         recommendedCars: cars
       };
     }
@@ -346,13 +346,13 @@ async function fallbackChatHandler(userMessage = "") {
     const fleetResult = await executeTool("searchCars", {});
     const cars = fleetResult.cars || [];
     return {
-      text: `Namaste! 🙏 Welcome to the **GoRido Trip Concierge**.\n\nI can assist you with all your travel requirements:\n* **Find & Compare Fleets**: 4-seater sedans, 7-seater family SUVs, and premium luxury cars\n* **Airport Transfers**: Fixed fare airport pickups & drops with free flight tracking\n* **Outstation Journeys**: Transparent round-trip per-km billing with zero hidden costs\n* **Policies & Status**: Instant cancellation refund rules, ₹0 deposit terms, or live booking lookups\n\nYou can also book through our **4 Flexible Ways to Book**: Online Web Form, WhatsApp (+91 9873041678), this AI Assistant, or Direct Phone Call.\n\nHere are some of our popular available fleet vehicles ready for immediate booking:`,
+      text: `Namaste! 🙏 Welcome to the **GoRido Trip Concierge**.\n\nI can assist you with all your travel requirements:\n* **Find & Compare Fleets**: 4-seater sedans, 7-seater family SUVs, and premium luxury cars\n* **Airport Transfers**: Fixed fare airport pickups & drops with free flight tracking\n* **Outstation Journeys**: Transparent round-trip per-km billing with zero hidden costs\n* **Policies & Status**: Instant cancellation refund rules, ₹0 deposit terms, or live booking lookups\n\nYou can also book through our **4 Flexible Ways to Book**: Online Web Form, WhatsApp, this AI Assistant, or Direct Phone Call.\n\nHere are some of our popular available fleet vehicles ready for immediate booking:`,
       recommendedCars: cars
     };
   } catch (err) {
     console.error("fallbackChatHandler error:", err);
     return {
-      text: "Namaste! Welcome to GoRido. Please browse our Cars page or reach our 24/7 desk at +91 9873041678.",
+      text: "Namaste! Welcome to GoRido. Please browse our Cars page or message our 24/7 team on WhatsApp.",
       recommendedCars: []
     };
   }

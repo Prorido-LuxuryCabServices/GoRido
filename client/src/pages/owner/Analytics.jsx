@@ -86,10 +86,9 @@ const Analytics = () => {
     if (entries.length === 0) {
       const rev = data.monthlyRevenue || 45000;
       return [
-        { name: 'Outstation Trips', value: Math.round(rev * 0.45), pct: 45, color: PALETTE[0] },
-        { name: 'Airport Transfers', value: Math.round(rev * 0.25), pct: 25, color: PALETTE[1] },
-        { name: 'Local Hourly Rentals', value: Math.round(rev * 0.20), pct: 20, color: PALETTE[2] },
-        { name: 'Daily Self Drive', value: Math.round(rev * 0.10), pct: 10, color: PALETTE[3] }
+        { name: 'Outstation Trips', value: Math.round(rev * 0.5), pct: 50, color: PALETTE[0] },
+        { name: 'Airport Transfers', value: Math.round(rev * 0.3), pct: 30, color: PALETTE[1] },
+        { name: 'Hourly Rentals', value: Math.round(rev * 0.2), pct: 20, color: PALETTE[2] }
       ];
     }
     const total = entries.reduce((acc, [, val]) => acc + (val || 0), 0) || 1;

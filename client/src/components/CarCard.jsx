@@ -121,7 +121,7 @@ const CarCard = ({ car, index = 0 }) => {
                 <span className="font-extrabold text-sm sm:text-base text-white">{currency}{(car.outstation_base_price || car.pricePerDay || (tierInfo.perKm * 300)).toLocaleString('en-IN')}</span>
                 <span className="text-[10px] text-slate-300">/day</span>
               </div>
-              <span className="text-[9px] text-emerald-300 font-semibold block leading-tight">2-Way Base (300 km + 2hr)</span>
+              <span className="text-[9px] text-emerald-300 font-semibold block leading-tight">Round trip · min 300 km</span>
             </div>
           </div>
 
@@ -142,7 +142,7 @@ const CarCard = ({ car, index = 0 }) => {
                 </span>
                 <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
                 <span className="block text-[9px] font-medium text-slate-500 mt-0.5">
-                  Min 300 km/day • +30 km & 2h buffer
+                  Min 300 km/day
                 </span>
                 <span className="block text-[9px] font-medium text-slate-500">
                   Day DA: +{currency}{tierInfo.dayDA}

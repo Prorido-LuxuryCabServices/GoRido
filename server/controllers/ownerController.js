@@ -6,6 +6,8 @@ import Enquiry from "../models/Enquiry.js";
 import OwnerRequest from "../models/OwnerRequest.js";
 import Vendor from "../models/Vendor.js";
 import fs from "fs";
+import crypto from "crypto";
+import bcrypt from "bcrypt";
 import { syncFleetFromGoogleSheet } from "../utils/sheetSync.js";
 import { sendOwnerAccessRequestEmail, sendDriverAssignedEmail } from "../utils/emailService.js";
 import { computeFareBreakdown } from "./pricingController.js";
@@ -639,6 +641,72 @@ export const toggleCustomerWhitelist = async (req, res) => {
     }
 };
 
+// Admin: add or update one customer (for bookings that come in by phone or WhatsApp).
+// The customer gets a random password and can set their own with "Forgot password".
+const upsertCustomer = async ({ name, email, phone, isWhitelisted }) => {
+    const cleanPhone = String(phone || "").replace(/\D/g, "").slice(-10);
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    if (!name || (!cleanEmail && !cleanPhone)) return { status: "skipped" };
+    const existing = cleanEmail
+        ? await User.findOne({ email: cleanEmail })
+        : await User.findOne({ phone: cleanPhone });
+    if (existing) {
+        existing.name = String(name).trim() || existing.name;
+        if (cleanPhone) existing.phone = cleanPhone;
+        if (isWhitelisted !== undefined) existing.isWhitelisted = isWhitelisted === true || String(isWhitelisted).toLowerCase() === "true";
+        await existing.save();
+        return { status: "updated", user: existing };
+    }
+    const user = await User.create({
+        name: String(name).trim(),
+        // phone-only customers get a placeholder address until they give us a real one
+        email: cleanEmail || `phone-${cleanPhone}@noemail.gorido.in`,
+        phone: cleanPhone,
+        password: await bcrypt.hash(crypto.randomBytes(16).toString("hex"), 10),
+        role: "user",
+        isWhitelisted: isWhitelisted === undefined ? true : isWhitelisted === true || String(isWhitelisted).toLowerCase() === "true",
+    });
+    return { status: "created", user };
+};
+
+export const addCustomer = async (req, res) => {
+    try {
+        const result = await upsertCustomer(req.body || {});
+        if (result.status === "skipped") {
+            return res.json({ success: false, message: "Customer name and an email or 10-digit mobile number are required." });
+        }
+        const { password, ...customer } = result.user.toObject();
+        res.json({ success: true, message: `Customer ${result.status}.`, customer });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+export const bulkImportCustomers = async (req, res) => {
+    try {
+        const { customers } = req.body;
+        if (!Array.isArray(customers) || customers.length === 0) {
+            return res.json({ success: false, message: "No customer rows found in the file." });
+        }
+        const counts = { created: 0, updated: 0, skipped: 0 };
+        for (const row of customers) {
+            try {
+                const { status } = await upsertCustomer(row);
+                counts[status]++;
+            } catch {
+                counts.skipped++;
+            }
+        }
+        res.json({
+            success: true,
+            message: `Import done: ${counts.created} added, ${counts.updated} updated, ${counts.skipped} skipped.`,
+            ...counts
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 // Assign Vendor to Booking (ADM-01)
 export const assignVendor = async (req, res) => {
     try {
@@ -681,7 +749,7 @@ export const assignVendor = async (req, res) => {
 export const createManualBooking = async (req, res) => {
     try {
         const {
-            serviceType = "outstation_roundtrip",
+            serviceType: requestedServiceType = "outstation_roundtrip",
             carId,
             pickupLocation,
             dropLocation = "",
@@ -706,6 +774,13 @@ export const createManualBooking = async (req, res) => {
             notes = ""
         } = req.body;
 
+        // Outstation is round trip only; map old admin ids onto the pricing engine's service types
+        const serviceType = {
+            outstation_oneway: "outstation_roundtrip",
+            airport: "airport_transfer",
+            local: "local_hourly"
+        }[requestedServiceType] || requestedServiceType;
+
         if (!carId || !pickupLocation || !pickupDate || !customerName || !customerPhone) {
             return res.json({
                 success: false,
@@ -727,11 +802,14 @@ export const createManualBooking = async (req, res) => {
             returnDate: serviceType === "outstation_roundtrip" ? (returnDate || pickupDate) : pickupDate,
             pickupTime,
             dropTime,
-            distanceKm: req.body.distanceKm || 100,
+            distanceKm: Number(req.body.distanceKm) || 0,
             packageHours: req.body.packageHours || 8
         });
 
-        const finalPrice = fareData.finalPrice || fareData.estimatedFare || 2985;
+        const finalPrice = fareData.totalPrice;
+        if (!finalPrice || finalPrice <= 0) {
+            return res.json({ success: false, message: "Could not calculate a fare for this trip. Check the vehicle and trip details." });
+        }
 
         // Resolve vendor if vendorId provided
         let resolvedVendor = null;

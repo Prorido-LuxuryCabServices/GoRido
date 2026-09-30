@@ -48,6 +48,17 @@ const ManageBookings = () => {
     notes: ''
   });
 
+  // Whitelisted customers, so a phone/WhatsApp booking can be filled in with one pick
+  const [savedCustomers, setSavedCustomers] = useState([]);
+  const fetchSavedCustomers = async () => {
+    try {
+      const { data } = await axios.get('/api/owner/customers');
+      if (data.success) setSavedCustomers((data.customers || []).filter((c) => c.isWhitelisted));
+    } catch (err) {
+      console.error('Fetch customers error:', err);
+    }
+  };
+
   const fetchVendors = async () => {
     try {
       const { data } = await axios.get('/api/owner/vendors?whitelistedOnly=true');
@@ -212,6 +223,7 @@ const ManageBookings = () => {
   useEffect(() => {
     fetchOwnerBookings();
     fetchVendors();
+    fetchSavedCustomers();
   }, []);
 
   useEffect(() => {
@@ -319,7 +331,7 @@ const ManageBookings = () => {
                           {booking.car ? `${booking.car.brand} ${booking.car.model}` : 'Vehicle'}
                         </p>
                         <span className="text-[10px] font-semibold text-primary uppercase">
-                          {booking.serviceType ? booking.serviceType.replace('_', ' ') : 'Rental'}
+                          {booking.serviceType ? booking.serviceType.replace(/_/g, ' ').replace('roundtrip', '(round trip)') : 'Rental'}
                         </span>
                       </div>
                     </div>
@@ -738,12 +750,11 @@ const ManageBookings = () => {
 
             <form onSubmit={handleCreateManualBooking} className="mt-5 space-y-4 text-xs sm:text-sm">
               {/* Trip Service Type */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'outstation_roundtrip', label: 'Roundtrip Outstation' },
-                  { id: 'outstation_oneway', label: 'Oneway Outstation' },
-                  { id: 'airport', label: 'Airport Transfer' },
-                  { id: 'local', label: 'Local Rental' }
+                  { id: 'outstation_roundtrip', label: 'Outstation (Round Trip)' },
+                  { id: 'airport_transfer', label: 'Airport Transfer' },
+                  { id: 'local_hourly', label: 'Hourly Rental' }
                 ].map((s) => (
                   <button
                     key={s.id}
@@ -763,6 +774,31 @@ const ManageBookings = () => {
               {/* Customer Details */}
               <div className="p-4 rounded-2xl bg-light/30 border border-borderColor/60 space-y-3">
                 <p className="font-bold text-xs text-gray-700 uppercase tracking-wider">1. Customer Information</p>
+                {savedCustomers.length > 0 && (
+                  <select
+                    defaultValue=""
+                    onChange={(e) => {
+                      const c = savedCustomers.find((x) => x._id === e.target.value);
+                      if (c) {
+                        setManualForm({
+                          ...manualForm,
+                          userId: c._id,
+                          customerName: c.name,
+                          customerPhone: c.phone || '',
+                          customerEmail: c.email?.endsWith('@noemail.gorido.in') ? '' : c.email,
+                        });
+                      }
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-borderColor text-xs bg-white"
+                  >
+                    <option value="" disabled>Pick a whitelisted customer (or type details below)</option>
+                    {savedCustomers.map((c) => (
+                      <option key={c._id} value={c._id}>
+                        {c.name} · {c.phone || c.email}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-gray-600 mb-1">Customer Name *</label>

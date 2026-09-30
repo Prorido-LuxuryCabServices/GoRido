@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Title from '../../components/owner/Title';
 import { useAppContext } from '../../context/AppContext';
 import toast from 'react-hot-toast';
@@ -10,6 +10,9 @@ const ManageCustomers = () => {
   const [loading, setLoading] = useState(true);
 
   const [whitelistedOnly, setWhitelistedOnly] = useState(false);
+  const fileInputRef = useRef(null);
+  const [showAdd, setShowAdd] = useState(false);
+  const [newCustomer, setNewCustomer] = useState({ name: '', phone: '', email: '', isWhitelisted: true });
 
   const fetchCustomers = async () => {
     try {
@@ -47,9 +50,9 @@ const ManageCustomers = () => {
 
   const handleDownloadCustomerTemplate = () => {
     const csvContent = "data:text/csv;charset=utf-8," +
-      "name,email,phone,role,isWhitelisted\n" +
-      "Rajesh Verma,rajesh@corporate.com,9811223344,user,true\n" +
-      "Ananya Sen,ananya@business.in,9833445566,user,true";
+      "name,email,phone,isWhitelisted\n" +
+      "Rajesh Verma,rajesh@corporate.com,9811223344,true\n" +
+      "Ananya Sen,ananya@business.in,9833445566,true";
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
@@ -58,6 +61,59 @@ const ManageCustomers = () => {
     link.click();
     document.body.removeChild(link);
     toast.success("Corporate Customer CSV template downloaded!");
+  };
+
+  // Bulk upload: same columns as the template (name, email, phone, isWhitelisted)
+  const handleFileUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (event) => {
+      try {
+        const lines = String(event.target.result).split(/\r?\n/).filter((line) => line.trim());
+        if (lines.length <= 1) {
+          toast.error('The file is empty or only has the header row.');
+          return;
+        }
+        const headers = lines[0].split(',').map((h) => h.trim().replace(/^["']|["']$/g, ''));
+        const rows = lines.slice(1).map((line) => {
+          const values = line.split(',').map((v) => v.trim().replace(/^["']|["']$/g, ''));
+          return Object.fromEntries(headers.map((h, i) => [h, values[i] || '']));
+        });
+        toast.loading(`Importing ${rows.length} customers...`, { id: 'customer-import' });
+        const { data } = await axios.post('/api/owner/customers/bulk-import', { customers: rows });
+        toast.dismiss('customer-import');
+        if (data.success) {
+          toast.success(data.message);
+          fetchCustomers();
+        } else {
+          toast.error(data.message);
+        }
+      } catch (error) {
+        toast.dismiss('customer-import');
+        toast.error(error.message);
+      } finally {
+        if (fileInputRef.current) fileInputRef.current.value = '';
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const handleAddCustomer = async (e) => {
+    e.preventDefault();
+    try {
+      const { data } = await axios.post('/api/owner/customers/add', newCustomer);
+      if (data.success) {
+        toast.success(data.message);
+        setShowAdd(false);
+        setNewCustomer({ name: '', phone: '', email: '', isWhitelisted: true });
+        fetchCustomers();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
   };
 
   const filtered = customers.filter(
@@ -85,6 +141,21 @@ const ManageCustomers = () => {
             className="px-3.5 py-2 rounded-xl border border-borderColor bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-xs cursor-pointer"
           >
             <span>Download Template</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="px-3.5 py-2 rounded-xl border border-borderColor bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-xs cursor-pointer"
+          >
+            <span>Upload CSV</span>
+          </button>
+          <input ref={fileInputRef} type="file" accept=".csv,text/csv" className="hidden" onChange={handleFileUpload} />
+          <button
+            type="button"
+            onClick={() => setShowAdd(true)}
+            className="px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-dull text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs cursor-pointer"
+          >
+            <span>＋ Add Customer</span>
           </button>
           <input
             type="text"
@@ -185,6 +256,29 @@ const ManageCustomers = () => {
           </table>
         </div>
       </div>
+      {showAdd && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={() => setShowAdd(false)}>
+          <form
+            onSubmit={handleAddCustomer}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md space-y-3 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl"
+          >
+            <h3 className="text-base font-bold text-slate-900">Add customer</h3>
+            <p className="text-xs text-slate-500">For customers who book by phone or WhatsApp. They can set a password later with "Forgot password".</p>
+            <input required value={newCustomer.name} onChange={(e) => setNewCustomer({ ...newCustomer, name: e.target.value })} placeholder="Full name *" className="w-full rounded-xl border border-borderColor px-3 py-2 text-sm" />
+            <input value={newCustomer.phone} onChange={(e) => setNewCustomer({ ...newCustomer, phone: e.target.value })} placeholder="Mobile number" className="w-full rounded-xl border border-borderColor px-3 py-2 text-sm" />
+            <input type="email" value={newCustomer.email} onChange={(e) => setNewCustomer({ ...newCustomer, email: e.target.value })} placeholder="Email (optional if mobile is given)" className="w-full rounded-xl border border-borderColor px-3 py-2 text-sm" />
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+              <input type="checkbox" checked={newCustomer.isWhitelisted} onChange={(e) => setNewCustomer({ ...newCustomer, isWhitelisted: e.target.checked })} />
+              Whitelisted customer
+            </label>
+            <div className="flex justify-end gap-2 pt-2">
+              <button type="button" onClick={() => setShowAdd(false)} className="rounded-xl border border-borderColor px-4 py-2 text-xs font-semibold text-slate-700">Cancel</button>
+              <button type="submit" className="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white">Save customer</button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 };

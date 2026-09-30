@@ -396,7 +396,7 @@ const MyBookings = () => {
                           type="button"
                           onClick={() => handleDownloadInvoice(booking._id)}
                           className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition inline-flex items-center gap-1 cursor-pointer"
-                          title="Download 100% Compliant Indian GST Tax Invoice"
+                          title="Download GST Tax Invoice"
                         >
                           <Download size={13} />
                           <span>Invoice PDF</span>

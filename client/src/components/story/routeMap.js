@@ -1,7 +1,7 @@
 /*
- * The night-city map behind RouteMapStory: geometry of the sample airport run
- * (home → NH-48 → Terminal 3), a base map rendered once to an offscreen canvas,
- * and the per-frame drawing of the live route, waypoints and cab.
+ * The night map behind RouteMapStory: geometry of the sample outstation round trip
+ * (home in Delhi → Yamuna Expressway → Agra, and back), a base map rendered once to an
+ * offscreen canvas, and the per-frame drawing of the live route, waypoints and cab.
  * Everything is in map units (MAP_W × MAP_H); the component supplies the camera.
  */
 
@@ -64,8 +64,8 @@ const HIGHWAY = catmullRom(
   [[-200, 1560], [520, 1420], [1150, 1250], [1500, 1080], [1900, 905], [2250, 720], [2480, 600], [2820, 360], [3400, 120]],
   HIGHWAY_STEPS
 );
-const JOIN = 2 * HIGHWAY_STEPS; // the cab joins NH-48 at its 3rd control point...
-const EXIT = 6 * HIGHWAY_STEPS; // ...and takes the airport exit at its 7th
+const JOIN = 2 * HIGHWAY_STEPS; // the cab joins the expressway at its 3rd control point...
+const EXIT = 6 * HIGHWAY_STEPS; // ...and takes the Agra exit at its 7th
 const STREET_IN = roundedPolyline([[420, 1640], [560, 1640], [560, 1510], [800, 1510], [880, 1380], [1020, 1320], HIGHWAY[JOIN]], 46);
 const STREET_OUT = roundedPolyline([HIGHWAY[EXIT], [2600, 600], [2700, 520], [2840, 520], [2880, 470]], 40);
 
@@ -76,7 +76,7 @@ const CUMULATIVE = ROUTE.reduce((acc, [x, y], i) => {
 }, []);
 const ROUTE_LENGTH = CUMULATIVE[CUMULATIVE.length - 1];
 
-// Position and heading at route fraction r (0 = home, 1 = drop-off)
+// Position and heading at route fraction r (0 = home in Delhi, 1 = Agra)
 export function pointAt(r) {
   const d = Math.min(1, Math.max(0, r)) * ROUTE_LENGTH;
   let i = 1;
@@ -87,11 +87,13 @@ export function pointAt(r) {
   return { x: ax + (bx - ax) * t, y: ay + (by - ay) * t, angle: Math.atan2(by - ay, bx - ax) };
 }
 
+// One stop per chapter. The trip is a round trip, so chapter 4 ends where chapter 1 began
+// (its label sits under the pin so the two don't overlap).
 export const WAYPOINTS = [
   { r: 0, label: '01 PICKUP · HOME' },
-  { r: 0.42, label: '02 NH-48 EXPRESSWAY' },
-  { r: 0.86, label: '03 TERMINAL 3' },
-  { r: 1, label: '04 DROP · FAREWELL' },
+  { r: 0.42, label: '02 YAMUNA EXPRESSWAY' },
+  { r: 1, label: '03 AGRA · DRIVER WAITS' },
+  { r: 0, label: '04 BACK HOME', below: true },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -122,7 +124,7 @@ function setLetterSpacing(g, value) {
   if ('letterSpacing' in g) g.letterSpacing = value;
 }
 
-// Returns a canvas with the static city (streets, river, parks, NH-48, airport, labels) at `scale`
+// Returns a canvas with the static map (streets, river, parks, expressway, Agra, labels) at `scale`
 export function renderBaseMap(scale = 1) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(MAP_W * scale);
@@ -195,27 +197,10 @@ export function renderBaseMap(scale = 1) {
   strokeLine(g, STREET_IN, 9, '#1F3466');
   strokeLine(g, STREET_OUT, 9, '#1F3466');
 
-  // airport: runways + terminal
-  g.save();
-  g.translate(2930, 300);
-  g.rotate((-28 * Math.PI) / 180);
-  [[-520, -120, 1040, 46], [-420, 60, 900, 40]].forEach(([x, y, w, h]) => {
-    g.fillStyle = '#0F1C40';
-    g.fillRect(x, y, w, h);
-    g.setLineDash([26, 22]);
-    strokeLine(g, [[x + 20, y + h / 2], [x + w - 20, y + h / 2]], 3, '#2A3D70', 'butt');
-    g.setLineDash([]);
-  });
-  g.restore();
-  g.save();
-  g.translate(2900, 440);
-  g.rotate((-28 * Math.PI) / 180);
-  g.fillStyle = '#1A2B56';
-  roundRectPath(g, -150, -40, 300, 80, 18);
-  g.fill();
-  g.restore();
+  // Agra: the destination city at the far end of the expressway
+  district(2930, 420, 360, 18, 58);
 
-  // NH-48 expressway (over the river = bridge)
+  // Yamuna Expressway (over the river = bridge)
   strokeLine(g, HIGHWAY, 26, '#1B2F60');
   strokeLine(g, HIGHWAY, 16, '#24407A');
   g.setLineDash([22, 26]);
@@ -233,13 +218,13 @@ export function renderBaseMap(scale = 1) {
     g.fillText(text, 0, 0);
     g.restore();
   };
-  label('SECTOR 24', 300, 1760);
-  label('NH-48 EXPRESSWAY', 1560, 1030, -27, 30, '#6F8CC4');
+  label('DELHI', 300, 1760, 0, 30, '#6F8CC4');
+  label('YAMUNA EXPRESSWAY', 1560, 1030, -27, 30, '#6F8CC4');
   label('YAMUNA', 1300, 560, 72, 24, '#3F5E9A');
-  label('AEROCITY', 2220, 880);
-  label('IGI AIRPORT', 2980, 190, -28, 30, '#6F8CC4');
-  label('TERMINAL 3', 2950, 540, -28);
-  label('CYBER CITY', 780, 620);
+  label('MATHURA', 2220, 880);
+  label('AGRA', 2980, 190, -28, 34, '#6F8CC4');
+  label('TAJ GANJ', 2950, 600, -28);
+  label('NOIDA', 780, 620);
 
   return canvas;
 }
@@ -310,9 +295,10 @@ function drawCab(g, x, y, angle, scale) {
 
 /**
  * Draws one frame. `camera` maps map units to canvas CSS px:
- * screen = (map - cam) * zoom + origin. `travelled` is the route fraction already driven.
+ * screen = (map - cam) * zoom + origin. `travelled` is the route fraction already driven and
+ * `backHome` is true once the cab has completed the return leg.
  */
-export function drawMapFrame(g, { base, width, height, dpr, originX, originY, camX, camY, zoom, travelled, car, time, pulses }) {
+export function drawMapFrame(g, { base, width, height, dpr, originX, originY, camX, camY, zoom, travelled, backHome = false, car, time, pulses }) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.fillStyle = '#060C1F';
   g.fillRect(0, 0, width, height);
@@ -343,7 +329,7 @@ export function drawMapFrame(g, { base, width, height, dpr, originX, originY, ca
   // waypoints
   WAYPOINTS.forEach((w, k) => {
     const q = pointAt(w.r);
-    const reached = travelled >= w.r - 0.002;
+    const reached = w.below ? backHome : travelled >= w.r - 0.002;
     if (pulses) {
       const pulse = (time * 0.8 + k * 0.3) % 1;
       g.beginPath();
@@ -362,11 +348,12 @@ export function drawMapFrame(g, { base, width, height, dpr, originX, originY, ca
     g.font = `700 22px ${MONO}`;
     setLetterSpacing(g, '3px');
     const tw = g.measureText(w.label).width;
+    const dy = w.below ? 74 : 0;
     g.fillStyle = 'rgba(6, 12, 31, 0.8)';
-    roundRectPath(g, q.x + 26, q.y - 50, tw + 26, 38, 10);
+    roundRectPath(g, q.x + 26, q.y - 50 + dy, tw + 26, 38, 10);
     g.fill();
     g.fillStyle = reached ? '#6EE7B7' : '#9CC0FF';
-    g.fillText(w.label, q.x + 39, q.y - 24);
+    g.fillText(w.label, q.x + 39, q.y - 24 + dy);
   });
 
   drawCab(g, car.x, car.y, car.angle, 1.25);

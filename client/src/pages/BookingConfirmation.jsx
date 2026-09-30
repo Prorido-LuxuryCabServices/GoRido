@@ -9,6 +9,15 @@ import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
 import { getCarDisplayImage } from '../data/carViewImages';
 import toast from 'react-hot-toast';
 
+// Registration and bank details come from build-time env; nothing is shown until they are set
+const COMPANY = {
+  gstin: import.meta.env.VITE_COMPANY_GSTIN || '',
+  address: import.meta.env.VITE_COMPANY_ADDRESS || '',
+  bankName: import.meta.env.VITE_COMPANY_BANK_NAME || '',
+  bankAccount: import.meta.env.VITE_COMPANY_BANK_ACCOUNT || '',
+  bankIfsc: import.meta.env.VITE_COMPANY_BANK_IFSC || '',
+};
+
 const formatDate = (date) =>
   new Intl.DateTimeFormat('en-US', {
     day: 'numeric',
@@ -100,7 +109,7 @@ const BookingConfirmation = () => {
     model: 'Economy Cab',
     category: booking.serviceType?.includes('suv') ? 'SUV' : 'Sedan',
     year: 2024,
-    description: 'Clean, sanitized air-conditioned vehicle with verified polite driver.',
+    description: 'Clean, air-conditioned vehicle with verified polite driver.',
     seating_capacity: booking.passengerCount || 4,
     fuel_type: 'CNG / Petrol',
     transmission: 'Manual',
@@ -233,7 +242,7 @@ const BookingConfirmation = () => {
             </div>
             <div className="mt-4 flex items-center gap-2 text-xs text-slate-500 font-normal bg-slate-50 rounded-xl px-4 py-2.5 border border-slate-100">
               <span className="text-base">📞</span>
-              <span>Need help? Call us anytime at <a href="tel:+919873041678" className="font-bold text-primary hover:underline">+91 9873041678</a> or WhatsApp us.</span>
+              <span>Need help? <a href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking." target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">Message us on WhatsApp</a>, 24x7.</span>
             </div>
           </div>
 
@@ -369,7 +378,7 @@ const BookingConfirmation = () => {
                   </div>
                   {booking.serviceType === 'airport_transfer' && (
                     <p className="text-[11px] text-emerald-600 font-medium mt-1">
-                      ✓ All-inclusive: Terminal pickup, FastTag toll, parking & wait buffer included.
+                      ✓ Terminal pickup, toll, parking and wait time are listed in your fare breakup.
                     </p>
                   )}
                 </div>
@@ -404,7 +413,7 @@ const BookingConfirmation = () => {
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
                       🎨 {booking.selectedColor || 'White'} Finish
                     </span>
-                    <span className="text-xs text-gray-500">• Clean &amp; Sanitized AC Cab</span>
+                    <span className="text-xs text-gray-500">• Clean AC Cab</span>
                   </div>
                   <h4 className="text-xl font-bold text-gray-900 mt-1">
                     {booking.bookingMode === 'category'
@@ -417,7 +426,7 @@ const BookingConfirmation = () => {
                       : car.description}
                   </p>
                   <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-gray-700">
-                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">👥 {car.seating_capacity} Seats Guaranteed</div>
+                    <div className="p-2.5 rounded-xl bg-light/60 font-semibold">👥 {car.seating_capacity} Seats</div>
                     <div className="p-2.5 rounded-xl bg-light/60 font-semibold">⛽ {car.fuel_type}</div>
                     <div className="p-2.5 rounded-xl bg-light/60 font-semibold">⚙️ {car.transmission}</div>
                     <div className="p-2.5 rounded-xl bg-light/60 font-semibold">📍 {car.location}</div>
@@ -494,10 +503,10 @@ const BookingConfirmation = () => {
               <span className="w-3.5 h-3.5 rounded-full bg-primary inline-block"></span>
               <span className="text-2xl font-black tracking-tight text-primary">GoRido</span>
             </div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-slate-500">Premium Cabs & Airport Transfers</p>
-            <p className="text-xs text-slate-600 mt-0.5 font-medium">GoRido Premium Cabs Private Limited</p>
-            <p className="text-[11px] text-slate-500">Level 4, Aerocity Tower B, IGI Airport, New Delhi - 110037</p>
-            <p className="text-[11px] text-slate-500">GSTIN: 07AABCG1234F1Z5 • SAC: 9966 • PAN: AABCG1234F</p>
+            <p className="text-[10px] font-bold tracking-wider uppercase text-slate-500">Cab With Driver · Outstation · Airport · Hourly</p>
+            <p className="text-xs text-slate-600 mt-0.5 font-medium">GoRido Mobility Solutions Pvt. Ltd.</p>
+            {COMPANY.address && <p className="text-[11px] text-slate-500">{COMPANY.address}</p>}
+            <p className="text-[11px] text-slate-500">{COMPANY.gstin ? `GSTIN: ${COMPANY.gstin} • ` : ''}SAC: 9966</p>
           </div>
 
           <div className="text-right">
@@ -531,7 +540,7 @@ const BookingConfirmation = () => {
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">SERVICE PROVIDER</p>
             <p className="text-xs font-bold text-slate-900">GoRido Premium Cabs Pvt. Ltd.</p>
             <p className="text-xs text-slate-600 mt-0.5">IGI Airport Zone, Aerocity, New Delhi - 110037</p>
-            <p className="text-xs text-slate-600">Helpline: +91 9873041678 • Email: cs@gorido.in</p>
+            <p className="text-xs text-slate-600">Support: WhatsApp 24x7 • Email: cs@gorido.in</p>
             <p className="text-xs text-slate-600">Website: www.gorido.in</p>
           </div>
           <div>
@@ -660,9 +669,15 @@ const BookingConfirmation = () => {
         <div className="flex justify-between items-start mb-6">
           <div className="w-1/2 pr-4 text-xs">
             <p className="font-bold text-slate-700 uppercase tracking-wider text-[10px] mb-1">PAYMENT & BANK INFO</p>
-            <p className="text-slate-600">Account: GoRido Premium Cabs Pvt Ltd</p>
-            <p className="text-slate-600">Bank: HDFC Bank Ltd. (Aerocity Branch)</p>
-            <p className="text-slate-600">A/C: 50200084920192 • IFSC: HDFC0000240</p>
+            {COMPANY.bankAccount && COMPANY.bankIfsc ? (
+              <>
+                <p className="text-slate-600">Account: GoRido Mobility Solutions Pvt. Ltd.</p>
+                {COMPANY.bankName && <p className="text-slate-600">Bank: {COMPANY.bankName}</p>}
+                <p className="text-slate-600">A/C: {COMPANY.bankAccount} • IFSC: {COMPANY.bankIfsc}</p>
+              </>
+            ) : (
+              <p className="text-slate-600">Pay online from this page (UPI / card) or pay the driver on pickup.</p>
+            )}
             <p className="text-slate-500 text-[11px] mt-2">
               Payment Method: {booking.paymentMethod ? booking.paymentMethod.toUpperCase() : 'ONLINE / CASH'}
             </p>
@@ -671,7 +686,10 @@ const BookingConfirmation = () => {
           <div className="w-1/2 border border-slate-200 rounded-xl p-3 bg-slate-50/80 text-xs">
             {(() => {
               const pickupLoc = ((booking.pickupLocation || "") + " " + (booking.fromCity || "")).toLowerCase();
-              const isUttarakhand = pickupLoc.includes("uttarakhand") || pickupLoc.includes("dehradun") || pickupLoc.includes("haridwar") || pickupLoc.includes("rishikesh") || pickupLoc.includes("mussoorie");
+              // Same rule as the server invoice: CGST+SGST only inside Uttarakhand, IGST everywhere else
+              const isUttarakhand = booking.addressState
+                ? booking.addressState.trim().toLowerCase() === 'uttarakhand'
+                : /\b(uttarakhand|dehradun|haridwar|rishikesh|mussoorie|nainital|haldwani|kathgodam|roorkee|rudrapur|almora|ranikhet)\b/.test(pickupLoc);
               const taxableTotal = Math.round((Number(booking.price) / 1.05) * 100) / 100;
               const totalGst = Math.round((Number(booking.price) - taxableTotal) * 100) / 100;
               const halfGst = Math.round((totalGst / 2) * 100) / 100;
@@ -711,7 +729,7 @@ const BookingConfirmation = () => {
         {/* Terms & Conditions */}
         <div className="border-t border-slate-200 pt-3 text-[10px] text-slate-500 leading-relaxed">
           <p className="font-bold text-slate-700 mb-0.5">Terms & Instructions:</p>
-          <p>1. All rides include sanitized commercial vehicles, verified drivers, passenger insurance, and fuel.</p>
+          <p>1. All rides include clean commercial vehicles, verified drivers, passenger insurance, and fuel.</p>
           <p>2. Cancellations made more than 4 hours before scheduled departure receive a full refund; a sliding fee applies closer to departure.</p>
           <p>3. Parking beyond complimentary airport waiting and inter-state permit charges are payable as per actual receipts.</p>
           <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 text-slate-400">

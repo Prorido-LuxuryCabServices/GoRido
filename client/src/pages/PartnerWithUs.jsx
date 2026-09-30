@@ -135,7 +135,7 @@ const PartnerWithUs = () => {
         message: `Partner Type: ${form.operatorType} | Fleet: ${form.fleetType} (${form.fleetCount}) | City: ${form.city} | Permit: ${form.hasCommercialPermit} | Notes: ${form.notes || 'N/A'}`
       };
 
-      const { data } = await axios.post('/api/enquiry/create', payload);
+      const { data } = await axios.post('/api/enquiry/create', { ...payload, sourcePage: window.location.pathname });
       if (data.success) {
         toast.success(data.message || 'Partner application submitted! Our fleet relations team will reach out within 24 hours.');
         setForm(initialForm);
@@ -399,13 +399,15 @@ const PartnerWithUs = () => {
 
               <div className="mt-5 space-y-3 pt-4 border-t border-white/10 text-xs">
                 <a
-                  href="tel:+919873041678"
+                  href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking."
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition text-slate-200"
                 >
                   <PhoneCall size={16} className="text-emerald-400 shrink-0" />
                   <div>
                     <span className="block text-[10px] text-slate-400">Driver &amp; Partner Desk</span>
-                    <span className="font-bold text-sm text-white">+91 9873041678</span>
+                    <span className="font-bold text-sm text-white">Chat on WhatsApp</span>
                   </div>
                 </a>
 

@@ -31,10 +31,10 @@ const ThankYou = () => {
           title: 'Trip Enquiry Confirmed!',
           subtitle: 'Your custom ride reservation request is in process.',
           description:
-            'Our dispatch desk is assigning the nearest sanitized cab and driver. You will receive booking confirmation and driver details shortly via SMS and WhatsApp.',
+            'Our dispatch desk is assigning the nearest clean cab and driver. You will receive booking confirmation and driver details shortly via SMS and WhatsApp.',
           badge: 'Reservation Desk',
           steps: [
-            { title: 'Fare & Route Locking', desc: 'Fare locked with zero surge guarantee.' },
+            { title: 'Fare & Route Locking', desc: 'Your fare is fixed once you book.' },
             { title: 'Driver Dispatch', desc: 'Driver & car number shared 2 hours before pickup.' },
             { title: 'Doorstep Pickup', desc: 'Driver arrives promptly at your scheduled time.' },
           ],
@@ -45,12 +45,12 @@ const ThankYou = () => {
           title: 'Thank You for Reaching Out!',
           subtitle: 'We have received your enquiry and our team is on it.',
           description:
-            'A dedicated GoRido customer specialist will review your request and get in touch with you shortly. For immediate assistance, our 24/7 helpline is always active.',
+            'A dedicated GoRido customer specialist will review your request and get in touch with you shortly. For immediate help, message us on WhatsApp (24x7).',
           badge: 'Customer Support',
           steps: [
             { title: 'Enquiry Assigned', desc: 'Your ticket has been prioritized to our travel desk.' },
             { title: 'Executive Follow-up', desc: 'Expect a response within 15-30 minutes during business hours.' },
-            { title: 'Instant Support', desc: 'Reach our helpline directly anytime for emergency bookings.' },
+            { title: 'Instant Support', desc: 'Message us on WhatsApp anytime for urgent bookings.' },
           ],
         };
     }
@@ -130,9 +130,9 @@ const ThankYou = () => {
         {/* Quick Contact & Action Buttons */}
         <div className="mt-10 pt-6 border-t border-borderColor/70 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-gray-500 text-center sm:text-left">
-            <span>Need urgent help? Call our 24/7 line: </span>
-            <a href="tel:+919873041678" className="font-bold text-primary hover:underline">
-              +91 9873041678
+            <span>Need urgent help? </span>
+            <a href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking." target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">
+              Message us on WhatsApp (24x7)
             </a>
           </div>
 

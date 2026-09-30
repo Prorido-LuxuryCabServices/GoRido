@@ -4,7 +4,7 @@ import { assets } from '../assets/assets';
 
 const statusMessages = [
   { threshold: 25, text: 'Ignition on & systems check...' },
-  { threshold: 55, text: 'Polishing fleet & sanitizing cabs...' },
+  { threshold: 55, text: 'Getting your cabs ready...' },
   { threshold: 85, text: 'Mapping real-time routes & fares...' },
   { threshold: 100, text: 'All clear! Ready for your journey.' },
 ];

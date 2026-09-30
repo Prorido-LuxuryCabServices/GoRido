@@ -71,86 +71,58 @@ const EstimatePayment = () => {
         return;
       }
 
-      // Gateway Provider A: Razorpay
-      if (selectedGateway === 'razorpay') {
-        const loaded = await loadRazorpayScript();
-        if (!loaded) {
-          toast.error('Razorpay SDK failed to load. Please try again.');
-          setIsProcessing(false);
-          return;
-        }
-
-        const options = {
-          key: orderData.key || 'rzp_test_GoRidoDemo',
-          amount: orderData.amount,
-          currency: 'INR',
-          name: 'GoRido Cab Estimate Payment',
-          description: `Quote Payment #${estimate.id.slice(-6).toUpperCase()}`,
-          order_id: orderData.orderId,
-          prefill: {
-            name: estimate.customerName,
-            email: estimate.customerEmail,
-            contact: estimate.customerPhone
-          },
-          theme: { color: '#2563EB' },
-          handler: async (response) => {
-            try {
-              const { data: convertData } = await axios.post('/api/enquiry/convert-estimate', {
-                token,
-                gateway: 'razorpay',
-                paymentId: response.razorpay_payment_id,
-                paymentDetails: response
-              });
-
-              if (convertData.success) {
-                toast.success('Payment received! Booking confirmed 🎉');
-                navigate(`/booking-confirmation/${convertData.bookingId}`);
-              } else {
-                toast.error(convertData.message || 'Payment recorded. Please contact support.');
-              }
-            } catch (err) {
-              toast.error('Conversion error: ' + err.message);
-            }
-          },
-          modal: {
-            ondismiss: () => {
-              toast('Payment cancelled.', { icon: 'ℹ️' });
-              setIsProcessing(false);
-            }
-          }
-        };
-
-        const rzp = new window.Razorpay(options);
-        rzp.open();
+      // Razorpay checkout (UPI incl. GPay/PhonePe, cards, NetBanking)
+      const loaded = await loadRazorpayScript();
+      if (!loaded) {
+        toast.error('Razorpay SDK failed to load. Please try again.');
         setIsProcessing(false);
-      } 
-      // Gateway Provider B, C, D: PhonePe, GPay, OpenBook Simulation
-      else {
-        // Direct conversion for PhonePe / GPay / OpenBook
-        toast.loading(`Processing ${selectedGateway.toUpperCase()} payment...`, { id: 'proc-pay' });
-        setTimeout(async () => {
+        return;
+      }
+
+      const options = {
+        key: orderData.key || 'rzp_test_GoRidoDemo',
+        amount: orderData.amount,
+        currency: 'INR',
+        name: 'GoRido Cab Estimate Payment',
+        description: `Quote Payment #${estimate.id.slice(-6).toUpperCase()}`,
+        order_id: orderData.orderId,
+        prefill: {
+          name: estimate.customerName,
+          email: estimate.customerEmail,
+          contact: estimate.customerPhone
+        },
+        theme: { color: '#2563EB' },
+        handler: async (response) => {
           try {
             const { data: convertData } = await axios.post('/api/enquiry/convert-estimate', {
               token,
-              gateway: selectedGateway,
-              paymentId: `pay_${selectedGateway}_${Date.now()}`
+              gateway: 'razorpay',
+              orderId: response.razorpay_order_id,
+              paymentId: response.razorpay_payment_id,
+              signature: response.razorpay_signature
             });
-            toast.dismiss('proc-pay');
 
             if (convertData.success) {
-              toast.success(`Payment verified via ${selectedGateway.toUpperCase()}! Booking confirmed 🎉`);
+              toast.success('Payment received! Booking confirmed 🎉');
               navigate(`/booking-confirmation/${convertData.bookingId}`);
             } else {
-              toast.error(convertData.message || 'Failed to complete booking conversion');
+              toast.error(convertData.message || 'Payment recorded. Please contact support.');
             }
           } catch (err) {
-            toast.dismiss('proc-pay');
-            toast.error(err.message);
-          } finally {
+            toast.error('Conversion error: ' + err.message);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            toast('Payment cancelled.', { icon: 'ℹ️' });
             setIsProcessing(false);
           }
-        }, 1200);
-      }
+        }
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+      setIsProcessing(false);
     } catch (err) {
       console.error('Estimate payment error:', err);
       toast.error(err.response?.data?.message || err.message || 'Network error occurred');
@@ -193,7 +165,7 @@ const EstimatePayment = () => {
     <main className="min-h-screen bg-[#F8FAFC] py-10 px-4 sm:px-6 lg:px-8">
       <SEO
         title={`Custom Trip Estimate Quote #${estimate.id?.slice(-6).toUpperCase()} | GoRido`}
-        description="Review your custom chauffeur-driven cab estimate and complete your secure online payment."
+        description="Review your custom cab estimate and complete your secure online payment."
       />
 
       <div className="max-w-3xl mx-auto">
@@ -303,10 +275,7 @@ const EstimatePayment = () => {
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
-                    { id: 'razorpay', label: 'Razorpay', badge: 'Cards/UPI/NetBank', color: 'border-blue-500 bg-blue-50/50' },
-                    { id: 'phonepe', label: 'PhonePe', badge: 'Direct UPI & QR', color: 'border-purple-500 bg-purple-50/50' },
-                    { id: 'gpay', label: 'Google Pay', badge: 'Instant UPI Flow', color: 'border-emerald-500 bg-emerald-50/50' },
-                    { id: 'openbook', label: 'OpenBook', badge: 'Open.money PG', color: 'border-cyan-500 bg-cyan-50/50' },
+                    { id: 'razorpay', label: 'UPI / Cards / NetBanking', badge: 'GPay, PhonePe, Paytm via Razorpay', color: 'border-blue-500 bg-blue-50/50' },
                   ].map((gw) => (
                     <button
                       key={gw.id}
@@ -356,7 +325,7 @@ const EstimatePayment = () => {
                   className="w-full py-4 mt-4 bg-primary hover:bg-primary-dull text-white text-sm sm:text-base font-bold rounded-2xl shadow-xl shadow-primary/25 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <span>
-                    {isProcessing ? 'Connecting to Gateway...' : `Accept & Pay ${currency}${Number(estimate.amount).toLocaleString('en-IN')} via ${selectedGateway.toUpperCase()}`}
+                    {isProcessing ? 'Connecting to Gateway...' : `Accept & Pay ${currency}${Number(estimate.amount).toLocaleString('en-IN')} `}
                   </span>
                   <ChevronRight className="w-5 h-5" />
                 </button>

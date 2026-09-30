@@ -19,37 +19,19 @@ const getRazorpayInstance = () => {
 // Return active available gateways (Filtered strictly to Razorpay, PhonePe, GPay, OpenBook)
 export const getAvailableGateways = async (req, res) => {
     try {
-        const defaultGateway = process.env.DEFAULT_PAYMENT_GATEWAY || "razorpay";
+        const defaultGateway = "razorpay";
         const captureMode = process.env.PAYMENT_CAPTURE_MODE || "automated"; // automated vs manual_hold
 
+        // Only Razorpay is a real, signature-verified integration. Its checkout already covers
+        // UPI (GPay, PhonePe, Paytm), cards and NetBanking. PhonePe / OpenBook direct gateways
+        // need their merchant APIs wired up before they can be offered.
         const gateways = [
             {
                 id: "razorpay",
-                name: "Razorpay (Cards, NetBanking, UPI)",
-                badge: "Cards & NetBanking",
+                name: "Razorpay (UPI, Cards, NetBanking)",
+                badge: "UPI, Cards & NetBanking",
                 isLive: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_ID !== "your_razorpay_key_id"),
-                keyId: process.env.RAZORPAY_KEY_ID || "rzp_test_GoRidoDemo"
-            },
-            {
-                id: "phonepe",
-                name: "PhonePe PG (Direct UPI & QR)",
-                badge: "PhonePe & UPI",
-                isLive: Boolean(process.env.PHONEPE_MERCHANT_ID && process.env.PHONEPE_SALT_KEY),
-                merchantId: process.env.PHONEPE_MERCHANT_ID || "M_PHONEPE_GORIDO"
-            },
-            {
-                id: "gpay",
-                name: "Google Pay (Instant UPI)",
-                badge: "GPay UPI",
-                isLive: true,
-                upiVpa: process.env.GORIDO_UPI_VPA || "gorido@icici"
-            },
-            {
-                id: "openbook",
-                name: "OpenBook (Open.money Gateway & Invoice)",
-                badge: "OpenBook Business",
-                isLive: Boolean(process.env.OPENBOOK_ACCESS_KEY),
-                accessKey: process.env.OPENBOOK_ACCESS_KEY || "open_test_gorido"
+                keyId: process.env.RAZORPAY_KEY_ID || ""
             }
         ];
 
@@ -69,10 +51,10 @@ export const getAvailableGateways = async (req, res) => {
 // =========================================================================
 export const createPaymentOrder = async (req, res) => {
     try {
-        const { bookingId, amount, gateway = "razorpay", captureMode = "automated" } = req.body;
+        const { bookingId, gateway = "razorpay", captureMode = "automated" } = req.body;
 
-        if (!bookingId || !amount) {
-            return res.json({ success: false, message: "Booking ID and amount are required" });
+        if (!bookingId) {
+            return res.json({ success: false, message: "Booking ID is required" });
         }
 
         const booking = await Booking.findById(bookingId);
@@ -80,72 +62,20 @@ export const createPaymentOrder = async (req, res) => {
             return res.json({ success: false, message: "Booking not found" });
         }
 
-        const amountInPaise = Math.round(Number(amount) * 100);
+        if (gateway !== "razorpay") {
+            return res.json({ success: false, message: "This payment option is not available yet. Please pay with UPI, card or NetBanking via Razorpay, or pay the driver on pickup." });
+        }
+        if (booking.paymentStatus === "paid") {
+            return res.json({ success: false, message: "This booking is already paid" });
+        }
+
+        // Always charge the fare the server calculated for this booking, never an amount sent by the browser
+        const payable = Number(booking.price) || 0;
+        if (payable <= 0) {
+            return res.json({ success: false, message: "Could not determine the amount for this booking" });
+        }
+        const amountInPaise = Math.round(payable * 100);
         const receipt = `rcpt_${booking._id.toString().slice(-8)}`;
-
-        // Route A: PhonePe
-        if (gateway === "phonepe") {
-            const orderId = `phonepe_${Date.now()}_${booking._id.toString().slice(-6)}`;
-            booking.gatewayOrderId = orderId;
-            booking.paymentGateway = "phonepe";
-            booking.paymentMethod = "phonepe";
-            booking.captureMode = captureMode;
-            await booking.save();
-
-            return res.json({
-                success: true,
-                gateway: "phonepe",
-                orderId,
-                amount: amountInPaise,
-                currency: "INR",
-                redirectUrl: `https://api.phonepe.com/apis/hermes/pg/v1/pay?orderId=${orderId}&amount=${amountInPaise}`,
-                message: "PhonePe payment order generated"
-            });
-        }
-
-        // Route B: Google Pay (GPay Direct UPI)
-        if (gateway === "gpay") {
-            const orderId = `gpay_${Date.now()}_${booking._id.toString().slice(-6)}`;
-            const upiVpa = process.env.GORIDO_UPI_VPA || "gorido@icici";
-            const upiUrl = `upi://pay?pa=${encodeURIComponent(upiVpa)}&pn=GoRido%20Mobility&am=${amount}&tr=${orderId}&cu=INR&tn=GoRido%20Booking%20${booking._id.toString().slice(-6)}`;
-
-            booking.gatewayOrderId = orderId;
-            booking.paymentGateway = "gpay";
-            booking.paymentMethod = "gpay";
-            booking.captureMode = captureMode;
-            await booking.save();
-
-            return res.json({
-                success: true,
-                gateway: "gpay",
-                orderId,
-                amount: amountInPaise,
-                currency: "INR",
-                upiUrl,
-                upiVpa,
-                message: "Google Pay UPI order generated"
-            });
-        }
-
-        // Route C: OpenBook (Open.money)
-        if (gateway === "openbook") {
-            const orderId = `openbook_${Date.now()}_${booking._id.toString().slice(-6)}`;
-            booking.gatewayOrderId = orderId;
-            booking.paymentGateway = "openbook";
-            booking.paymentMethod = "openbook";
-            booking.captureMode = captureMode;
-            await booking.save();
-
-            return res.json({
-                success: true,
-                gateway: "openbook",
-                orderId,
-                amount: amountInPaise,
-                currency: "INR",
-                paymentToken: `token_open_${Date.now()}`,
-                message: "OpenBook transaction token generated"
-            });
-        }
 
         // Route D: Razorpay (Default & Primary)
         const razorpay = getRazorpayInstance();
@@ -184,7 +114,10 @@ export const createPaymentOrder = async (req, res) => {
                 isLive: true
             });
         } else {
-            // Test Mode Fallback
+            if (process.env.NODE_ENV === "production") {
+                return res.json({ success: false, message: "Online payment is temporarily unavailable. Please choose Pay on Pickup or contact us on WhatsApp." });
+            }
+            // Test Mode Fallback (development only)
             const mockOrderId = `order_test_${Date.now()}_${Math.random().toString(36).substring(7)}`;
             booking.razorpayOrderId = mockOrderId;
             booking.gatewayOrderId = mockOrderId;
@@ -235,31 +168,28 @@ export const verifyPayment = async (req, res) => {
             return res.json({ success: false, message: "Booking not found" });
         }
 
+        if (booking.paymentStatus === "paid") {
+            return res.json({ success: true, message: "Payment already confirmed", booking });
+        }
+
         let isSignatureValid = false;
         const secret = process.env.RAZORPAY_KEY_SECRET;
-        const razorpay = getRazorpayInstance();
+        const isProduction = process.env.NODE_ENV === "production";
 
-        // Verification for Razorpay
+        // Only Razorpay payments can be verified (see getAvailableGateways)
         if (gateway === "razorpay") {
-            const orderId = razorpayOrderId || gatewayOrderId || booking.razorpayOrderId;
+            const orderId = booking.razorpayOrderId || razorpayOrderId || gatewayOrderId;
             const paymentId = razorpayPaymentId || gatewayPaymentId;
             const signature = razorpaySignature || gatewaySignature;
 
-            if (razorpay && secret && signature) {
-                const body = orderId + "|" + paymentId;
+            if (secret && signature && orderId && paymentId) {
                 const expectedSignature = crypto
                     .createHmac("sha256", secret)
-                    .update(body.toString())
+                    .update(`${orderId}|${paymentId}`)
                     .digest("hex");
                 isSignatureValid = expectedSignature === signature;
-            } else if (paymentId && (paymentId.startsWith("pay_sim_") || paymentId.startsWith("pay_test_") || process.env.NODE_ENV !== "production")) {
-                isSignatureValid = true;
-            }
-        } 
-        // Verification for PhonePe / GPay / OpenBook
-        else if (["phonepe", "gpay", "openbook"].includes(gateway)) {
-            // For PhonePe / GPay / OpenBook webhook or callback simulation:
-            if (gatewayPaymentId || razorpayPaymentId || process.env.NODE_ENV !== "production") {
+            } else if (!isProduction && paymentId && (paymentId.startsWith("pay_sim_") || paymentId.startsWith("pay_test_"))) {
+                // Local/test simulation only; never accepted in production
                 isSignatureValid = true;
             }
         }
@@ -271,9 +201,9 @@ export const verifyPayment = async (req, res) => {
             booking.status = "confirmed";
             booking.paymentGateway = gateway;
             booking.paymentMethod = gateway;
-            booking.gatewayPaymentId = razorpayPaymentId || gatewayPaymentId || `pay_${gateway}_${Date.now()}`;
+            booking.gatewayPaymentId = razorpayPaymentId || gatewayPaymentId;
             booking.razorpayPaymentId = booking.gatewayPaymentId;
-            booking.gatewaySignature = razorpaySignature || gatewaySignature || "valid_signature";
+            booking.gatewaySignature = razorpaySignature || gatewaySignature || "";
             booking.captureStatus = isManualHold ? "authorized" : "captured";
             if (isManualHold) {
                 booking.authorizedAt = new Date();
@@ -290,9 +220,6 @@ export const verifyPayment = async (req, res) => {
                 booking
             });
         } else {
-            booking.paymentStatus = "failed";
-            await booking.save();
-
             return res.json({
                 success: false,
                 message: "Payment verification failed. Invalid signature."
@@ -384,7 +311,11 @@ export const createEstimatePaymentOrder = async (req, res) => {
             });
         }
 
-        // Mock / Sandbox Order for PhonePe, GPay, OpenBook or Razorpay sandbox
+        if (gateway !== "razorpay" || process.env.NODE_ENV === "production") {
+            return res.json({ success: false, message: "Online payment is temporarily unavailable. Please contact us on WhatsApp to complete this booking." });
+        }
+
+        // Sandbox order for local development only
         const mockOrderId = `est_${gateway}_${Date.now()}_${Math.random().toString(36).substring(7)}`;
         return res.json({
             success: true,

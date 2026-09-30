@@ -18,7 +18,7 @@ const getRazorpayInstance = () => {
 // Public: Create enquiry from Contact page
 export const createEnquiry = async (req, res) => {
     try {
-        const { firstName, lastName, email, phone, subject, message, serviceType } = req.body;
+        const { firstName, lastName, email, phone, subject, message, serviceType, sourcePage } = req.body;
 
         if (!firstName || !lastName || !email || !subject || !message) {
             return res.json({ success: false, message: "Please fill all required fields" });
@@ -31,7 +31,8 @@ export const createEnquiry = async (req, res) => {
             phone: phone || "",
             subject,
             message,
-            serviceType: serviceType || "general"
+            serviceType: serviceType || "general",
+            sourcePage: String(sourcePage || "").slice(0, 200)
         });
 
         // Dispatch email notification to admin (rshekhar418@gmail.com)
@@ -172,11 +173,21 @@ export const getEstimateByToken = async (req, res) => {
 // Public/System (ADM-05): Convert Estimate to Paid Booking upon checkout
 export const convertEstimateToBooking = async (req, res) => {
     try {
-        const { token, gateway = "razorpay", paymentId = "", paymentDetails = {} } = req.body;
+        const { token, gateway = "razorpay", orderId = "", paymentId = "", signature = "" } = req.body;
 
         const enquiry = await Enquiry.findOne({ estimateToken: token });
         if (!enquiry) {
             return res.status(404).json({ success: false, message: "Estimate quote not found" });
+        }
+
+        // Only convert after a verified Razorpay payment (simulated ids are accepted outside production only)
+        const secret = process.env.RAZORPAY_KEY_SECRET;
+        let paymentVerified = false;
+        if (gateway === "razorpay" && secret && orderId && paymentId && signature) {
+            const expected = crypto.createHmac("sha256", secret).update(`${orderId}|${paymentId}`).digest("hex");
+            paymentVerified = expected === signature;
+        } else if (process.env.NODE_ENV !== "production" && String(paymentId).startsWith("pay_sim_")) {
+            paymentVerified = true;
         }
 
         if (enquiry.convertedBookingId) {
@@ -185,6 +196,10 @@ export const convertEstimateToBooking = async (req, res) => {
                 message: "This estimate has already been converted to a booking",
                 bookingId: enquiry.convertedBookingId
             });
+        }
+
+        if (!paymentVerified) {
+            return res.json({ success: false, message: "Payment could not be verified. If money was deducted, please contact us on WhatsApp with your payment ID." });
         }
 
         // Find primary system admin or car
@@ -220,13 +235,13 @@ export const convertEstimateToBooking = async (req, res) => {
             paymentStatus: "paid",
             paymentMethod: gateway,
             paymentGateway: gateway,
-            gatewayPaymentId: paymentId || `pay_est_${Date.now()}`,
-            razorpayPaymentId: paymentId || `pay_est_${Date.now()}`,
+            gatewayPaymentId: paymentId,
+            razorpayPaymentId: paymentId,
+            razorpayOrderId: orderId,
             captureStatus: "captured",
             capturedAt: new Date(),
             driverName: enquiry.assignedDriver || "Assigned on schedule",
-            additionalRequirements: `Estimate Quote #${enquiry._id.toString().slice(-6)}: ${enquiry.estimateDetails}`,
-            gatewayTransactionDetails: paymentDetails
+            additionalRequirements: `Estimate Quote #${enquiry._id.toString().slice(-6)}: ${enquiry.estimateDetails}`
         });
 
         await newBooking.save();

@@ -5,7 +5,10 @@ import {
     saveAirport,
     deleteAirport
 } from "../controllers/airportController.js";
-import { protect } from "../middleware/auth.js";
+import { protect, authorizeRoles } from "../middleware/auth.js";
+
+// Admin panel endpoints: logged in AND owner/admin role
+const adminOnly = [protect, authorizeRoles("owner", "admin")];
 
 const airportRouter = express.Router();
 
@@ -14,7 +17,7 @@ airportRouter.get("/", getAllAirports);
 airportRouter.get("/:identifier", getAirportByIdOrCode);
 
 // Admin Routes
-airportRouter.post("/save", protect, saveAirport);
-airportRouter.delete("/:id", protect, deleteAirport);
+airportRouter.post("/save", adminOnly, saveAirport);
+airportRouter.delete("/:id", adminOnly, deleteAirport);
 
 export default airportRouter;

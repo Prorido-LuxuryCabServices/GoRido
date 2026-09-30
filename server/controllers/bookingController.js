@@ -66,6 +66,7 @@ export const createBooking = async (req, res) => {
             pickupDate,
             returnDate,
             pickupTime = "10:00 AM",
+            dropTime = "08:00 PM",
             passengerCount = 1,
             customerName = "",
             customerPhone = "",
@@ -75,9 +76,8 @@ export const createBooking = async (req, res) => {
             addons = {},
             extraKm = 0,
             additionalRequirements = "",
-            selectedColor = "White",
-            distanceKm = 50,
-            packageHours = 2,
+            distanceKm = 0,
+            packageHours = 8,
             couponCode = "",
             paymentMethod = "pay_on_pickup",
             bookingMode = "category",
@@ -136,6 +136,7 @@ export const createBooking = async (req, res) => {
                 pickupDate,
                 returnDate: effectiveReturnDate,
                 pickupTime,
+                dropTime,
                 couponCode
             });
             calculatedPrice = generalFare.totalPrice;
@@ -186,7 +187,7 @@ export const createBooking = async (req, res) => {
             isTraveller: isTraveller !== false,
             passengerDetails: passengerDetails || {},
             addons: addons || {},
-            selectedColor: selectedColor || "White",
+            selectedColor: "Any",
             extraKm: Number(extraKm) || 0,
             additionalRequirements,
             distanceKm: Number(distanceKm) || 50,

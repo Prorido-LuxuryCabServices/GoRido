@@ -1,4 +1,5 @@
 import PDFDocument from "pdfkit";
+import { HOME_STATE, isHomeStateLocation } from "./gstUtils.js";
 
 // Helper to format number in Indian Currency
 const formatINR = (val) => {
@@ -23,8 +24,12 @@ export const generateInvoicePDF = (booking, stream) => {
     const lightBg = "#F8FAFC";      // Slate 50
     const borderColor = "#E2E8F0";  // Slate 200
 
-    const companyGstin = process.env.COMPANY_GSTIN || "07AABCG1234F1Z5";
-    const companyPan = companyGstin.length >= 12 ? companyGstin.slice(2, 12) : "AABCG1234F";
+    // Real registration + bank details come from env; nothing is printed until they are set
+    const companyGstin = process.env.COMPANY_GSTIN || "";
+    const companyPan = companyGstin.length >= 12 ? companyGstin.slice(2, 12) : "";
+    const bankName = process.env.COMPANY_BANK_NAME || "";
+    const bankAccount = process.env.COMPANY_BANK_ACCOUNT || "";
+    const bankIfsc = process.env.COMPANY_BANK_IFSC || "";
     const sacCode = "9966";
 
     // 1. Header Card Banner
@@ -32,7 +37,7 @@ export const generateInvoicePDF = (booking, stream) => {
 
     // Brand Logo & Subtitle
     doc.fillColor(primaryColor).fontSize(24).font("Helvetica-Bold").text("GoRido", 52, 48);
-    doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text("PREMIUM DRIVER & AIRPORT MOBILITY", 52, 74);
+    doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text("CAB WITH DRIVER · OUTSTATION · AIRPORT · HOURLY", 52, 74);
     doc.fillColor(darkColor).fontSize(7.5).font("Helvetica").text("GoRido Mobility Solutions Private Limited", 52, 85);
 
     // Invoice Meta (Top Right)
@@ -48,7 +53,9 @@ export const generateInvoicePDF = (booking, stream) => {
     doc.fillColor(mutedColor).fontSize(8.5).font("Helvetica");
     doc.text(`Invoice No: ${invoiceNum}`, 380, 65, { align: "right" });
     doc.text(`Date of Issue: ${invoiceDate}`, 380, 77, { align: "right" });
-    doc.fillColor(primaryColor).font("Helvetica-Bold").text(`GSTIN: ${companyGstin}`, 380, 89, { align: "right" });
+    if (companyGstin) {
+        doc.fillColor(primaryColor).font("Helvetica-Bold").text(`GSTIN: ${companyGstin}`, 380, 89, { align: "right" });
+    }
 
     // 2. Company & Billed-To Grid
     let y = 116;
@@ -58,10 +65,11 @@ export const generateInvoicePDF = (booking, stream) => {
     doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("SERVICE PROVIDER (SUPPLIER)", 48, y + 8);
     doc.fillColor(darkColor).fontSize(9).font("Helvetica-Bold").text("GoRido Mobility Solutions Pvt. Ltd.", 48, y + 19);
     doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica");
-    doc.text("Headquarters: Level 4, Aerocity Tower B, IGI Airport", 48, y + 30);
-    doc.text("New Delhi, Delhi - 110037, India", 48, y + 40);
-    doc.text(`PAN: ${companyPan} • SAC Code: ${sacCode}`, 48, y + 50);
-    doc.text("Support: +91 9873041678 • cs@gorido.in", 48, y + 60);
+    const [addressLine1, addressLine2] = (process.env.COMPANY_ADDRESS || "Uttarakhand, India").split("|");
+    doc.text(addressLine1.trim(), 48, y + 30);
+    if (addressLine2) doc.text(addressLine2.trim(), 48, y + 40);
+    doc.text(companyPan ? `PAN: ${companyPan} • SAC Code: ${sacCode}` : `SAC Code: ${sacCode}`, 48, y + 50);
+    doc.text("Support: WhatsApp +91 9873041678 • cs@gorido.in", 48, y + 60);
 
     // Right Column: Customer / Passenger Details
     doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("BILLED TO (PASSENGER / RECIPIENT)", 310, y + 8);
@@ -118,7 +126,9 @@ export const generateInvoicePDF = (booking, stream) => {
     const totalPrice = Number(booking.price) || 0;
     // 5% GST on passenger transport: Taxable = Total / 1.05
     const pickupLoc = ((booking.pickupLocation || "") + " " + (booking.fromCity || "")).toLowerCase();
-    const isUttarakhand = pickupLoc.includes("uttarakhand") || pickupLoc.includes("dehradun") || pickupLoc.includes("haridwar") || pickupLoc.includes("rishikesh") || pickupLoc.includes("mussoorie");
+    const isUttarakhand = booking.addressState
+        ? booking.addressState.trim().toLowerCase() === HOME_STATE.toLowerCase()
+        : isHomeStateLocation(pickupLoc);
 
     const taxableTotal = Math.round((totalPrice / 1.05) * 100) / 100;
     const totalGst = Math.round((totalPrice - taxableTotal) * 100) / 100;
@@ -208,10 +218,15 @@ export const generateInvoicePDF = (booking, stream) => {
     // Left side: Bank & Verification Info
     doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("PAYMENT & BANK DETAILS", 36, taxBoxY + 8);
     doc.fillColor(darkColor).fontSize(7.5).font("Helvetica");
-    doc.text("Bank: HDFC Bank Ltd.", 36, taxBoxY + 20);
-    doc.text("Account Name: GoRido Mobility Solutions Pvt Ltd", 36, taxBoxY + 31);
-    doc.text("Account No: 50200084920192", 36, taxBoxY + 42);
-    doc.text("IFSC: HDFC0000240 • Aerocity Branch", 36, taxBoxY + 53);
+    if (bankAccount && bankIfsc) {
+        doc.text(`Bank: ${bankName}`, 36, taxBoxY + 20);
+        doc.text("Account Name: GoRido Mobility Solutions Pvt Ltd", 36, taxBoxY + 31);
+        doc.text(`Account No: ${bankAccount}`, 36, taxBoxY + 42);
+        doc.text(`IFSC: ${bankIfsc}`, 36, taxBoxY + 53);
+    } else {
+        doc.text("Pay online from your GoRido booking page (UPI / card),", 36, taxBoxY + 20);
+        doc.text("or pay the driver on pickup.", 36, taxBoxY + 31);
+    }
     doc.text(`Booking Reference: ${booking._id}`, 36, taxBoxY + 64);
 
     // 6. Signatory & Compliance Note

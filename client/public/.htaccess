@@ -79,12 +79,12 @@ Redirect 301 /in/cities/bengaluru/luxury-car-rental-bangalore.html https://gorid
 Redirect 301 /in/cities/bengaluru/wedding-special-occasion-car-rental-bangalore.html https://gorido.in/services
 
 # Bangalore Outstation Routes → Dynamic Route Pages
-Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-bandipur-cabs.html https://gorido.in/route/bangalore-to-bandipur
-Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-coorg-cabs.html https://gorido.in/route/bangalore-to-coorg
-Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-goa-cabs.html https://gorido.in/route/bangalore-to-goa
-Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-gokarna-cabs.html https://gorido.in/route/bangalore-to-gokarna
-Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-hampi-cabs.html https://gorido.in/route/bangalore-to-hampi
-Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-mysore-cabs.html https://gorido.in/route/bangalore-to-mysore
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-bandipur-cabs.html https://gorido.in/cabs-from/bengaluru
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-coorg-cabs.html https://gorido.in/cabs-from/bengaluru
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-goa-cabs.html https://gorido.in/route/bengaluru-to-goa-cab
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-gokarna-cabs.html https://gorido.in/cabs-from/bengaluru
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-hampi-cabs.html https://gorido.in/cabs-from/bengaluru
+Redirect 301 /in/cities/bengaluru/outstation/bangalore-to-mysore-cabs.html https://gorido.in/route/bangalore-to-mysore-cab
 
 # Blog (old WP blog → new blog)
 Redirect 301 /blog/ https://gorido.in/blog

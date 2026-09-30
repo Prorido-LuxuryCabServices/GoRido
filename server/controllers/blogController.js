@@ -1,4 +1,5 @@
 import Blog from "../models/Blog.js";
+import { findBlockedWord } from "../utils/contentGuard.js";
 
 // Public: Get all published blogs (optional category filter)
 export const getPublishedBlogs = async (req, res) => {
@@ -82,6 +83,11 @@ export const saveBlog = async (req, res) => {
 
         if (!title || !summary || !content) {
             return res.json({ success: false, message: "Title, summary, and content are required" });
+        }
+
+        const blocked = findBlockedWord(title, slug, summary, content, tags);
+        if (blocked) {
+            return res.json({ success: false, message: `Please remove the word "${blocked}". It is on the blocked-keyword list because search engines treat it as spam.` });
         }
 
         const computedSlug = slug

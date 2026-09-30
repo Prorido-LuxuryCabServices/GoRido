@@ -47,7 +47,7 @@ const corporatePillars = [
   {
     icon: FileSpreadsheet,
     title: 'GST e-Invoicing & MIS',
-    desc: 'Centralized corporate monthly invoicing, 100% input tax credit (ITC) compliant bills, and employee ride analytics.',
+    desc: 'Centralized corporate monthly invoicing, GST invoices with your company GSTIN, and employee ride analytics.',
     accent: 'text-purple-600 bg-purple-50 border-purple-100'
   },
 ];
@@ -113,7 +113,7 @@ const BusinessEnquiry = () => {
         message: `Company: ${form.companyName} | City: ${form.city} | Monthly Budget: ${form.monthlyBudget} | Fleet Requirement: ${form.fleetRequirement} | Requirements: ${form.message || 'N/A'}`
       };
 
-      const { data } = await axios.post('/api/enquiry/create', payload);
+      const { data } = await axios.post('/api/enquiry/create', { ...payload, sourcePage: window.location.pathname });
       if (data.success) {
         toast.success(data.message || 'Corporate enquiry received! Our account manager will contact you within 2 business hours.');
         setForm(initialForm);
@@ -399,13 +399,15 @@ const BusinessEnquiry = () => {
 
               <div className="relative z-10 mt-5 space-y-3 pt-4 border-t border-white/10 text-xs">
                 <a
-                  href="tel:+919873041678"
+                  href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking."
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition text-slate-200"
                 >
                   <PhoneCall size={16} className="text-emerald-400 shrink-0" />
                   <div>
-                    <span className="block text-[10px] text-slate-400">Direct Business Line</span>
-                    <span className="font-bold text-sm text-white">+91 9873041678</span>
+                    <span className="block text-[10px] text-slate-400">Business Desk</span>
+                    <span className="font-bold text-sm text-white">Chat on WhatsApp</span>
                   </div>
                 </a>
 

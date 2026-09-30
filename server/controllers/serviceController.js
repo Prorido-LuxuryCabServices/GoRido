@@ -1,4 +1,5 @@
 import Service from "../models/Service.js";
+import { findBlockedWord } from "../utils/contentGuard.js";
 
 // Public: Get all active services
 export const getServices = async (req, res) => {
@@ -27,6 +28,11 @@ export const saveService = async (req, res) => {
 
         if (!name || !slug || !serviceType || !startingPrice) {
             return res.json({ success: false, message: "Please fill all required service fields" });
+        }
+
+        const blocked = findBlockedWord(name, slug, tagline, description, features);
+        if (blocked) {
+            return res.json({ success: false, message: `Please remove the word "${blocked}". It is on the blocked-keyword list because search engines treat it as spam.` });
         }
 
         let service;

@@ -23,7 +23,7 @@ export const FLEET_SEGMENTS = [
     name: 'Standard Sedan / SUV',
     shortName: 'Standard Prime',
     badge: 'Everyday Smart',
-    tagline: 'Reliable, Economical, Sanitized Cabs for Commuters & City Explorers',
+    tagline: 'Reliable, Economical, Clean Cabs for Commuters & City Explorers',
     iconName: 'Car',
     color: '#059669',
     accentBg: 'bg-emerald-50 text-emerald-800 border-emerald-200/80',
@@ -31,7 +31,7 @@ export const FLEET_SEGMENTS = [
     fleetModels: 'Maruti Swift Dzire, Honda Amaze, Honda City, Maruti Ciaz, Ertiga',
     startingPerKm: 18,
     idealFor: 'Point-to-Point City Drops, Budget-Friendly Airport Drops, Daily Office Trips',
-    highlights: ['Zero Surge Pricing', 'Verified AC Cabs', 'Clean Seat Covers', 'Instant Live Dispatch'],
+    highlights: ['Fare Fixed at Booking', 'Verified AC Cabs', 'Clean Seat Covers', 'Instant Live Dispatch'],
   },
   {
     id: 'premium',

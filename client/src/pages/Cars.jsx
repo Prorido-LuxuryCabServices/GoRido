@@ -25,18 +25,18 @@ export const getCarComfortUsp = (car) => {
   const seats = car.seating_capacity || 4;
 
   if (seats >= 12) return 'Executive Recliner Captain Seats & High Roof';
-  if (seats >= 9) return 'Dedicated Chauffeur & Ample Luggage Bay';
+  if (seats >= 9) return 'Room for the whole group and their bags';
   if (name.includes('innova hycross')) return 'Ottoman Recliners & Panoramic Dual AC';
   if (name.includes('crysta') || name.includes('innova')) return 'Ultra-Smooth Highway Suspension & Captain Seats';
   if (name.includes('fortuner')) return 'High Ground Clearance & Command Seating';
-  if (name.includes('mercedes') || name.includes('bmw') || name.includes('audi')) return 'First-Class Chauffeur Comfort & Ambient Cabin';
+  if (name.includes('mercedes') || name.includes('bmw') || name.includes('audi')) return 'Extra comfort for special trips';
   if (name.includes('camry')) return 'Executive Hybrid Ride & Rear Armrest Controls';
   if (name.includes('ertiga') || name.includes('carens') || name.includes('rumion')) return 'Efficient Family Touring & Generous Legroom';
   if (name.includes('city') || name.includes('ciaz') || name.includes('verna')) return 'Spacious Rear Sofa & Executive Legroom';
-  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura')) return 'Budget Friendly & Chilled Rapid AC';
+  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura')) return 'Lowest fare · fits 4 people and 2 bags';
   if (cat.includes('sedan')) return 'Plush Rear Bench & Smooth Ride';
   if (cat.includes('suv')) return 'Elevated Road View & Large Boot Capacity';
-  return 'Chilled Air Conditioning & Sanitized Fleet';
+  return 'Everyday value for city and highway';
 };
 
 export const getCarIdealFor = (car) => {
@@ -49,7 +49,7 @@ export const getCarIdealFor = (car) => {
   if (seats >= 7) return 'Big Families, Hill Station Getaways & Heavy Luggage';
   if (seats === 6) return 'Executive Team Outings & Airport Group Transfers';
   if (name.includes('mercedes') || name.includes('bmw') || name.includes('audi') || name.includes('camry')) {
-    return 'VIP Delegates, Weddings, High-Profile Airport Pickups';
+    return 'Weddings, business guests and special occasions';
   }
   if (cat.includes('sedan')) return 'Airport Runs, Couple Trips & Business Commutes';
   return 'City Rides, Quick Outstation Trips & Budget Travel';
@@ -245,7 +245,7 @@ const Cars = () => {
  <CarsCatalogPattern />
  <SEO
  title="Explore Vehicle Fleet & Transparent Pricing"
- description="Browse GoRido's premium fleet of sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day fares with verified professional drivers."
+ description="Browse GoRido's cabs: sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day fares with verified professional drivers."
  schema={schema}
  />
 
@@ -265,10 +265,10 @@ const Cars = () => {
  GoRido Fleet Catalog
  </span>
  <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
- Explore Our <span className="text-[#1D61F2]">Premium Fleet</span>
+ Explore Our <span className="text-[#1D61F2]">Cabs</span>
  </h1>
  <p className="text-slate-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
- Choose from a wide variety of verified, air-conditioned, and sanitized vehicles for city errands, airport transfers, or multi-day outstation road trips.
+ Choose from a wide variety of verified, air-conditioned, clean cabs for city errands, airport transfers, or multi-day outstation road trips.
  </p>
 
  {/* Search Input */}
@@ -356,7 +356,7 @@ const Cars = () => {
               </div>
               <h3 className="text-base font-bold text-slate-900">WhatsApp Concierge</h3>
               <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                Connect directly with our 24/7 dispatch desk at <strong className="text-slate-700">+91 9873041678</strong>. Send your itinerary for instant fare lock.
+                Send your trip details on WhatsApp and our team replies with the fare, 24x7.
               </p>
             </div>
             <a
@@ -736,7 +736,7 @@ const Cars = () => {
  <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right shadow-sm">
  <span className="font-bold text-base">{currency}{car.pricePerDay || 5400}</span>
  <span className="text-[10px] text-gray-300"> / day</span>
- <span className="block text-[9px] text-emerald-300 font-semibold">2-Way Base (300 km + 2hr)</span>
+ <span className="block text-[9px] text-emerald-300 font-semibold">Round trip · min 300 km</span>
  </div>
  </div>
 
@@ -753,7 +753,6 @@ const Cars = () => {
  >
  {car.brand} {car.model}
  </h3>
- <p className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md inline-block mt-1">✓ Clean &amp; Sanitized AC Cab</p>
  </div>
  <div className="text-right">
  <span className="text-xs font-bold text-gray-800 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md inline-block">
@@ -761,7 +760,7 @@ const Cars = () => {
  </span>
  <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
  <span className="block text-[9px] font-medium text-slate-500 mt-0.5">
- Min 300 km/day • +30 km & 2h buffer
+ Min 300 km/day
  </span>
  <span className="block text-[9px] font-medium text-slate-500">
  Day DA: +{currency}{car.driver_allowance_day || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)}
@@ -794,17 +793,6 @@ const Cars = () => {
                       🎯 <strong className="text-slate-700 font-medium">Best for:</strong> {getCarIdealFor(car)}
                     </p>
 
-                    {/* Quality Badges */}
-                    <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 pt-0.5">
-                      <div className="flex items-center gap-1.5">
-                        <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
-                        <span className="truncate">Verified Driver</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                        <span className="truncate">Clean AC Fleet</span>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -868,155 +856,7 @@ const Cars = () => {
  </div>
  )}
 
- {/* Fleet Capacity & Luggage Fit Guide */}
- <section className="relative overflow-hidden rounded-3xl p-6 sm:p-8 mt-20 pt-16 border-t border-slate-200/80">
- <VehicleGuidePattern />
- <div className="text-center max-w-2xl mx-auto mb-12">
- <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/70 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
- <Briefcase size={13} className="text-blue-500" />
- Vehicle Capacity Guide
- </span>
- <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
- Not Sure Which Cab <span className="text-[#1D61F2]">Fits Your Trip?</span>
- </h2>
- <p className="text-slate-500 text-xs sm:text-sm mt-2 leading-relaxed">
- Compare seating capacity, luggage allowances, and ideal use cases to pick the perfect ride for your journey.
- </p>
- </div>
 
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
- {/* Sedan */}
- <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
- <div>
- <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mb-4">
- <CarIcon size={22} />
- </div>
- <h3 className="text-lg font-bold text-slate-900">Prime Sedan</h3>
- <p className="text-xs text-slate-400 font-medium mt-0.5">Dzire, Etios, Aura, Ciaz</p>
- 
- <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Passengers:</span>
- <span className="font-bold text-slate-800">4 Passengers</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Luggage Space:</span>
- <span className="font-bold text-slate-800">2 Medium Bags</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Air Conditioning:</span>
- <span className="font-bold text-emerald-600">Guaranteed AC</span>
- </div>
- </div>
- </div>
-
- <div className="mt-4 pt-3 border-t border-slate-100">
- <p className="text-[11px] text-slate-500 leading-relaxed">
- <strong className="text-slate-700">Ideal for:</strong> Couples, small families, airport pickups, and budget-friendly city rentals.
- </p>
- </div>
- </div>
-
- {/* SUV */}
- <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
- <div>
- <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center mb-4">
- <Users size={22} />
- </div>
- <h3 className="text-lg font-bold text-slate-900">Spacious SUV / MUV</h3>
- <p className="text-xs text-slate-400 font-medium mt-0.5">Ertiga, Carens, XL6</p>
- 
- <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Passengers:</span>
- <span className="font-bold text-slate-800">6 Passengers</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Luggage Space:</span>
- <span className="font-bold text-slate-800">3-4 Medium Bags</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Rear AC Vents:</span>
- <span className="font-bold text-emerald-600">Dual Zone AC</span>
- </div>
- </div>
- </div>
-
- <div className="mt-4 pt-3 border-t border-slate-100">
- <p className="text-[11px] text-slate-500 leading-relaxed">
- <strong className="text-slate-700">Ideal for:</strong> Family outstation road trips, airport transfers with luggage, and group travel.
- </p>
- </div>
- </div>
-
- {/* Innova Crysta / Hycross */}
- <div className="bg-white rounded-3xl p-6 border border-amber-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between">
- <span className="absolute top-4 right-4 bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full">
- Top Pick
- </span>
- <div>
- <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center mb-4">
- <Sparkles size={22} />
- </div>
- <h3 className="text-lg font-bold text-slate-900">Innova Crysta / Hycross</h3>
- <p className="text-xs text-slate-400 font-medium mt-0.5">Toyota Innova Crysta, Hycross</p>
- 
- <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Passengers:</span>
- <span className="font-bold text-slate-800">7 Passengers</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Luggage Space:</span>
- <span className="font-bold text-slate-800">4-5 Large Bags</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Seating Style:</span>
- <span className="font-bold text-amber-600">Captain Reclining Seats</span>
- </div>
- </div>
- </div>
-
- <div className="mt-4 pt-3 border-t border-slate-100">
- <p className="text-[11px] text-slate-500 leading-relaxed">
- <strong className="text-slate-700">Ideal for:</strong> Long-distance highway travel, hill stations, corporate VIPs, and maximum comfort.
- </p>
- </div>
- </div>
-
- {/* Luxury & Executive */}
- <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
- <div>
- <div className="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 border border-violet-100 flex items-center justify-center mb-4">
- <ShieldCheck size={22} />
- </div>
- <h3 className="text-lg font-bold text-slate-900">Luxury & Executive</h3>
- <p className="text-xs text-slate-400 font-medium mt-0.5">Mercedes, BMW, Audi, Urbania</p>
- 
- <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Driver:</span>
- <span className="font-bold text-slate-800">Uniformed & Groomed</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Amenities:</span>
- <span className="font-bold text-slate-800">Water, WiFi, Chargers</span>
- </div>
- <div className="flex items-center justify-between">
- <span className="text-slate-400">Status:</span>
- <span className="font-bold text-violet-600">White Glove VIP</span>
- </div>
- </div>
- </div>
-
- <div className="mt-4 pt-3 border-t border-slate-100">
- <p className="text-[11px] text-slate-500 leading-relaxed">
- <strong className="text-slate-700">Ideal for:</strong> Weddings, celebrity travel, diplomatic delegations, and high-profile corporate events.
- </p>
- </div>
- </div>
- </div>
- </section>
 
  {/* Fleet & Vehicle FAQs Section */}
  <PageFaqSection
@@ -1034,11 +874,11 @@ const Cars = () => {
  a: "Air conditioning remains on throughout all plains, expressways, and regular highways. During exceptionally steep, high-gradient hill climbs, drivers may temporarily regulate the AC blower to prevent engine overheating, in accordance with standard automotive safety protocols."
  },
  {
- q: "Are all vehicles verified, sanitized, and commercially permitted?",
- a: "Yes, 100% of our fleet holds valid yellow commercial registrations, All-India Tourist Permits (AITP), up-to-date fitness certificates, and comprehensive passenger liability insurance. Every vehicle undergoes full cabin sanitization and vacuuming prior to dispatch."
+ q: "Are all vehicles verified and commercially permitted?",
+ a: "Yes, every cab holds valid yellow commercial registrations, All-India Tourist Permits (AITP), up-to-date fitness certificates, and comprehensive passenger liability insurance. Every vehicle is cleaned and vacuumed before each trip."
  },
  {
- q: "Can I request a specific vehicle model or color preference?",
+ q: "Can I request a specific vehicle model?",
  a: "Yes! While booking online or coordinating with our concierge, you can specify your model preference (e.g. Maruti Dzire vs Honda Amaze, or Innova Crysta vs Innova Hycross), and our dispatch managers will prioritize your choice based on hub availability."
  },
  {

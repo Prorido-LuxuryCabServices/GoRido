@@ -26,6 +26,10 @@ const pricingRuleSchema = new mongoose.Schema({
     driverAllowance: { type: Number, default: 300 },
     nightCharge: { type: Number, default: 250 },
     gstPercentage: { type: Number, default: 5 },
+    // Fixed per-trip charges shown as separate lines in the fare breakup (0 = not charged up front)
+    tollCharge: { type: Number, default: 0 },
+    parkingCharge: { type: Number, default: 0 },
+    permitCharge: { type: Number, default: 0 },
     peakDateRanges: [
         {
             name: { type: String, default: "Festive Season" },

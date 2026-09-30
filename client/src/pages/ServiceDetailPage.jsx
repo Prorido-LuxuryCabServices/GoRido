@@ -199,7 +199,7 @@ const ServiceDetailPage = () => {
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-800 overflow-clip">
       <SEO
-        title={`${service.name} — Premium driver & Cab Service | GoRido`}
+        title={`${service.name} — Cab with Driver | GoRido`}
         description={service.heroDescription}
       />
 
@@ -622,7 +622,7 @@ const ServiceDetailPage = () => {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs text-slate-500">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <span>Zero surge pricing</span>
+                <span>Fare fixed at booking</span>
               </div>
 
               <button
@@ -834,7 +834,7 @@ const ServiceDetailPage = () => {
               </div>
               <h3 className="text-lg font-bold">Doorstep Cab Pickup</h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Your sanitized car arrives 15 minutes ahead of schedule with a verified, polite driver.
+                Your clean car arrives before pickup time with a verified, polite driver.
               </p>
             </div>
           </div>
@@ -987,7 +987,7 @@ const ServiceDetailPage = () => {
               Ready to Book Your {service.name}?
             </h2>
             <p className="text-blue-100 text-sm sm:text-base">
-              Secure your ride with zero cancellation fees up to 6 hours before departure.
+              Book in a few minutes. Cancellation charges depend on how early you cancel; see our cancellation policy.
             </p>
           </div>
 

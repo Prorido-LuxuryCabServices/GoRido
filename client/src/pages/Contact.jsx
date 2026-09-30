@@ -54,8 +54,8 @@ const contactCards = [
   },
   {
     icon: PhoneCall,
-    title: '24/7 Helpline',
-    lines: ['+91 9873041678', 'Toll-Free Available 24/7'],
+    title: '24/7 WhatsApp',
+    lines: ['Chat with our booking team', 'Replies day and night'],
     accent: 'from-amber-500/10 to-orange-500/10 text-amber-600 border-amber-200',
     glow: 'from-amber-500/20 to-orange-500/10'
   },
@@ -101,7 +101,7 @@ const Contact = () => {
     setLoading(true);
 
     try {
-      const { data } = await axios.post('/api/enquiry/create', form);
+      const { data } = await axios.post('/api/enquiry/create', { ...form, sourcePage: window.location.pathname });
       if (data.success) {
         toast.success(data.message || 'Thanks for reaching out! Our team will get back to you shortly.');
         setForm(initialForm);
@@ -282,9 +282,9 @@ const Contact = () => {
                         <PhoneCall size={16} />
                       </div>
                       <div>
-                        <p className="font-bold text-slate-900">Direct Dispatch Line</p>
-                        <a href="tel:+919873041678" className="text-primary hover:underline font-semibold">
-                          +91 9873041678
+                        <p className="font-bold text-slate-900">Booking Desk</p>
+                        <a href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking." target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">
+                          Chat on WhatsApp
                         </a>
                       </div>
                     </div>
@@ -313,7 +313,7 @@ const Contact = () => {
 
                 <div className="relative mt-8 pt-6 border-t border-slate-200 z-10">
                   <p className="text-[11px] text-slate-500">
-                    GoRido guarantees 100% data privacy. Your contact info is never shared with third-party telemarketers.
+                    Your details stay private. Your contact info is never shared with third-party telemarketers.
                   </p>
                 </div>
               </div>

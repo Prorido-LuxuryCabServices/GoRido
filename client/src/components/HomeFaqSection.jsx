@@ -8,7 +8,7 @@ import { PageFaqPattern } from './ContextualBgPatterns';
 const homeFaqs = [
  {
  question: "Are toll taxes, state border permits, and driver allowance included in outstation fares?",
- answer: "Yes! Driver allowance is 100% included in all outstation fares. Toll taxes and state entry permits are presented transparently before booking with zero hidden surcharges or surprise cash demands by the driver.",
+ answer: "Driver allowance is shown as its own line in your fare (for example ₹500 per day for a sedan). Tolls, state permits and parking are paid at actuals as per receipts, so you never pay a padded estimate.",
  category: "Pricing & Transparency",
  },
  {
@@ -32,7 +32,7 @@ const homeFaqs = [
  category: "Cancellations & Refunds",
  },
  {
- question: "Are the vehicles air-conditioned, sanitized, and luggage-friendly?",
+ question: "Are the cabs air-conditioned, clean and luggage-friendly?",
  answer: "Every GoRido vehicle undergoes a comprehensive 40-point safety and cleanliness inspection before every trip. Guaranteed working AC, verified polite commercial drivers, and ample boot space for luggage come standard.",
  category: "Safety & Fleet",
  },

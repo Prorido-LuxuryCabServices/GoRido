@@ -259,6 +259,9 @@ const ManageEnquiries = () => {
                     <span className="text-[10px] font-bold uppercase bg-primary/10 text-primary px-2 py-0.5 rounded">
                       {enq.serviceType || 'General'}
                     </span>
+                    {enq.sourcePage && (
+                      <p className="mt-1 text-[10px] text-gray-400">From: {enq.sourcePage}</p>
+                    )}
                   </td>
                   <td className="p-4">
                     <p className="font-semibold text-gray-800 text-xs">{enq.subject}</p>
@@ -571,6 +574,7 @@ const ManageEnquiries = () => {
                 <p className="text-gray-600">Email: {selectedEnquiry.email}</p>
                 <p className="text-gray-600">Phone: {selectedEnquiry.phone || 'N/A'}</p>
                 <p className="text-gray-600">Service: {selectedEnquiry.serviceType}</p>
+                {selectedEnquiry.sourcePage && <p className="text-gray-600">Sent from page: {selectedEnquiry.sourcePage}</p>}
               </div>
 
               <div>
