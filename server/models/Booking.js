@@ -125,6 +125,8 @@ const bookingSchema = new mongoose.Schema({
     authorizedAt: { type: Date, default: null },
     capturedAt: { type: Date, default: null },
     razorpayOrderId: { type: String, default: "" },
+    // Id of the matching record in the client CRM (set by services/crmSync.js)
+    crmRecordId: { type: String, default: "" },
     razorpayPaymentId: { type: String, default: "" },
     razorpaySignature: { type: String, default: "" },
     gatewayOrderId: { type: String, default: "" },

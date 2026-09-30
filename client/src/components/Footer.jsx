@@ -72,8 +72,6 @@ const Footer = () => {
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <Link
                 to="/booking"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all duration-200 flex items-center gap-2 hover:scale-[1.02]"
               >
                 <span>Book Instant Ride</span>
@@ -108,8 +106,6 @@ const Footer = () => {
           <div className="lg:col-span-4 space-y-5">
             <Link
               to="/"
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 group"
             >
               <img
@@ -174,49 +170,49 @@ const Footer = () => {
             </h2>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link to="/services" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/services" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>All Tariffs & Plans</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/airport-cab-transfer" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/services/airport-cab-transfer" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Airport Transfers</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/intercity-outstation-cabs" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/services/intercity-outstation-cabs" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Outstation Cabs</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/hourly-city-cabs" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/services/hourly-city-cabs" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Hourly City Rental</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/wedding-car-rental" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/services/wedding-car-rental" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Wedding Car Rental</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/private-group-van-rental" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/services/private-group-van-rental" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Group Van Rental</span>
                 </Link>
               </li>
               <li>
-                <Link to="/services/luxury-group-charter-coach" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/services/luxury-group-charter-coach" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Charter Coaches</span>
                 </Link>
               </li>
               <li>
-                <Link to="/cars" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/cars" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Fleet Showcase</span>
                 </Link>
@@ -234,8 +230,6 @@ const Footer = () => {
               <li>
                 <Link
                   to="/airports"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="text-blue-400 hover:text-blue-300 font-semibold transition flex items-center gap-1"
                 >
                   <PlaneTakeoff size={13} className="text-blue-400 shrink-0" />
@@ -243,37 +237,37 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/our-presence" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/our-presence" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Cities (100 Hubs)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Delhi IGI (DEL)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Mumbai CSMIA (BOM)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Bangalore KIA (BLR)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Dehradun Jolly (DED)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/our-presence#cities-by-state" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/our-presence#cities-by-state" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Intercity Routes</span>
                 </Link>
@@ -291,8 +285,6 @@ const Footer = () => {
               <li>
                 <Link
                   to="/business-enquiry"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="text-white hover:text-blue-400 font-medium transition flex items-center gap-1"
                 >
                   <ChevronRight size={13} className="text-blue-500" />
@@ -300,25 +292,25 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/about" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/about" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>About GoRido</span>
                 </Link>
               </li>
               <li>
-                <Link to="/blog" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/blog" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Travel Blog & Guides</span>
                 </Link>
               </li>
               <li>
-                <Link to="/business-enquiry" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/business-enquiry" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Business Enquiry</span>
                 </Link>
               </li>
               <li>
-                <Link to="/faq" target="_blank" rel="noopener noreferrer" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/faq" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
                   <span>Help Center & FAQ</span>
                 </Link>
@@ -360,8 +352,6 @@ const Footer = () => {
             <div className="pt-2">
               <Link
                 to="/contact"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition"
               >
                 <Headphones size={13} className="text-blue-400" />
@@ -379,8 +369,6 @@ const Footer = () => {
             </span>
             <Link
               to="/our-presence#cities-by-state"
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-xs text-blue-400 hover:text-blue-300 font-semibold inline-flex items-center gap-1"
             >
               <span>Explore All Intercity Routes</span>
@@ -412,19 +400,19 @@ const Footer = () => {
           {/* Legal Links */}
           <ul className="flex flex-wrap items-center justify-center gap-4 text-slate-400">
             <li>
-              <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+              <Link to="/privacy-policy" className="hover:text-white transition">
                 Privacy Policy
               </Link>
             </li>
             <li className="text-slate-700">•</li>
             <li>
-              <Link to="/terms-of-service" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+              <Link to="/terms-of-service" className="hover:text-white transition">
                 Terms of Service
               </Link>
             </li>
             <li className="text-slate-700">•</li>
             <li>
-              <Link to="/cancellation-refund" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+              <Link to="/cancellation-refund" className="hover:text-white transition">
                 Cancellation &amp; Refund SLA
               </Link>
             </li>

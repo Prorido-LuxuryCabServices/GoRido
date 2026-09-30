@@ -3,11 +3,11 @@ import Navbar from './components/Navbar';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
 
-// Core Critical Pages (Eagerly Loaded for Instant First Contentful Paint)
+// The homepage loads with the app; every other page downloads when first opened
 import Home from './pages/Home';
-import Services from './pages/Services';
-import Cars from './pages/Cars';
-import Booking from './pages/Booking';
+const Services = lazy(() => import('./pages/Services'));
+const Cars = lazy(() => import('./pages/Cars'));
+const Booking = lazy(() => import('./pages/Booking'));
 
 // Secondary Public Pages (Lazy Loaded)
 const CarDetails = lazy(() => import('./pages/CarDetails'));
@@ -39,6 +39,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const Layout = lazy(() => import('./pages/owner/Layout'));
 const Dashboard = lazy(() => import('./pages/owner/Dashboard'));
 const AddCar = lazy(() => import('./pages/owner/AddCar'));
+const EditCar = lazy(() => import('./pages/owner/EditCar'));
 const ManageCars = lazy(() => import('./pages/owner/ManageCars'));
 const ManageBookings = lazy(() => import('./pages/owner/ManageBookings'));
 const ManageServices = lazy(() => import('./pages/owner/ManageServices'));
@@ -52,8 +53,9 @@ const ManageProfile = lazy(() => import('./pages/owner/ManageProfile'));
 const Analytics = lazy(() => import('./pages/owner/Analytics'));
 const ManageVendors = lazy(() => import('./pages/owner/ManageVendors'));
 
-import Login from './pages/Login';
-import AIChatBooking from './components/AIChatBooking';
+// Login modal and chat widget are not needed for the first paint
+const Login = lazy(() => import('./pages/Login'));
+const AIChatBooking = lazy(() => import('./components/AIChatBooking'));
 import ScrollToAnchor from './components/ScrollToAnchor';
 import Preloader from './components/Preloader';
 import { Toaster } from 'react-hot-toast';
@@ -115,7 +117,11 @@ const App = () => {
       <div className="relative w-full max-w-full overflow-x-clip min-h-screen">
         <ScrollToAnchor />
         <Toaster position="top-right" />
-        {showLogin && !isLoggedIn && <Login />}
+        {showLogin && !isLoggedIn && (
+          <Suspense fallback={null}>
+            <Login />
+          </Suspense>
+        )}
 
         {!isOwnerPath && <Navbar />}
 
@@ -169,6 +175,7 @@ const App = () => {
                 <Route path="manage-cars" element={<ManageCars />} />
                 <Route path="manage-vendors" element={<ManageVendors />} />
                 <Route path="add-car" element={<AddCar />} />
+                <Route path="edit-car/:id" element={<EditCar />} />
                 <Route path="manage-services" element={<ManageServices />} />
                 <Route path="manage-pricing" element={<ManagePricing />} />
                 <Route path="manage-coupons" element={<ManageCoupons />} />
@@ -184,7 +191,11 @@ const App = () => {
             </Routes>
           </Suspense>
 
-          {!isOwnerPath && <AIChatBooking />}
+          {!isOwnerPath && (
+            <Suspense fallback={null}>
+              <AIChatBooking />
+            </Suspense>
+          )}
           {!isOwnerPath && <Footer />}
         </div>
       </div>

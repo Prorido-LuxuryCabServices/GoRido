@@ -1,6 +1,7 @@
 import express from "express";
 import {
     addCar,
+    updateCar,
     changeRoleToOwner,
     deleteCar,
     getDashboardData,
@@ -25,6 +26,7 @@ import {
 } from "../controllers/ownerController.js";
 import { protect, authorizeRoles } from "../middleware/auth.js";
 import upload from "../middleware/multer.js";
+import { crmStatus } from "../services/crmSync.js";
 
 const ownerRouter = express.Router();
 
@@ -64,7 +66,23 @@ ownerRouter.post(
     authorizeRoles('owner', 'admin'),
     addCar
 );
+ownerRouter.post(
+    '/update-car',
+    upload.fields([
+        { name: 'image', maxCount: 1 },
+        { name: 'f3qv', maxCount: 1 },
+        { name: 'front', maxCount: 1 },
+        { name: 'inside', maxCount: 1 },
+        { name: 'side', maxCount: 1 },
+        { name: 'rear', maxCount: 1 },
+    ]),
+    protect,
+    authorizeRoles('owner', 'admin'),
+    updateCar
+);
 ownerRouter.get('/cars', protect, authorizeRoles('owner', 'admin'), getOwnerCars);
+// Whether the CRM connector has credentials (no secrets are returned)
+ownerRouter.get('/crm-status', protect, authorizeRoles('owner', 'admin'), (req, res) => res.json({ success: true, ...crmStatus() }));
 ownerRouter.post('/toggle-car', protect, authorizeRoles('owner', 'admin'), toggleCarAvailability);
 ownerRouter.post('/delete-car', protect, authorizeRoles('owner', 'admin'), deleteCar);
 ownerRouter.get('/dashboard', protect, authorizeRoles('owner', 'admin'), getDashboardData);

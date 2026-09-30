@@ -104,7 +104,7 @@ const ManageCars = () => {
                 </td>
 
                 <td className='p-3 max-md:hidden'>{car.category}</td>
-                <td className='p-3'>{currency}{car.pricePerDay}/day</td>
+                <td className='p-3'>{currency}{car.extra_km_rate || car.pricePerKm}/km<span className='block text-xs text-gray-400'>{currency}{car.pricePerDay}/day</span></td>
 
                 <td className='p-3 max-md:hidden'>
                   <span className={`px-3 py-1 rounded-full text-xs ${(car.isAvailable ?? car.isAvaliable ?? true) ? 'bg-green-100 text-green-500' : 'bg-red-100 text-red-500'}`}>
@@ -115,6 +115,8 @@ const ManageCars = () => {
                 <td className='flex items-center p-3'>
 
                   <img onClick={()=> toggleAvailability(car._id)} src={(car.isAvailable ?? car.isAvaliable ?? true) ? assets.eye_close_icon : assets.eye_icon} alt="" className='cursor-pointer'/>
+
+                  <Link to={`/owner/edit-car/${car._id}`} title="Edit car and prices" className='mx-1 rounded-lg border border-borderColor px-2.5 py-1 text-xs font-semibold text-primary hover:border-primary'>Edit</Link>
 
                   <img onClick={()=> deleteCar(car._id)} src={assets.delete_icon} alt="" className='cursor-pointer'/>
                 </td>

@@ -5,6 +5,7 @@ import { computeFareBreakdown, computeAirportFareBreakdown } from "./pricingCont
 import { sendBookingConfirmationEmail } from "../utils/emailService.js";
 import { generateInvoicePDF } from "../utils/invoiceGenerator.js";
 import { resolveStateFromLocation } from "../utils/gstUtils.js";
+import { syncBooking } from "../services/crmSync.js";
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (carId, pickupDate, returnDate) => {
@@ -206,6 +207,8 @@ export const createBooking = async (req, res) => {
             status: "pending"
         });
 
+        syncBooking(booking, "booking.created", "website");
+
         // Populate car data for the email notification
         const populatedBooking = await Booking.findById(booking._id).populate("car");
         const recipientEmail = customerEmail || (req.user ? req.user.email : "");
@@ -278,6 +281,7 @@ export const cancelUserBooking = async (req, res) => {
         booking.status = "cancelled";
         booking.cancellationReason = reason || "Cancelled by user";
         await booking.save();
+        syncBooking(booking, "booking.cancelled");
 
         res.json({ success: true, message: "Booking cancelled successfully", booking });
     } catch (error) {
@@ -342,6 +346,7 @@ export const changeBookingStatus = async (req, res) => {
         }
 
         await booking.save();
+        syncBooking(booking, "booking.status_changed");
 
         res.json({ success: true, message: "Booking updated successfully", booking });
     } catch (error) {

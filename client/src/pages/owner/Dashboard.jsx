@@ -52,12 +52,37 @@ const Dashboard = () => {
     }
   }, [isOwner]);
 
+  // Setup checks: are online payments and the CRM connector switched on?
+  const [setup, setSetup] = useState(null);
+  useEffect(() => {
+    if (!isOwner) return;
+    Promise.all([axios.get('/api/payment/gateways'), axios.get('/api/owner/crm-status')])
+      .then(([pay, crm]) =>
+        setSetup({
+          payments: Boolean(pay.data?.gateways?.find((g) => g.id === 'razorpay')?.isLive),
+          crm: crm.data?.zoho ? 'Zoho CRM' : crm.data?.webhook ? 'Webhook' : '',
+        })
+      )
+      .catch(() => setSetup(null));
+  }, [axios, isOwner]);
+
   return (
     <div className="px-4 py-8 md:px-10 flex-1 bg-light/20 min-h-screen">
       <Title
         title="Admin Control Center"
         subTitle="Real-time platform analytics, bookings management, dynamic pricing status, and revenue performance."
       />
+
+      {setup && (
+        <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+          <span className={`rounded-full border px-3 py-1 ${setup.payments ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+            Online payments: {setup.payments ? 'Live (Razorpay)' : 'Off, add Razorpay keys on the server'}
+          </span>
+          <span className={`rounded-full border px-3 py-1 ${setup.crm ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+            CRM sync: {setup.crm ? `Connected (${setup.crm})` : 'Not connected, add CRM keys on the server'}
+          </span>
+        </div>
+      )}
 
       {/* Metrics Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 my-8">

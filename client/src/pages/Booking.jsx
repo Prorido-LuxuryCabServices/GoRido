@@ -13,6 +13,7 @@ import DatePicker from '../components/DatePicker';
 import { getEstimatedDistance } from '../data/cityDistances';
 import { FLEET_SEGMENTS } from '../data/fleetSegmentsData';
 import { getCarDisplayImage } from '../data/carViewImages';
+import { payBookingWithRazorpay } from '../utils/razorpayCheckout';
 
 // Totals include 5% GST exactly like the server (tax rounded, then added)
 const withGst = (subtotal) => Math.round(subtotal) + Math.round(Math.round(subtotal) * 0.05);
@@ -150,17 +151,6 @@ const TIME_SLOTS = [
  '07:30 PM', '08:00 PM', '08:30 PM', '09:00 PM', '09:30 PM', '10:00 PM', '10:30 PM', '11:00 PM', '11:30 PM'
 ];
 
-// Load Razorpay SDK dynamically
-const loadRazorpayScript = () => {
- return new Promise((resolve) => {
- if (window.Razorpay) { resolve(true); return; }
- const script = document.createElement('script');
- script.src = 'https://checkout.razorpay.com/v1/checkout.js';
- script.onload = () => resolve(true);
- script.onerror = () => resolve(false);
- document.body.appendChild(script);
- });
-};
 
 const Booking = () => {
  const [searchParams] = useSearchParams();
@@ -1020,74 +1010,13 @@ const Booking = () => {
  };
 
   // Online payment via Razorpay checkout (UPI incl. GPay/PhonePe, cards, NetBanking)
-  const handleOnlinePayment = async (bookingId, amount, gateway) => {
-    if (gateway === 'razorpay') {
-      const loaded = await loadRazorpayScript();
-      if (!loaded) {
-        toast.error('Payment gateway failed to load. Please try again or choose Pay on Pickup.');
-        return false;
-      }
-
-      try {
-        const { data: orderData } = await axios.post('/api/payment/create-order', {
-          bookingId,
-          amount,
-          gateway: 'razorpay'
-        });
-        if (!orderData.success) {
-          toast.error(orderData.message || 'Could not create payment order');
-          return false;
-        }
-
-        return new Promise((resolve) => {
-          const options = {
-            key: orderData.key,
-            amount: orderData.amount,
-            currency: orderData.currency || 'INR',
-            name: 'GoRido Cab Booking',
-            description: `Booking #${bookingId.slice(-6).toUpperCase()}`,
-            order_id: orderData.orderId,
-            handler: async (response) => {
-              try {
-                const { data: verifyData } = await axios.post('/api/payment/verify', {
-                  bookingId,
-                  gateway: 'razorpay',
-                  razorpayOrderId: response.razorpay_order_id,
-                  razorpayPaymentId: response.razorpay_payment_id,
-                  razorpaySignature: response.razorpay_signature
-                });
-                if (verifyData.success) {
-                  toast.success('Payment successful! Booking confirmed 🎉');
-                  resolve(true);
-                } else {
-                  toast.error('Payment verification failed. Contact support.');
-                  resolve(false);
-                }
-              } catch {
-                toast.error('Verification error. Please contact support.');
-                resolve(false);
-              }
-            },
-            prefill: { name: customerName, email: customerEmail || 'guest@gorido.in', contact: customerPhone },
-            theme: { color: '#2563eb' },
-            modal: {
-              ondismiss: () => {
-                toast('Payment cancelled. Your booking is saved. You can pay later.', { icon: 'ℹ️' });
-                resolve(false);
-              }
-            }
-          };
-          const rzp = new window.Razorpay(options);
-          rzp.open();
-        });
-      } catch (err) {
-        toast.error('Payment setup failed: ' + (err.message || 'Unknown error'));
-        return false;
-      }
-    }
-    toast.error('This payment option is not available. Please pay with UPI, card or NetBanking, or choose Pay on Pickup.');
-    return false;
-  };
+  const handleOnlinePayment = async (bookingId) =>
+    payBookingWithRazorpay({
+      axios,
+      bookingId,
+      customer: { name: customerName, email: customerEmail, phone: customerPhone },
+      onMessage: (kind, text) => (kind === 'success' ? toast.success(text) : kind === 'error' ? toast.error(text) : toast(text, { icon: 'ℹ️' })),
+    });
 
   const handleConfirmBooking = async (e) => {
     e.preventDefault();
@@ -1157,7 +1086,7 @@ const Booking = () => {
       const bookingId = data.bookingId;
 
       if (paymentMethod === 'online') {
-        await handleOnlinePayment(bookingId, finalPrice, selectedGateway);
+        await handleOnlinePayment(bookingId);
         navigate(`/booking-confirmation/${bookingId}`);
       } else {
         toast.success('Cab booked successfully!');

@@ -11,6 +11,8 @@ const enquirySchema = new mongoose.Schema({
     serviceType: { type: String, default: "general" },
     // Page the form was sent from (e.g. /contact, /business-enquiry), shown in the admin panel
     sourcePage: { type: String, default: "" },
+    // Id of the matching record in the client CRM (set by services/crmSync.js)
+    crmRecordId: { type: String, default: "" },
     status: {
         type: String,
         enum: ["new", "in_review", "contacted", "estimate_sent", "converted", "resolved"],

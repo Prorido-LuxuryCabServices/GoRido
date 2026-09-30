@@ -7,7 +7,7 @@ import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle
 import { motion } from 'motion/react';
 import TiltCard from './animations/TiltCard';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
-import { getCarComfortUsp, getCarLuggageBags } from '../pages/Cars';
+import { getCarComfortUsp, getCarLuggageBags } from '../data/carUsp';
 import AvailabilityCalendar14Days from './AvailabilityCalendar14Days';
 
 const SEGMENT_ICONS = {

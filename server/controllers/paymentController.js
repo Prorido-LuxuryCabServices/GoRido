@@ -2,6 +2,7 @@ import Razorpay from "razorpay";
 import crypto from "crypto";
 import Booking from "../models/Booking.js";
 import Enquiry from "../models/Enquiry.js";
+import { syncBooking } from "../services/crmSync.js";
 
 // =========================================================================
 // 1. Gateway Instances & Configuration
@@ -211,6 +212,7 @@ export const verifyPayment = async (req, res) => {
                 booking.capturedAt = new Date();
             }
             await booking.save();
+            syncBooking(booking, "booking.paid");
 
             return res.json({
                 success: true,
@@ -397,6 +399,7 @@ export const handleRazorpayWebhook = async (req, res) => {
                     booking.gatewayPaymentId = payment.id;
                     booking.captureStatus = eventType === "payment.authorized" ? "authorized" : "captured";
                     await booking.save();
+                    syncBooking(booking, "booking.paid");
                 }
             }
         } else if (eventType === "payment.failed") {

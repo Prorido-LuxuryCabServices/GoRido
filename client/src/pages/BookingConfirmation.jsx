@@ -8,6 +8,7 @@ import { useAppContext } from '../context/AppContext';
 import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
 import { getCarDisplayImage } from '../data/carViewImages';
 import toast from 'react-hot-toast';
+import { payBookingWithRazorpay } from '../utils/razorpayCheckout';
 
 // Registration and bank details come from build-time env; nothing is shown until they are set
 const COMPANY = {
@@ -52,6 +53,29 @@ const BookingConfirmation = () => {
   }, [axios, bookingId]);
 
   const [downloadingInvoice, setDownloadingInvoice] = useState(false);
+  const [paying, setPaying] = useState(false);
+
+  // Unpaid bookings can be paid online from here (e.g. after a failed or cancelled attempt)
+  const handlePayNow = async () => {
+    if (!booking?._id || paying) return;
+    setPaying(true);
+    try {
+      const result = await payBookingWithRazorpay({
+        axios,
+        bookingId: booking._id,
+        customer: { name: booking.customerName, email: booking.customerEmail, phone: booking.customerPhone },
+        onMessage: (kind, text) => (kind === 'success' ? toast.success(text) : kind === 'error' ? toast.error(text) : toast(text)),
+      });
+      if (result === 'paid') {
+        const { data } = await axios.get(`/api/bookings/${booking._id}`);
+        if (data.success) setBooking(data.booking);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setPaying(false);
+    }
+  };
 
   const handlePrintInvoice = () => {
     window.print();
@@ -475,6 +499,16 @@ const BookingConfirmation = () => {
             >
               <span>WhatsApp Updates</span>
             </a>
+            {!isPaid && booking.status !== 'cancelled' && (
+              <button
+                type="button"
+                onClick={handlePayNow}
+                disabled={paying}
+                className="rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs cursor-pointer"
+              >
+                {paying ? 'Opening payment…' : `Pay Now ${currency}${Number(booking.price || 0).toLocaleString('en-IN')} (UPI / Card)`}
+              </button>
+            )}
             <button
               type="button"
               onClick={handleDownloadInvoice}
@@ -528,7 +562,7 @@ const BookingConfirmation = () => {
                   ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                   : 'bg-amber-100 text-amber-800 border border-amber-300'
               }`}>
-                {booking.paymentStatus === 'paid' ? '● PAYMENT CONFIRMED' : '○ PENDING (PAY ON PICKUP)'}
+                {booking.paymentStatus === 'paid' ? '● PAYMENT CONFIRMED' : '○ PAYMENT PENDING'}
               </span>
             </div>
           </div>

@@ -11,6 +11,7 @@ import bcrypt from "bcrypt";
 import { syncFleetFromGoogleSheet } from "../utils/sheetSync.js";
 import { sendOwnerAccessRequestEmail, sendDriverAssignedEmail } from "../utils/emailService.js";
 import { computeFareBreakdown } from "./pricingController.js";
+import { syncBooking } from "../services/crmSync.js";
 
 // API to Sync Fleet Directly from Google Sheet
 export const syncGoogleSheetFleet = async (req, res) => {
@@ -135,30 +136,31 @@ export const changeRoleToOwner = async (req, res) => {
 };
 
 // API to List / Add Car
+// Uploads one car photo to ImageKit and returns a resized WebP URL
+const uploadCarImage = async (imageFile) => {
+    const fileBuffer = fs.readFileSync(imageFile.path);
+    const response = await imagekit.upload({
+        file: fileBuffer,
+        fileName: imageFile.originalname,
+        folder: '/cars'
+    });
+
+    return imagekit.url({
+        path: response.filePath,
+        transformation: [
+            { width: '1280' },
+            { quality: 'auto' },
+            { format: 'webp' }
+        ]
+    });
+};
+
 export const addCar = async (req, res) => {
     try {
         const { _id } = req.user;
         let car = JSON.parse(req.body.carData || "{}");
         const files = req.files || {};
         const mainImageFile = files.f3qv?.[0] || files.image?.[0];
-
-        const uploadCarImage = async (imageFile) => {
-            const fileBuffer = fs.readFileSync(imageFile.path);
-            const response = await imagekit.upload({
-                file: fileBuffer,
-                fileName: imageFile.originalname,
-                folder: '/cars'
-            });
-
-            return imagekit.url({
-                path: response.filePath,
-                transformation: [
-                    { width: '1280' },
-                    { quality: 'auto' },
-                    { format: 'webp' }
-                ]
-            });
-        };
 
         let image = car.image || "";
         let images = car.images || {};
@@ -193,6 +195,70 @@ export const addCar = async (req, res) => {
         res.json({ success: true, message: "Car added successfully", car: newCar });
     } catch (error) {
         console.error("Add car error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Fields an admin may change on an existing car (everything the pricing engine and fleet pages read)
+const EDITABLE_CAR_TEXT = ["brand", "model", "name", "category", "segment", "segment_name", "luggage", "fuel_type", "transmission", "location", "description", "image"];
+const EDITABLE_CAR_NUMBERS = [
+    "year", "seating_capacity", "baggage_capacity",
+    "pricePerDay", "pricePerKm", "baseFare", "starting_from",
+    "outstation_base_price", "outstation_included_km", "extra_km_rate", "extra_hour_rate", "waiting_per_hour",
+    "driver_allowance_day", "driver_allowance_night",
+    "airport_base_price", "airport_included_km", "airport_included_hours",
+    "city_base_price_1", "city_included_km_1", "city_included_hours_1",
+    "city_base_price_2", "city_included_km_2", "city_included_hours_2",
+    "city_base_price_3", "city_included_km_3", "city_included_hours_3",
+    "city_full_day_price", "city_full_day_km",
+];
+
+// API to Update an existing Car (details, pricing, photos)
+export const updateCar = async (req, res) => {
+    try {
+        const input = JSON.parse(req.body.carData || "{}");
+        const carId = input._id || input.id || req.body.carId;
+        const car = carId ? await Car.findById(carId) : null;
+        if (!car) {
+            return res.json({ success: false, message: "Car not found" });
+        }
+
+        for (const key of EDITABLE_CAR_TEXT) {
+            if (typeof input[key] === "string") car[key] = input[key].trim();
+        }
+        for (const key of EDITABLE_CAR_NUMBERS) {
+            if (input[key] === undefined || input[key] === "") continue;
+            const value = Number(input[key]);
+            if (!Number.isFinite(value) || value < 0) {
+                return res.json({ success: false, message: `"${key}" must be a positive number` });
+            }
+            car[key] = value;
+        }
+        if (Array.isArray(input.features)) car.features = input.features.map(String).filter(Boolean);
+        if (typeof input.isAvailable === "boolean") {
+            car.isAvailable = input.isAvailable;
+            car.isAvaliable = input.isAvailable;
+        }
+
+        // new photos replace old ones view by view; views without a new file are kept
+        const files = req.files || {};
+        const mainImageFile = files.f3qv?.[0] || files.image?.[0];
+        const images = { ...(car.images?.toObject ? car.images.toObject() : car.images || {}) };
+        if (mainImageFile) {
+            car.image = await uploadCarImage(mainImageFile);
+            images.f3qv = car.image;
+        }
+        for (const view of ["front", "inside", "side", "rear"]) {
+            const imageFile = files[view]?.[0];
+            if (imageFile) images[view] = await uploadCarImage(imageFile);
+        }
+        car.images = images;
+        if (!car.name) car.name = `${car.brand} ${car.model}`;
+
+        await car.save();
+        res.json({ success: true, message: "Car updated successfully", car });
+    } catch (error) {
+        console.error("Update car error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };
@@ -873,6 +939,7 @@ export const createManualBooking = async (req, res) => {
             vendorAssignedAt: vName ? new Date() : null
         });
 
+        syncBooking(newBooking, "booking.created", "admin");
         res.json({
             success: true,
             message: `Manual Booking #${newBooking._id.toString().slice(-6).toUpperCase()} created successfully!`,

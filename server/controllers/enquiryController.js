@@ -5,6 +5,7 @@ import Booking from "../models/Booking.js";
 import Car from "../models/Car.js";
 import User from "../models/User.js";
 import { sendCustomerEnquiryNotificationEmail } from "../utils/emailService.js";
+import { syncBooking, syncLead } from "../services/crmSync.js";
 
 const getRazorpayInstance = () => {
     const key_id = process.env.RAZORPAY_KEY_ID;
@@ -34,6 +35,8 @@ export const createEnquiry = async (req, res) => {
             serviceType: serviceType || "general",
             sourcePage: String(sourcePage || "").slice(0, 200)
         });
+
+        syncLead(enquiry);
 
         // Dispatch email notification to admin (rshekhar418@gmail.com)
         sendCustomerEnquiryNotificationEmail({
@@ -247,6 +250,7 @@ export const convertEstimateToBooking = async (req, res) => {
         await newBooking.save();
 
         // Update Enquiry state to converted
+        syncBooking(newBooking, "booking.created", "estimate");
         enquiry.convertedBookingId = newBooking._id;
         enquiry.status = "converted";
         enquiry.estimateStatus = "paid";
