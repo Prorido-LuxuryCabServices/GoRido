@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { JOURNEY_CHAPTERS, SAMPLE_FARE_SUMMARY, SAMPLE_INVOICE_TOTAL, SAMPLE_TRIP } from '../data/journeyStory';
 import {
@@ -10,9 +10,11 @@ import {
   useInViewport,
   useMediaQuery,
   useScramble,
+  useScrollAutoplay,
   useTrackProgress,
 } from './story/storyKit';
 import StoryCtas from './story/StoryCtas';
+import AutoplaySkip from './story/AutoplaySkip';
 import { MAP_H, WAYPOINTS, drawMapFrame, pointAt, renderBaseMap } from './story/routeMap';
 
 /*
@@ -56,6 +58,14 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 const CHAPTER_SPANS = [TL.c0, TL.c1, TL.c2, TL.c3];
 const DRIVES = [TL.d0, TL.d1, TL.d2];
 const OUTRO_AT = at(TL.outro, 0.3);
+
+// Autoplay tour: [timeline units, glide ms, hold ms] — each chapter stays readable for ~5 s
+const AUTOPLAY_STOPS = [
+  [1.4, 2800, 2200], [2.6, 2300, 0],
+  [3.1, 1400, 2200], [4.4, 2300, 0],
+  [4.9, 1400, 2200], [5.9, 1800, 0],
+  [6.4, 1300, 2400], [7.7, 2400, 2800],
+];
 
 // A chapter's copy shows from just before the cab reaches its stop until the cab drives off again
 const COPY_WINDOWS = CHAPTER_SPANS.map((span, k) => [
@@ -291,6 +301,18 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
   const baseMap = useRef(null);
 
   const { progress, entrance } = useTrackProgress(trackRef, stageRef, headerH);
+
+  // The first scroll plays the story by itself, then glides on to this page's booking form
+  const autoplayTargets = useMemo(() => [bookingTargetId, 'booking-widget'], [bookingTargetId]);
+  const autoplay = useScrollAutoplay({
+    trackRef,
+    stageRef,
+    stickyTop: headerH,
+    stops: AUTOPLAY_STOPS,
+    totalUnits: TL.units,
+    targetIds: autoplayTargets,
+    enabled: !reduce,
+  });
   // load photos + draw the base map well before the story arrives; animate only while it is on screen
   const near = useInViewport(trackRef, { rootMargin: '1500px 0px', once: true });
   const onScreen = useInViewport(trackRef, { rootMargin: '150px 0px' });
@@ -639,6 +661,12 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
               ))}
 
             <Outro active={outro} reduce={reduce} bookingTargetId={bookingTargetId} onFocus={revealOutro} />
+            <AutoplaySkip
+              visible={autoplay.playing}
+              onSkip={autoplay.skip}
+              className="left-4 md:left-[4.5%]"
+              style={{ bottom: compact ? (L ? L.reserve - 50 : 74) : 24 }}
+            />
             <div className={`rms-dim z-[25] ${outro ? 'is-on' : ''}`} aria-hidden="true" />
           </div>
         </div>

@@ -45,7 +45,6 @@ import { useAppContext } from '../context/AppContext';
 import { getCarDisplayImage } from '../data/carViewImages';
 import AirportTransferPage from './AirportTransferPage';
 import RouteMapStory from '../components/RouteMapStory';
-import { ROUTE_MAP_SERVICE_SLUGS } from '../data/journeyStory';
 
 const iconMap = {
   radar: Radar,
@@ -206,6 +205,10 @@ const ServiceDetailPage = () => {
 
       {/* Unique Thematic Vector Background Pattern & Ambient Glows */}
       <ServiceBgPattern type={service.bgPatternType} />
+
+      {/* First view: the route-map journey story. It plays by itself on the first scroll, then
+          glides down to the booking form below (keyed per service so it replays on each page) */}
+      <RouteMapStory key={service.slug} bookingTargetId="quick-booking" />
 
       {/* Top Breadcrumb & Status Pill */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
@@ -633,9 +636,6 @@ const ServiceDetailPage = () => {
           </form>
         </div>
       </section>
-
-      {/* Journey story on the route map, for the "Services & Fares" menu services ("Book Your Cab Now" returns to the form above) */}
-      {ROUTE_MAP_SERVICE_SLUGS.has(service.slug) && <RouteMapStory bookingTargetId="quick-booking" />}
 
       {/* ============================================================ */}
       {/* 3. VEHICLE FLEET TIERS                                       */}

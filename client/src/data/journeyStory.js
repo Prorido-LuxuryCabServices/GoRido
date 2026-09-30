@@ -87,14 +87,3 @@ export const SAMPLE_INVOICE = [
 ];
 export const SAMPLE_INVOICE_TOTAL = SAMPLE_INVOICE.reduce((sum, row) => sum + row.value, 0);
 export const SAMPLE_FARE_SUMMARY = `${rupees(taxable)} flat + ${rupees(gst)} GST`;
-
-// Service pages (by slug) that show the route-map story: the services in the navbar's
-// "Services & Fares" menu
-export const ROUTE_MAP_SERVICE_SLUGS = new Set([
-  'airport-cab-transfer',
-  'intercity-outstation-cabs',
-  'hourly-city-cabs',
-  'wedding-car-rental',
-  'private-group-van-rental',
-  'luxury-group-charter-coach',
-]);

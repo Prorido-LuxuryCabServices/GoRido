@@ -1,5 +1,5 @@
 // Shared helpers for the pinned, scroll-scrubbed stories (StoryScroller, RouteMapStory)
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMotionValue } from 'motion/react';
 
 export const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -112,6 +112,194 @@ export function useInViewport(ref, { rootMargin = '0px', once = false } = {}) {
     return () => io.disconnect();
   }, [ref, rootMargin, once]);
   return inView;
+}
+
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const isTypingTarget = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+const DOWN_KEYS = ['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End'];
+const UP_KEYS = ['ArrowUp', 'PageUp', 'Home'];
+
+/**
+ * Plays a pinned story by itself: the visitor's first scroll-down at the start of the story starts a
+ * timed tour of `stops` ([timelineUnits, glideMs, holdMs]) by driving the page scroll, so every
+ * scroll-linked animation runs as before. When the tour ends it glides on to the first element of
+ * `targetIds` (the booking form). While it plays: scrolling down jumps to the next stop, scrolling up
+ * or clicking inside the story hands control back, Escape / skip() goes straight to the target.
+ * Plays at most once per mount.
+ */
+export function useScrollAutoplay({ trackRef, stageRef, stickyTop, stops, totalUnits, targetIds, enabled }) {
+  const [playing, setPlaying] = useState(false);
+  const skipRef = useRef(() => {});
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let state = 'idle'; // idle | playing | done
+    let raf = 0;
+    let steps = [];
+    let index = 0;
+    let phase = null;
+    let lastWheel = 0;
+    let lastAdvance = 0;
+    let touchY = null;
+    let touchHandled = false;
+
+    const yAt = (units) => {
+      const track = trackRef.current;
+      const stage = stageRef.current;
+      const top = track.getBoundingClientRect().top + window.scrollY - stickyTop;
+      return top + (units / totalUnits) * (track.offsetHeight - stage.offsetHeight);
+    };
+    const targetY = () => {
+      const el = targetIds.map((id) => document.getElementById(id)).find(Boolean);
+      if (!el) return yAt(totalUnits) + 1;
+      const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || stickyTop + 16;
+      return el.getBoundingClientRect().top + window.scrollY - margin;
+    };
+    const eligible = () => {
+      if (state !== 'idle' || !trackRef.current || !stageRef.current) return false;
+      const y = window.scrollY;
+      return y >= yAt(0) - 200 && y < yAt(stops[0][0]) - 4;
+    };
+
+    const finish = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      phase = null;
+      state = 'done';
+      setPlaying(false);
+    };
+    const beginStep = (i, now, glide) => {
+      if (i >= steps.length) {
+        finish();
+        return;
+      }
+      index = i;
+      const step = steps[i];
+      phase = { from: window.scrollY, to: step.y(), dur: glide ?? step.glide, start: now, hold: step.hold, heldSince: null };
+    };
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      if (!phase) return;
+      const t = Math.min(1, (now - phase.start) / Math.max(1, phase.dur));
+      window.scrollTo(0, phase.from + (phase.to - phase.from) * easeInOutCubic(t));
+      if (t < 1) return;
+      if (phase.heldSince === null) phase.heldSince = now;
+      if (now - phase.heldSince >= phase.hold) beginStep(index + 1, now);
+    };
+    const run = (plan) => {
+      cancelAnimationFrame(raf);
+      steps = plan;
+      beginStep(0, performance.now());
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      state = 'playing';
+      setPlaying(true);
+      run([
+        ...stops.map(([units, glide, hold]) => ({ y: () => yAt(units), glide, hold })),
+        { y: targetY, glide: 1500, hold: 0 },
+      ]);
+    };
+    const advance = () => {
+      const now = performance.now();
+      if (now - lastAdvance < 500) return;
+      lastAdvance = now;
+      beginStep(index + 1, now, 700);
+    };
+    const skip = () => {
+      state = 'done';
+      setPlaying(false);
+      run([{ y: targetY, glide: 1100, hold: 0 }]);
+    };
+    skipRef.current = skip;
+
+    const onWheel = (e) => {
+      const now = performance.now();
+      const newGesture = now - lastWheel > 300; // trackpad inertia arrives as one continuous burst
+      lastWheel = now;
+      if (state === 'playing') {
+        e.preventDefault();
+        if (!newGesture) return;
+        if (e.deltaY > 0) advance();
+        else if (e.deltaY < 0) finish();
+        return;
+      }
+      if (e.deltaY > 0 && eligible()) {
+        e.preventDefault();
+        start();
+      }
+    };
+    const onTouchStart = (e) => {
+      touchY = e.touches[0]?.clientY ?? null;
+      touchHandled = false;
+    };
+    const onTouchMove = (e) => {
+      if (touchY === null) return;
+      const dy = touchY - (e.touches[0]?.clientY ?? touchY); // > 0: swiping up = scrolling down
+      if (state === 'playing') {
+        e.preventDefault();
+        if (touchHandled) return;
+        if (dy > 30) {
+          touchHandled = true;
+          advance();
+        } else if (dy < -30) {
+          touchHandled = true;
+          finish();
+        }
+        return;
+      }
+      if (!touchHandled && dy > 8 && eligible()) {
+        e.preventDefault();
+        touchHandled = true;
+        start();
+      }
+    };
+    const onKey = (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || isTypingTarget(e.target)) return;
+      if (e.key === ' ' && e.target?.closest?.('button, a')) return;
+      if (state === 'playing') {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          skip();
+        } else if (DOWN_KEYS.includes(e.key)) {
+          e.preventDefault();
+          advance();
+        } else if (UP_KEYS.includes(e.key)) {
+          finish();
+        }
+        return;
+      }
+      if (DOWN_KEYS.includes(e.key) && eligible()) {
+        e.preventDefault();
+        start();
+      }
+    };
+    // any click inside the story (tabs, CTAs) hands control back to the visitor
+    const onClick = (e) => {
+      if (state === 'playing' && !e.target.closest?.('[data-autoplay-skip]')) finish();
+    };
+
+    const track = trackRef.current;
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('keydown', onKey);
+    track?.addEventListener('click', onClick, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('keydown', onKey);
+      track?.removeEventListener('click', onClick, true);
+      setPlaying(false);
+    };
+    // stops/targetIds are module constants in the callers
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, stickyTop, totalUnits]);
+
+  const skip = useCallback(() => skipRef.current(), []);
+  return { playing, skip };
 }
 
 const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789₹#/';

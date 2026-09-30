@@ -19,11 +19,13 @@ import {
   scrollToTarget,
   useHeaderHeight,
   useInViewport,
+  useScrollAutoplay,
   useMediaQuery,
   useScramble,
   useTrackProgress,
 } from './story/storyKit';
 import StoryCtas from './story/StoryCtas';
+import AutoplaySkip from './story/AutoplaySkip';
 
 const MotionDiv = motion.div;
 const MotionImg = motion.img;
@@ -113,6 +115,15 @@ function chapterAt(p) {
   const i = SEGMENTS.findIndex(([, end]) => p < end);
   return i === -1 ? CHAPTERS.length - 1 : i;
 }
+
+// Autoplay tour: [timeline units, glide ms, hold ms] — each chapter stays readable for ~5 s
+const AUTOPLAY_STOPS = [
+  [0.98, 2600, 1800], [1.36, 1100, 0], [2.02, 2300, 0],
+  [2.6, 2000, 1800], [2.86, 1000, 0], [3.52, 2300, 0],
+  [4.1, 2000, 1800], [4.36, 1000, 0], [5.02, 2300, 0],
+  [5.62, 2300, 2000], [5.86, 1000, 0], [6.45, 1800, 2800],
+];
+const AUTOPLAY_TARGETS = ['booking-widget', 'booking-engine'];
 
 // How far along the sample trip we are: the cab reaches the terminal curb (41.5 km, 56 min incl.
 // 4 min at the doorstep) at the end of chapter 3, and the farewell happens there
@@ -799,6 +810,17 @@ export default function StoryScroller() {
 
   const { progress, entrance } = useTrackProgress(trackRef, stageRef, headerH);
 
+  // The first scroll plays the story by itself, then glides on to the booking form
+  const autoplay = useScrollAutoplay({
+    trackRef,
+    stageRef,
+    stickyTop: headerH,
+    stops: AUTOPLAY_STOPS,
+    totalUnits: TL.units,
+    targetIds: AUTOPLAY_TARGETS,
+    enabled: !reduce,
+  });
+
   // Start loading every scene and the car well before the story reaches the screen: the layers
   // are clipped or parked off-screen until their moment, so native lazy-loading would start too late
   const near = useInViewport(trackRef, { rootMargin: '1500px 0px', once: true });
@@ -987,6 +1009,8 @@ export default function StoryScroller() {
             <Outro active={beat === CHAPTERS.length} reduce={reduce} onFocus={revealOutro} />
 
             <TopHud p={p} tab={tab} onJump={jumpToChapter} />
+
+            <AutoplaySkip visible={autoplay.playing} onSkip={autoplay.skip} className="bottom-[72px] left-4 md:left-8 lg:left-12" />
           </MotionDiv>
         </div>
       </div>
