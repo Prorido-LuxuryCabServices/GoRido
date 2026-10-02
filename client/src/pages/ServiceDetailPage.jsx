@@ -39,6 +39,9 @@ import SEO from '../components/SEO';
 import ServiceBgPattern from '../components/ServiceBgPattern';
 import { PageFaqPattern, BlogEditorialPattern } from '../components/ContextualBgPatterns';
 import { getServiceBySlug, servicePageList } from '../data/servicePageData';
+import { ROUTE_CITIES_BY_STATE, cityName, cityPagePath } from '../data/routeCatalog';
+import { AIRPORTS, airportPath } from '../data/airportPages';
+import { CITY_SERVICE_SLUGS, cityServicePath } from '../data/cityServices';
 import { allCitiesData } from '../data/citiesData';
 import { allAirportsData } from '../data/airportsData';
 import { useAppContext } from '../context/AppContext';
@@ -72,12 +75,12 @@ const iconMap = {
 const serviceBlogs = [
   {
     id: 'outstation-road-trip-guide',
-    title: 'How to Choose the Perfect driver Cab for Interstate Trips',
+    title: 'Which Cab to Book for an Outstation Trip',
     category: 'Road Trips',
     date: 'Aug 18, 2024',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800',
-    summary: 'From boot capacity to hill-climb performance, explore how to select the ideal SUV, sedan, or tempo traveller for a safe highway journey.'
+    summary: 'Sedan, SUV or Tempo Traveller: how to pick by the number of people and bags.'
   },
   {
     id: 'outstation-roundtrip-pricing-explained',
@@ -86,16 +89,16 @@ const serviceBlogs = [
     date: 'Aug 12, 2024',
     readTime: '6 min read',
     image: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?q=80&w=800',
-    summary: 'Outstation bookings are always round-trip. See exactly how the per-km rate, driver allowance, and pickup/drop buffer add up before you book.'
+    summary: 'Outstation trips are always round trips. See how the per-km rate, kilometres and driver allowance add up.'
   },
   {
     id: 'airport-transfer-tips',
-    title: 'Never Miss a Flight: Executive Guide to Airport Cab Transfers',
+    title: 'Booking an Airport Cab: What to Know',
     category: 'Travel Tips',
     date: 'Aug 06, 2024',
     readTime: '6 min read',
     image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800',
-    summary: 'Everything you need to know about flight radar tracking, meet & greet protocols, luggage space, and buffer timing.'
+    summary: 'When to book, how the flat airport fare works, and which car fits your bags.'
   }
 ];
 
@@ -121,6 +124,7 @@ const ServiceDetailPage = () => {
   const [airportType, setAirportType] = useState('drop'); // 'drop' or 'pickup'
   const [airportAddress, setAirportAddress] = useState('');
   const [hourlyHours, setHourlyHours] = useState('8hr80km');
+  const bookingType = service?.bookingType || service?.serviceType || 'outstation_roundtrip';
   const [pickupDate, setPickupDate] = useState(() => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -160,7 +164,7 @@ const ServiceDetailPage = () => {
   // Handle Quick Booking Form Submission
   const handleQuickBooking = (e) => {
     e.preventDefault();
-    const serviceType = service.serviceType || 'outstation_roundtrip';
+    const serviceType = bookingType;
 
     const params = new URLSearchParams({
       serviceType,
@@ -227,7 +231,7 @@ const ServiceDetailPage = () => {
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            <span>Available 24x7</span>
+            <span>Bookings open 24x7</span>
           </div>
         </div>
       </div>
@@ -349,7 +353,7 @@ const ServiceDetailPage = () => {
 
                     <div className="bg-white/20 backdrop-blur-md border border-white/30 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-emerald-300" />
-                      <span>Zero Hidden Fees</span>
+                      <span>Full breakup before you pay</span>
                     </div>
                   </div>
                 </div>
@@ -357,7 +361,7 @@ const ServiceDetailPage = () => {
                 {/* Card Body Highlights */}
                 <div className="p-5 sm:p-6 space-y-4">
                   <h3 className="font-bold text-slate-800 text-sm sm:text-base">
-                    What's Included in Every Ride:
+                    What you get:
                   </h3>
                   <div className="space-y-2.5">
                     {service.features.map((item, idx) => (
@@ -373,7 +377,7 @@ const ServiceDetailPage = () => {
                       href="#quick-booking"
                       className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-900 text-white font-medium text-sm hover:bg-slate-800 transition shadow-md"
                     >
-                      <span>Check Live Availability & Rates</span>
+                      <span>Get your exact fare</span>
                       <ArrowRight className="w-4 h-4" />
                     </a>
                   </div>
@@ -393,13 +397,13 @@ const ServiceDetailPage = () => {
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-2">
                 <Send className="w-3.5 h-3.5" />
-                <span>Instant Online Reservation</span>
+                <span>Book online</span>
               </span>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900">
                 Book Your {service.name}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Transparent flat & per-km pricing • Instant SMS & driver dispatch details
+                You see the full fare breakup on the next step, before you pay
               </p>
             </div>
 
@@ -410,8 +414,8 @@ const ServiceDetailPage = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition"
               >
-                <Phone className="w-4 h-4 text-emerald-600" />
-                <span>WhatsApp Helpdesk</span>
+                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>
@@ -419,7 +423,7 @@ const ServiceDetailPage = () => {
           {/* Dynamic Service Booking Form */}
           <form onSubmit={handleQuickBooking} className="pt-6 space-y-6">
             {/* Route / Location Inputs */}
-            {service.serviceType === 'airport_transfer' ? (
+            {bookingType === 'airport_transfer' ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
@@ -487,7 +491,7 @@ const ServiceDetailPage = () => {
                   />
                 </div>
               </div>
-            ) : service.serviceType === 'local_hourly' ? (
+            ) : bookingType === 'local_hourly' ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
@@ -515,9 +519,9 @@ const ServiceDetailPage = () => {
                     onChange={(e) => setHourlyHours(e.target.value)}
                     className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
                   >
-                    <option value="4hr40km">⏱️ 4 Hours / 40 KM Package (Local Errands)</option>
-                    <option value="8hr80km">⏱️ 8 Hours / 80 KM Package (Full Business Day)</option>
-                    <option value="12hr120km">⏱️ 12 Hours / 120 KM Package (Extended Day & Events)</option>
+                    <option value="8hr80km">8 hrs / 80 km</option>
+                    <option value="10hr100km">10 hrs / 100 km</option>
+                    <option value="12hr120km">12 hrs / 120 km</option>
                   </select>
                 </div>
               </div>
@@ -622,14 +626,14 @@ const ServiceDetailPage = () => {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs text-slate-500">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <span>Fare fixed at booking</span>
+                <span>Fare breakup shown before you pay</span>
               </div>
 
               <button
                 type="submit"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 transition cursor-pointer flex items-center justify-center gap-2"
               >
-                <span>Calculate Exact Fare & Proceed</span>
+                <span>See fare and book</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -649,7 +653,7 @@ const ServiceDetailPage = () => {
             Available Fleet for {service.name}
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
-            Select the perfect vehicle tier matching your passenger count, luggage requirements, and occasion comfort.
+            Pick by the number of people and bags. Prices are from our published rate card.
           </p>
         </div>
 
@@ -657,7 +661,7 @@ const ServiceDetailPage = () => {
           {service.fleet.map((car, idx) => (
             <div
               key={idx}
-              className="group bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden hover:-translate-y-1"
+              className="group bg-white rounded-2xl border border-slate-200/90 shadow-sm flex flex-col overflow-hidden"
             >
               {/* Badge Tag & Trust Mark */}
               <div className="p-4 pb-2 flex items-center justify-between gap-2">
@@ -674,7 +678,8 @@ const ServiceDetailPage = () => {
                 <img
                   src={getCarDisplayImage(car) || car.image}
                   alt={car.name}
-                  className="max-h-36 max-w-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-md"
+                  loading="lazy"
+                  className="max-h-36 max-w-full object-contain drop-shadow-md"
                 />
               </div>
 
@@ -713,39 +718,28 @@ const ServiceDetailPage = () => {
                 <div className="space-y-3 pt-2">
                   <div className="bg-slate-50/90 rounded-xl p-3 border border-slate-100 space-y-2">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">Fixed Fare</span>
-                      <span className="text-base font-extrabold text-slate-900">
-                        {car.price}
-                      </span>
+                      <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">{car.priceLabel}</span>
+                      <span className="text-base font-extrabold text-slate-900">{car.price}</span>
                     </div>
-
-                    {car.perKm && (
+                    {car.lines?.length > 0 && (
                       <div className="pt-2 border-t border-slate-200/60 text-[11px] text-slate-600 space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-slate-400 font-normal">Beyond Package:</span>
-                          <span className="font-semibold text-slate-800">
-                            {car.perKm.split('(')[0]?.trim() || car.perKm}
-                          </span>
-                        </div>
-                        {car.perKm.includes('DA') && (
-                          <div className="flex items-center justify-between text-[10.5px]">
-                            <span className="text-slate-400 font-normal">Driver Allowance:</span>
-                            <span className="font-semibold text-emerald-700">
-                              {car.perKm.match(/\((.*?)\)/)?.[1] || ''}
-                            </span>
+                        {car.lines.map(([label, value]) => (
+                          <div key={label} className="flex items-center justify-between gap-2">
+                            <span className="text-slate-400 font-normal">{label}</span>
+                            <span className="font-semibold text-slate-800 text-right">{value}</span>
                           </div>
-                        )}
+                        ))}
                       </div>
                     )}
                   </div>
 
-                  <a
-                    href={`/booking?serviceType=${service.serviceType}&vehicle=${encodeURIComponent(car.name)}`}
+                  <Link
+                    to={`/booking?serviceType=${bookingType}&vehicle=${encodeURIComponent(car.name)}`}
                     className="w-full flex items-center justify-center gap-1.5 py-3 rounded-xl bg-primary hover:bg-primary-dull text-white font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
                   >
-                    <span>Book {car.name.split(' ')[0]}</span>
+                    <span>Book now</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -753,19 +747,46 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
+      {/* In your city: links to the city pages (outstation), city + service pages, or airport pages */}
+      {(() => {
+        const allCities = Object.values(ROUTE_CITIES_BY_STATE).flat().sort((x, y) => cityName(x).localeCompare(cityName(y)));
+        let links = null;
+        if (service.slug === 'intercity-outstation-cabs') links = allCities.map((k) => [cityPagePath(k), `Cabs from ${cityName(k)}`]);
+        else if (CITY_SERVICE_SLUGS[service.slug]) links = allCities.map((k) => [cityServicePath(service.slug, k), cityName(k)]);
+        else if (service.slug === 'airport-cab-transfer') links = [...AIRPORTS].sort((x, y) => x.city.localeCompare(y.city)).map((a) => [airportPath(a.code), `${a.city} (${a.code})`]);
+        if (!links) return null;
+        return (
+          <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200/80">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">{service.name} in your city</h2>
+            <p className="mt-1 text-sm text-slate-500">Pick your city for local fares and routes.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {links.map(([to, label]) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-600"
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
       {/* ============================================================ */}
       {/* WHY CHOOSE GORIDO PILLARS                                    */}
       {/* ============================================================ */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200/80">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">
-            The GoRido Advantage
+            Why GoRido
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
-            Why Discerning Travelers Choose GoRido
+            What you can count on
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
-            Engineered for reliability, transparent billing, and executive driver hospitality across India.
+            Things we can show you on every booking, not just promise.
           </p>
         </div>
 
@@ -775,7 +796,7 @@ const ServiceDetailPage = () => {
             return (
               <div
                 key={idx}
-                className="bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 space-y-3"
+                className="bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-3"
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-600 flex items-center justify-center border border-blue-100 shadow-sm">
                   <IconComponent className="w-6 h-6" />
@@ -785,59 +806,6 @@ const ServiceDetailPage = () => {
               </div>
             );
           })}
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* 3-STEP RESERVATION WORKFLOW                                  */}
-      {/* ============================================================ */}
-      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200/80">
-        <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-
-          <div className="relative z-10 max-w-3xl mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-900/50 px-3 py-1 rounded-full border border-blue-700/50">
-              Simple 3-Step Process
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold mt-3">
-              How Booking {service.name} Works
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base mt-2">
-              Book online in under 60 seconds with instant booking receipt and automated dispatch telemetry.
-            </p>
-          </div>
-
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="space-y-3 bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center border border-blue-400/30">
-                01
-              </div>
-              <h3 className="text-lg font-bold">Select Date & Vehicle</h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Enter your pickup address, dates, and choose your preferred car or van category.
-              </p>
-            </div>
-
-            <div className="space-y-3 bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center border border-blue-400/30">
-                02
-              </div>
-              <h3 className="text-lg font-bold">Instant Dispatch Confirmation</h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Receive instant booking voucher via SMS & WhatsApp with transparent fare breakdown.
-              </p>
-            </div>
-
-            <div className="space-y-3 bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center border border-blue-400/30">
-                03
-              </div>
-              <h3 className="text-lg font-bold">Doorstep Cab Pickup</h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Your clean car arrives before pickup time with a verified, polite driver.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -854,7 +822,7 @@ const ServiceDetailPage = () => {
             Frequently Asked Questions for {service.name}
           </h2>
           <p className="mt-2 text-slate-600 text-sm">
-            Everything you need to know about our {service.name} fares, wait policies, and inclusions.
+            Fares, what is included and what is extra.
           </p>
         </div>
 
@@ -908,13 +876,13 @@ const ServiceDetailPage = () => {
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full mb-3">
-              Mobility Insights
+              Travel guides
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Travel Guides & Driver Advice
+              Read before you book
             </h2>
             <p className="mt-2 text-slate-600 text-sm sm:text-base">
-              Tips on outstation travel, airport logistics, vehicle selection, and saving on intercity routes.
+              Short guides on fares, choosing a car and planning your trip.
             </p>
           </div>
 
@@ -929,9 +897,10 @@ const ServiceDetailPage = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {serviceBlogs.map((blog, idx) => (
-            <article
+            <Link
               key={idx}
-              className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col hover:-translate-y-1"
+              to={`/blog/${blog.id}`}
+              className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
             >
               <div className="relative h-48 overflow-hidden bg-slate-100">
                 <img
@@ -960,16 +929,13 @@ const ServiceDetailPage = () => {
                 </div>
 
                 <div className="pt-3 border-t border-slate-100">
-                  <Link
-                    to="/blog"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Read Full Guide</span>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 group-hover:translate-x-1 transition-transform">
+                    <span>Read the guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </span>
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
@@ -981,7 +947,7 @@ const ServiceDetailPage = () => {
         <div className="relative rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white p-8 sm:p-12 shadow-2xl overflow-hidden text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
             <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-md">
-              Instant Online Dispatch
+              Book now
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               Ready to Book Your {service.name}?
@@ -1017,7 +983,7 @@ const ServiceDetailPage = () => {
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="text-center mb-6">
           <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
-            Explore Other GoRido Services
+            Other GoRido services
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">

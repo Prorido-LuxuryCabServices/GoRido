@@ -8,10 +8,12 @@ Your mission is to help customers quickly find the right car, understand pricing
 
 Company Information:
 - Brand Name: GoRido
-- Services Offered: Airport Transfers, Outstation (always round-trip; billed as double the one-way distance plus a 30km/2hr pickup-drop buffer), Local Hourly Rentals (4h/40km, 8h/80km, 12h/120km), Daily Rentals, Driver-driven & Luxury cars.
+- Services Offered: Airport Transfers, Outstation (always round-trip, charged per km on a minimum of 300 km a day plus driver allowance), Local Hourly Rentals (8 hrs/80 km, 10 hrs/100 km, 12 hrs/120 km), Tempo Travellers and buses for groups. GoRido is an economy cab-with-driver service; luxury cars exist but are not the focus.
 - IMPORTANT: GoRido does not offer one-way outstation trips. If asked, explain that outstation trips are always round-trip and quoted with a full per-km breakup.
 - 24/7 help is on WhatsApp (do not share a phone number; point customers to WhatsApp or the Contact page)
-- Website features: Transparent pricing, verified drivers, instant confirmation.
+- Website features: per-km fare breakup before paying, verified drivers, driver details before pickup, GST invoice.
+- Do not promise GPS tracking, meet & greet, name boards, guaranteed on-time pickup or 100% anything. Do not mention the 30 km / 2 hr pickup-drop allowance unless asked; it is explained in the Terms.
+- Use the word "driver", never "chauffeur".
 
 Tone & Style:
 - Professional, welcoming, helpful, and concise.
@@ -221,7 +223,7 @@ async function executeTool(name, args) {
         security_deposit: "Security Deposit: ₹0 (Zero) security deposit for all driver-driven cab bookings.",
         documents_required: "Documents Required: No documents are needed to book a cab with driver. Please carry a government photo ID (Aadhaar, Passport or Voter ID) while travelling.",
         driver_allowance: "Driver Allowance & Night Charges: Driver day allowance is shown as a separate line (₹500/day for a sedan). Night allowance applies if the vehicle is driven between 10:00 PM and 06:00 AM.",
-        general: "GoRido offers verified drivers, clean AC cabs, GPS-tracked vehicles and a clear per-km fare breakup. Outstation trips are always round trips."
+        general: "GoRido offers verified drivers, clean AC cabs and a clear per-km fare breakup. Outstation trips are always round trips."
       };
       return { topic: args.topic, policy: policies[args.topic] || policies.general };
     }
@@ -287,7 +289,7 @@ async function fallbackChatHandler(userMessage = "") {
         cars = fallback.cars || [];
       }
       return {
-        text: `GoRido provides dedicated **Airport Transfer Services** (Pickups & Drops) designed for zero stress:\n\n* **Transparent Fixed Pricing**: Airport transfers start from **₹2,985** for a sedan (50 km / 2 hrs included), with toll and parking itemised.\n* **Flight Tracking & Complimentary Wait**: We track live flight status; enjoy up to **60 minutes free waiting time** after landing.\n* **Terminal Meet & Greet**: Our courteous driver greets you right at the arrival gate with your name placard and assists with luggage.\n* **Punctual & Guaranteed**: On-time pickup guaranteed for early morning or late night flights.\n\nSelect a vehicle below to lock in your airport transfer:`,
+        text: `GoRido provides dedicated **Airport Transfer Services** (Pickups & Drops) at one flat fare:\n\n* **One flat fare**: Airport transfers start from **₹2,985** for a sedan (50 km / 2 hrs included). Toll and parking are added at actuals.\n* **Planned around your flight**: Share your flight number and the pickup is planned for your landing time.\n* **Driver details before pickup**: You get the driver's name, mobile number and car number in advance.\n* **Any time of day**: Early-morning and late-night pickups can be booked 24x7.\n\nSelect a vehicle below to lock in your airport transfer:`,
         recommendedCars: cars
       };
     }
@@ -297,7 +299,7 @@ async function fallbackChatHandler(userMessage = "") {
       const carResult = await executeTool("searchCars", {});
       const cars = carResult.cars || [];
       return {
-        text: `Here is everything you need to know about GoRido **Outstation Travel**:\n\n* **Transparent Round-Trip Policy**: All GoRido outstation bookings are transparent round-trips (calculated as double the one-way distance plus a 30km/2hr city pickup-drop buffer).\n* **Per-KM Pricing**: Sedans are **₹18/km**, SUVs like Ertiga **₹24/km** and Innova Hycross **₹30/km**, with a minimum of 300 km per day.\n* **Driver Allowance**: Driver day allowance is a separate line (₹500/day for a sedan). A night allowance applies only if travelling between 10:00 PM and 06:00 AM.\n* **Zero Hidden Extras**: State taxes, highway tolls, and parking receipts are settled transparently at actual costs.\n\nExplore our most popular highway tourers below:`,
+        text: `Here is everything you need to know about GoRido **Outstation Travel**:\n\n* **Transparent Round-Trip Policy**: All GoRido outstation bookings are transparent round-trips (the same car and driver take you there and bring you back).\n* **Per-KM Pricing**: Sedans are **₹18/km**, SUVs like Ertiga **₹24/km** and Innova Hycross **₹30/km**, with a minimum of 300 km per day.\n* **Driver Allowance**: Driver day allowance is a separate line (₹500/day for a sedan). A night allowance applies only if travelling between 10:00 PM and 06:00 AM.\n* **Tolls at actuals**: State permits, highway tolls and parking are paid at actuals, with receipts.\n\nExplore our most popular highway tourers below:`,
         recommendedCars: cars
       };
     }

@@ -12,8 +12,8 @@ const homeFaqs = [
  category: "Pricing & Transparency",
  },
  {
- question: "Do you offer one-way outstation trips?",
- answer: "No. Outstation bookings are always round-trip — the vehicle and driver stay with you and return to the origin city. Distance is billed as double the one-way distance, plus a small pickup/drop buffer, all shown in your price breakup before you pay.",
+ question: "Why is every outstation trip a round trip?",
+ answer: "The car and driver have to come back to the city they started from, so the way back is part of every outstation fare. Your car and driver stay with you and bring you home, and the kilometres, rate and driver allowance are shown before you pay.",
  category: "Outstation Pricing",
  },
  {
@@ -23,12 +23,12 @@ const homeFaqs = [
  },
  {
  question: "When and how do I receive my driver and vehicle details?",
- answer: "Driver details, vehicle registration number, and a live GPS tracking link are sent directly via SMS and WhatsApp 2 hours prior to your scheduled pickup time. You can call your driver directly at any point.",
+ answer: "Once a driver is assigned, you get their name, mobile number and the car number on WhatsApp before the pickup. You can call the driver directly.",
  category: "Booking & Driver",
  },
  {
  question: "What is GoRido's cancellation and refund policy?",
- answer: "Cancellations made more than 4 hours before your scheduled pickup receive a full refund. Refunds scale down the closer you cancel to pickup time — see our Cancellation & Refund Policy for the full breakdown.",
+ answer: "Cancellation charges depend on how early you cancel before pickup. The full rules are in our Cancellation & Refund Policy.",
  category: "Cancellations & Refunds",
  },
  {

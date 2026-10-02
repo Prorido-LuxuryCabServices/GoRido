@@ -186,21 +186,17 @@ const AIChatBooking = () => {
   return (
     <>
       {/* Floating Trigger Button */}
-      <div className="fixed bottom-20 md:bottom-6 right-3 md:right-6 z-40 flex flex-col items-end gap-2">
+      {/* On phones it is a small round icon, so it does not sit on top of links and buttons */}
+      <div className="fixed bottom-[76px] md:bottom-6 right-2.5 md:right-6 z-40 flex flex-col items-end gap-2">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 hover:from-primary-dull hover:to-blue-700 text-white rounded-full shadow-xl shadow-primary/30 border border-white/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-          aria-label="Toggle GoRido chat assistant"
+          className="group relative flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-3 bg-gradient-to-r from-primary via-blue-600 to-indigo-600 hover:from-primary-dull hover:to-blue-700 text-white rounded-full shadow-lg shadow-primary/30 border border-white/20 transition-all active:scale-95 cursor-pointer"
+          aria-label={isOpen ? 'Close chat' : 'Ask GoRido'}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-          <MessageSquare size={16} className="text-white" />
-          <span className="text-xs font-semibold tracking-wide hidden sm:inline">
-            {isOpen ? 'Close Chat' : 'Ask GoRido'}
-          </span>
-          <span className="text-xs font-semibold tracking-wide sm:hidden">
-            {isOpen ? 'Close' : 'Trip Helpdesk'}
-          </span>
+          <span className="absolute top-0.5 right-0.5 sm:static w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+          <MessageSquare size={18} className="text-white" />
+          <span className="text-xs font-semibold tracking-wide hidden sm:inline">{isOpen ? 'Close Chat' : 'Ask GoRido'}</span>
         </button>
       </div>
 

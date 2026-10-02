@@ -122,12 +122,12 @@ export default function PaymentLogosStrip({ className = "" }) {
   ];
 
   return (
-    <div className={`flex items-center gap-1.5 flex-nowrap ${className}`}>
+    <div className={`flex items-center gap-1.5 flex-wrap ${className}`}>
       {logos.map((item) => (
         <div
           key={item.name}
           title={item.title}
-          className="h-7 px-2 rounded-md bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 hover:border-blue-400 hover:shadow-xs transition-all"
+          className="h-7 px-2 rounded-md bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0"
         >
           <img
             src={item.src}

@@ -26,26 +26,26 @@ import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/Scrol
 const partnerBenefits = [
   {
     icon: Wallet,
-    title: 'Guaranteed Weekly Payouts',
-    desc: 'Direct electronic bank settlement every Tuesday with detailed transparent trip earnings summaries.',
+    title: 'Clear trip fares',
+    desc: 'Every trip comes with the route and the fare upfront, so you know what you earn before you accept.',
     accent: 'text-emerald-600 bg-emerald-50 border-emerald-100'
   },
   {
     icon: TrendingUp,
-    title: 'High-Ticket Intercity Trips',
-    desc: 'Focus on profitable outstation round-trip and airport transfers without low-fare city traffic hassle.',
+    title: 'Outstation and airport trips',
+    desc: 'Most GoRido bookings are outstation round trips and airport runs, booked in advance.',
     accent: 'text-blue-600 bg-blue-50 border-blue-100'
   },
   {
     icon: ShieldCheck,
-    title: '0% Platform Fee for 30 Days',
-    desc: 'Welcome onboarding incentive: Keep 100% of your trip tariff for the first full month on the platform.',
+    title: 'Payment terms explained first',
+    desc: 'Commission and payout timing are agreed with you before you take your first trip.',
     accent: 'text-amber-600 bg-amber-50 border-amber-100'
   },
   {
     icon: Clock,
-    title: 'Fuel & Toll Advance Support',
-    desc: 'Convenient instant digital FASTag & fuel advances on confirmed long-distance intercity booking dispatches.',
+    title: 'Tolls paid at actuals',
+    desc: 'Customers pay tolls, parking and permits at actuals, so these costs are not taken from your fare.',
     accent: 'text-indigo-600 bg-indigo-50 border-indigo-100'
   }
 ];
@@ -69,7 +69,7 @@ const partnerSteps = [
   {
     step: '04',
     title: 'Accept Rides & Earn',
-    desc: 'Receive trip assignments with upfront route fares and guaranteed weekly bank payouts.'
+    desc: 'Receive trips with the route and fare shown upfront.'
   }
 ];
 
@@ -80,7 +80,7 @@ const partnerFaqs = [
   },
   {
     q: 'How does GoRido allocate trips to fleet partners?',
-    a: 'Trips are matched dynamically based on vehicle category, operator rating, proximity to the pickup hub, and driver availability, ensuring fair and consistent order volume.'
+    a: 'Trips are offered by vehicle type, city and availability. We will explain how it works when we call you.'
   },
   {
     q: 'What documents are required to complete onboarding?',
@@ -88,7 +88,7 @@ const partnerFaqs = [
   },
   {
     q: 'Can travel agents or multi-vehicle fleet operators partner?',
-    a: 'Absolutely! We offer dedicated Fleet Vendor Dashboards where operators with 5 to 50+ vehicles can manage multiple drivers, view centralized daily earnings, and dispatch trips.'
+    a: 'Yes. Operators with several vehicles and drivers can attach their whole fleet. Mention the number of vehicles in the form.'
   }
 ];
 
@@ -137,7 +137,7 @@ const PartnerWithUs = () => {
 
       const { data } = await axios.post('/api/enquiry/create', { ...payload, sourcePage: window.location.pathname });
       if (data.success) {
-        toast.success(data.message || 'Partner application submitted! Our fleet relations team will reach out within 24 hours.');
+        toast.success(data.message || 'Application received. We will call you to discuss the next steps.');
         setForm(initialForm);
         navigate(`/thank-you?type=partner&ref=PTR-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
       } else {
@@ -154,7 +154,7 @@ const PartnerWithUs = () => {
     <div className="min-h-screen bg-gradient-to-b from-[#F0FDF4] via-white to-[#F8FAFC] relative overflow-x-hidden text-slate-800">
       <SEO
         title="Partner With GoRido | Attach Your Cab & Fleet Operator Program"
-        description="Attach your commercial car, Innova, tempo traveller, or coach with GoRido. Enjoy guaranteed weekly payouts, high-margin outstation trips, and 0% commission for the first 30 days."
+        description="Attach your commercial car, Innova, Tempo Traveller or bus with GoRido and get outstation and airport trips with the fare shown upfront."
       />
 
       {/* Decorative Non-Overlapping Background Pattern */}
@@ -175,26 +175,26 @@ const PartnerWithUs = () => {
           </h1>
 
           <p className="mt-4 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
-            Attach your commercial sedans, SUVs, and luxury vans with India's premier intercity mobility network. Maximize your earnings with guaranteed weekly payouts and 0% commission in your first month.
+            Attach your commercial sedan, SUV, Tempo Traveller or bus with GoRido and get outstation and airport trips with the fare shown upfront.
           </p>
 
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-200/60">
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-emerald-600">₹85,000+</span>
-              <span className="text-xs text-slate-500 font-medium">Avg Monthly Earning / Cab</span>
+              <span className="block text-2xl font-black text-emerald-600">₹0</span>
+              <span className="text-xs text-slate-500 font-medium">Registration fee</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-slate-900">Weekly</span>
-              <span className="text-xs text-slate-500 font-medium">Direct Bank Payouts</span>
+              <span className="block text-2xl font-black text-slate-900">Upfront</span>
+              <span className="text-xs text-slate-500 font-medium">Fare on every trip</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
               <span className="block text-2xl font-black text-blue-600">100+</span>
-              <span className="text-xs text-slate-500 font-medium">Active Operating Hubs</span>
+              <span className="text-xs text-slate-500 font-medium">Cities</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-amber-600">0%</span>
-              <span className="text-xs text-slate-500 font-medium">Fee for First 30 Days</span>
+              <span className="block text-2xl font-black text-amber-600">24x7</span>
+              <span className="text-xs text-slate-500 font-medium">WhatsApp help</span>
             </div>
           </div>
         </ScrollBlurReveal>
@@ -353,7 +353,7 @@ const PartnerWithUs = () => {
                   <span>{loading ? 'Submitting Application...' : 'Submit Fleet Partner Application'}</span>
                 </button>
                 <p className="text-center text-[11px] text-slate-400 mt-2">
-                  🔒 Zero registration fee. Our partner relations manager will call you for document onboarding.
+                  🔒 No registration fee. We will call you to check your documents.
                 </p>
               </div>
             </form>
@@ -394,7 +394,7 @@ const PartnerWithUs = () => {
               </span>
               <h4 className="text-base sm:text-lg font-bold">Need Help Onboarding Your Cabs?</h4>
               <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                Speak directly with our Fleet Relationship Executives for instant document check and rapid onboarding within 24 hours.
+                Message us on WhatsApp with your vehicle details and we will guide you through the documents.
               </p>
 
               <div className="mt-5 space-y-3 pt-4 border-t border-white/10 text-xs">
@@ -435,7 +435,7 @@ const PartnerWithUs = () => {
               Simple 4-Step Onboarding Journey
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 mt-2">
-              From application to your first outstation ride in under 24 hours.
+              From application to your first trip.
             </p>
           </div>
 

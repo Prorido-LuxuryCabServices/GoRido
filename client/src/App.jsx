@@ -25,6 +25,8 @@ const CancellationRefund = lazy(() => import('./pages/CancellationRefund'));
 const ThankYou = lazy(() => import('./pages/ThankYou'));
 const RouteLandingPage = lazy(() => import('./pages/RouteLandingPage'));
 const CityLandingPage = lazy(() => import('./pages/CityLandingPage'));
+const CityServicePage = lazy(() => import('./pages/CityServicePage'));
+const AirportPage = lazy(() => import('./pages/AirportPage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const AirportTransferPage = lazy(() => import('./pages/AirportTransferPage'));
 const OurPresence = lazy(() => import('./pages/OurPresence'));
@@ -132,7 +134,9 @@ const App = () => {
               <Route path="/" element={<Home />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+              <Route path="/services/:serviceSlug/:cityKey" element={<CityServicePage />} />
               <Route path="/airports" element={<AirportTransferPage />} />
+              <Route path="/airports/:code" element={<AirportPage />} />
               <Route path="/airport-cabs" element={<AirportTransferPage />} />
               <Route path="/our-presence" element={<OurPresence />} />
               <Route path="/presence" element={<OurPresence />} />

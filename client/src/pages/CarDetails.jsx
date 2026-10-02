@@ -30,7 +30,7 @@ import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';
-import AvailabilityCalendar14Days from '../components/AvailabilityCalendar14Days';
+import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags } from '../data/carUsp';
 
 const SEGMENT_ICONS = {
   all: Layers,
@@ -51,7 +51,6 @@ const CarDetails = () => {
   const [car, setCar] = useState(null);
   const [activeView, setActiveView] = useState('front');
   const [selectedService, setSelectedService] = useState('outstation_roundtrip');
-  const [selectedPickupDate, setSelectedPickupDate] = useState(null);
 
   useEffect(() => {
     setCar(cars.find((item) => item._id === id) || null);
@@ -62,7 +61,7 @@ const CarDetails = () => {
 
   const specifications = [
     { icon: Users, label: `${car.seating_capacity || 4} Passenger Seats` },
-    { icon: Briefcase, label: `${car.luggage_capacity || (car.category === 'Sedan' ? 2 : car.category === 'SUV' ? 4 : 5)} Luggage Bags` },
+    { icon: Briefcase, label: `${getCarLuggageBags(car)} Luggage Bags` },
     { icon: ShieldCheck, label: 'Verified Driver' },
     { icon: CheckCircle2, label: 'Clean AC Fleet' },
   ];
@@ -76,30 +75,27 @@ const CarDetails = () => {
   ];
   const mainImage = (activeView === 'front' ? getCarDisplayImage(car) : (viewImages[activeView] || getCarDisplayImage(car))) || getCarDisplayImage(car);
 
-  const handleProceedToBooking = () => {
-    const formattedDate = selectedPickupDate
-      ? new Date(selectedPickupDate).toISOString().split('T')[0]
-      : '';
+  const name = cleanCarName(car);
+  // Written here rather than taken from the database, whose seeded descriptions were luxury copy
+  const description = `${name} with a verified driver, for outstation round trips, airport pickups and drops, and hourly city use. Seats ${
+    car.seating_capacity || 4
+  } and takes ${getCarLuggageBags(car)} bags. ${getCarComfortUsp(car)}. Best for ${getCarIdealFor(car).toLowerCase()}.`;
+  const features = ['Air-conditioned car', 'Verified driver', 'Fuel included in the fare', 'Driver allowance shown as its own line', 'Tolls, parking and permits at actuals', 'GST invoice'];
 
+  const handleProceedToBooking = () => {
     if (setBookingDraft) {
-      setBookingDraft((prev) => ({
-        ...prev,
-        selectedCarId: car._id,
-        selectedServiceType: selectedService,
-        pickupDate: formattedDate || prev?.pickupDate
-      }));
+      setBookingDraft((prev) => ({ ...prev, selectedCarId: car._id, selectedServiceType: selectedService }));
     }
-    const dateParam = formattedDate ? `&pickupDate=${formattedDate}` : '';
-    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}${dateParam}`);
+    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}`);
     window.scrollTo(0, 0);
   };
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": `${car.brand} ${car.model}`,
+    "name": name,
     "image": car.image,
-    "description": car.description,
+    "description": description,
     "offers": {
       "@type": "Offer",
       "price": car.pricePerDay,
@@ -112,8 +108,8 @@ const CarDetails = () => {
     <main className="relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
       <CarDetailsPattern />
       <SEO
-        title={`${car.brand} ${car.model} Rental | Transparent Cab Fares | GoRido`}
-        description={`Rent ${car.brand} ${car.model} with GoRido. Cab with driver cab rental with transparent per-km pricing, instant confirmation & airport transfer.`}
+        title={`${name} with Driver: ₹${car.extra_km_rate || car.pricePerKm || 18}/km | GoRido`}
+        description={description}
         canonical={`https://gorido.in/car-details/${car._id}`}
         schema={schema}
       />
@@ -202,20 +198,14 @@ const CarDetails = () => {
                     <span className="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
                       {segment.name}
                     </span>
-                    {(car.isAvailable ?? car.isAvaliable ?? true) ? (
-                      <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1 ml-auto sm:ml-0">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> Available Now
-                      </span>
-                    ) : (
-                      <span className="text-xs font-semibold text-red-500 ml-auto sm:ml-0">Currently Booked</span>
+                    {!(car.isAvailable ?? car.isAvaliable ?? true) && (
+                      <span className="text-xs font-semibold text-slate-500 ml-auto sm:ml-0">On request</span>
                     )}
                   </div>
                   <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl mt-3">
-                    {car.brand} {car.model}
+                    {name}
                   </h1>
-                  <p className="mt-1 text-sm text-gray-500 font-normal">
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mr-2">✓ Clean &amp; AC</span> {segment.tagline}
-                  </p>
+                  <p className="mt-1 text-sm text-gray-500 font-normal">{segment.tagline}</p>
                 </div>
               );
             })()}
@@ -236,18 +226,15 @@ const CarDetails = () => {
             <div className="pt-7">
               <h2 className="text-lg font-bold text-gray-900">About This Vehicle</h2>
               <p className="mt-2 max-w-3xl leading-7 text-gray-600 text-sm sm:text-base">
-                {car.description}
+                {description}
               </p>
             </div>
 
             {/* Features */}
             <div className="pt-7">
-              <h2 className="text-lg font-bold text-gray-900">Included Amenities & Features</h2>
+              <h2 className="text-lg font-bold text-gray-900">What you get</h2>
               <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-gray-700 sm:grid-cols-2">
-                {(car.features && car.features.length > 0
-                  ? car.features
-                  : ['Air Conditioning & Heater', 'Bluetooth Audio & Handsfree', 'GPS Navigation System', 'Dual Front Airbags', 'Spacious Boot Space']
-                ).map((feature) => (
+                {features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2.5">
                     <span className="w-5 h-5 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-bold text-xs shrink-0">
                       <Check size={12} strokeWidth={2.5} />
@@ -262,22 +249,22 @@ const CarDetails = () => {
           {/* Right Column: Pricing Card & Direct Booking */}
           <ScrollBlurReveal delay={0.15} className="rounded-3xl border border-borderColor bg-white p-5 sm:p-6 shadow-xl lg:sticky lg:top-24">
             <div className="border-b border-borderColor pb-5">
-              <span className="text-xs font-bold text-gray-400 uppercase">Fixed & Transparent Cab Pricing</span>
+              <span className="text-xs font-bold text-gray-400 uppercase">Fares for this car</span>
               <div className="flex items-baseline justify-between mt-2">
                 <div>
-                  <span className="text-[11px] text-gray-400 block">Airport starting fare</span>
+                  <span className="text-[11px] text-gray-400 block">Airport (50 km / 2 hrs)</span>
                   <p className="text-2xl sm:text-3xl font-extrabold text-gray-900">
                     {currency}{car.airport_base_price || (car.category === 'Sedan' ? 2985 : car.category === 'SUV' ? 3485 : 4285)}
                   </p>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Incl. GST</span>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">+ 5% GST</span>
               </div>
               <div className="mt-2.5 text-xs text-primary font-semibold flex items-center justify-between">
                 <span>Round-Trip Outstation:</span>
                 <span className="font-bold">{currency}{car.extra_km_rate || car.pricePerKm || (car.category === 'Sedan' ? 18 : car.category === 'SUV' ? 24 : 30)} / km</span>
               </div>
               <div className="mt-1.5 text-[11px] text-slate-500 flex items-center justify-between">
-                <span>Base Package (300 km/day):</span>
+                <span>Minimum per day (300 km):</span>
                 <span className="font-semibold text-slate-700">{currency}{car.outstation_base_price || (car.pricePerDay || 5400)} / day</span>
               </div>
               <div className="mt-2 text-[11px] text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
@@ -299,8 +286,8 @@ const CarDetails = () => {
                   className="w-full rounded-xl border border-borderColor bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary font-medium"
                 >
                   <option value="outstation_roundtrip">🔄 Outstation Round-Trip (Min 300 km/day)</option>
-                  <option value="airport_transfer">✈️ Airport Transfer (Flat Fixed Fare)</option>
-                  <option value="local_hourly">⏱️ Hourly City Rental (4h/8h/12h)</option>
+                  <option value="airport_transfer">✈️ Airport Transfer (50 km / 2 hrs)</option>
+                  <option value="local_hourly">⏱️ Hourly City Rental (8, 10 or 12 hrs)</option>
                 </select>
               </div>
 
@@ -310,25 +297,15 @@ const CarDetails = () => {
                   <span className="font-semibold text-emerald-700">Included</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Toll & Taxes:</span>
-                  <span className="font-semibold text-gray-900">Zero Hidden Charges</span>
+                  <span>Tolls & parking:</span>
+                  <span className="font-semibold text-gray-900">At actuals, with receipts</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Confirmation:</span>
-                  <span className="font-semibold text-gray-900">Instant SMS & WhatsApp</span>
+                  <span>Driver details:</span>
+                  <span className="font-semibold text-gray-900">Before pickup</span>
                 </div>
               </div>
 
-              {/* 14-Day Live Availability Calendar */}
-              <div className="pt-2 border-t border-borderColor/60">
-                <AvailabilityCalendar14Days
-                  carId={car._id}
-                  carName={`${car.brand} ${car.model}`}
-                  selectedDate={selectedPickupDate}
-                  onSelectDate={setSelectedPickupDate}
-                  interactive={true}
-                />
-              </div>
             </div>
 
 
@@ -336,7 +313,7 @@ const CarDetails = () => {
               onClick={handleProceedToBooking}
               className="mt-6 w-full rounded-xl bg-primary hover:bg-primary-dull py-3.5 text-sm font-bold text-white transition shadow-md hover:shadow-lg cursor-pointer inline-flex items-center justify-center gap-1.5"
             >
-              <span>Book This Cab Now</span>
+              <span>Book this cab</span>
               <ArrowRight size={14} />
             </button>
 
@@ -347,11 +324,11 @@ const CarDetails = () => {
               className="mt-2.5 w-full rounded-xl border border-emerald-500/40 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-800 py-2.5 text-xs font-bold transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <MessageCircle size={15} className="text-emerald-600 fill-emerald-600" />
-              <span>Ask Fare Quote on WhatsApp</span>
+              <span>Ask the fare on WhatsApp</span>
             </a>
 
             <p className="mt-3 text-center text-xs text-gray-400">
-              No advance credit card required • Pay on pickup
+              Pay online, or pay the driver at pickup
             </p>
           </ScrollBlurReveal>
         </div>

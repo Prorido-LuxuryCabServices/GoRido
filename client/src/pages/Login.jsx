@@ -300,8 +300,8 @@ const Login = () => {
         },
         {
           icon: ShieldCheck,
-          title: "On-Time Pickup, Tracked Live",
-          desc: "Complimentary 15-min wait time & flight tracking"
+          title: "Driver Details Before Pickup",
+          desc: "Name, mobile and car number before the trip"
         }
       ]
     },

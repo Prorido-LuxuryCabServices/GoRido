@@ -136,10 +136,11 @@ const popularCities = [
  "Chandigarh", "Jaipur", "Agra", "Mumbai", "Pune", "Bengaluru", "Hyderabad"
 ];
 
+// The client's rate sheet has three city packages: 8/80, 10/100 and 12/120
 const hourlyPackages = [
- { id: '4hr40km', label: '4 Hours / 40 KM', hours: 4, km: 40, desc: 'Short city errands, shopping & meetings' },
- { id: '8hr80km', label: '8 Hours / 80 KM', hours: 8, km: 80, desc: 'Full-day city sightseeing & business travel' },
- { id: '12hr120km', label: '12 Hours / 120 KM', hours: 12, km: 120, desc: 'Extended city & nearby suburbs travel' }
+ { id: '8hr80km', label: '8 Hours / 80 KM', hours: 8, km: 80, desc: 'A working day in the city' },
+ { id: '10hr100km', label: '10 Hours / 100 KM', hours: 10, km: 100, desc: 'A long day with more stops' },
+ { id: '12hr120km', label: '12 Hours / 120 KM', hours: 12, km: 120, desc: 'Weddings, events and late evenings' }
 ];
 
 const TIME_SLOTS = [
@@ -2487,7 +2488,7 @@ const Booking = () => {
                   </button>
                   <p className="text-center text-[11px] text-slate-400 mt-2 flex items-center justify-center gap-1 font-normal">
                     <Icons.Lock className="w-3 h-3 text-slate-400" />
-                    <span>Instant Confirmation • RBI Regulated PG • Commercial Driver Dispatch</span>
+                    <span>Secure payment by Razorpay • Commercial cab • Verified driver</span>
                   </p>
                 </div>
  </form>
@@ -2505,7 +2506,7 @@ const Booking = () => {
  faqs={[
  {
  q: "How soon will I receive my driver and cab details after booking?",
- a: "Your driver's name, mobile number, vehicle registration number, and a live GPS tracking link are sent directly to your registered phone number and WhatsApp 2 to 3 hours prior to your scheduled pickup time."
+ a: "Once a driver is assigned, you get their name, mobile number and the car number on WhatsApp before the pickup."
  },
  {
  q: "Can I pay cash or UPI directly to the driver on pickup?",

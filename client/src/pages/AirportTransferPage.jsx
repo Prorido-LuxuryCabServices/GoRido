@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'react-hot-toast';
 import {
@@ -39,6 +39,8 @@ import { useAppContext } from '../context/AppContext';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
 import TiltCard from '../components/animations/TiltCard';
+import { airportPath } from '../data/airportPages';
+import { GROUP_TIERS, SEDAN, inr } from '../data/fares';
 import { fallbackOnce } from '../utils/imageFallback';
 
 const AirportTransferPage = () => {
@@ -90,7 +92,8 @@ const AirportTransferPage = () => {
       sedan: sedanBase + toll + entry,
       suv: suvBase + toll + entry,
       innova: innovaBase + toll + entry,
-      luxury: luxuryBase + toll + entry
+      luxury: luxuryBase + toll + entry,
+      tempo: GROUP_TIERS[0].rate.airport + toll + entry
     };
   }, [cars, currentAirport]);
 
@@ -255,7 +258,7 @@ const AirportTransferPage = () => {
     <div className="min-h-screen bg-[#F8F9FF] text-[#0B1C30] relative overflow-hidden font-sans selection:bg-blue-100 selection:text-blue-900">
       <SEO
         title="Airport Cabs with Driver | 100+ Airports | GoRido"
-        description="Airport pickup and drop cabs with driver at 100+ Indian airports. Flight delays tracked, name board at arrivals, free waiting time, and a fare breakup with toll and parking itemised."
+        description="Airport pickup and drop cabs with driver at 100+ Indian airports. Sedan ₹2,985 for 50 km / 2 hrs, driver plans around your flight, toll and parking shown as separate lines."
       />
 
       {/* Background Thematic Aviation Pattern & Glow */}
@@ -319,18 +322,18 @@ const AirportTransferPage = () => {
             </h1>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-              Airport pickups and drops at <strong className="text-slate-800 font-medium">100+ Indian airports</strong>, day or night. Your driver tracks your flight, waits at arrivals with your name board, and you see the full fare before you book.
+              Airport pickups and drops at <strong className="text-slate-800 font-medium">100+ Indian airports</strong>, day or night. Share your flight number and the driver plans the pickup around your landing. You see the full fare before you book.
             </p>
 
             {/* Flight Shield Assurance Pills */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xs">
                 <Radar className="w-4 h-4 text-[#1D61F2]" />
-                <span className="text-xs font-medium text-slate-600">Flight delays tracked</span>
+                <span className="text-xs font-medium text-slate-600">Pickup planned around your flight</span>
               </div>
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xs">
                 <BadgeCheck className="w-4 h-4 text-[#1D61F2]" />
-                <span className="text-xs font-medium text-slate-600">Name board at arrivals</span>
+                <span className="text-xs font-medium text-slate-600">Driver details before pickup</span>
               </div>
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xs">
                 <Receipt className="w-4 h-4 text-[#1D61F2]" />
@@ -356,11 +359,10 @@ const AirportTransferPage = () => {
               </div>
               <div>
                 <p className="text-3xl sm:text-4xl font-semibold text-slate-800 tracking-tight">
-                  <CountUpNumber value="0" duration={1.2} />
-                  <span className="text-blue-600 text-2xl font-semibold">₹</span>
+                  <span className="text-blue-600 text-2xl font-semibold">₹</span>2,985
                 </p>
-                <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mt-1">Hidden Charges</p>
-                <p className="text-[11px] text-slate-400 font-normal">Toll &amp; parking shown upfront</p>
+                <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mt-1">Sedan fare</p>
+                <p className="text-[11px] text-slate-400 font-normal">50 km / 2 hrs included</p>
               </div>
             </div>
 
@@ -399,11 +401,11 @@ const AirportTransferPage = () => {
             <div className="grid grid-cols-1 gap-2.5 pt-2 text-sm font-normal text-slate-700">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Driver waits at arrivals with your name board</span>
+                <span>Driver name, mobile and car number before pickup</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Flight delays tracked, waiting time included</span>
+                <span>Free waiting time, then a per-hour rate</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -455,7 +457,7 @@ const AirportTransferPage = () => {
               {/* Select Airport (all 100 airports) */}
               <div>
                 <label className="block text-[11px] font-medium uppercase tracking-wider text-slate-500 mb-1.5">
-                  Select Hub Airport ({allAirportsData.length} Pan-India Hubs)
+                  Select airport ({allAirportsData.length} airports)
                 </label>
                 <div className="relative">
                   <select
@@ -630,16 +632,16 @@ const AirportTransferPage = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Feature 1 */}
-            <BlurRevealItem index={0} stagger={0.08} className="bg-slate-50/70 p-7 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:border-blue-300 hover:bg-white transition-all duration-200">
+            <BlurRevealItem index={0} stagger={0.08} className="bg-slate-50/70 p-7 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-blue-100/70 text-[#1D61F2] flex items-center justify-center mb-5">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  Flight Delays Tracked
+                  Planned Around Your Flight
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Share your flight number and we follow it. If you land early or late, the pickup moves with it, and waiting time after landing is included.
+                  Share your flight number when you book and the pickup is planned for your landing time. Free waiting time is included.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
@@ -649,16 +651,16 @@ const AirportTransferPage = () => {
             </BlurRevealItem>
 
             {/* Feature 2 */}
-            <BlurRevealItem index={1} stagger={0.08} className="bg-slate-50/70 p-7 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:border-blue-300 hover:bg-white transition-all duration-200">
+            <BlurRevealItem index={1} stagger={0.08} className="bg-slate-50/70 p-7 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-blue-100/70 text-[#1D61F2] flex items-center justify-center mb-5">
                   <BadgeCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  Name Board At Arrivals
+                  Driver Details Before Pickup
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Your verified driver waits at the arrivals exit with your name on a board and helps with your bags to the car.
+                  You get the driver's name, mobile number and car number before the pickup, and the driver helps with your bags.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
@@ -668,7 +670,7 @@ const AirportTransferPage = () => {
             </BlurRevealItem>
 
             {/* Feature 3 */}
-            <BlurRevealItem index={2} stagger={0.08} className="bg-slate-50/70 p-7 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:border-blue-300 hover:bg-white transition-all duration-200">
+            <BlurRevealItem index={2} stagger={0.08} className="bg-slate-50/70 p-7 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-blue-100/70 text-[#1D61F2] flex items-center justify-center mb-5">
                   <Receipt className="w-6 h-6" />
@@ -677,7 +679,7 @@ const AirportTransferPage = () => {
                   Transparent Airport Billing
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Toll, airport parking and GST are listed as separate lines before you book, and no extra charge for night or rain.
+                  Toll, airport parking and GST are listed as separate lines before you book. The fare does not change with rain or rush hour.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
@@ -740,10 +742,10 @@ const AirportTransferPage = () => {
           <ScrollBlurReveal className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#1D61F2] block mb-1">
-                Complete Aviation Network
+                Pick your airport
               </span>
               <h3 className="text-xl sm:text-2xl font-semibold text-slate-800">
-                Pan-India Airport Terminal Bay Directory ({allAirportsData.length} Hubs)
+                All {allAirportsData.length} airports
               </h3>
             </div>
 
@@ -778,94 +780,25 @@ const AirportTransferPage = () => {
             ))}
           </ScrollBlurReveal>
 
-          {/* Directory Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredAirports.map((apt, aptIdx) => (
-              <BlurRevealItem
+          {/* Directory: every airport links to its own page */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            {filteredAirports.map((apt) => (
+              <Link
                 key={apt.id}
-                index={aptIdx % 6}
-                stagger={0.06}
-                className="w-full h-full"
+                to={airportPath(apt.code)}
+                className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs hover:border-[#1D61F2] hover:shadow-md transition"
               >
-                <TiltCard
-                  scale={1.025}
-                  maxTilt={7}
-                  innerClassName="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-[#1D61F2] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden group h-full"
-                >
-                  <div>
-                    {/* Visual Header with Landmark/Airport Image and Badges */}
-                    <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">
-                      <img
-                        src={apt.image || 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800'}
-                        alt={`${apt.name} (${apt.code})`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                        onError={fallbackOnce('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800')}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
-
-                      {/* Top Overlay Badges: Code & Gate-to-Car */}
-                      <div className="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none">
-                        <span className="font-extrabold text-xs text-white bg-[#1D61F2]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20 font-mono shadow-xs">
-                          {apt.code}
-                        </span>
-                        <span className="text-[11px] font-bold text-white bg-slate-950/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5 shadow-xs">
-                          <Timer className="w-3 h-3 text-blue-400" /> {apt.gateToCar} to car
-                        </span>
-                      </div>
-
-                      {/* Bottom Image Overlay: City & State */}
-                      <div className="absolute bottom-3 left-3.5 right-3.5 text-white pointer-events-none">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-300 block">
-                          {apt.state}
-                        </span>
-                        <h3 className="text-lg font-bold leading-tight drop-shadow-sm text-white line-clamp-1">
-                          {apt.city} • {apt.code}
-                        </h3>
-                      </div>
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="p-5">
-                      <h4 className="text-base font-bold text-slate-900 group-hover:text-[#1D61F2] transition line-clamp-1">
-                        {apt.name}
-                      </h4>
-                      <p className="text-xs text-slate-500 mt-0.5 font-medium line-clamp-1">
-                        {apt.city}, {apt.state} • {apt.terminal}
-                      </p>
-
-                      <div className="mt-3.5 space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200/60">
-                        <p className="leading-snug">
-                          <strong className="text-slate-800">Curbside Bay:</strong> {apt.pickupBay}
-                        </p>
-                        <p className="leading-snug">
-                          <strong className="text-slate-800">Routing:</strong> {apt.expressRouting}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Footer: Tariff & Action Button */}
-                  <div className="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase block">Starting Fare</span>
-                      <span className="text-sm font-extrabold text-slate-900">
-                        ₹{apt.startingFare.toLocaleString('en-IN')}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleBookingSubmit(apt)}
-                      className="text-xs font-bold text-[#1D61F2] hover:text-blue-800 inline-flex items-center gap-1 cursor-pointer group-hover:translate-x-1 transition-transform"
-                    >
-                      <span>Book {apt.code}</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </TiltCard>
-              </BlurRevealItem>
+                <span className="inline-block rounded-md bg-[#1D61F2]/10 px-2 py-0.5 font-mono text-xs font-extrabold text-[#1D61F2]">{apt.code}</span>
+                <p className="mt-2 font-bold text-slate-900 group-hover:text-[#1D61F2] line-clamp-1">{apt.city}</p>
+                <p className="text-[11px] text-slate-500 line-clamp-1">{apt.name}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5 line-clamp-1">{apt.state}</p>
+                <p className="mt-2 text-xs text-slate-600">
+                  Sedan <span className="font-extrabold text-slate-900">{inr(SEDAN.airport)}</span>
+                </p>
+              </Link>
             ))}
           </div>
+          {filteredAirports.length === 0 && <p className="text-sm text-slate-500">No airport matches that search.</p>}
         </div>
       </section>
 
@@ -900,7 +833,7 @@ const AirportTransferPage = () => {
                       className="w-full h-full object-cover"
                     />
                     <span className="absolute top-2 left-2 px-2 py-0.5 bg-slate-900/90 text-white rounded text-[10px] font-bold">
-                      Class A
+                      Lowest fare
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-slate-900">Sedan</h3>
@@ -912,7 +845,7 @@ const AirportTransferPage = () => {
                   <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Up to 50 km / 2 hr transfer</li>
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> AC cab</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> GPS-tracked trip</li>
+                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Verified driver</li>
                   </ul>
                 </div>
                 <div className="mt-6 pt-3 border-t border-slate-100">
@@ -939,7 +872,7 @@ const AirportTransferPage = () => {
                 innerClassName="bg-white rounded-2xl p-6 border-2 border-[#1D61F2] shadow-md hover:shadow-2xl flex flex-col justify-between relative h-full"
               >
                 <div className="absolute -top-3 right-5 bg-[#1D61F2] text-white px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm z-20">
-                  Most Popular
+                  More room
                 </div>
                 <div>
                   <div className="h-36 rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
@@ -960,7 +893,7 @@ const AirportTransferPage = () => {
                   </div>
                   <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> 6-7 seats, bigger boot</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Name board at arrivals</li>
+                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Up to 50 km / 2 hr transfer</li>
                     <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Room for extra bags</li>
                   </ul>
                 </div>
@@ -991,36 +924,36 @@ const AirportTransferPage = () => {
                   <div className="h-36 rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
                     <img
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTLBoTVY5m4KyflRVgkFqd51H7VMw8zd8i_bZeklDeT_aOMTUpGuOoeUlpKCdwwoSmkq0v-SxbJGvLPUD1laZCwqqVG7HS2RwPB5TB03vMgi_t-21BQsfBevITheoC5xXkexcwfK2mXpC1R8IuajxL8-WnclEEFIAuUVN5FnWR-C1HOTBOtCedWE-uSudq6HWBRDoLXLc2WK-52YlPMu7QJ2SXAKRrSjjeh6Ym8xIcjc-NEbYvBhFKZQ"
-                      alt="Luxury Driver Sedan"
+                      alt="Innova Crysta"
                       className="w-full h-full object-cover"
                     />
                     <span className="absolute top-2 left-2 px-2 py-0.5 bg-slate-900 text-white rounded text-[10px] font-bold">
-                      First Class
+                      Families
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">Premium Sedan</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">Mercedes-Benz E-Class, BMW 5, Audi A6</p>
+                  <h3 className="text-base font-bold text-slate-900">Innova Crysta</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">Toyota Innova Crysta</p>
                   <div className="mt-3 py-2 border-y border-slate-200/60 flex items-center justify-between text-xs text-slate-600 font-semibold">
-                    <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5 text-[#1D61F2]" /> 3 Seats</span>
-                    <span className="flex items-center gap-1"><Luggage className="w-3.5 h-3.5 text-[#1D61F2]" /> 3 Large Bags</span>
+                    <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5 text-[#1D61F2]" /> 7 Seats</span>
+                    <span className="flex items-center gap-1"><Luggage className="w-3.5 h-3.5 text-[#1D61F2]" /> 4 Large Bags</span>
                   </div>
                   <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Quieter, roomier cabin</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Phone chargers on board</li>
-                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Senior driver</li>
+                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Captain seats in the middle row</li>
+                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Room for a family's bags</li>
+                    <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-600" /> Up to 50 km / 2 hr transfer</li>
                   </ul>
                 </div>
                 <div className="mt-6 pt-3 border-t border-slate-100">
                   <div className="flex items-baseline justify-between mb-3">
                     <span className="text-[10px] font-bold text-slate-400 uppercase">Starting Rate</span>
-                    <span className="text-xl font-extrabold text-slate-900">₹{tierFares.luxury.toLocaleString('en-IN')}<span className="text-xs font-normal text-slate-500"> + toll/parking</span></span>
+                    <span className="text-xl font-extrabold text-slate-900">₹{tierFares.innova.toLocaleString('en-IN')}<span className="text-xs font-normal text-slate-500"> + toll/parking</span></span>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleBookingSubmit('luxury')}
+                    onClick={() => handleBookingSubmit('innova')}
                     className="w-full py-2.5 bg-white hover:bg-slate-900 hover:text-white text-slate-900 border border-slate-300 font-bold text-xs rounded-xl transition shadow-2xs cursor-pointer"
                   >
-                    Select Luxury Sedan
+                    Select Innova Crysta
                   </button>
                 </div>
               </TiltCard>
@@ -1041,11 +974,11 @@ const AirportTransferPage = () => {
                       className="w-full h-full object-cover"
                     />
                     <span className="absolute top-2 left-2 px-2 py-0.5 bg-slate-900 text-white rounded text-[10px] font-bold">
-                      Delegation
+                      Groups
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">Van / Tempo Traveller</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">Mercedes V-Class, Vellfire, Force Urbania</p>
+                  <h3 className="text-base font-bold text-slate-900">Tempo Traveller</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">8 to 18 seats, Force Urbania</p>
                   <div className="mt-3 py-2 border-y border-slate-200/60 flex items-center justify-between text-xs text-slate-600 font-semibold">
                     <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5 text-[#1D61F2]" /> 8-12 Seats</span>
                     <span className="flex items-center gap-1"><Luggage className="w-3.5 h-3.5 text-[#1D61F2]" /> 10 Large Bags</span>
@@ -1059,14 +992,14 @@ const AirportTransferPage = () => {
                 <div className="mt-6 pt-3 border-t border-slate-100">
                   <div className="flex items-baseline justify-between mb-3">
                     <span className="text-[10px] font-bold text-slate-400 uppercase">Starting Rate</span>
-                    <span className="text-xl font-extrabold text-slate-900">₹{(tierFares.luxury + 2500).toLocaleString('en-IN')}<span className="text-xs font-normal text-slate-500"> + toll/parking</span></span>
+                    <span className="text-xl font-extrabold text-slate-900">₹{tierFares.tempo.toLocaleString('en-IN')}<span className="text-xs font-normal text-slate-500"> + toll/parking</span></span>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleBookingSubmit('luxury')}
+                    onClick={() => handleBookingSubmit('tempo')}
                     className="w-full py-2.5 bg-white hover:bg-slate-900 hover:text-white text-slate-900 border border-slate-300 font-bold text-xs rounded-xl transition shadow-2xs cursor-pointer"
                   >
-                    Select Van
+                    Select Tempo Traveller
                   </button>
                 </div>
               </TiltCard>
@@ -1097,11 +1030,11 @@ const AirportTransferPage = () => {
             },
             {
               q: "What happens if my flight is delayed or arrives early?",
-              a: "Share your flight number when you book. We track it, and if you land early or late the pickup time moves with your flight. Free waiting time after landing is included; after that, waiting is charged per the rate shown in your booking."
+              a: "Share your flight number when you book. The driver plans the pickup around your actual landing time. Free waiting time after landing is included; after that, waiting is charged per the rate shown in your booking."
             },
             {
-              q: "How will I locate my driver inside the arrival terminal?",
-              a: "Your driver waits at the arrivals exit with your name on a board. Once the driver is assigned you also get their name, mobile number and car number."
+              q: "How do I find my driver at the airport?",
+              a: "Once the driver is assigned you get their name, mobile number and car number. Call or message the driver when you reach the pickup point."
             },
             {
               q: "What payment methods and corporate billing channels do you support?",

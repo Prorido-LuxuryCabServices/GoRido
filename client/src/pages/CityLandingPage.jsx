@@ -1,18 +1,15 @@
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, MapPin, Plane, Clock, MessageCircle } from 'lucide-react';
+import { ArrowRight, Plane, Clock, MessageCircle, Users } from 'lucide-react';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { ROUTE_CITIES_BY_STATE, cityName, cityState, cityPagePath, roundTripDays, routesFrom } from '../data/routeCatalog';
+import { airportPath, airportsForCity } from '../data/airportPages';
+import { cityServicePath } from '../data/cityServices';
+import { GROUP_TIERS, SEDAN, inr, roundTripEstimate } from '../data/fares';
 import NotFound from './NotFound';
 
-// Sedan estimate for a round trip: per-km with the 300 km/day minimum, driver allowance, 5% GST
-const sedanEstimate = (oneWayKm) => {
-  const days = roundTripDays(oneWayKm);
-  const km = Math.max(oneWayKm * 2 + 30, 300 * days);
-  const subtotal = km * 18 + 500 * days;
-  return subtotal + Math.round(subtotal * 0.05);
-};
+const sedanEstimate = (oneWayKm) => roundTripEstimate(oneWayKm, roundTripDays(oneWayKm));
 
 // /cabs-from/:cityKey: every outstation round trip that starts in one city, plus links to the
 // other cities in the same state (India → state → city → route)
@@ -25,6 +22,7 @@ const CityLandingPage = () => {
   const name = cityName(key);
   const state = cityState(key);
   const sameState = (ROUTE_CITIES_BY_STATE[state] || []).filter((k) => k !== key);
+  const airports = airportsForCity(key);
   const breadcrumbs = [
     { name: 'Cities we serve', url: '/our-presence' },
     { name: `Cabs from ${name}`, url: cityPagePath(key) },
@@ -51,8 +49,8 @@ const CityLandingPage = () => {
           Cabs from <span className="text-primary">{name}</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm sm:text-base text-gray-600">
-          Round trips with a verified driver: the same car takes you there and brings you back. Sedans from ₹18/km with a 300 km/day
-          minimum, plus driver allowance. Tolls are paid at actuals.
+          Round trips with a verified driver: the same car takes you there and brings you back. Sedans from {inr(SEDAN.perKm)}/km with a
+          300 km/day minimum, plus driver allowance. Tolls are paid at actuals.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link to={bookLink} className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-primary-dull">
@@ -94,20 +92,23 @@ const CityLandingPage = () => {
 
       <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Link to="/airports" className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary">
+          <Link
+            to={airports[0] ? airportPath(airports[0].code) : '/airports'}
+            className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary"
+          >
             <Plane className="text-primary" size={20} />
-            <p className="mt-2 font-bold text-gray-900">Airport cabs</p>
-            <p className="text-xs text-gray-500">Pickup and drop at 100+ airports</p>
+            <p className="mt-2 font-bold text-gray-900">{airports[0] ? `${name} airport cab (${airports[0].code})` : 'Airport cabs'}</p>
+            <p className="text-xs text-gray-500">Sedan {inr(SEDAN.airport)} for 50 km / 2 hrs</p>
           </Link>
-          <Link to="/services/hourly-city-cabs" className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary">
+          <Link to={cityServicePath('hourly-city-cabs', key)} className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary">
             <Clock className="text-primary" size={20} />
-            <p className="mt-2 font-bold text-gray-900">Hourly rentals in {name}</p>
-            <p className="text-xs text-gray-500">4, 8 and 12 hour packages with driver</p>
+            <p className="mt-2 font-bold text-gray-900">Hourly cabs in {name}</p>
+            <p className="text-xs text-gray-500">8, 10 and 12 hour packages from {inr(SEDAN.h8)}</p>
           </Link>
-          <Link to="/our-presence" className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary">
-            <MapPin className="text-primary" size={20} />
-            <p className="mt-2 font-bold text-gray-900">All cities we serve</p>
-            <p className="text-xs text-gray-500">State by state</p>
+          <Link to={cityServicePath('private-group-van-rental', key)} className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary">
+            <Users className="text-primary" size={20} />
+            <p className="mt-2 font-bold text-gray-900">Tempo Traveller in {name}</p>
+            <p className="text-xs text-gray-500">8 to 18 seats, from {inr(GROUP_TIERS[0].rate.perKm)}/km</p>
           </Link>
         </div>
       </section>

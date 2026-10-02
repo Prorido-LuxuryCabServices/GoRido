@@ -62,7 +62,7 @@ const contactCards = [
   {
     icon: Clock,
     title: 'Operational Hours',
-    lines: ['Cab Dispatches: 24/7/365', 'Coordination Desk: Always On'],
+    lines: ['Bookings: 24x7', 'WhatsApp replies day and night'],
     accent: 'from-purple-500/10 to-indigo-500/10 text-purple-600 border-purple-200',
     glow: 'from-purple-500/20 to-indigo-500/10'
   },
@@ -160,7 +160,7 @@ const Contact = () => {
               Let Us <span className="text-[#1D61F2]">Help You</span>
             </h1>
             <p className="text-slate-600 mt-3 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-              Have a question about an outstation rental, customized corporate fleet, or need urgent dispatch assistance? Our mobility coordinators are on duty 24/7.
+              Questions about a trip, a fare or a booking? Message us on WhatsApp or send the form below. We reply day and night.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mt-6 text-xs text-slate-600 font-medium">
@@ -265,7 +265,7 @@ const Contact = () => {
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold rounded-full shadow-2xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Live Dispatch Desk
+                      Open 24x7
                     </span>
                   </div>
 
@@ -294,8 +294,8 @@ const Contact = () => {
                         <ShieldCheck size={16} />
                       </div>
                       <div>
-                        <p className="font-bold text-slate-900">Instant Confirmation</p>
-                        <p className="text-slate-500 text-xs">Driver details dispatched 2 hrs before pickup</p>
+                        <p className="font-bold text-slate-900">Driver details before pickup</p>
+                        <p className="text-slate-500 text-xs">Name, mobile and car number on WhatsApp</p>
                       </div>
                     </div>
 
@@ -483,7 +483,7 @@ const Contact = () => {
                 GoRido Mobility Network
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">
-                Operating Across 100+ Cities Pan-India | 24/7 Dispatch Operations
+                100+ cities across India · bookings 24x7
               </p>
             </div>
 

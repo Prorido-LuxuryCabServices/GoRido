@@ -216,8 +216,8 @@ export function findRoute(rawSlug = '') {
         a: 'Tolls, state permits and parking are paid at actuals as per receipts, so you never pay a padded estimate. Fuel and the driver are included in the fare.',
       },
       {
-        q: `Can I book a one-way cab from ${fromName} to ${toName}?`,
-        a: 'GoRido outstation trips are round trips only: the car and driver stay with you and bring you back. That is how we keep the per-km fare honest.',
+        q: `Does the car wait in ${toName} and bring me back?`,
+        a: 'Yes. Every GoRido outstation trip is a round trip: the same car and driver stay with you and bring you home, so there is no second cab to find.',
       },
     ],
   };

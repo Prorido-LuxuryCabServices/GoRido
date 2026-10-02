@@ -37,7 +37,7 @@ const faqGroups = [
     accent: 'border-blue-500 text-blue-600 bg-blue-50',
     tag: 'Reservations',
     questions: [
-      ['How do I book an outstation cab or rental with GoRido?', 'Simply select your desired service (Outstation Round-Trip, Hourly City Rental, or Airport Transfer), enter your pickup location and dates, choose your preferred vehicle category, and complete your reservation with instant confirmation.'],
+      ['How do I book an outstation cab or rental with GoRido?', 'Pick the service (outstation round trip, hourly city rental or airport transfer), enter your pickup, destination and dates, choose a car and check the fare breakup. You can pay online or pay the driver at pickup. Your driver\'s details reach you on WhatsApp before the trip.'],
       ['How does GoRido calculate outstation road trip pricing?', 'Outstation trips are calculated on a transparent round-trip basis with a 300 km daily minimum, charged per km. Driver allowance is transparently itemized upfront with zero hidden surcharges.'],
       ['Are the cabs clean and air-conditioned?', 'All GoRido vehicles undergo a comprehensive 40-point safety check, regular mechanical servicing, and cleaning before every trip. Working air conditioning is guaranteed.'],
       ['Can I choose a specific car model like Innova Crysta or Honda City?', 'Yes, during Step 3 of our booking wizard, you can select the exact car model and view its seating capacity, baggage allowance, fuel type, and photos.'],
@@ -51,7 +51,7 @@ const faqGroups = [
     questions: [
       ['How does the GoRido Dynamic Pricing Engine calculate fares?', 'Our dynamic pricing engine calculates your fare transparently based on base fare, per-km distance rate for your vehicle category, included package hours/kms, night driving allowances (10 PM – 6 AM), and statutory 5% GST tax.'],
       ['Are tolls, parking fees, and state taxes included?', 'Driver allowance is included in outstation fares. Toll taxes, state border entry taxes, and parking fees are either itemized transparently or payable directly at actuals.'],
-      ['Are there any hidden fees or surge multipliers during peak hours?', 'No hidden fees. Your complete itemised fare breakup is shown before you pay. On a few festival dates a peak charge may apply, and it is always shown in the breakup.'],
+      ['Does the fare go up at busy times?', 'The per-km rate does not change with rain or rush hour. On a few festival dates a peak charge may apply, and it is always shown in your fare breakup before you pay.'],
       ['How do I apply promotional coupon codes?', 'Enter your promo code (e.g. GORIDO5) in the booking wizard. The discount is calculated and deducted immediately from your total fare.'],
     ],
   },

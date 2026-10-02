@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -18,215 +18,186 @@ import {
   Tag
 } from 'lucide-react';
 import SEO from '../components/SEO';
-import RouteHubs from '../components/RouteHubs';
 import PageFaqSection from '../components/PageFaqSection';
 import { BlueprintGridPattern } from '../components/ContextualBgPatterns';
 import { useAppContext } from '../context/AppContext';
-import { assets } from '../assets/assets';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
-import { getCloudinaryUrl } from '../utils/cloudinary';
 
-import hourlyCabImg from '../services-media/daily-hour-cabs/pexels-pavel-danilyuk-8425420-scaled-1.jpg.webp';
 import weddingCarImg from '../services-media/wedding/luxury-wedding-car-rentals-in-mumbai.webp';
 import luxuryCarImg from '../services-media/chauffeur-luxury/ozghtg5pfz.webp';
 import vanRentalImg from '../services-media/sd_6976b246170e6.webp';
 import charterCoachImg from '../services-media/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
 import airportCabImg from '../services-media/airport-transfer/airport_cab_transfer_clean.webp';
+import { TIERS, GROUP_TIERS, COACH_TIERS, LUXURY_TIERS, SEDAN, SUV, AIRPORT_INCLUDED, inr } from '../data/fares';
 
 const MotionMain = motion.main;
 const MotionSection = motion.section;
 const MotionDiv = motion.div;
 
+const [economy, spacious] = TIERS;
+const [tempo9, tempo12] = GROUP_TIERS;
+
+// Outstation first (the main service), luxury last. Prices come from the client's rate sheet.
 const fallbackServices = [
   {
+    id: "intercity-outstation-cabs",
+    slug: "intercity-outstation-cabs",
+    aliases: ["outstation-cabs", "outstation"],
+    serviceType: "outstation_roundtrip",
+    name: "Outstation Round-Trip Cabs",
+    icon: MapPin,
+    badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
+    tagline: "Go to another city and come back in the same car, with the same driver",
+    description: "The car and driver stay with you for the whole trip. You pay a per-km rate on a minimum of 300 km a day, a fixed driver allowance per day, and tolls and state permits at actuals. Every line is shown before you book.",
+    priceLabel: `${inr(SEDAN.perKm)}/km`,
+    priceNote: "sedan · min 300 km/day",
+    features: [
+      `Sedan ${inr(economy.rate.perKm)}/km · SUV ${inr(spacious.rate.perKm)}/km`,
+      `Driver allowance ${inr(economy.rate.dayDA)}/day (sedan)`,
+      "Pickup from your home or office",
+      "Tolls and permits at actuals, with receipts"
+    ],
+    image: "/story-journey/step3-roundtrip.webp"
+  },
+  {
     id: "premium-airport-transfer",
+    slug: "airport-cab-transfer",
     aliases: ["airport-transfer", "airport", "airport-transfers"],
     serviceType: "airport_transfer",
     name: "Airport Cab Transfer",
     icon: Plane,
     badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
-    tagline: "On-time airport pickup and drop-off with live flight tracking",
-    description: "Never miss a flight or wait at the arrivals terminal. Our polite drivers track your flight status in real time and provide complimentary 15 minutes of wait time with meet & greet at arrival gates.",
-    startingPrice: 2985,
-    pricingUnit: "flat package (50 km / 2 hrs)",
+    tagline: "Pickup from or drop to the airport at one flat fare",
+    description: `One price covers ${AIRPORT_INCLUDED.label}, which is enough for most airport runs. Share your flight number and the driver plans the pickup around your landing time. Airport parking and tolls are added at actuals.`,
+    priceLabel: inr(SEDAN.airport),
+    priceNote: `sedan · ${AIRPORT_INCLUDED.label}`,
     features: [
-      "Live flight delay & arrival tracking",
-      "15 mins complimentary waiting time",
-      "Meet & Greet service with personalized nameboard",
-      "Clean AC cabin with generous luggage boot"
-    ],
-    vehicleTiers: [
-      { name: "Airport Sedan (Dzire / Etios / Aura)", price: "₹2,985 flat (incl 50 km / 2 hrs)", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Airport SUV (Ertiga / Carens / Triber)", price: "₹3,485 flat (incl 50 km / 2 hrs)", seats: "6-7 Seats", luggage: "4 Bags" },
-      { name: "Premium MPV (Innova Crysta / Hycross)", price: "₹4,285 flat (incl 50 km / 2 hrs)", seats: "7 Seats", luggage: "5 Bags" }
+      `Sedan ${inr(economy.rate.airport)} · SUV ${inr(spacious.rate.airport)}`,
+      `${AIRPORT_INCLUDED.label} included`,
+      "Driver plans around your flight time",
+      "Parking and tolls at actuals"
     ],
     image: airportCabImg
   },
   {
-    id: "intercity-outstation-cabs",
-    aliases: ["outstation-cabs", "outstation", "oneway-cabs"],
-    serviceType: "outstation_roundtrip",
-    name: "Outstation Round-Trip Cabs",
-    icon: MapPin,
-    badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-    tagline: "Dedicated 2-way round-trip road trips across 100+ cities with 300 km/day base and 30km + 2h buffer",
-    description: "Enjoy verified, polite drivers for your outstation travel. 300 km/day minimum, vetted highway drivers and a clear per-km fare breakup.",
-    startingPrice: 5400,
-    pricingUnit: "per day (300 km base)",
-    features: [
-      "Fixed 300 km/day round-trip packages",
-      "Doorstep pickup & drop in 100+ Indian cities",
-      "GPS tracking & verified commercial drivers"
-    ],
-    vehicleTiers: [
-      { name: "Sedan (Dzire / Etios / Aura)", price: "₹5,400 / day (₹18/km, 2-Way + 30km/2h buffer)", seats: "4 Seats", luggage: "2 Bags" },
-      { name: "SUV (Ertiga / Carens)", price: "₹7,200 / day (₹24/km, 2-Way + 30km/2h buffer)", seats: "6 Seats", luggage: "4 Bags" },
-      { name: "Premium MPV (Innova Crysta / Hycross)", price: "₹8,400 / day (₹28/km, 2-Way + 30km/2h buffer)", seats: "7 Seats", luggage: "5 Bags" }
-    ],
-    image: "https://i.pinimg.com/originals/46/5e/15/465e15721ab233d9d8d5c9a3f76a74e0.jpg",
-    video: getCloudinaryUrl("/videos/highway_journey.mp4")
-  },
-  {
     id: "hourly-cabs",
+    slug: "hourly-city-cabs",
     aliases: ["hourly", "local-hourly", "hourly-rental"],
     serviceType: "local_hourly",
     name: "Hourly City Cabs",
     icon: Clock,
     badgeColor: "bg-amber-500/10 text-amber-600 border-amber-200",
-    tagline: "Dedicated cab and driver at your disposal for city travel & errands",
-    description: "Need a car for client meetings, shopping sprees, or family visits? Book flexible hourly packages with unlimited stops and complete convenience within city limits.",
-    startingPrice: 1820,
-    pricingUnit: "for 4 Hours / 40 KM",
+    tagline: "A car and driver for your day in the city",
+    description: "Meetings, shopping, hospital visits or a family day out: keep the car as long as your package lasts and stop wherever you need inside the city.",
+    priceLabel: inr(SEDAN.h8),
+    priceNote: "sedan · 8 hrs / 80 km",
     features: [
-      "Multiple stops allowed anywhere in city limits",
-      "Available in 4hr/40km, 8hr/80km, 12hr/120km packages",
-      "Driver on standby throughout your trip",
-      "Affordable extra km and hourly extension rates"
+      `8 hrs / 80 km from ${inr(SEDAN.h8)}`,
+      `10 hrs / 100 km from ${inr(SEDAN.h10)}`,
+      `12 hrs / 120 km from ${inr(SEDAN.h12)}`,
+      `Extra hour ${inr(SEDAN.extraHour)} · extra km ${inr(SEDAN.perKm)}`
     ],
-    vehicleTiers: [
-      { name: "4 Hours / 40 KM Package", price: "Starting ₹1,820", seats: "4-6 Seats", luggage: "Flexible" },
-      { name: "8 Hours / 80 KM Package", price: "Starting ₹2,800", seats: "4-6 Seats", luggage: "Flexible" },
-      { name: "12 Hours / 120 KM Package", price: "Starting ₹4,480", seats: "4-6 Seats", luggage: "Flexible" }
-    ],
-    image: hourlyCabImg
-  },
-  {
-    id: "corporate-cab-service",
-    aliases: ["corporate", "corporate-cabs", "business-travel"],
-    serviceType: "corporate",
-    name: "Corporate Cab Service",
-    icon: Briefcase,
-    badgeColor: "bg-purple-500/10 text-purple-600 border-purple-200",
-    tagline: "Seamless executive transportation and employee commute solutions",
-    description: "Empower your business travel with centralized corporate invoicing, priority vehicle dispatch, executive sedans, and dedicated account support for seamless operations.",
-    startingPrice: 2499,
-    pricingUnit: "per day",
-    features: [
-      "Monthly consolidated tax billing & GST invoices",
-      "Dedicated corporate SLA and 24/7 operations",
-      "Sedans and SUVs on instant dispatch",
-      "Custom employee shuttle fleets available"
-    ],
-    vehicleTiers: [
-      { name: "Executive Sedan (Dzire / Ciaz / City)", price: "Custom Monthly Billing", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Corporate SUV (Ertiga / Innova)", price: "On-demand dispatch", seats: "6-7 Seats", luggage: "4 Bags" }
-    ],
-    image: "https://i.pinimg.com/originals/50/dc/41/50dc41445c4c29fff46084b4a1c00cf3.jpg",
-    video: getCloudinaryUrl("/videos/executive_commercial.mp4")
+    image: "/story-journey/step2-comfort.webp"
   },
   {
     id: "private-group-van-rental",
+    slug: "private-group-van-rental",
     aliases: ["van-rental", "tempo-traveller", "group-travel"],
-    serviceType: "van_rental",
-    name: "Private Group Van Rental",
+    serviceType: "outstation_roundtrip",
+    name: "Tempo Traveller & Group Van",
     icon: Users,
     badgeColor: "bg-teal-500/10 text-teal-600 border-teal-200",
-    tagline: "Spacious vans & tempo travelers for family trips and group tours",
-    description: "Travel together in comfort. Force Urbania, Tempo Travelers (12 to 26 seats), and Toyota VIP Commuters with reclining pushback seats, dual AC, and ample luggage space.",
-    startingPrice: 3499,
-    pricingUnit: "per day",
+    tagline: "One vehicle for the whole family or group",
+    description: "Tempo Travellers and Force Urbania vans for 8 to 18 people, for family trips, pilgrimages and office outings. Everyone travels together and the bags fit in one vehicle.",
+    priceLabel: `${inr(tempo9.rate.perKm)}/km`,
+    priceNote: "8-seater · outstation",
     features: [
-      "Pushback reclining seats with individual AC vents",
-      "Force Urbania, Tempo Traveler (12, 17, 20 & 26 Seaters)",
-      "Massive luggage capacity for group bags & equipment",
-      "Experienced highway drivers for outstation tours"
-    ],
-    vehicleTiers: [
-      { name: "Toyota VIP Commuter (9-10 Pax)", price: "From ₹3,499 / day", seats: "9-10 Seats", luggage: "6 Bags" },
-      { name: "Force Urbania (12-17 Pax)", price: "From ₹4,999 / day", seats: "12-17 Seats", luggage: "10+ Bags" },
-      { name: "Executive Tempo Traveler (20-26 Pax)", price: "From ₹6,499 / day", seats: "20-26 Seats", luggage: "15+ Bags" }
+      `8-seater: ${inr(tempo9.rate.perKm)}/km outstation`,
+      `11–18 seater: ${inr(tempo12.rate.perKm)}/km outstation`,
+      `In the city: 8 hrs / 80 km from ${inr(tempo9.rate.h8)}`,
+      "Pushback seats and room for luggage"
     ],
     image: vanRentalImg
   },
   {
+    id: "corporate-cab-service",
+    slug: "corporate-cab-service",
+    aliases: ["corporate", "corporate-cabs", "business-travel"],
+    serviceType: "local_hourly",
+    name: "Corporate Cab Service",
+    icon: Briefcase,
+    badgeColor: "bg-purple-500/10 text-purple-600 border-purple-200",
+    tagline: "Cabs for your team, billed to your company",
+    description: "Airport runs, client visits and outstation travel for employees, on the same per-km and package rates. GST invoices carry your company name and GSTIN.",
+    priceLabel: inr(SEDAN.h8),
+    priceNote: "sedan · 8 hrs / 80 km",
+    features: [
+      "Same published rates as retail",
+      "GST invoice with your company GSTIN",
+      "Monthly billing on request",
+      "One WhatsApp number for all bookings"
+    ],
+    image: "/story-journey/step1-arrival.webp"
+  },
+  {
     id: "wedding-car-rental",
+    slug: "wedding-car-rental",
     aliases: ["wedding", "wedding-car", "event-fleet"],
-    serviceType: "wedding",
+    serviceType: "local_hourly",
     name: "Wedding Car Rental",
     icon: Heart,
     badgeColor: "bg-rose-500/10 text-rose-600 border-rose-200",
-    tagline: "Exquisite bridal cars and coordinated guest convoys",
-    description: "Make your special day seamless. Decorated bridal cars, sedans, and coordinated fleet management for family guests and VIPs.",
-    startingPrice: 7999,
-    pricingUnit: "per event",
+    tagline: "Cars for guests, family and the couple",
+    description: "Book several cabs together for guest pickups, family movement and the wedding car. Each car is priced on the hourly package, so you know the cost of every vehicle.",
+    priceLabel: inr(SEDAN.h8),
+    priceNote: "per sedan · 8 hrs / 80 km",
     features: [
-      "Custom floral car decorations available",
-      "Uniformed professional drivers",
-      "Premium Sedan & Luxury options",
-      "Guest transit coordination with tempo travelers & buses"
-    ],
-    vehicleTiers: [
-      { name: "Bridal Sedan (Ciaz / City / Mercedes)", price: "From ₹7,999 / event", seats: "4 Seats", luggage: "Ample" },
-      { name: "VIP Guest Convoys (Innova Crysta Fleet)", price: "Custom package", seats: "7 Seats each", luggage: "Ample" }
+      `Sedan ${inr(SEDAN.h8)} · SUV ${inr(SUV.h8)} (8 hrs / 80 km)`,
+      "Several cars on one booking",
+      "Tempo Travellers for guests",
+      "Decoration can be arranged at extra cost"
     ],
     image: weddingCarImg
   },
   {
-    id: "driver-luxury-rental",
-    aliases: ["luxury-fleet", "luxury", "luxury-rental"],
-    serviceType: "luxury",
-    name: "Luxury Car Rental with Driver",
-    icon: Award,
-    badgeColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
-    tagline: "Premium cab with driver luxury sedans and flagship SUVs",
-    description: "Experience premium comfort with our luxury fleet including Mercedes E-Class, BMW 5-Series, Audi A6, and Fortuner with trained professional drivers.",
-    startingPrice: 9999,
-    pricingUnit: "per package",
-    features: [
-      "Trained professional drivers",
-      "Mercedes, BMW, Audi & Fortuner options",
-      "Complimentary refreshments & clean interiors",
-      "Executive security transit available"
-    ],
-    vehicleTiers: [
-      { name: "Executive Luxury (Audi A4 / BMW 3)", price: "Starting ₹9,999", seats: "4 Seats", luggage: "3 Bags" },
-      { name: "Flagship Luxury (Mercedes E-Class / BMW 5)", price: "Starting ₹14,999", seats: "4 Seats", luggage: "3 Bags" }
-    ],
-    image: luxuryCarImg
-  },
-  {
     id: "luxury-group-charter-coach",
+    slug: "luxury-group-charter-coach",
     aliases: ["charter-coach", "luxury-coach", "bus-rental"],
-    serviceType: "charter_coach",
-    name: "Group Charter Coach",
+    serviceType: "outstation_roundtrip",
+    name: "Bus & Coach Hire",
     icon: Bus,
     badgeColor: "bg-sky-500/10 text-sky-600 border-sky-200",
-    tagline: "Deluxe Volvo & BharatBenz charter buses for large group travel",
-    description: "Large-scale group transit for weddings, corporate offsites, school/college tours, and pilgrimages. Fleet includes 35 to 55-seater Volvo and BharatBenz coaches.",
-    startingPrice: 18500,
-    pricingUnit: "per day",
+    tagline: "Buses for 20 to 54 people",
+    description: "For weddings, school and college trips, pilgrimages and office offsites. One booking moves the whole group, with a driver who knows long highway runs.",
+    priceLabel: inr(COACH_TIERS[0].rate.h8),
+    priceNote: "20-seater · 8 hrs / 80 km",
     features: [
-      "Volvo / BharatBenz luxury air suspension coaches",
-      "Seating capacity from 35 to 55 passengers",
-      "On-board charging ports and panoramic windows",
-      "Professional 2-driver crew for long-distance highway routes"
-    ],
-    vehicleTiers: [
-      { name: "Mini Coach (30-35 Seater)", price: "From ₹18,500 / day", seats: "35 Seats", luggage: "15+ Large" },
-      { name: "Luxury Coach (40-45 Seater)", price: "From ₹23,500 / day", seats: "45 Seats", luggage: "20+ Large" },
-      { name: "Volvo Multi-Axle (52-55 Seater)", price: "From ₹28,500 / day", seats: "55 Seats", luggage: "30+ Large" }
+      `20–24 seater: ${inr(COACH_TIERS[0].rate.perKm)}/km outstation`,
+      `32–54 seater: ${inr(COACH_TIERS[1].rate.perKm)}/km outstation`,
+      `In the city from ${inr(COACH_TIERS[0].rate.h8)} (8 hrs / 80 km)`,
+      "Luggage space for the whole group"
     ],
     image: charterCoachImg
+  },
+  {
+    id: "driver-luxury-rental",
+    slug: "driver-luxury-rental",
+    aliases: ["luxury-fleet", "luxury", "luxury-rental"],
+    serviceType: "local_hourly",
+    name: "Luxury Car with Driver",
+    icon: Award,
+    badgeColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
+    tagline: "For the occasional special day",
+    description: "Camry, Fortuner, Mercedes and BMW with a driver, for a wedding, an important guest or a family celebration. Same clear packages as the rest of our fleet.",
+    priceLabel: inr(LUXURY_TIERS[0].rate.h8),
+    priceNote: "Camry · 8 hrs / 80 km",
+    features: [
+      `Camry / Fortuner from ${inr(LUXURY_TIERS[0].rate.h8)}`,
+      `Mercedes E / BMW 5 from ${inr(LUXURY_TIERS[1].rate.h8)}`,
+      "8, 10 and 12 hour packages",
+      "Outstation on per-km rates"
+    ],
+    image: luxuryCarImg
   }
 ];
 
@@ -379,7 +350,7 @@ const ServiceBackgroundPattern = ({ serviceId }) => {
 };
 
 const Services = () => {
-  const { currency, setBookingDraft } = useAppContext();
+  const { setBookingDraft } = useAppContext();
   const navigate = useNavigate();
 
   const displayServices = fallbackServices;
@@ -396,19 +367,19 @@ const Services = () => {
     "@type": "Service",
     "provider": {
       "@type": "Organization",
-      "name": "GoRido Premium Cabs",
+      "name": "GoRido",
       "url": "https://gorido.in"
     },
-    "serviceType": "Car Rental, Outstation Cabs, Airport Transfers, Hourly City Rentals",
-    "areaServed": "All major metropolitan areas",
-    "description": "Premier car rental, outstation taxi, and airport transfer services with transparent dynamic pricing."
+    "serviceType": "Cab with driver: outstation round trips, airport transfers, hourly rentals",
+    "areaServed": { "@type": "Country", "name": "India" },
+    "description": "Cabs with a verified driver for outstation round trips, airport transfers and hourly city use, with per-km fares shown before booking."
   };
 
   return (
     <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative w-full min-h-screen overflow-hidden bg-slate-50/50 pb-20 sm:pb-8">
       <SEO
-        title="Cab Services & Transparent Pricing | GoRido Premium Cabs"
-        description="Explore GoRido Premium Cabs' full range of car rental services: Premium Airport Transfers, Executive Luxury, Wedding Car Rentals, Intercity Outstation Cabs, Corporate Cabs, Hourly Cabs, Private Group Vans, and Luxury Charter Coaches."
+        title="Cab Services and Fares: Outstation, Airport, Hourly | GoRido"
+        description="Outstation round trips from ₹18/km, airport cabs from ₹2,985 and 8-hour city packages from ₹2,800, all with a verified driver. Tempo Travellers, buses and wedding cars too."
         schema={schema}
       />
 
@@ -421,13 +392,13 @@ const Services = () => {
           <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
               <Sparkles size={14} className="text-[#1D61F2]" />
-              GoRido Premium Cabs
+              Cabs with driver
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
-              Services Tailored for <span className="text-[#1D61F2]">Every Journey</span>
+              Our services <span className="text-[#1D61F2]">and fares</span>
             </h1>
             <p className="text-slate-600 max-w-2xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
-              Explore our 8 specialized cab services — from airport transfers and outstation journeys to executive luxury, wedding convoys, group vans, and luxury charter coaches.
+              Outstation round trips, airport runs and hourly city use, plus Tempo Travellers and buses for groups. Every fare below is the starting rate for that service.
             </p>
 
             {/* Quick Service Anchor Pills */}
@@ -472,8 +443,6 @@ const Services = () => {
               "24/7 Customer Support & GPS",
               "Clean Air-Conditioned Fleet"
             ];
-            const startingPrice = service.startingPrice || 12;
-            const pricingUnit = service.pricingUnit || "per km";
             const ServiceIcon = service.icon || Sparkles;
 
             const direction = directions[index % 4];
@@ -488,7 +457,7 @@ const Services = () => {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.08, margin: "0px 0px -40px 0px" }}
                 style={{ willChange: 'transform, opacity, filter' }}
-                className={`relative overflow-hidden scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${
+                className={`relative overflow-hidden scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm ${
                   isReversed ? 'lg:grid-flow-dense' : ''
                 }`}
               >
@@ -503,13 +472,18 @@ const Services = () => {
                 {/* Image / Video Section */}
                 <div className={`relative z-10 lg:col-span-5 ${isReversed ? 'lg:col-start-8' : ''}`}>
                   <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 shadow-inner group">
-                    <img
-                      src={service.image || "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=800"}
-                      alt={service.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg border border-white/20">
-                      Starting {currency}{startingPrice} {pricingUnit}
+                    <Link to={`/services/${service.slug}`} aria-label={service.name}>
+                      <img
+                        src={service.image}
+                        alt={service.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </Link>
+                    <div className="absolute bottom-3 left-3 bg-white/95 text-slate-900 px-3 py-1.5 rounded-xl shadow-lg pointer-events-none">
+                      <span className="text-[10px] font-semibold text-slate-500 block leading-none">From</span>
+                      <span className="text-base font-extrabold leading-tight">{service.priceLabel}</span>
+                      <span className="text-[10px] font-medium text-slate-500 block leading-none mt-0.5">{service.priceNote}</span>
                     </div>
                   </div>
                 </div>
@@ -521,12 +495,12 @@ const Services = () => {
                       <ServiceIcon size={16} />
                     </div>
                     <span className="text-primary font-bold text-xs tracking-wider uppercase">
-                      GoRido Premium Service
+                      Cab with driver
                     </span>
                   </div>
 
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3 tracking-tight">
-                    <Link to={`/services/${service.id}`} className="hover:text-primary transition">
+                    <Link to={`/services/${service.slug}`} className="hover:text-primary transition">
                       {service.name}
                     </Link>
                   </h2>
@@ -550,17 +524,17 @@ const Services = () => {
                   {/* Action Buttons */}
                   <div className="flex flex-wrap items-center gap-4 mt-8 pt-4">
                     <Link
-                      to={`/services/${service.id}`}
+                      to={`/services/${service.slug}`}
                       className="px-6 py-3 bg-primary hover:bg-primary-dull text-white text-sm font-bold rounded-xl transition shadow-md shadow-primary/20 hover:shadow-lg inline-flex items-center gap-2 group"
                     >
-                      <span>Explore {service.name}</span>
+                      <span>See fares & details</span>
                       <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                     </Link>
                     <button
                       onClick={() => handleBookService(service)}
                       className="px-6 py-3 border border-slate-300 hover:border-primary text-gray-700 hover:text-primary text-sm font-semibold rounded-xl transition cursor-pointer"
                     >
-                      Instant Book
+                      Book now
                     </button>
                   </div>
                 </div>
@@ -600,44 +574,44 @@ const Services = () => {
         <div className="relative z-10 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase">
-              Dynamic Pricing Engine
+              How fares work
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3 tracking-tight">
-              Transparent, Real-Time Fare Calculations
+              Three things decide your fare
             </h2>
             <p className="text-gray-500 mt-3 text-sm sm:text-base leading-relaxed">
-              Say goodbye to surprise surge fees and hidden charges. Our dynamic pricing engine calculates your exact fare instantly based on vehicle tier, distance, package hours, and driver allowance.
+              The car you pick, the kilometres or hours you use, and the driver allowance. You see each one as a separate line before you pay.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14">
-            <div className="p-7 rounded-3xl border border-slate-200/90 bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div className="p-7 rounded-3xl border border-slate-200/90 bg-white">
               <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center font-black text-lg mb-5 shadow-2xs">
                 <Gauge size={22} />
               </div>
-              <h3 className="text-lg font-bold text-gray-900">Per-KM Distance Rate</h3>
+              <h3 className="text-lg font-bold text-gray-900">Per-km rate</h3>
               <p className="text-gray-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Clear per-kilometer rates starting from ₹18/km for sedans, ₹24/km for SUVs, and ₹27/km for premium MPVs with fixed 300 km/day round-trip coverage.
+                Outstation: sedan {inr(economy.rate.perKm)}/km, SUV {inr(spacious.rate.perKm)}/km, Innova Crysta {inr(TIERS[2].rate.perKm)}/km, counted both ways with a minimum of 300 km a day.
               </p>
             </div>
 
-            <div className="p-7 rounded-3xl border border-slate-200/90 bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div className="p-7 rounded-3xl border border-slate-200/90 bg-white">
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center font-black text-lg mb-5 shadow-2xs">
                 <Clock size={22} />
               </div>
-              <h3 className="text-lg font-bold text-gray-900">Included Distance & Hours</h3>
+              <h3 className="text-lg font-bold text-gray-900">Packages</h3>
               <p className="text-gray-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Local hourly packages include 40km, 80km, or 120km upfront. Outstation trips include 300km/day package distance with transparent Day & Night driver allowances.
+                City: 8 hrs / 80 km, 10 hrs / 100 km or 12 hrs / 120 km. Airport: {AIRPORT_INCLUDED.label} at one flat fare. Extra hours and km are charged at the listed rate.
               </p>
             </div>
 
-            <div className="p-7 rounded-3xl border border-slate-200/90 bg-white hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div className="p-7 rounded-3xl border border-slate-200/90 bg-white">
               <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center font-black text-lg mb-5 shadow-2xs">
                 <Tag size={22} />
               </div>
-              <h3 className="text-lg font-bold text-gray-900">GST & Promo Inclusions</h3>
+              <h3 className="text-lg font-bold text-gray-900">Allowance, tolls and GST</h3>
               <p className="text-gray-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Government GST tax (5%) is transparently itemized with official tax invoices, and promotional promo codes apply instant discounts at checkout.
+                Driver allowance per day (sedan {inr(economy.rate.dayDA)}). Tolls, parking and state permits at actuals with receipts. 5% GST on a proper tax invoice.
               </p>
             </div>
           </div>
@@ -647,17 +621,12 @@ const Services = () => {
               to="/booking"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-primary hover:bg-primary-dull text-white font-bold rounded-xl transition shadow-lg shadow-primary/30"
             >
-              <span>Try Dynamic Price Calculator</span>
+              <span>Get your exact fare</span>
               <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
-
-      {/* Popular Intercity Route Hubs */}
-      <div id="route-hubs" className="scroll-mt-24">
-        <RouteHubs />
-      </div>
 
       {/* Corporate / Custom Fleet CTA Section */}
       <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto py-18">
@@ -676,27 +645,27 @@ const Services = () => {
 
           <div className="relative z-10 max-w-xl">
             <span className="text-primary text-xs font-bold uppercase tracking-wider px-3.5 py-1 bg-primary/10 rounded-full border border-primary/20">
-              Custom Business Travel
+              Groups and companies
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 leading-tight tracking-tight">
-              Need a custom corporate or event fleet package?
+              Need several cars, or monthly billing?
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-              Contact our fleet specialists for monthly contracts, dedicated account managers, and custom luxury fleet arrangements.
+              Tell us the dates, the number of people and the cities. We send one quote for all the vehicles.
             </p>
           </div>
           <div className="relative z-10 flex flex-col sm:flex-row gap-4 shrink-0">
             <Link
-              to="/contact"
+              to="/business-enquiry"
               className="px-8 py-3.5 bg-white text-slate-800 hover:text-primary hover:border-primary border border-slate-200/90 font-bold text-sm rounded-xl text-center transition shadow-sm"
             >
-              Get Custom Quote
+              Ask for a group quote
             </Link>
             <Link
               to="/booking"
               className="px-8 py-3.5 bg-[#1D61F2] hover:bg-blue-700 text-white font-bold text-sm rounded-xl text-center transition shadow-lg shadow-blue-600/30"
             >
-              Instant Booking
+              Book a cab
             </Link>
           </div>
         </div>
@@ -706,28 +675,28 @@ const Services = () => {
       <PageFaqSection
         patternContext="services"
         badge="Services & Fares FAQs"
-        title="Frequently Asked Questions on Services & Fares"
-        subtitle="Clear answers on outstation round-trip billing, hourly city packages, airport flight wait times, and corporate invoicing."
+        title="Questions about services and fares"
+        subtitle="Round-trip billing, hourly packages, airport pickups and GST invoices."
         faqs={[
           {
-            q: "Do you offer one-way outstation trips?",
-            a: "No. Outstation bookings are always round-trip — the vehicle and driver stay with you and return to the origin city. Distance is billed as double the one-way distance, plus a small pickup/drop buffer, all shown in your price breakup before you pay."
+            q: "Why are outstation trips always round trips?",
+            a: "The car and driver have to come back to the city they started from, so the return distance is part of every outstation fare. Your car and driver stay with you and bring you home. The per-km rate, kilometres and driver allowance are shown before you pay."
           },
           {
-            q: "What is included in the Hourly City Rental packages (4h/40km, 8h/80km, 12h/120km)?",
-            a: "You get a dedicated car and polite driver at your disposal for the full package duration, with unlimited stops anywhere within municipal city limits. Extra kilometers or hours beyond the package are billed at transparent, pre-disclosed rates."
+            q: "Which hourly packages can I book in the city?",
+            a: `8 hrs / 80 km, 10 hrs / 100 km and 12 hrs / 120 km. A sedan starts at ${inr(SEDAN.h8)} for 8 hrs / 80 km. Extra hours are ${inr(SEDAN.extraHour)} each and extra km ${inr(SEDAN.perKm)} each for a sedan.`
           },
           {
-            q: "Do you provide GST tax invoices for corporate input credit?",
-            a: "Yes, every booking gets a digital GST invoice containing your enterprise name, GSTIN number, route details, and categorized expense items for effortless accounting audit."
+            q: "Do I get a GST invoice?",
+            a: "Yes. Every booking has a GST invoice you can download from My Bookings. Add your company name and GSTIN while booking if you need to claim input credit."
           },
           {
-            q: "What benefits are included with the Airport Cab Transfer service?",
-            a: "Every airport transfer includes live flight delay tracking, complimentary 15 minutes of terminal wait time from touchdown, Meet & Greet with personalized nameboards, and spacious luggage boot space."
+            q: "What does the airport fare cover?",
+            a: `One flat fare covers ${AIRPORT_INCLUDED.label}. Airport parking and tolls are added at actuals. Share your flight number so the driver can plan the pickup around your landing time.`
           },
           {
-            q: "Can I book multiple vehicles for weddings, conferences, or group events?",
-            a: "Yes, our events dispatch team manages synchronized convoys, Baraat luxury bridal cars (Mercedes/BMW), and guest shuttles using Innova Crysta fleets, Force Urbanias, and Volvo charter coaches with on-ground marshals."
+            q: "Can I book several vehicles for a wedding or group trip?",
+            a: "Yes. Send the dates, number of people and pickup points through the group enquiry form or on WhatsApp, and we send one quote for all the cars, Tempo Travellers or buses."
           }
         ]}
       />

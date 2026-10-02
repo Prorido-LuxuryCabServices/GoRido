@@ -55,7 +55,7 @@ const CancellationRefund = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">2. Flight Delays & Missed Flights</h2>
             <p>
-              For airport transfers, if your flight is delayed or rescheduled, GoRido automatically synchronizes with live airport radar. No cancellation fees apply for airline-induced delays provided your flight number was supplied at booking.
+              For airport transfers, if your flight is delayed or rescheduled, the pickup is moved to the new landing time. No cancellation fee applies for airline delays if you gave your flight number while booking.
             </p>
           </section>
 

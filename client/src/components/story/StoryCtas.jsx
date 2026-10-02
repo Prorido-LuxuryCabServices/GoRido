@@ -14,7 +14,7 @@ export default function StoryCtas({ bookingTargetId = 'booking-widget', classNam
       >
         <Zap className="h-4 w-4" />
         Book Your Cab Now
-        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold">Instant Confirm</span>
+        <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold">See the full fare</span>
         <ArrowRight className="hidden h-4 w-4 sm:block" />
       </a>
       <a

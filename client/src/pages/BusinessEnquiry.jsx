@@ -28,46 +28,46 @@ import { getCloudinaryUrl } from '../utils/cloudinary';
 const corporatePillars = [
   {
     icon: Briefcase,
-    title: 'Executive & CXO Travel',
-    desc: 'Bespoke driver-driven luxury sedans and premium SUVs for C-level executives with flight delay buffering.',
+    title: 'Airport runs and client visits',
+    desc: 'Sedans and SUVs with a verified driver, on the same published per-km and package rates.',
     accent: 'text-blue-600 bg-blue-50 border-blue-100'
   },
   {
     icon: Users,
-    title: 'Daily Employee Commute',
-    desc: 'Structured, air-conditioned point-to-point shuttle fleets and monthly subscriptions with automated billing.',
+    title: 'Regular staff travel',
+    desc: 'Cabs booked by the day or month for teams that travel often. Ask us for a monthly arrangement.',
     accent: 'text-indigo-600 bg-indigo-50 border-indigo-100'
   },
   {
     icon: Building2,
-    title: 'Conferences & Events',
-    desc: 'High-capacity luxury Force Urbania, Tempo Travellers, and coaches for annual corporate summits and delegations.',
+    title: 'Offsites and events',
+    desc: 'Tempo Travellers and buses for 8 to 54 people, on one booking and one bill.',
     accent: 'text-sky-600 bg-sky-50 border-sky-100'
   },
   {
     icon: FileSpreadsheet,
-    title: 'GST e-Invoicing & MIS',
-    desc: 'Centralized corporate monthly invoicing, GST invoices with your company GSTIN, and employee ride analytics.',
+    title: 'GST invoices',
+    desc: 'Every trip has a GST invoice with your company name and GSTIN. Monthly billing on request.',
     accent: 'text-purple-600 bg-purple-50 border-purple-100'
   },
 ];
 
 const corporateFaqs = [
   {
-    q: 'How does GoRido corporate billing and monthly credit work?',
-    a: 'We offer flexible net-15 and net-30 day corporate credit terms for registered enterprises, complete with consolidated GST invoices, digital trip receipts, and customized expense center allocations.'
+    q: 'Can we get monthly billing?',
+    a: 'Yes, for companies that book regularly. Send this form and we will discuss billing terms with you.'
   },
   {
-    q: 'Can we book multi-city cabs under a single corporate agreement?',
-    a: 'Yes! GoRido operates across 100+ cities and tier-1/2 industrial corridors nationwide. Your account manager handles intercity transfers seamlessly under one national master contract.'
+    q: 'Can we book cabs in different cities?',
+    a: 'Yes. GoRido serves 100+ cities and 100 airports, and all bookings can be billed to the same company account.'
   },
   {
-    q: 'What driver safety standards and compliance do you adhere to?',
-    a: 'Every corporate driver undergoes comprehensive criminal background verification, defensive driving certification, uniform standards, and GPS telematics speed monitoring.'
+    q: 'Who are the drivers?',
+    a: 'Every driver is verified before they drive for GoRido, and every cab is a commercially registered (yellow plate) vehicle. You get the driver\'s name, mobile number and car number before each pickup.'
   },
   {
-    q: 'Do you provide on-site transport managers for large conferences?',
-    a: 'Yes, for events with 50+ guests or multi-flight arrivals, we dispatch dedicated GoRido ground coordinators with VIP greeting boards and real-time passenger dispatch boards.'
+    q: 'Can you handle a large event?',
+    a: 'Yes. Tell us the dates, number of guests and pickup points, and we send one quote for all the cars, Tempo Travellers and buses.'
   }
 ];
 
@@ -146,7 +146,7 @@ const BusinessEnquiry = () => {
         <ScrollBlurReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
             <Building2 size={14} className="text-blue-600" />
-            <span>GoRido Enterprise Mobility Solutions</span>
+            <span>GoRido for companies</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -154,26 +154,26 @@ const BusinessEnquiry = () => {
           </h1>
 
           <p className="mt-4 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
-            Elevate your enterprise mobility with verified drivers, flight-tracked airport transfers, dedicated account managers, and transparent GST e-invoicing across 100+ cities.
+            Cabs with a verified driver for your team, on our published rates, with GST invoices in your company's name. 100+ cities and 100 airports.
           </p>
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-200/60">
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-primary">500+</span>
-              <span className="text-xs text-slate-500 font-medium">Corporate Clients</span>
+              <span className="block text-2xl font-black text-primary">100+</span>
+              <span className="text-xs text-slate-500 font-medium">Cities</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-slate-900">99.8%</span>
-              <span className="text-xs text-slate-500 font-medium">On-Time SLA</span>
+              <span className="block text-2xl font-black text-slate-900">100</span>
+              <span className="text-xs text-slate-500 font-medium">Airports</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
-              <span className="block text-2xl font-black text-emerald-600">100%</span>
-              <span className="text-xs text-slate-500 font-medium">GST Compliant</span>
+              <span className="block text-2xl font-black text-emerald-600">GST</span>
+              <span className="text-xs text-slate-500 font-medium">Invoice every trip</span>
             </div>
             <div className="bg-white/80 backdrop-blur-xs rounded-xl p-3 border border-slate-100 shadow-2xs">
               <span className="block text-2xl font-black text-indigo-600">24/7</span>
-              <span className="text-xs text-slate-500 font-medium">Dedicated Desk</span>
+              <span className="text-xs text-slate-500 font-medium">WhatsApp help</span>
             </div>
           </div>
         </ScrollBlurReveal>
@@ -186,10 +186,10 @@ const BusinessEnquiry = () => {
             <div className="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                  Request a Corporate Mobility Proposal
+                  Tell us what your company needs
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Fill out your requirements for corporate rates and customized SLA options.
+                  We reply with a quote and billing options.
                 </p>
               </div>
               <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 items-center justify-center text-primary shrink-0">
@@ -299,7 +299,7 @@ const BusinessEnquiry = () => {
                   onChange={(e) => setForm({ ...form, fleetRequirement: e.target.value })}
                   className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition outline-none cursor-pointer"
                 >
-                  <option value="Executive Sedans & Airport Transfers">Executive Sedans & Airport Transfers (Dzire, Ciaz, Camry)</option>
+                  <option value="Executive Sedans & Airport Transfers">Sedans and airport transfers (Dzire, Ciaz)</option>
                   <option value="Premium MPVs & SUVs">Premium MPVs & SUVs (Innova Crysta, Hycross, Fortuner)</option>
                   <option value="Daily Employee Commute Vans & Buses">Daily Employee Commute Vans & Buses (Urbania, Tempo, Coaches)</option>
                   <option value="Event Delegations & On-Demand Outstation">Event Delegations & On-Demand Outstation Cabs</option>
@@ -329,7 +329,7 @@ const BusinessEnquiry = () => {
                   <span>{loading ? 'Submitting Corporate Request...' : 'Submit Business Enquiry'}</span>
                 </button>
                 <p className="text-center text-[11px] text-slate-400 mt-2">
-                  🔒 We respect your enterprise privacy. A dedicated B2B Key Account Manager will respond within 2 hours.
+                  🔒 We use these details only to reply to your enquiry.
                 </p>
               </div>
             </form>
@@ -356,7 +356,7 @@ const BusinessEnquiry = () => {
                   Executive Standard
                 </span>
                 <p className="text-xs font-semibold text-white/95 leading-snug">
-                  Pristine Executive Vehicles &amp; White-Glove Corporate Drivers
+                  Clean cabs and verified drivers for your team
                 </p>
               </div>
             </div>
@@ -365,7 +365,7 @@ const BusinessEnquiry = () => {
             <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-100 shadow-xl shadow-blue-500/5">
               <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                 <Award size={18} className="text-primary" />
-                <span>Enterprise Mobility Advantages</span>
+                <span>What we can do for you</span>
               </h3>
 
               <div className="space-y-4">
@@ -390,11 +390,11 @@ const BusinessEnquiry = () => {
             <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl">
               <HotlineCardPattern />
               <span className="relative z-10 inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-3">
-                Priority Corporate Desk
+                Talk to us
               </span>
-              <h4 className="relative z-10 text-base sm:text-lg font-bold">Have an Immediate Tender or RFP?</h4>
+              <h4 className="relative z-10 text-base sm:text-lg font-bold">Need a quote quickly?</h4>
               <p className="relative z-10 text-xs text-slate-300 mt-1 leading-relaxed">
-                Connect directly with our Enterprise Solutions Director for customized service agreements and fleet contracts.
+                Send us the details on WhatsApp or email and we will reply with a quote.
               </p>
 
               <div className="relative z-10 mt-5 space-y-3 pt-4 border-t border-white/10 text-xs">

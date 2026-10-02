@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import AnimatedCounter from './AnimatedCounter';
+import PaymentLogosStrip from './PaymentLogos';
 import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 import { StatsCounterPattern } from './ContextualBgPatterns';
 import {
@@ -43,6 +44,7 @@ const USPS = [
  title: 'Pay the driver or pay online',
  desc: 'Pay cash or UPI to the driver at pickup, or pay online by UPI, card or NetBanking.',
  icon: Wallet,
+ logos: true,
  },
  {
  title: 'GST invoice for every trip',
@@ -108,6 +110,7 @@ const HomeTrustFeatures = () => {
  <div>
  <h3 className="font-bold text-slate-900 text-[15px]">{usp.title}</h3>
  <p className="text-[13px] text-slate-600 mt-1 leading-relaxed">{usp.desc}</p>
+ {usp.logos && <PaymentLogosStrip className="mt-2" />}
  </div>
  </BlurRevealItem>
  );

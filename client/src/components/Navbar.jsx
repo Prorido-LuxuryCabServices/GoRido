@@ -31,12 +31,12 @@ import {
 
 
 const servicesList = [
-  { name: 'Airport Cab Transfer', desc: 'Fixed fares & live flight tracking', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
-  { name: 'Outstation Cabs', desc: 'Round-trip intercity cabs', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
-  { name: 'Hourly City Rental', desc: 'Driver on standby for 4h, 8h, or 12h', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
-  { name: 'Wedding & Bridal Cars', desc: 'Showstopping bridal cars & guest convoys', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
-  { name: 'Private Van Rental', desc: 'Force Urbania & tempo travellers 9-26 seats', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
-  { name: 'Group Charter Coach', desc: 'Volvo & BharatBenz buses 35-55 seats', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
+  { name: 'Outstation Cabs', desc: 'Round trips from ₹18/km', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
+  { name: 'Airport Cab Transfer', desc: 'Flat fare for 50 km / 2 hrs', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
+  { name: 'Hourly City Rental', desc: '8, 10 or 12 hour packages', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
+  { name: 'Wedding Cars', desc: 'Cars for guests, family and the couple', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
+  { name: 'Tempo Traveller', desc: 'Vans for 8 to 18 people', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
+  { name: 'Bus Hire', desc: 'Buses for 20 to 54 people', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
 ];
 
 const Navbar = () => {
@@ -648,7 +648,7 @@ const Navbar = () => {
               </div>
               <div>
                 <span className="block text-xs font-bold text-slate-800">Airports Served</span>
-                <span className="block text-[10px] text-slate-400 mt-0.5">37 Pan-India Hubs</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">100 airports</span>
               </div>
             </Link>
 
@@ -662,7 +662,7 @@ const Navbar = () => {
               </div>
               <div>
                 <span className="block text-xs font-bold text-slate-800">Our Fleet</span>
-                <span className="block text-[10px] text-slate-400 mt-0.5">Sedan, SUV, Luxury</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">Sedan, SUV, Tempo</span>
               </div>
             </Link>
 

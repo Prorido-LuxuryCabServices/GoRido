@@ -59,7 +59,7 @@ export const AboutPagePattern = () => (
       <g transform="translate(1120, 240)" opacity="0.35">
         <circle cx="0" cy="0" r="22" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" />
         <circle cx="0" cy="0" r="7" fill="currentColor" fillOpacity="0.25" />
-        <text x="32" y="4" fill="currentColor" fontSize="10" fontWeight="bold" letterSpacing="0.08em">PAN-INDIA DISPATCH</text>
+        <text x="32" y="4" fill="currentColor" fontSize="10" fontWeight="bold" letterSpacing="0.08em">100+ CITIES</text>
       </g>
 
       {/* Telemetry crosshairs */}
@@ -169,13 +169,13 @@ export const CorporateFleetPattern = () => (
       <g transform="translate(300, 260)" stroke="currentColor" opacity="0.4">
         <circle cx="0" cy="0" r="12" strokeWidth="1" strokeDasharray="2 3" />
         <circle cx="0" cy="0" r="4" fill="currentColor" />
-        <text x="18" y="4" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">FLEET DISPATCH HUB</text>
+        <text x="18" y="4" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">CITY TO CITY</text>
       </g>
 
       <g transform="translate(980, 260)" stroke="currentColor" opacity="0.35">
         <circle cx="0" cy="0" r="10" strokeWidth="1" />
         <circle cx="0" cy="0" r="3" fill="currentColor" />
-        <text x="16" y="4" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">CXO TELEMATICS</text>
+        <text x="16" y="4" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">GST INVOICE</text>
       </g>
 
       {/* Enterprise SLA Tag Motif */}
@@ -227,7 +227,7 @@ export const CarDetailsPattern = () => (
         <line x1="0" y1="0" x2="220" y2="0" strokeWidth="1.2" />
         <line x1="0" y1="-8" x2="0" y2="8" strokeWidth="1.5" />
         <line x1="220" y1="-8" x2="220" y2="8" strokeWidth="1.5" />
-        <text x="110" y="-10" fill="currentColor" stroke="none" textAnchor="middle" fontSize="9" fontWeight="bold" letterSpacing="0.08em">SPECIFICATION AUDIT: PASS</text>
+        <text x="110" y="-10" fill="currentColor" stroke="none" textAnchor="middle" fontSize="9" fontWeight="bold" letterSpacing="0.08em">FLEET</text>
       </g>
 
       {/* Chassis Telemetry Gauge Caliper */}
@@ -236,7 +236,7 @@ export const CarDetailsPattern = () => (
         <circle cx="30" cy="30" r="18" strokeWidth="1" />
         <line x1="30" y1="12" x2="30" y2="48" strokeWidth="1.2" />
         <line x1="12" y1="30" x2="48" y2="30" strokeWidth="1.2" />
-        <text x="70" y="34" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">40-POINT VERIFIED</text>
+        <text x="70" y="34" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">AC CAB</text>
       </g>
     </svg>
   </div>
@@ -444,7 +444,7 @@ export const DispatchBookingPattern = ({ variant = 'default' }) => (
         <circle cx="0" cy="0" r="75" strokeWidth="1.2" strokeDasharray="4 6" />
         <circle cx="0" cy="0" r="5" fill="currentColor" />
         <text x="14" y="4" fill="currentColor" stroke="none" fontSize="9" fontWeight="bold" letterSpacing="0.06em">
-          {variant === 'confirmation' ? 'DISPATCH CONFIRMED' : 'REAL-TIME DISPATCH'}
+          {variant === 'confirmation' ? 'BOOKING SAVED' : 'CAB WITH DRIVER'}
         </text>
       </g>
     </svg>
@@ -670,7 +670,7 @@ export const VehicleGuidePattern = () => (
       {/* Wheelbase Dimension Stamp */}
       <g transform="translate(180, 36)" opacity="0.35">
         <rect x="0" y="-12" width="160" height="24" rx="12" fill="currentColor" fillOpacity="0.05" stroke="currentColor" strokeWidth="0.8" />
-        <text x="80" y="4" fill="currentColor" textAnchor="middle" fontSize="9" fontWeight="bold" letterSpacing="0.08em">CABIN CAPACITY AUDIT</text>
+        <text x="80" y="4" fill="currentColor" textAnchor="middle" fontSize="9" fontWeight="bold" letterSpacing="0.08em">SEATS & BAGS</text>
       </g>
     </svg>
   </div>
@@ -1036,7 +1036,7 @@ export const ContactHelpdeskPattern = () => (
       <g transform="translate(180, 120)" opacity="0.35">
         <circle cx="0" cy="0" r="18" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
         <circle cx="0" cy="0" r="5" fill="currentColor" />
-        <text x="24" y="4" fill="currentColor" fontSize="9" fontWeight="bold" letterSpacing="0.08em">24/7 PRIORITY CONCIERGE</text>
+        <text x="24" y="4" fill="currentColor" fontSize="9" fontWeight="bold" letterSpacing="0.08em">WHATSAPP 24X7</text>
       </g>
 
       {/* Dedicated Support Communication Arc (Top Right) */}

@@ -66,7 +66,7 @@ const Footer = () => {
                 Ready for your next journey across 100+ cities?
               </h3>
               <p className="text-sm text-slate-300 max-w-xl">
-                Book verified driver-driven airport transfers, intercity outstation cabs, and hourly rentals with transparent upfront fares.
+                Outstation round trips, airport cabs and hourly rentals with a verified driver. See the full fare before you book.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
@@ -74,7 +74,7 @@ const Footer = () => {
                 to="/booking"
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all duration-200 flex items-center gap-2 hover:scale-[1.02]"
               >
-                <span>Book Instant Ride</span>
+                <span>Book a cab</span>
                 <ArrowRight size={16} />
               </Link>
               <a
@@ -84,14 +84,14 @@ const Footer = () => {
                 className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center gap-2 shadow-lg shadow-emerald-600/20 hover:scale-[1.02]"
               >
                 <MessageCircle size={15} />
-                <span>WhatsApp Desk</span>
+                <span>WhatsApp</span>
               </a>
               <Link
                 to="/contact"
                 className="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition flex items-center gap-2 hover:border-slate-600"
               >
-                <Phone size={15} className="text-emerald-400" />
-                <span>Contact Us</span>
+                <Mail size={15} className="text-emerald-400" />
+                <span>Contact us</span>
               </Link>
             </div>
           </div>
@@ -116,7 +116,7 @@ const Footer = () => {
             </Link>
 
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              India&apos;s trusted cab platform with verified drivers for intercity travel, airport transfers, and local hourly rentals across major cities with honesty, integrity, and on-time service.
+              Cabs with a verified driver for outstation round trips, airport runs and hourly city use, at a per-km fare you can check line by line.
             </p>
 
             {/* Trust Micro-Badges */}
@@ -127,7 +127,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <Clock size={15} className="text-emerald-400 shrink-0" />
-                <span>15-min Complimentary Wait Time at Pickups</span>
+                <span>Fare breakup before you pay</span>
               </div>
             </div>
 
@@ -233,37 +233,37 @@ const Footer = () => {
                   className="text-blue-400 hover:text-blue-300 font-semibold transition flex items-center gap-1"
                 >
                   <PlaneTakeoff size={13} className="text-blue-400 shrink-0" />
-                  <span>Airports (100 Hubs)</span>
+                  <span>All 100 airports</span>
                 </Link>
               </li>
               <li>
                 <Link to="/our-presence" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Cities (100 Hubs)</span>
+                  <span>Cities we serve</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports/del" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Delhi IGI (DEL)</span>
+                  <span>Delhi airport (DEL)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports/bom" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Mumbai CSMIA (BOM)</span>
+                  <span>Mumbai airport (BOM)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports/blr" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Bangalore KIA (BLR)</span>
+                  <span>Bengaluru airport (BLR)</span>
                 </Link>
               </li>
               <li>
-                <Link to="/airports" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/airports/ded" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Dehradun Jolly (DED)</span>
+                  <span>Dehradun airport (DED)</span>
                 </Link>
               </li>
               <li>
@@ -304,9 +304,9 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/business-enquiry" className="hover:text-white transition flex items-center gap-1">
+                <Link to="/partner-with-us" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Business Enquiry</span>
+                  <span>Attach your cab</span>
                 </Link>
               </li>
               <li>
@@ -392,7 +392,7 @@ const Footer = () => {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-400">
           {/* Copyright */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <span>© {new Date().getFullYear()} GoRido Mobility Inc.</span>
+            <span>© {new Date().getFullYear()} GoRido</span>
             <span className="hidden sm:inline text-slate-700">•</span>
             <span className="text-slate-400">All rights reserved.</span>
           </div>
@@ -413,7 +413,7 @@ const Footer = () => {
             <li className="text-slate-700">•</li>
             <li>
               <Link to="/cancellation-refund" className="hover:text-white transition">
-                Cancellation &amp; Refund SLA
+                Cancellation &amp; Refund Policy
               </Link>
             </li>
           </ul>

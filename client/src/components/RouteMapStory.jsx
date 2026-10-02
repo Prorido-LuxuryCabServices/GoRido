@@ -597,7 +597,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
             >
               <p className="flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9CC0FF] md:text-[11px]">
                 <span className="h-px w-7 bg-[#4C8DFF]" />
-                The GoRido journey · tracked live
+                The GoRido journey · Delhi to Agra and back
               </p>
               <h2
                 id="journey-map-title"

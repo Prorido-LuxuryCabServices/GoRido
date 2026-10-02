@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ALL_ROUTES, ROUTE_CITIES_BY_STATE, cityPagePath } from '../src/data/routeCatalog.js';
+import { AIRPORTS, airportPath } from '../src/data/airportPages.js';
+import { CITY_SERVICE_SLUGS, cityServicePath } from '../src/data/cityServices.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pub = path.join(here, '..', 'public');
@@ -23,6 +25,18 @@ fs.writeFileSync(path.join(pub, 'sitemap-routes.xml'), urlset(routes));
 const cities = [url('/our-presence', '0.8'), ...Object.values(ROUTE_CITIES_BY_STATE).flat().map((key) => url(cityPagePath(key), '0.8'))];
 fs.writeFileSync(path.join(pub, 'sitemap-cities.xml'), urlset(cities));
 
+// City + service pages: hourly cabs and Tempo Traveller in every pickup city
+const cityServices = Object.keys(CITY_SERVICE_SLUGS).flatMap((slug) =>
+  Object.values(ROUTE_CITIES_BY_STATE)
+    .flat()
+    .map((key) => url(cityServicePath(slug, key), '0.7'))
+);
+fs.writeFileSync(path.join(pub, 'sitemap-city-services.xml'), urlset(cityServices));
+
+// Airports: one page per airport
+const airports = AIRPORTS.map((a) => url(airportPath(a.code), '0.8'));
+fs.writeFileSync(path.join(pub, 'sitemap-airports.xml'), urlset(airports));
+
 // Blogs: the built-in articles in Blog.jsx (posts added from the admin panel live in the database)
 const blogSource = fs.readFileSync(path.join(here, '..', 'src', 'pages', 'Blog.jsx'), 'utf8');
 const articleIds = [...blogSource.matchAll(/^\s{4}id: '([a-z0-9-]+)'/gm)].map((m) => m[1]);
@@ -30,7 +44,7 @@ const blogs = [url('/blog', '0.7'), ...articleIds.map((id) => url(`/blog/${id}`,
 fs.writeFileSync(path.join(pub, 'sitemap-blogs.xml'), urlset(blogs));
 
 // Index
-const parts = ['pages', 'services', 'routes', 'cities', 'blogs'];
+const parts = ['pages', 'services', 'routes', 'cities', 'city-services', 'airports', 'blogs'];
 fs.writeFileSync(
   path.join(pub, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts
@@ -38,4 +52,6 @@ fs.writeFileSync(
     .join('\n')}\n</sitemapindex>\n`
 );
 
-console.log(`sitemaps: ${routes.length} route URLs, ${cities.length} city URLs, ${blogs.length} blog URLs`);
+console.log(
+  `sitemaps: ${routes.length} route, ${cities.length} city, ${cityServices.length} city+service, ${airports.length} airport, ${blogs.length} blog URLs`
+);

@@ -102,7 +102,7 @@ const RoutePage = ({ route }) => {
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8">
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">
-                <span className="text-xs text-gray-400 block font-medium">One-way Distance</span>
+                <span className="text-xs text-gray-400 block font-medium">Distance each way</span>
                 <span className="text-base font-extrabold text-gray-900">{route.distanceKm} KM</span>
               </div>
               <div className="p-3.5 bg-white rounded-2xl border border-borderColor shadow-sm">

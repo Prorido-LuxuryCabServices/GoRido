@@ -6,15 +6,15 @@ export const cityRoutes = [
     distanceKm: 230,
     duration: '3.5 - 4 Hours',
     expressway: 'Yamuna Expressway (6-lane speedway)',
-    tollEstimate: '₹415 (Yamuna Expressway one-way)',
+    tollEstimate: '₹415 (Yamuna Expressway each way)',
     overview:
-      'Book a reliable and comfortable Delhi to Agra 2-way round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with standard 300 km/day base, verified commercial drivers, and instant confirmation.',
+      'Book a reliable and comfortable Delhi to Agra 2-way round-trip cab with GoRido. Travel via the ultra-smooth Yamuna Expressway with standard 300 km/day base, verified commercial drivers and a full fare breakup before you pay.',
     startingPrice: 5400,
     tariffs: [
       { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', rate: 18, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
-      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', rate: 24, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'Extra Legroom, Dual AC, Day DA: ₹600, Night DA: ₹600' },
+      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', rate: 24, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'Extra Legroom, Day DA: ₹600, Night DA: ₹600' },
       { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', rate: 26, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Captain Seats, Highway Comfort, Day DA: ₹750, Night DA: ₹750' },
-      { category: 'Executive Luxury (BMW / E-Class)', capacity: '4 Passengers', rate: 130, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'VIP Commercial Driver, Leather Trim, Day DA: ₹1,000, Night DA: ₹1,000' },
+      { category: 'Executive Luxury (BMW / E-Class)', capacity: '4 Passengers', rate: 130, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'Experienced driver, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Mathura Vrindavan Temples',
@@ -50,9 +50,9 @@ export const cityRoutes = [
     startingPrice: 5400,
     tariffs: [
       { category: 'Sedan (Dzire / Etios)', capacity: '4 Passengers', rate: 18, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Fastag, 45L Boot, Day DA: ₹500, Night DA: ₹500' },
-      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', rate: 24, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'High Ground Clearance, Dual AC, Day DA: ₹600, Night DA: ₹600' },
+      { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', rate: 24, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'High Ground Clearance, Day DA: ₹600, Night DA: ₹600' },
       { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', rate: 26, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Executive Captain Seats, Day DA: ₹750, Night DA: ₹750' },
-      { category: 'Executive Luxury (Mercedes / Audi)', capacity: '4 Passengers', rate: 130, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'VIP Commercial Driver, Day DA: ₹1,000, Night DA: ₹1,000' },
+      { category: 'Executive Luxury (Mercedes / Audi)', capacity: '4 Passengers', rate: 130, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'Experienced driver, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Neemrana Fort Palace',
@@ -86,7 +86,7 @@ export const cityRoutes = [
       { category: 'Sedan (Dzire / Amaze)', capacity: '4 Passengers', rate: 18, perKm: '₹18/km', dayDA: 500, nightDA: 500, features: 'AC, Clean Interiors, Day DA: ₹500, Night DA: ₹500' },
       { category: 'Prime SUV (Ertiga / Carens)', capacity: '6 Passengers', rate: 24, perKm: '₹24/km', dayDA: 600, nightDA: 600, features: 'Spacious Luggage Trunk, Day DA: ₹600, Night DA: ₹600' },
       { category: 'Premium MPV (Innova Crysta)', capacity: '7 Passengers', rate: 26, perKm: '₹26/km', dayDA: 750, nightDA: 750, features: 'Plush Reclining Seats, Day DA: ₹750, Night DA: ₹750' },
-      { category: 'Executive Luxury (BMW 5 Series)', capacity: '4 Passengers', rate: 130, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'VIP Commercial Driver, Day DA: ₹1,000, Night DA: ₹1,000' },
+      { category: 'Executive Luxury (BMW 5 Series)', capacity: '4 Passengers', rate: 130, perKm: '₹130/km', dayDA: 1000, nightDA: 1000, features: 'Experienced driver, Day DA: ₹1,000, Night DA: ₹1,000' },
     ],
     popularStops: [
       'Lonavala & Khandala Ghats',

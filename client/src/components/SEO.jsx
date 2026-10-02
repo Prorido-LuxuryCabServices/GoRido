@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 
-const defaultTitle = 'GoRido | Car Rental, Outstation Cabs & Airport Transfers';
+const defaultTitle = 'GoRido | Cab with Driver for Outstation, Airport & Hourly Trips';
 const defaultDescription =
-  'Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers.';
+  'Outstation round trips from ₹18/km, airport cabs and hourly city packages with a verified driver in 100+ cities. See the full fare breakup before you book.';
 const defaultKeywords =
   'car rental, outstation cabs, airport taxi, hourly car hire, GoRido, driver drive, round trip taxi, intercity cab service, cab with driver';
-const defaultImage = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200';
+const defaultImage = 'https://gorido.in/story-journey/step1-arrival.webp';
 
 const SEO = ({
   title,

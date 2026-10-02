@@ -5,6 +5,8 @@ import Hero from '../components/Hero';
 import StoryScroller from '../components/StoryScroller';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import FeaturedSection from '../components/FeaturedSection';
+import HomeServices from '../components/HomeServices';
+import HomeRoutesAirports from '../components/HomeRoutesAirports';
 import HomeFaqSection from '../components/HomeFaqSection';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
@@ -44,7 +46,7 @@ const Home = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "AutoRental",
-    "name": "GoRido Premium Cabs",
+    "name": "GoRido",
     "image": "https://gorido.in/favicon.svg",
     "url": "https://gorido.in",
  "telephone": "+919873041678",
@@ -53,14 +55,14 @@ const Home = () => {
  "@type": "PostalAddress",
  "addressCountry": "IN"
  },
- "description": "GoRido offers outstation cabs, local hourly rentals, and airport transfer services with transparent dynamic pricing."
+ "description": "Cabs with a verified driver for outstation round trips, airport transfers and hourly city use in 100+ Indian cities, with per-km fares shown before booking."
  };
 
  return (
  <main className="overflow-x-clip">
  <SEO
- title="GoRido | Car Rental, Outstation Cabs & Airport Transfers"
- description="Book verified outstation cabs, hourly city car rentals, and airport transfers with GoRido. Instant dynamic price calculation, zero hidden fees, and verified drivers."
+ title="GoRido | Cab with Driver for Outstation, Airport & Hourly Trips"
+ description="Outstation round trips from ₹18/km, airport cabs and 8-hour city packages with a verified driver in 100+ cities. See the full fare breakup before you book."
  schema={schema}
  />
 
@@ -72,6 +74,12 @@ const Home = () => {
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />
+
+ {/* The four everyday services, each linking to its page */}
+ <HomeServices />
+
+ {/* Popular routes by state and the main airports (the client liked this section; restored) */}
+ <HomeRoutesAirports />
 
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
  <HomeTrustFeatures />
@@ -153,7 +161,7 @@ const Home = () => {
  {/* Distance Milestone Pill Tags */}
  <g transform="translate(370, 330)">
  <circle cx="0" cy="0" r="3" fill="currentColor" fillOpacity="0.35" />
- <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.32" fontSize="10" fontWeight="bold" fontFamily="sans-serif">250 KM MIN</text>
+ <text x="8" y="3.5" fill="#1D61F2" fillOpacity="0.32" fontSize="10" fontWeight="bold" fontFamily="sans-serif">300 KM/DAY MIN</text>
  </g>
  <g transform="translate(450, 200)">
  <circle cx="0" cy="0" r="3" fill="currentColor" fillOpacity="0.35" />
@@ -196,26 +204,26 @@ const Home = () => {
 
  {/* Heading */}
  <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-black text-slate-900 leading-[1.12] tracking-tight">
- No Hidden Charges. <br />
- <span className="text-[#1D61F2] ">Pay Only For What You Travel.</span>
+ Per-km fares. <br />
+ <span className="text-[#1D61F2] ">Every line shown before you pay.</span>
  </h2>
 
  {/* Subtitle */}
  <p className="text-slate-500 text-sm sm:text-[15px] mt-4 leading-relaxed font-normal max-w-xl">
- We believe in simple, honest pricing. You see the exact cab fare before you book, with clear per-km rates, free included distance, and zero surprise surge.
+ Your fare is kilometres × the per-km rate, plus the driver allowance per day and 5% GST. Tolls, parking and permits are paid at actuals, with receipts.
  </p>
 
  {/* 3 Benefit Feature Cards */}
  <div className="space-y-3.5 mt-8">
- {/* Card 1: Fixed Per-KM Rates */}
+ {/* Card 1: Per-km rates */}
  <BlurRevealItem index={0} className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-emerald-200/50 transition-all">
  <div className="w-11 h-11 rounded-2xl bg-emerald-100/80 flex items-center justify-center shrink-0 text-emerald-600 ">
  <Check size={20} className="stroke-[3]" />
  </div>
  <div>
- <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Fixed Per-KM Rates</h3>
+ <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Same Rate Every Day</h3>
  <p className="text-xs sm:text-[13px] text-slate-500 mt-1 leading-relaxed">
- Clean commercial cabs with simple per-km prices and zero hidden surprises when you pay.
+ The per-km rate does not change with rain, rush hour or festivals.
  </p>
  </div>
  </BlurRevealItem>

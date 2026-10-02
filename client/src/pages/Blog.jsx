@@ -44,10 +44,10 @@ const articles = [
     author: 'Mobility Insights',
     readTime: '6 min read',
     image: assets.blog_oneway_intercity,
-    summary: 'Outstation bookings on GoRido are always round-trip. Here is exactly how the per-km rate, driver allowance, and pickup/drop buffer add up.',
+    summary: 'Outstation bookings on GoRido are always round trips. Here is how the per-km rate, kilometres and driver allowance add up.',
     content: `GoRido outstation bookings are always round-trip — the vehicle and driver stay with you and return to the origin city. This keeps pricing simple and avoids the dead-mileage disputes that come with one-way bookings.
 
-    Distance is billed as double your one-way distance, plus a small garage-to-garage pickup/drop buffer (disclosed in the Terms & Conditions), so the fare you see includes the full round trip, not just the leg to your destination.
+    The fare covers the full round trip, there and back, at the per-km rate of your car with a minimum of 300 km a day. How kilometres are counted is explained in our Terms & Conditions.
 
     **What's in your fare:**
     - A transparent per-km rate shown before you book.
@@ -57,7 +57,7 @@ const articles = [
   },
   {
     id: 'airport-transfer-tips',
-    title: 'Never Miss a Flight: The Ultimate Guide to Airport Cab Transfers',
+    title: 'Booking an Airport Cab: What to Know',
     category: 'Travel Tips',
     date: 'Aug 06, 2024',
     author: 'Aviation Logistics',
@@ -84,7 +84,7 @@ const articles = [
     summary: 'Why booking an 8hr/80km dedicated driver cab is superior to calling multiple on-demand rides for multi-stop days.',
     content: `When you have back-to-back client meetings, wedding shopping, or doctor appointments across town, summoning individual rides after every stop creates unnecessary friction and surge pricing.
     
-    An hourly package (4hr/40km or 8hr/80km) gives you a dedicated driver on standby. Leave your shopping bags or files securely in the car while you attend to your engagements.`
+    An hourly package (8 hrs / 80 km, 10 hrs / 100 km or 12 hrs / 120 km) gives you a car and driver for the day. Leave your shopping bags or files securely in the car while you attend to your engagements.`
   },
   {
     id: 'dynamic-pricing-explained',
@@ -359,7 +359,7 @@ const Blog = () => {
                 Planning Your Next <span className="text-[#1D61F2]">Road Trip?</span>
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Book a verified cab with driver cab with zero hidden surcharges, flexible pickup timings, and upfront transparent fares.
+                Book a cab with a verified driver and see the full fare breakup before you pay.
               </p>
             </div>
             <div className="relative flex flex-col sm:flex-row items-center gap-3 shrink-0">

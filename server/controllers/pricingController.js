@@ -5,6 +5,10 @@ import Car from "../models/Car.js";
 import Airport from "../models/Airport.js";
 import { isHomeStateLocation } from "../utils/gstUtils.js";
 
+// The client capped promo codes at 10% (5, 8 or 10%). Older coupons saved with a higher value are
+// also held to this cap when applied.
+const MAX_COUPON_PERCENT = 10;
+
 // Helper to parse date and time strings accurately
 export const parseDateTime = (dateStr, timeStr) => {
     if (!dateStr) return new Date();
@@ -296,7 +300,7 @@ export const computeFareBreakdown = async ({
         });
 
         if (coupon && subtotal >= coupon.minBookingAmount) {
-            discountAmount = Math.min((subtotal * coupon.discountPercentage) / 100, coupon.maxDiscount);
+            discountAmount = Math.min((subtotal * Math.min(Number(coupon.discountPercentage) || 0, MAX_COUPON_PERCENT)) / 100, coupon.maxDiscount);
             appliedCoupon = {
                 code: coupon.code,
                 discountPercentage: coupon.discountPercentage,
@@ -468,7 +472,7 @@ export const computeAirportFareBreakdown = async ({
         });
 
         if (coupon && subtotal >= coupon.minBookingAmount) {
-            discountAmount = Math.min((subtotal * coupon.discountPercentage) / 100, coupon.maxDiscount);
+            discountAmount = Math.min((subtotal * Math.min(Number(coupon.discountPercentage) || 0, MAX_COUPON_PERCENT)) / 100, coupon.maxDiscount);
             appliedCoupon = {
                 code: coupon.code,
                 discountPercentage: coupon.discountPercentage,
@@ -586,7 +590,7 @@ export const validateCoupon = async (req, res) => {
             });
         }
 
-        const discount = Math.min((bookingAmount * coupon.discountPercentage) / 100, coupon.maxDiscount);
+        const discount = Math.min((bookingAmount * Math.min(Number(coupon.discountPercentage) || 0, MAX_COUPON_PERCENT)) / 100, coupon.maxDiscount);
 
         res.json({
             success: true,
@@ -675,7 +679,7 @@ export const saveCoupon = async (req, res) => {
             return res.json({ success: false, message: "Code and discount percentage are required" });
         }
 
-        if (Number(discountPercentage) > 10) {
+        if (Number(discountPercentage) > MAX_COUPON_PERCENT) {
             return res.json({ success: false, message: "Discounts are capped at 10%. Please use 5%, 8% or 10%." });
         }
 
