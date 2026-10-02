@@ -54,7 +54,7 @@ const CarCard = ({ car, index = 0 }) => {
       transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="w-full h-full"
     >
-      <div className="group h-full bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-primary/40 transition-shadow duration-300 flex flex-col justify-between">
+      <div className="group h-full bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs flex flex-col justify-between">
         <div>
           <Link
             to={detailsPath}

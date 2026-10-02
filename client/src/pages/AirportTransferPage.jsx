@@ -823,7 +823,7 @@ const AirportTransferPage = () => {
               <TiltCard
                 scale={1.025}
                 maxTilt={7}
-                innerClassName="bg-slate-50/60 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:bg-white transition-all h-full"
+                innerClassName="bg-slate-50/60 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="h-36 rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
@@ -869,7 +869,7 @@ const AirportTransferPage = () => {
               <TiltCard
                 scale={1.025}
                 maxTilt={7}
-                innerClassName="bg-white rounded-2xl p-6 border-2 border-[#1D61F2] shadow-md hover:shadow-2xl flex flex-col justify-between relative h-full"
+                innerClassName="bg-white rounded-2xl p-6 border-2 border-[#1D61F2] shadow-md flex flex-col justify-between relative h-full"
               >
                 <div className="absolute -top-3 right-5 bg-[#1D61F2] text-white px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm z-20">
                   More room
@@ -918,7 +918,7 @@ const AirportTransferPage = () => {
               <TiltCard
                 scale={1.025}
                 maxTilt={7}
-                innerClassName="bg-slate-50/60 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:bg-white transition-all h-full"
+                innerClassName="bg-slate-50/60 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="h-36 rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
@@ -964,7 +964,7 @@ const AirportTransferPage = () => {
               <TiltCard
                 scale={1.025}
                 maxTilt={7}
-                innerClassName="bg-slate-50/60 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl hover:bg-white transition-all h-full"
+                innerClassName="bg-slate-50/60 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between h-full"
               >
                 <div>
                   <div className="h-36 rounded-xl overflow-hidden mb-4 bg-slate-100 relative">
