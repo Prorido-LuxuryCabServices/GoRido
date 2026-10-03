@@ -127,6 +127,10 @@ const bookingSchema = new mongoose.Schema({
     razorpayOrderId: { type: String, default: "" },
     // Id of the matching record in the client CRM (set by services/crmSync.js)
     crmRecordId: { type: String, default: "" },
+    // How the booking arrived (built-in CRM source report): website, admin, estimate, whatsapp, phone, walk_in, referral
+    source: { type: String, default: "website" },
+    // The CRM lead this booking came from, when there is one
+    leadId: { type: ObjectId, ref: "Enquiry", default: null },
     razorpayPaymentId: { type: String, default: "" },
     razorpaySignature: { type: String, default: "" },
     gatewayOrderId: { type: String, default: "" },

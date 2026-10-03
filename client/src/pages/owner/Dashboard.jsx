@@ -37,7 +37,7 @@ const Dashboard = () => {
     try {
       const { data: res } = await axios.get('/api/owner/dashboard');
       if (res.success) {
-        setData(res.dashboardData);
+        if (res.dashboardData) setData(res.dashboardData);
       } else {
         toast.error(res.message);
       }
@@ -56,14 +56,19 @@ const Dashboard = () => {
   const [setup, setSetup] = useState(null);
   useEffect(() => {
     if (!isOwner) return;
-    Promise.all([axios.get('/api/payment/gateways'), axios.get('/api/owner/crm-status')])
-      .then(([pay, crm]) =>
-        setSetup({
-          payments: Boolean(pay.data?.gateways?.find((g) => g.id === 'razorpay')?.isLive),
-          crm: crm.data?.zoho ? 'Zoho CRM' : crm.data?.webhook ? 'Webhook' : '',
-        })
-      )
-      .catch(() => setSetup(null));
+    const quiet = (p) => p.catch(() => ({ data: null }));
+    Promise.all([
+      quiet(axios.get('/api/payment/gateways')),
+      quiet(axios.get('/api/owner/crm-status')),
+      quiet(axios.get('/api/crm/summary')),
+    ]).then(([pay, crm, sum]) =>
+      setSetup({
+        payments: Boolean(pay.data?.gateways?.find((g) => g.id === 'razorpay')?.isLive),
+        external: crm.data?.zoho ? 'Zoho CRM' : crm.data?.webhook ? 'Webhook' : '',
+        openLeads: sum.data?.summary?.totals?.open ?? 0,
+        overdue: sum.data?.summary?.followUps?.overdue ?? 0,
+      })
+    );
   }, [axios, isOwner]);
 
   return (
@@ -78,9 +83,12 @@ const Dashboard = () => {
           <span className={`rounded-full border px-3 py-1 ${setup.payments ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
             Online payments: {setup.payments ? 'Live (Razorpay)' : 'Off, add Razorpay keys on the server'}
           </span>
-          <span className={`rounded-full border px-3 py-1 ${setup.crm ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
-            CRM sync: {setup.crm ? `Connected (${setup.crm})` : 'Not connected, add CRM keys on the server'}
-          </span>
+          <Link to="/owner/crm" className={`rounded-full border px-3 py-1 ${setup.overdue ? 'border-red-200 bg-red-50 text-red-700' : 'border-emerald-200 bg-emerald-50 text-emerald-700'}`}>
+            CRM: {setup.openLeads} open lead{setup.openLeads === 1 ? '' : 's'}{setup.overdue ? `, ${setup.overdue} follow-up${setup.overdue === 1 ? '' : 's'} overdue` : ''}
+          </Link>
+          {setup.external && (
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-700">Also syncing to {setup.external}</span>
+          )}
         </div>
       )}
 

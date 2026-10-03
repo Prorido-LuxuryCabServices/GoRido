@@ -100,18 +100,19 @@ const Navbar = () => {
  <>
       {/* Top Fixed Header */}
       <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 xl:px-12 py-2.5 sm:py-3 text-slate-700 border-b border-blue-200/60 bg-gradient-to-r from-[#EEF4FF]/95 via-[#F8FAFC]/95 to-[#EEF4FF]/95 backdrop-blur-md transition-all shadow-[0_2px_15px_-3px_rgba(37,99,235,0.07)]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
+        {/* Full width, so the logo sits at the top-left corner of the page on every screen size */}
+        <div className="w-full flex items-center justify-between gap-3 sm:gap-6">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-2 shrink-0 select-none py-1 mr-2" onClick={() => handleNavClick('/')}>
             <img
               src={assets.logo}
               alt="GoRido Car Rental"
-              className="h-8 sm:h-9 lg:h-10 w-auto object-contain hover:opacity-95 transition-all"
+              className="h-9 sm:h-10 lg:h-11 w-auto object-contain hover:opacity-95 transition-all"
             />
           </Link>
 
  {/* Tablet & Desktop Navigation Links */}
- <nav className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 text-xs lg:text-sm font-semibold text-slate-600 ">
+ <nav className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7 text-sm lg:text-[15px] font-bold text-slate-800 ">
  {/* Services Dropdown */}
  <div 
  className="relative group"

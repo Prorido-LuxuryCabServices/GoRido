@@ -30,6 +30,7 @@ import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';
+import AvailabilityCalendar14Days from '../components/AvailabilityCalendar14Days';
 import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags } from '../data/carUsp';
 
 const SEGMENT_ICONS = {
@@ -51,6 +52,7 @@ const CarDetails = () => {
   const [car, setCar] = useState(null);
   const [activeView, setActiveView] = useState('front');
   const [selectedService, setSelectedService] = useState('outstation_roundtrip');
+  const [selectedPickupDate, setSelectedPickupDate] = useState(null);
 
   useEffect(() => {
     setCar(cars.find((item) => item._id === id) || null);
@@ -83,10 +85,17 @@ const CarDetails = () => {
   const features = ['Air-conditioned car', 'Verified driver', 'Fuel included in the fare', 'Driver allowance shown as its own line', 'Tolls, parking and permits at actuals', 'GST invoice'];
 
   const handleProceedToBooking = () => {
+    const formattedDate = selectedPickupDate ? new Date(selectedPickupDate).toISOString().split('T')[0] : '';
     if (setBookingDraft) {
-      setBookingDraft((prev) => ({ ...prev, selectedCarId: car._id, selectedServiceType: selectedService }));
+      setBookingDraft((prev) => ({
+        ...prev,
+        selectedCarId: car._id,
+        selectedServiceType: selectedService,
+        pickupDate: formattedDate || prev?.pickupDate,
+      }));
     }
-    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}`);
+    const dateParam = formattedDate ? `&pickupDate=${formattedDate}` : '';
+    navigate(`/booking?carId=${car._id}&mode=individual&serviceType=${selectedService}${dateParam}`);
     window.scrollTo(0, 0);
   };
 
@@ -308,6 +317,17 @@ const CarDetails = () => {
 
             </div>
 
+
+              {/* 14-day availability calendar (founder-requested) */}
+              <div className="pt-2 mt-4 border-t border-borderColor/60">
+                <AvailabilityCalendar14Days
+                  carId={car._id}
+                  carName={name}
+                  selectedDate={selectedPickupDate}
+                  onSelectDate={setSelectedPickupDate}
+                  interactive={true}
+                />
+              </div>
 
             <button
               onClick={handleProceedToBooking}

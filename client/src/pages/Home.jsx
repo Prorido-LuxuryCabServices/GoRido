@@ -5,8 +5,8 @@ import Hero from '../components/Hero';
 import StoryScroller from '../components/StoryScroller';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import FeaturedSection from '../components/FeaturedSection';
-import HomeServices from '../components/HomeServices';
-import HomeRoutesAirports from '../components/HomeRoutesAirports';
+import PopularRoutesAirports from '../components/PopularRoutesAirports';
+import Testimonial from '../components/Testimonial';
 import HomeFaqSection from '../components/HomeFaqSection';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
@@ -74,12 +74,6 @@ const Home = () => {
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />
-
- {/* The four everyday services, each linking to its page */}
- <HomeServices />
-
- {/* Popular routes by state and the main airports (the client liked this section; restored) */}
- <HomeRoutesAirports />
 
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
  <HomeTrustFeatures />
@@ -364,6 +358,14 @@ const Home = () => {
  </div>
  </div>
  </section>
+
+ {/* Popular routes and airports: the section the client liked (no rates here) */}
+ <PopularRoutesAirports />
+
+ {/* Customer stories: the human angle the client liked */}
+ <div id="testimonials" className="scroll-mt-24">
+ <Testimonial />
+ </div>
 
  {/* Frequently Asked Questions */}
  <div id="faq" className="scroll-mt-24">

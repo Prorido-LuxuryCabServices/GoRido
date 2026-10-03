@@ -219,7 +219,7 @@ const ManageEnquiries = () => {
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 my-6 flex-wrap">
-        {['all', 'new', 'in_review', 'contacted', 'estimate_sent', 'converted', 'resolved'].map((st) => (
+        {['all', 'new', 'in_review', 'contacted', 'estimate_sent', 'converted', 'lost', 'resolved'].map((st) => (
           <button
             key={st}
             onClick={() => setStatusFilter(st)}
@@ -292,6 +292,7 @@ const ManageEnquiries = () => {
                       <option value="contacted">Contacted</option>
                       <option value="estimate_sent">Estimate Sent</option>
                       <option value="converted">Converted</option>
+                      <option value="lost">Lost</option>
                       <option value="resolved">Resolved</option>
                     </select>
                   </td>

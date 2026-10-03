@@ -40,7 +40,7 @@ import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/Scrol
 import { CountUpNumber, LineMaskReveal, ShimmerText } from '../components/animations/TextAnimations';
 import TiltCard from '../components/animations/TiltCard';
 import { airportPath } from '../data/airportPages';
-import { GROUP_TIERS, SEDAN, inr } from '../data/fares';
+import { GROUP_TIERS } from '../data/fares';
 import { fallbackOnce } from '../utils/imageFallback';
 
 const AirportTransferPage = () => {
@@ -780,25 +780,94 @@ const AirportTransferPage = () => {
             ))}
           </ScrollBlurReveal>
 
-          {/* Directory: every airport links to its own page */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            {filteredAirports.map((apt) => (
-              <Link
+          {/* Directory Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredAirports.map((apt, aptIdx) => (
+              <BlurRevealItem
                 key={apt.id}
-                to={airportPath(apt.code)}
-                className="group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs hover:border-[#1D61F2] hover:shadow-md transition"
+                index={aptIdx % 6}
+                stagger={0.06}
+                className="w-full h-full"
               >
-                <span className="inline-block rounded-md bg-[#1D61F2]/10 px-2 py-0.5 font-mono text-xs font-extrabold text-[#1D61F2]">{apt.code}</span>
-                <p className="mt-2 font-bold text-slate-900 group-hover:text-[#1D61F2] line-clamp-1">{apt.city}</p>
-                <p className="text-[11px] text-slate-500 line-clamp-1">{apt.name}</p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5 line-clamp-1">{apt.state}</p>
-                <p className="mt-2 text-xs text-slate-600">
-                  Sedan <span className="font-extrabold text-slate-900">{inr(SEDAN.airport)}</span>
-                </p>
-              </Link>
+                <TiltCard
+                  scale={1.025}
+                  maxTilt={7}
+                  innerClassName="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-[#1D61F2] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden group h-full"
+                >
+                  <Link to={airportPath(apt.code)} className="block">
+                    {/* Visual Header with Landmark/Airport Image and Badges */}
+                    <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={apt.image || 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800'}
+                        alt={`${apt.name} (${apt.code})`}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                        onError={fallbackOnce('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800')}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
+
+                      {/* Top Overlay Badges: Code & Gate-to-Car */}
+                      <div className="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none">
+                        <span className="font-extrabold text-xs text-white bg-[#1D61F2]/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20 font-mono shadow-xs">
+                          {apt.code}
+                        </span>
+                        <span className="text-[11px] font-bold text-white bg-slate-950/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5 shadow-xs">
+                          <Timer className="w-3 h-3 text-blue-400" /> {apt.free_wait || '30 Mins'} free wait
+                        </span>
+                      </div>
+
+                      {/* Bottom Image Overlay: City & State */}
+                      <div className="absolute bottom-3 left-3.5 right-3.5 text-white pointer-events-none">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-300 block">
+                          {apt.state}
+                        </span>
+                        <h3 className="text-lg font-bold leading-tight drop-shadow-sm text-white line-clamp-1">
+                          {apt.city} • {apt.code}
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="p-5">
+                      <h4 className="text-base font-bold text-slate-900 group-hover:text-[#1D61F2] transition line-clamp-1">
+                        {apt.name}
+                      </h4>
+                      <p className="text-xs text-slate-500 mt-0.5 font-medium line-clamp-1">
+                        {apt.city}, {apt.state} • {apt.terminal}
+                      </p>
+
+                      <div className="mt-3.5 space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200/60">
+                        <p className="leading-snug">
+                          <strong className="text-slate-800">Airport entry fee:</strong> {apt.entry_fee || 'Included'}
+                        </p>
+                        <p className="leading-snug">
+                          <strong className="text-slate-800">Parking (30 min):</strong> {apt.parking_charge_30 || 'Included'} · <strong className="text-slate-800">Toll:</strong> {apt.toll_car || '-'}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+
+                  {/* Card Footer: Tariff & Action Button */}
+                  <div className="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold uppercase block">Starting Fare</span>
+                      <span className="text-sm font-extrabold text-slate-900">
+                        ₹{apt.startingFare.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleBookingSubmit(apt)}
+                      className="text-xs font-bold text-[#1D61F2] hover:text-blue-800 inline-flex items-center gap-1 cursor-pointer group-hover:translate-x-1 transition-transform"
+                    >
+                      <span>Book {apt.code}</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </TiltCard>
+              </BlurRevealItem>
             ))}
           </div>
-          {filteredAirports.length === 0 && <p className="text-sm text-slate-500">No airport matches that search.</p>}
         </div>
       </section>
 

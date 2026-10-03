@@ -50,6 +50,7 @@ const ManageCoupons = lazy(() => import('./pages/owner/ManageCoupons'));
 const ManageBlog = lazy(() => import('./pages/owner/ManageBlog'));
 const ManageCustomers = lazy(() => import('./pages/owner/ManageCustomers'));
 const ManageEnquiries = lazy(() => import('./pages/owner/ManageEnquiries'));
+const CRM = lazy(() => import('./pages/owner/CRM'));
 const ManagePayments = lazy(() => import('./pages/owner/ManagePayments'));
 const ManageProfile = lazy(() => import('./pages/owner/ManageProfile'));
 const Analytics = lazy(() => import('./pages/owner/Analytics'));
@@ -185,6 +186,7 @@ const App = () => {
                 <Route path="manage-coupons" element={<ManageCoupons />} />
                 <Route path="manage-blog" element={<ManageBlog />} />
                 <Route path="manage-customers" element={<ManageCustomers />} />
+                <Route path="crm" element={<CRM />} />
                 <Route path="manage-enquiries" element={<ManageEnquiries />} />
                 <Route path="manage-payments" element={<ManagePayments />} />
                 <Route path="profile" element={<ManageProfile />} />

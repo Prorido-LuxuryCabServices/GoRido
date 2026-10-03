@@ -3,30 +3,9 @@ import { Star, ShieldCheck, Car, MapPin, Quote } from "lucide-react";
 import { ScrollBlurReveal, BlurRevealItem } from "./animations/ScrollBlurReveal";
 import { getCloudinaryUrl } from "../utils/cloudinary";
 
+// Ordered north to south, then east, so the cities read in a logical order
 const testimonials = [
- {
- name: "Aarav Sharma",
- initial: "A",
- location: "Mumbai",
- route: "Mumbai ➔ Lonavala",
- vehicle: "Innova Crysta",
- image: "/testimonials/customer_aarav.jpg",
- avatarBg: "bg-blue-600",
- testimonial:
- "Booked an Innova Crysta for a weekend family trip. The driver was polite, drove smoothly in the ghats, and the car was spotless with cold AC.",
- },
- {
- name: "Priya Iyer",
- initial: "P",
- location: "Bengaluru",
- route: "BLR Airport ➔ Electronic City",
- vehicle: "Maruti Ertiga",
- image: "/testimonials/customer_priya.jpg",
- avatarBg: "bg-teal-600",
- testimonial:
- "Early 5 AM airport pickup. Driver arrived 10 minutes before time and waited patiently. Clear billing with no surprise airport parking charges.",
- },
- {
+{
  name: "Rohit Verma",
  initial: "R",
  location: "Delhi NCR",
@@ -37,62 +16,7 @@ const testimonials = [
  testimonial:
  "Needed a cab for a quick same-day business trip to Agra. Clean sedan, working phone charger, and smooth fast-tag toll transit throughout.",
  },
- {
- name: "Ananya Deshmukh",
- initial: "A",
- location: "Pune",
- route: "Pune ➔ Shirdi",
- vehicle: "Toyota Etios",
- image: "/testimonials/customer_ananya.jpg",
- avatarBg: "bg-rose-600",
- testimonial:
- "Traveled with elderly parents. The driver was respectful, helped with all our luggage, and made comfortable stops along the highway.",
- },
- {
- name: "Vikramaditya Rao",
- initial: "V",
- location: "Hyderabad",
- route: "Hyderabad ➔ Vijayawada",
- vehicle: "Innova Crysta",
- image: "/testimonials/customer_vikram.jpg",
- avatarBg: "bg-amber-600",
- testimonial:
- "Comfortable intercity ride. The per-km price was transparent with zero hidden fees. Driver had great knowledge of the best highway dhabas.",
- },
- {
- name: "Sneha Mukherjee",
- initial: "S",
- location: "Kolkata",
- route: "CCU Airport ➔ Salt Lake",
- vehicle: "Honda City",
- image: "/testimonials/customer_sneha.jpg",
- avatarBg: "bg-emerald-600",
- testimonial:
- "Our flight landed late at midnight. Driver was waiting right at the arrival gate with our name. Felt very safe and comfortable.",
- },
- {
- name: "Rajesh Patel",
- initial: "R",
- location: "Ahmedabad",
- route: "Ahmedabad ➔ Vadodara",
- vehicle: "Maruti Dzire",
- image: "/testimonials/customer_rajesh.jpg",
- avatarBg: "bg-cyan-600",
- testimonial:
- "Regularly book GoRido for business commute between Ahmedabad and Baroda. Always on time, polite drivers, and instant GST invoice download.",
- },
- {
- name: "Meera Nambiar",
- initial: "M",
- location: "Chennai",
- route: "Chennai ➔ Pondicherry",
- vehicle: "Toyota Innova",
- image: "/testimonials/customer_meera.jpg",
- avatarBg: "bg-purple-600",
- testimonial:
- "Scenic road trip along ECR. Driver drove carefully and let us stop for photos. The car was fresh and smelled great throughout the 4-hour ride.",
- },
- {
+{
  name: "Karan Johar",
  initial: "K",
  location: "Chandigarh",
@@ -103,7 +27,62 @@ const testimonials = [
  testimonial:
  "Hill driving requires experienced drivers. Our driver was skilled and drove safely on mountain turns. Highly recommended for family hill trips.",
  },
- {
+{
+ name: "Aarav Sharma",
+ initial: "A",
+ location: "Mumbai",
+ route: "Mumbai ➔ Lonavala",
+ vehicle: "Innova Crysta",
+ image: "/testimonials/customer_aarav.jpg",
+ avatarBg: "bg-blue-600",
+ testimonial:
+ "Booked an Innova Crysta for a weekend family trip. The driver was polite, drove smoothly in the ghats, and the car was spotless with cold AC.",
+ },
+{
+ name: "Ananya Deshmukh",
+ initial: "A",
+ location: "Pune",
+ route: "Pune ➔ Shirdi",
+ vehicle: "Toyota Etios",
+ image: "/testimonials/customer_ananya.jpg",
+ avatarBg: "bg-rose-600",
+ testimonial:
+ "Traveled with elderly parents. The driver was respectful, helped with all our luggage, and made comfortable stops along the highway.",
+ },
+{
+ name: "Rajesh Patel",
+ initial: "R",
+ location: "Ahmedabad",
+ route: "Ahmedabad ➔ Vadodara",
+ vehicle: "Maruti Dzire",
+ image: "/testimonials/customer_rajesh.jpg",
+ avatarBg: "bg-cyan-600",
+ testimonial:
+ "Regularly book GoRido for business commute between Ahmedabad and Baroda. Polite drivers, and the GST invoice downloads easily.",
+ },
+{
+ name: "Priya Iyer",
+ initial: "P",
+ location: "Bengaluru",
+ route: "BLR Airport ➔ Electronic City",
+ vehicle: "Maruti Ertiga",
+ image: "/testimonials/customer_priya.jpg",
+ avatarBg: "bg-teal-600",
+ testimonial:
+ "Early 5 AM airport pickup. Driver arrived 10 minutes before time and waited patiently. Clear billing with no surprise airport parking charges.",
+ },
+{
+ name: "Meera Nambiar",
+ initial: "M",
+ location: "Chennai",
+ route: "Chennai ➔ Pondicherry",
+ vehicle: "Toyota Innova",
+ image: "/testimonials/customer_meera.jpg",
+ avatarBg: "bg-purple-600",
+ testimonial:
+ "Scenic road trip along ECR. Driver drove carefully and let us stop for photos. The car was fresh and smelled great throughout the 4-hour ride.",
+ },
+{
  name: "Divya Menon",
  initial: "D",
  location: "Kochi",
@@ -113,6 +92,28 @@ const testimonials = [
  avatarBg: "bg-sky-600",
  testimonial:
  "Booked for our Kerala vacation. The vehicle was clean and spacious for all our suitcases. Hassle-free booking experience from start to finish.",
+ },
+{
+ name: "Vikramaditya Rao",
+ initial: "V",
+ location: "Hyderabad",
+ route: "Hyderabad ➔ Vijayawada",
+ vehicle: "Innova Crysta",
+ image: "/testimonials/customer_vikram.jpg",
+ avatarBg: "bg-amber-600",
+ testimonial:
+ "Comfortable intercity ride. The per-km price was clear before I booked. Driver had great knowledge of the best highway dhabas.",
+ },
+{
+ name: "Sneha Mukherjee",
+ initial: "S",
+ location: "Kolkata",
+ route: "CCU Airport ➔ Salt Lake",
+ vehicle: "Honda City",
+ image: "/testimonials/customer_sneha.jpg",
+ avatarBg: "bg-emerald-600",
+ testimonial:
+ "Our flight landed late at midnight. Driver was at the arrival gate when we came out. Felt very safe and comfortable.",
  },
 ];
 
@@ -216,7 +217,7 @@ const Testimonial = () => {
  What Our <span className="text-[#1D61F2] ">Customers</span> Say
  </h2>
  <p className="text-slate-500 text-xs sm:text-sm md:text-base mt-2.5 leading-relaxed">
- Real stories from people who travel with GoRido every day for comfortable and on-time rides.
+ Stories from people who travel with GoRido.
  </p>
  </ScrollBlurReveal>
 

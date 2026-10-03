@@ -6,6 +6,7 @@ import { sendBookingConfirmationEmail } from "../utils/emailService.js";
 import { generateInvoicePDF } from "../utils/invoiceGenerator.js";
 import { resolveStateFromLocation } from "../utils/gstUtils.js";
 import { syncBooking } from "../services/crmSync.js";
+import { linkBookingToLead } from "./crmController.js";
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (carId, pickupDate, returnDate) => {
@@ -208,6 +209,7 @@ export const createBooking = async (req, res) => {
         });
 
         syncBooking(booking, "booking.created", "website");
+        linkBookingToLead(booking);
 
         // Populate car data for the email notification
         const populatedBooking = await Booking.findById(booking._id).populate("car");

@@ -927,6 +927,7 @@ export const createManualBooking = async (req, res) => {
             },
             status: "confirmed",
             paymentStatus: paymentStatus || "pending",
+            source: "admin",
             paymentMethod: paymentMethod || "pay_on_pickup",
             driverName: driverName.trim(),
             driverPhone: driverPhone.trim(),

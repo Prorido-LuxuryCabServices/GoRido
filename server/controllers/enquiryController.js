@@ -33,7 +33,9 @@ export const createEnquiry = async (req, res) => {
             subject,
             message,
             serviceType: serviceType || "general",
-            sourcePage: String(sourcePage || "").slice(0, 200)
+            sourcePage: String(sourcePage || "").slice(0, 200),
+            source: "website",
+            activities: [{ type: "created", text: `Enquiry received from ${sourcePage || "the website"}`, by: "System" }]
         });
 
         syncLead(enquiry);
@@ -84,7 +86,13 @@ export const updateEnquiryStatus = async (req, res) => {
         if (assignedDriver !== undefined) updateData.assignedDriver = assignedDriver;
         if (assignedVendor !== undefined) updateData.assignedVendor = assignedVendor;
 
-        const enquiry = await Enquiry.findByIdAndUpdate(id, updateData, { new: true });
+        const before = await Enquiry.findById(id).select("status");
+        updateData.lastActivityAt = new Date();
+        const update = { $set: updateData };
+        if (status && before && before.status !== status) {
+            update.$push = { activities: { type: "stage", text: `Stage changed: ${before.status} → ${status}`, by: "Staff", at: new Date() } };
+        }
+        const enquiry = await Enquiry.findByIdAndUpdate(id, update, { new: true });
         res.json({ success: true, message: "Enquiry updated", enquiry });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
@@ -113,6 +121,9 @@ export const generateEstimate = async (req, res) => {
         enquiry.estimateStatus = "sent";
         enquiry.status = "estimate_sent";
         enquiry.estimateSentAt = new Date();
+        enquiry.expectedValue = Number(estimateAmount);
+        enquiry.lastActivityAt = new Date();
+        enquiry.activities.push({ type: "estimate", text: `Estimate of Rs ${Number(estimateAmount).toLocaleString("en-IN")} sent`, by: "Staff" });
         if (assignedDriver) enquiry.assignedDriver = assignedDriver;
         if (assignedVendor) enquiry.assignedVendor = assignedVendor;
 
@@ -244,7 +255,9 @@ export const convertEstimateToBooking = async (req, res) => {
             captureStatus: "captured",
             capturedAt: new Date(),
             driverName: enquiry.assignedDriver || "Assigned on schedule",
-            additionalRequirements: `Estimate Quote #${enquiry._id.toString().slice(-6)}: ${enquiry.estimateDetails}`
+            additionalRequirements: `Estimate Quote #${enquiry._id.toString().slice(-6)}: ${enquiry.estimateDetails}`,
+            source: "estimate",
+            leadId: enquiry._id
         });
 
         await newBooking.save();
@@ -255,6 +268,8 @@ export const convertEstimateToBooking = async (req, res) => {
         enquiry.status = "converted";
         enquiry.estimateStatus = "paid";
         enquiry.estimatePaidAt = new Date();
+        enquiry.lastActivityAt = new Date();
+        enquiry.activities.push({ type: "payment", text: `Customer paid Rs ${Number(enquiry.estimateAmount).toLocaleString("en-IN")}; booking #${String(newBooking._id).slice(-6).toUpperCase()} confirmed`, by: "System" });
         await enquiry.save();
 
         res.json({
@@ -412,12 +427,16 @@ export const verifyEstimatePayment = async (req, res) => {
             status: "confirmed",
             razorpayOrderId,
             razorpayPaymentId: razorpayPaymentId || `pay_sim_${Date.now()}`,
-            razorpaySignature: razorpaySignature || "test_signature"
+            razorpaySignature: razorpaySignature || "test_signature",
+            source: "estimate",
+            leadId: enquiry._id
         });
 
         enquiry.estimate.status = "paid";
         enquiry.status = "converted";
         enquiry.convertedBookingId = booking._id;
+        enquiry.lastActivityAt = new Date();
+        enquiry.activities.push({ type: "payment", text: `Customer paid Rs ${Number(enquiry.estimate.amount).toLocaleString("en-IN")}; booking #${String(booking._id).slice(-6).toUpperCase()} confirmed`, by: "System" });
         await enquiry.save();
 
         res.json({ success: true, message: "Payment verified! Booking confirmed.", booking });
