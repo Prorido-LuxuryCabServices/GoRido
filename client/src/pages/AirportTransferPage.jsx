@@ -44,6 +44,8 @@ import { GROUP_TIERS, SEDAN } from '../data/fares';
 import { fallbackOnce } from '../utils/imageFallback';
 import { lookupFlightTimes } from '../utils/flightLookup';
 
+const FALLBACK_AIRPORT_IMG = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800';
+
 const AirportTransferPage = () => {
   const navigate = useNavigate();
   const { setBookingDraft, airports, cars, axios } = useAppContext();
@@ -795,7 +797,7 @@ const AirportTransferPage = () => {
             ))}
           </ScrollBlurReveal>
 
-          {/* Directory: compact cards, 12 at a time. No per-city photos: a wrong photo is worse than none. */}
+          {/* Directory: compact photo cards, 12 at a time, no fee figures */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {filteredAirports.slice(0, visibleCount).map((apt) => (
               <Link
@@ -804,11 +806,17 @@ const AirportTransferPage = () => {
                 className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 sm:p-4 shadow-2xs transition hover:border-[#1D61F2] hover:shadow-lg"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-extrabold text-white bg-[#1D61F2] px-2.5 py-1 rounded-lg">{apt.code}</span>
-                    <Plane className="w-4 h-4 text-slate-300 group-hover:text-[#1D61F2] transition-colors" />
+                  <div className="relative -mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 mb-3 h-24 sm:h-28 overflow-hidden rounded-t-2xl bg-slate-100">
+                    <img
+                      src={apt.image || FALLBACK_AIRPORT_IMG}
+                      alt={`${apt.city} airport (${apt.code})`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      onError={fallbackOnce(FALLBACK_AIRPORT_IMG)}
+                    />
+                    <span className="absolute left-2 top-2 font-mono text-xs font-extrabold text-white bg-[#1D61F2]/90 px-2.5 py-1 rounded-lg">{apt.code}</span>
                   </div>
-                  <h3 className="mt-3 text-sm sm:text-base font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-[#1D61F2] transition-colors">{apt.city}</h3>
+                  <h3 className="mt-0 text-sm sm:text-base font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-[#1D61F2] transition-colors">{apt.city}</h3>
                   <p className="text-[11px] text-slate-500 line-clamp-2 leading-snug mt-0.5">{apt.name}</p>
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-1.5 line-clamp-1">{apt.state}</p>
                 </div>
