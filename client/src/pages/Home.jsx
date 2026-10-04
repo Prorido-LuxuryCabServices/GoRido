@@ -5,6 +5,8 @@ import Hero from '../components/Hero';
 import StoryScroller from '../components/StoryScroller';
 import HomeTrustFeatures from '../components/HomeTrustFeatures';
 import FeaturedSection from '../components/FeaturedSection';
+import FleetSegmentsShowcase from '../components/FleetSegmentsShowcase';
+import ServiceCards from '../components/ServiceCards';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import Testimonial from '../components/Testimonial';
 import HomeFaqSection from '../components/HomeFaqSection';
@@ -77,6 +79,9 @@ const Home = () => {
 
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
  <HomeTrustFeatures />
+
+ {/* The 8 fleet segments, economy first and luxury last */}
+ <FleetSegmentsShowcase />
 
  {/* Transparent Pricing Engine Section */}
  <section id="pricing" className="relative scroll-mt-28 py-12 lg:py-16 overflow-hidden bg-gradient-to-b from-slate-50/70 via-blue-50/20 to-white border-y border-slate-100 ">
@@ -358,6 +363,9 @@ const Home = () => {
  </div>
  </div>
  </section>
+
+ {/* Popular Ways to Ride with GoRido: the services, each linking to its own page */}
+ <ServiceCards />
 
  {/* Popular routes and airports: the section the client liked (no rates here) */}
  <PopularRoutesAirports />

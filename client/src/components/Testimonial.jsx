@@ -221,14 +221,14 @@ const Testimonial = () => {
  </p>
  </ScrollBlurReveal>
 
- {/* 10 Testimonials Grid: 5 top row + 5 bottom row on desktop; 1-2 on mobile */}
- <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-4">
+ {/* Desktop: grid of 5. Phones: swipe sideways */}
+ <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 sm:pb-0 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 sm:gap-4 sm:overflow-visible">
  {testimonials.map((item, idx) => (
  <BlurRevealItem
  key={idx}
  index={idx}
  stagger={0.04}
- className="bg-white/95 backdrop-blur-xs rounded-xl sm:rounded-2xl p-4 sm:p-4.5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 flex flex-col justify-between group"
+ className="w-[82%] max-w-80 shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink bg-white/95 backdrop-blur-xs rounded-xl sm:rounded-2xl p-4 sm:p-4.5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 flex flex-col justify-between group"
  >
  <div>
  {/* User Header */}
@@ -298,16 +298,17 @@ const Testimonial = () => {
  </BlurRevealItem>
  ))}
  </div>
+ <p className="sm:hidden text-center text-[11px] text-slate-400 mt-1">Swipe for more →</p>
 
  {/* Trust Footer Bar */}
  <ScrollBlurReveal yOffset={16} blur="8px" className="mt-10 pt-6 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-600 font-medium text-center">
  <div className="flex items-center gap-1.5">
  <ShieldCheck size={16} className="text-emerald-600" />
- <span>Verified Rides</span>
+ <span>Fare breakup before you book</span>
  </div>
  <div className="flex items-center gap-1.5">
  <Star size={16} className="text-amber-500 fill-amber-500" />
- <span>Reviews from real trips</span>
+ <span>Help on WhatsApp, 24x7</span>
  </div>
  <div className="flex items-center gap-1.5">
  <Car size={16} className="text-blue-600" />

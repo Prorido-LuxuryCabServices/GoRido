@@ -517,7 +517,7 @@ const Hero = () => {
  type="button"
  onClick={handleSwapLocations}
  title="Swap pickup & destination"
- className="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-600 hover:text-blue-800 cursor-pointer"
+ className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 cursor-pointer px-2 py-2 -my-2 -mr-2"
  >
  <ArrowLeftRight className="w-3 h-3" />
  <span>Swap</span>

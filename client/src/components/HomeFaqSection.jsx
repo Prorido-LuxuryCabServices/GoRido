@@ -141,7 +141,7 @@ const HomeFaqSection = () => {
  <span>Have a different question or custom route requirement?</span>
  <Link
  to="/faq"
- className="inline-flex items-center gap-1 font-bold text-[#1D61F2] hover:text-blue-700 hover:underline"
+ className="inline-flex items-center gap-1 py-2 font-bold text-[#1D61F2] hover:text-blue-700 hover:underline"
  >
  <span>Visit Full FAQ Center</span>
  <ArrowRight size={14} />

@@ -128,7 +128,7 @@ const PopularRoutesAirports = () => {
                   key={reg.id}
                   type="button"
                   onClick={() => setSelectedRegion(reg.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 sm:py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     selectedRegion === reg.id
                       ? 'bg-[#1D61F2] text-white shadow-xs'
                       : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
@@ -140,7 +140,7 @@ const PopularRoutesAirports = () => {
             </div>
           </ScrollBlurReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
             {routes.map((route, idx) => (
               <BlurRevealItem key={route.slug} index={idx} stagger={0.04} className="w-full h-full">
                 <TiltCard
@@ -148,19 +148,19 @@ const PopularRoutesAirports = () => {
                   maxTilt={8}
                   innerClassName="bg-white rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-200 group h-full"
                 >
-                  <Link to={`/route/${route.slug}`} className="flex flex-col justify-between h-full p-3">
+                  <Link to={`/route/${route.slug}`} className="flex flex-col justify-between h-full p-2.5 sm:p-3">
                     <div>
                       <div className="flex items-center justify-between text-[11px] text-slate-400 font-medium mb-1.5 pb-1 border-b border-slate-100">
                         <span>about {driveTime(route.km)}</span>
                         <span>{route.km} km</span>
                       </div>
-                      <div className="text-xs sm:text-[13px] font-extrabold text-slate-900 group-hover:text-[#1D61F2] transition-colors leading-snug mb-0.5 truncate">
+                      <div className="text-xs sm:text-[13px] font-extrabold text-slate-900 group-hover:text-[#1D61F2] transition-colors leading-snug mb-0.5 sm:truncate">
                         {cityName(route.from)} ➔ {cityName(route.to)}
                       </div>
-                      <div className="text-[11px] text-slate-400">AC Sedan / SUV</div>
+                      <div className="hidden sm:block text-[11px] text-slate-400">AC Sedan / SUV</div>
                     </div>
                     <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between">
-                      <span className="text-[10.5px] text-slate-400 font-medium truncate pr-1">{route.state} · 2-Way Round-Trip</span>
+                      <span className="text-[10.5px] text-slate-400 font-medium truncate pr-1"><span className="sm:hidden">{route.state}</span><span className="hidden sm:inline">{route.state} · 2-Way Round-Trip</span></span>
                       <span className="w-6 h-6 rounded-full bg-blue-50 text-[#1D61F2] group-hover:bg-[#1D61F2] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
                         <ArrowRight size={11} />
                       </span>
@@ -172,13 +172,13 @@ const PopularRoutesAirports = () => {
           </div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
             {cities.map((c) => (
-              <Link key={c} to={cityPagePath(c)} className="text-[11px] font-bold text-[#1D61F2] hover:underline">
+              <Link key={c} to={cityPagePath(c)} className="inline-block py-2 sm:py-0.5 text-[11px] font-bold text-[#1D61F2] hover:underline">
                 All cabs from {cityName(c)} →
               </Link>
             ))}
           </div>
           <p className="mt-5 text-xs text-slate-500">
-            <Link to="/our-presence" className="font-bold text-[#1D61F2] hover:underline">
+            <Link to="/our-presence" className="inline-block py-2 font-bold text-[#1D61F2] hover:underline">
               All cities we serve →
             </Link>
           </p>
@@ -191,12 +191,12 @@ const PopularRoutesAirports = () => {
               <Plane size={16} className="text-[#1D61F2]" />
               <span>Top Indian Airports</span>
             </h3>
-            <Link to="/airports" className="text-xs text-[#1D61F2] font-bold hover:underline">
+            <Link to="/airports" className="text-xs text-[#1D61F2] font-bold hover:underline py-2 pl-2">
               All {AIRPORTS.length} airports →
             </Link>
           </ScrollBlurReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
             {airports.map((airport, idx) => (
               <BlurRevealItem key={airport.code} index={idx} stagger={0.05} className="w-full h-full">
                 <TiltCard
