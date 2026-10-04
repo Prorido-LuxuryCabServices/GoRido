@@ -6,6 +6,13 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import { ROUTE_CITIES_BY_STATE, cityName, cityPagePath, routesFrom } from '../data/routeCatalog';
 import { AIRPORTS, airportPath } from '../data/airportPages';
 import { SEDAN, inr } from '../data/fares';
+import { allCitiesData } from '../data/citiesData';
+import { fallbackOnce } from '../utils/imageFallback';
+
+const FALLBACK_CITY_IMG = 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800';
+// Photo cards: featured hubs first. Each links to the city's route page, else its airport page.
+const PHOTO_CITIES = [...allCitiesData].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+const cityLink = (c) => (routesFrom(c.id).length ? cityPagePath(c.id) : `/airports/${String(c.airportCode || '').slice(0, 3).toLowerCase()}`);
 
 // "Cities we serve": India → state → city, the way the client asked for it. Every city and airport
 // is a link to its own page (outstation routes from that city, or the airport page).
@@ -35,6 +42,7 @@ const CITY_COUNT = CITY_TOTAL >= 100 ? 100 : CITY_TOTAL;
 
 const OurPresence = () => {
   const [query, setQuery] = useState('');
+  const [photoCount, setPhotoCount] = useState(12);
   const states = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return DIRECTORY;
@@ -89,6 +97,36 @@ const OurPresence = () => {
             className="w-full rounded-xl border border-borderColor bg-white py-3 pl-10 pr-3 text-sm outline-none focus:border-primary"
           />
         </label>
+      </section>
+
+      <section id="city-photos" className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pt-8">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900">Top {PHOTO_CITIES.length} cities</h2>
+        <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {PHOTO_CITIES.slice(0, photoCount).map((c) => (
+            <Link key={c.id} to={cityLink(c)} className="group overflow-hidden rounded-2xl border border-borderColor bg-white shadow-2xs hover:border-primary hover:shadow-lg transition">
+              <div className="relative h-28 sm:h-40 overflow-hidden bg-slate-100">
+                <img src={c.image} alt={`${c.displayName || c.name} cabs`} loading="lazy" onError={fallbackOnce(FALLBACK_CITY_IMG)} className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                {c.badge && <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">{c.badge}</span>}
+                <h3 className="absolute bottom-2 left-3 right-3 text-base sm:text-lg font-extrabold text-white line-clamp-1">{c.displayName || c.name}</h3>
+              </div>
+              <div className="p-3 text-xs text-gray-600">
+                <p className="line-clamp-1">{c.airportName}</p>
+                <p className="mt-1.5 flex items-center justify-between font-bold text-gray-900">
+                  <span>{inr(SEDAN.airport)}</span>
+                  <span className="text-primary">View <ArrowRight size={12} className="inline" /></span>
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+        {photoCount < PHOTO_CITIES.length && (
+          <div className="mt-5 text-center">
+            <button type="button" onClick={() => setPhotoCount((n) => n + 24)} className="rounded-xl border border-borderColor bg-white px-6 py-2.5 text-xs font-bold text-gray-800 hover:border-primary hover:text-primary cursor-pointer">
+              Show more cities ({PHOTO_CITIES.length - photoCount} more)
+            </button>
+          </div>
+        )}
       </section>
 
       <section id="cities-by-state" className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pt-8">
