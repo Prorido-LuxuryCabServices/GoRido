@@ -181,7 +181,7 @@ export const initial32Blogs = [
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200",
     isPublished: true,
     status: "published",
-    tags: ["Corporate Travel", "B2B Taxi", "GST Invoicing", "Enterprise Mobility"]
+    tags: ["Corporate Travel", "Corporate Cabs", "GST Invoicing"]
   },
   {
     title: "Monsoon Driving Safety in the Western Ghats: Tips for Passengers",
@@ -319,7 +319,7 @@ export const initial32Blogs = [
     category: "Company News",
     summary: "How GoRido is transitioning city airport transfers and corporate corridors to zero-emission BYD, Tata EV, and electric bus fleets.",
     content: "As part of our commitment to sustainable Indian transportation, GoRido has begun onboarding electric sedans and SUVs for urban airport commutes in Delhi NCR, Mumbai, and Bengaluru, reducing carbon emissions by up to 60% per trip compared to diesel alternatives.",
-    author: "GoRido Green Mobility",
+    author: "GoRido Travel Desk",
     readTime: "4 min read",
     image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1200",
     isPublished: true,

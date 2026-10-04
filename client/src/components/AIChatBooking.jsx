@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Bot, MessageSquare, Send, X, Sparkles, User, ShieldCheck, Car as CarIcon, ArrowRight, PhoneCall } from 'lucide-react';
 import axios from 'axios';
 import { getCarDisplayImage } from '../data/carViewImages';
+import { getSeatLabel } from '../data/carUsp';
 
 const INITIAL_MESSAGE = {
   sender: 'ai',
@@ -292,7 +293,7 @@ const AIChatBooking = () => {
                                   {car.brand} {car.model}
                                 </h4>
                                 <div className="flex items-center gap-2 text-[10px] text-slate-500 mt-0.5">
-                                  <span>{car.seating_capacity || 4} Seats</span>
+                                  <span>{getSeatLabel(car)} Seats</span>
                                   <span>•</span>
                                   <span>{car.transmission || 'Automatic'}</span>
                                   {car.fuel_type && (

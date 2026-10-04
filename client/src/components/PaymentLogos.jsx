@@ -1,15 +1,9 @@
 import React from 'react';
+import { CreditCard } from 'lucide-react';
 
 /**
- * High-definition, authentic payment gateway logos
- * Strictly matches GoRido's supported Razorpay stack:
- * - Razorpay (Gateway)
- * - UPI (NPCI Unified Payments)
- * - Google Pay (GPay)
- * - PhonePe
- * - RuPay
- * - Visa
- * - Mastercard
+ * Payment marks shown on the site: the names customers recognise (credit / debit card,
+ * Visa, Mastercard, Amex, Diners, Apple Pay, Amazon Pay, RuPay). The gateway behind them is not named.
  */
 
 export const RazorpayLogo = ({ className = "h-3.5 w-auto" }) => (
@@ -76,49 +70,17 @@ export const MastercardLogo = ({ className = "h-4 w-auto" }) => (
 );
 
 export default function PaymentLogosStrip({ className = "" }) {
+  // Names customers recognise at a glance: card types, card networks and wallets
   const logos = [
-    {
-      name: "Razorpay",
-      src: "/payment-logos/razorpay.svg",
-      imgClass: "h-3 sm:h-3.5 w-auto max-w-[58px]",
-      title: "Razorpay Secure Gateway"
-    },
-    {
-      name: "UPI",
-      src: "/payment-logos/upi.svg",
-      imgClass: "h-3.5 sm:h-4 w-auto max-w-[38px]",
-      title: "UPI (Unified Payments Interface)"
-    },
-    {
-      name: "Google Pay",
-      src: "/payment-logos/gpay.svg",
-      imgClass: "h-3.5 sm:h-4 w-auto max-w-[38px]",
-      title: "Google Pay"
-    },
-    {
-      name: "PhonePe",
-      src: "/payment-logos/phonepe.svg",
-      imgClass: "h-3.5 sm:h-4 w-auto max-w-[46px]",
-      title: "PhonePe"
-    },
-    {
-      name: "RuPay",
-      src: "/payment-logos/rupay.svg",
-      imgClass: "h-3 sm:h-3.5 w-auto max-w-[42px]",
-      title: "RuPay Cards"
-    },
-    {
-      name: "Visa",
-      src: "/payment-logos/visa.svg",
-      imgClass: "h-2.5 sm:h-3 w-auto max-w-[34px]",
-      title: "Visa Cards"
-    },
-    {
-      name: "Mastercard",
-      src: "/payment-logos/mastercard.svg",
-      imgClass: "h-3.5 sm:h-4 w-auto max-w-[26px]",
-      title: "Mastercard"
-    }
+    { name: "Credit Card", icon: true, title: "Credit cards" },
+    { name: "Debit Card", icon: true, title: "Debit cards" },
+    { name: "Visa", src: "/payment-logos/visa.svg", imgClass: "h-2.5 sm:h-3 w-auto max-w-[34px]", title: "Visa" },
+    { name: "Mastercard", src: "/payment-logos/mastercard.svg", imgClass: "h-3.5 sm:h-4 w-auto max-w-[26px]", title: "Mastercard" },
+    { name: "Amex", src: "/payment-logos/amex.png", imgClass: "h-4 sm:h-[18px] w-auto max-w-[28px]", title: "American Express" },
+    { name: "Diners", src: "/payment-logos/diners.svg", imgClass: "h-4 sm:h-[18px] w-auto max-w-[52px]", title: "Diners Club" },
+    { name: "Apple Pay", src: "/payment-logos/apple-pay.png", imgClass: "h-4 sm:h-[18px] w-auto max-w-[34px]", title: "Apple Pay" },
+    { name: "Amazon Pay", src: "/payment-logos/amazon-pay.png", imgClass: "h-4 sm:h-[18px] w-auto max-w-[34px]", title: "Amazon Pay" },
+    { name: "RuPay", src: "/payment-logos/rupay.svg", imgClass: "h-3 sm:h-3.5 w-auto max-w-[42px]", title: "RuPay" },
   ];
 
   return (
@@ -127,14 +89,21 @@ export default function PaymentLogosStrip({ className = "" }) {
         <div
           key={item.name}
           title={item.title}
-          className="h-7 px-2 rounded-md bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0"
+          className="h-7 px-2 rounded-md bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center gap-1 shrink-0"
         >
-          <img
-            src={item.src}
-            alt={item.name}
-            className={`${item.imgClass} object-contain block`}
-            loading="lazy"
-          />
+          {item.icon ? (
+            <>
+              <CreditCard className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
+              <span className="text-[10px] font-semibold text-slate-700 whitespace-nowrap">{item.name}</span>
+            </>
+          ) : (
+            <img
+              src={item.src}
+              alt={item.name}
+              className={`${item.imgClass} object-contain block`}
+              loading="lazy"
+            />
+          )}
         </div>
       ))}
     </div>

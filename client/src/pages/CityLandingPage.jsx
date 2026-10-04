@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Plane, Clock, MessageCircle, Users } from 'lucide-react';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import LocationMap from '../components/LocationMap';
 import { ROUTE_CITIES_BY_STATE, cityName, cityState, cityPagePath, roundTripDays, routesFrom } from '../data/routeCatalog';
 import { airportPath, airportsForCity } from '../data/airportPages';
 import { cityServicePath } from '../data/cityServices';
@@ -98,12 +99,12 @@ const CityLandingPage = () => {
           >
             <Plane className="text-primary" size={20} />
             <p className="mt-2 font-bold text-gray-900">{airports[0] ? `${name} airport cab (${airports[0].code})` : 'Airport cabs'}</p>
-            <p className="text-xs text-gray-500">Sedan {inr(SEDAN.airport)} for 50 km / 2 hrs</p>
+            <p className="text-xs text-gray-500">Sedan {inr(SEDAN.airport)}, flat fare up to 50 km or 2 hours</p>
           </Link>
           <Link to={cityServicePath('hourly-city-cabs', key)} className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary">
             <Clock className="text-primary" size={20} />
             <p className="mt-2 font-bold text-gray-900">Hourly cabs in {name}</p>
-            <p className="text-xs text-gray-500">8, 10 and 12 hour packages from {inr(SEDAN.h8)}</p>
+            <p className="text-xs text-gray-500">Up to 8 hours, up to 12 hours or full day, from {inr(SEDAN.h8)}</p>
           </Link>
           <Link to={cityServicePath('private-group-van-rental', key)} className="rounded-2xl border border-borderColor bg-white p-5 hover:border-primary">
             <Users className="text-primary" size={20} />
@@ -111,6 +112,14 @@ const CityLandingPage = () => {
             <p className="text-xs text-gray-500">8 to 18 seats, from {inr(GROUP_TIERS[0].rate.perKm)}/km</p>
           </Link>
         </div>
+      </section>
+
+      <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto pt-10">
+        <LocationMap
+          title={`${name} on the map`}
+          address={`${name}${state && state !== name ? `, ${state}` : ''}, India. Pickups from your home, office, hotel or station.`}
+          query={`${name}${state && state !== name ? `, ${state}` : ''}, India`}
+        />
       </section>
 
       {sameState.length > 0 && (

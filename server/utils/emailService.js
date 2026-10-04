@@ -63,7 +63,7 @@ export const sendOwnerAccessRequestEmail = async ({ name, email, phone, city, fl
                         <div class="info-row"><span class="info-label">Fleet Size:</span><span class="info-val">${fleetSize || '1-5 Vehicles'}</span></div>
                         ${message ? `<div style="margin-top: 16px;"><strong style="font-size: 13px; color: #475569; text-transform: uppercase;">Message:</strong><div class="reason-box">${message}</div></div>` : ''}
                     </div>
-                    <div class="footer">Sent securely from GoRido Mobility Platform • Notification for ${adminEmail}</div>
+                    <div class="footer">Sent securely from GoRido Premium Cabs • Notification for ${adminEmail}</div>
                 </div>
             </body>
             </html>
@@ -164,11 +164,11 @@ export const sendBookingConfirmationEmail = async ({ booking, customerEmail }) =
                             </tr>
                             <tr>
                                 <td class="info-label">Payment Method:</td>
-                                <td class="info-val">${booking.paymentMethod === 'razorpay' ? 'Paid Online' : 'Pay on Pickup (Cash / UPI to Driver)'}</td>
+                                <td class="info-val">${booking.paymentStatus === 'paid' ? 'Paid Online' : 'Online payment'}</td>
                             </tr>
                             <tr>
                                 <td class="info-label">Payment Status:</td>
-                                <td class="info-val" style="color: ${booking.paymentStatus === 'paid' ? '#16a34a' : '#d97706'};">${booking.paymentStatus === 'paid' ? 'PAID' : 'PAY ON PICKUP'}</td>
+                                <td class="info-val" style="color: ${booking.paymentStatus === 'paid' ? '#16a34a' : '#d97706'};">${booking.paymentStatus === 'paid' ? 'PAID' : 'PAYMENT PENDING'}</td>
                             </tr>
                             <tr>
                                 <td class="info-label">Total Amount:</td>
@@ -187,7 +187,7 @@ export const sendBookingConfirmationEmail = async ({ booking, customerEmail }) =
                         </div>
                     </div>
                     <div class="footer">
-                        GoRido Mobility Services • Pan-India Executive Driver Services • +91 9873041678
+                        GoRido Premium Cabs • Serving across India in 100+ cities • +91 9873041678
                     </div>
                 </div>
             </body>
@@ -417,7 +417,7 @@ export const sendCustomerEnquiryNotificationEmail = async ({ firstName, lastName
                         </div>
                     </div>
                     <div class="footer">
-                        Notification sent to ${adminEmail} • GoRido Mobility Platform
+                        Notification sent to ${adminEmail} • GoRido Premium Cabs
                     </div>
                 </div>
             </body>

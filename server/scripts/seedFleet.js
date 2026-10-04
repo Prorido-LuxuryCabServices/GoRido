@@ -13,367 +13,367 @@ const __dirname = path.dirname(__filename);
 export const vehicleAssets = {
     "hyundai aura": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/HyundaiAura.png",
-        product_url: "https://www.prorido.com/product/hyundai-aura/",
+        product_url: "",
         luggage: "2 medium + 2 small"
     },
     "hyundai amaze": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/HyundaiAmaze.png",
-        product_url: "https://www.prorido.com/product/honda-amaze/",
+        product_url: "",
         luggage: "2 medium + 2 small"
     },
     "toyota etios": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaEtios_F3VQ.webp",
-        product_url: "https://www.prorido.com/product/toyota-etios/",
+        product_url: "",
         luggage: "2 medium + 2 small"
     },
     "swift dzire": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/SwiftDzire.webp",
-        product_url: "https://www.prorido.com/product/swift-dzire/",
+        product_url: "",
         luggage: "2 medium + 2 small"
     },
     "hyundai accent": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/HyundaiAccent.png",
-        product_url: "https://www.prorido.com/product/hyundai-accent/",
+        product_url: "",
         luggage: "2 medium + 2 small"
     },
     "maruti suzuki ertiga": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MarutiSuzukiErtiga.webp",
-        product_url: "https://www.prorido.com/product/maruti-suzuki-ertiga/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "kia carens": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/KiaCarens.png",
-        product_url: "https://www.prorido.com/product/kia-carens/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "toyota urban crusader": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Toyota-Urban-Crusader_F3QV-1.png",
-        product_url: "https://www.prorido.com/product/toyota-urban-crusader/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "toyota innova": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaInnova.webp",
-        product_url: "https://www.prorido.com/product/toyota-innova/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "honda city": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/HondaCity.png",
-        product_url: "https://www.prorido.com/product/honda-city/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "maruti ciaz": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MarutiCiaz.webp",
-        product_url: "https://www.prorido.com/product/maruti-ciaz/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "toyota innova crysta": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaInnovaCrysta.webp",
-        product_url: "https://www.prorido.com/product/toyota-innova-crysta/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mg zs": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MG_ZS.png",
-        product_url: "https://www.prorido.com/product/mg-zs/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "hyundai kona": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/HyundaiKona_F3QV-1.png",
-        product_url: "https://www.prorido.com/product/hyundai-kona/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "byd ev suv": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BYD_EV_SUV.png",
-        product_url: "https://www.prorido.com/product/byd-ev-suv/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "toyota hycross": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaHycross.png",
-        product_url: "https://www.prorido.com/product/toyota-hycross/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "maruti suzuki invicto": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MarutiSuzukiInvicto.webp",
-        product_url: "https://www.prorido.com/product/maruti-suzuki-invicto/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "toyota camry": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaCamry_F3VQ.webp",
-        product_url: "https://www.prorido.com/product/toyota-camry/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "toyota fortuner": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaCorolla_F3VQ.webp",
-        product_url: "https://www.prorido.com/product/toyota-fortuner/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "kia carnival": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/KiaCarnival.png",
-        product_url: "https://www.prorido.com/product/kia-carnival/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mini cooper countrymen": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Mini_Cooper_Countrymen.png",
-        product_url: "https://www.prorido.com/product/mini-cooper-countrymen/",
+        product_url: "",
         luggage: "2 medium + 2 small"
     },
     "toyota vip commuter": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaVipCommuter.webp",
-        product_url: "https://www.prorido.com/product/toyota-vip-commuter/",
+        product_url: "",
         luggage: "5 medium + 5 small"
     },
     "mini cooper s convertible": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Mini_Cooper_S_Countrymen_Convertible.png",
-        product_url: "https://www.prorido.com/product/mini-cooper-s-countrymen-convertible/",
+        product_url: "",
         luggage: "2 small"
     },
     "bmw 5 series": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMW5Series-1.png",
-        product_url: "https://www.prorido.com/product/bmw-5-series/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "audi a4": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/AudiA4-1.png",
-        product_url: "https://www.prorido.com/product/audi-a4/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "jaguar xf": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/JaguarXF-1.png",
-        product_url: "https://www.prorido.com/product/jaguar-xf/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "mercedes e class": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesEClass-1.png",
-        product_url: "https://www.prorido.com/product/mercedes-e-class/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "lexus es 300h": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Lexus-ES-300H_F3QVView-1.png",
-        product_url: "https://www.prorido.com/product/lexus-es-300h/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "volvo s60": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/VOLVO-S60_F3QV-1.png",
-        product_url: "https://www.prorido.com/product/volvo-s60/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "bmw i4": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMW_i4__electric.png",
-        product_url: "https://www.prorido.com/product/bmw-i4-electric/",
+        product_url: "",
         luggage: "2 medium + 2 small"
     },
     "bmw ix": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMW_iX__electric.png",
-        product_url: "https://www.prorido.com/product/bmw-ix-electric/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "mercedes c 300 cabriolet": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Mercedes-C-300-Cabriolet_F3QV-1.png",
-        product_url: "https://www.prorido.com/product/mercedes-c-300-cabriolet/",
+        product_url: "",
         luggage: "2 medium + 1 small"
     },
     "maserati quattroporte": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MaseratiQuattroporte.png",
-        product_url: "https://www.prorido.com/product/maserati-quattroporte/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "mercedes v class": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png",
-        product_url: "https://www.prorido.com/product/mercedes-v-class/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mercedes s class": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesSclass.webp",
-        product_url: "https://www.prorido.com/product/mercedes-s-class/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "bmw 7 series": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMW_7S.png",
-        product_url: "https://www.prorido.com/product/bmw-7-series/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "mercedes gls 350": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesGLS350.webp",
-        product_url: "https://www.prorido.com/product/mercedes-gls-suv/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "bmw x5": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMW_X5.png",
-        product_url: "https://www.prorido.com/product/bmw-x5/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "mercedes eqs s": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesEQS-1.png",
-        product_url: "https://www.prorido.com/product/mercedes-eqs-s/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "bmw i7 ev": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMW_i7_EV.png",
-        product_url: "https://www.prorido.com/product/bmw-ev/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "land cruiser v8": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/LandCruiserV8.webp",
-        product_url: "https://www.prorido.com/product/land-cruiser-v8/",
+        product_url: "",
         luggage: "5 medium + 5 small"
     },
     "audi q8": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/AudiQ8.png",
-        product_url: "https://www.prorido.com/product/audi-q8/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "bmw x7": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMWX7.png",
-        product_url: "https://www.prorido.com/product/bmw-x7/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mg cyberster": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MGCyberster.png",
-        product_url: "https://www.prorido.com/product/mg-cyberster/",
+        product_url: "",
         luggage: "2 small"
     },
     "porshe 718 cayman": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png",
-        product_url: "https://www.prorido.com/product/porshe-718-cayman/",
+        product_url: "",
         luggage: "2 small"
     },
     "toyota vellfire": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaVellfire.webp",
-        product_url: "https://www.prorido.com/product/toyota-vellfire/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mg m9": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MGM9_F3QV.png",
-        product_url: "https://www.prorido.com/product/mg-m9/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mercedes gls 450": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesGLS450.png",
-        product_url: "https://www.prorido.com/product/mercedes-gls-450/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mercedes benz maybach": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesBenzMaybach.png",
-        product_url: "https://www.prorido.com/product/mercedes-benz-maybach/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "land rover defender": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/LandRoverDefender.webp",
-        product_url: "https://www.prorido.com/product/land-rover-defender/",
+        product_url: "",
         luggage: "5 medium + 4 small"
     },
     "toyota alphard": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaAlphard.webp",
-        product_url: "https://www.prorido.com/product/toyota-alphard/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "range rover sport": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/RangeRoverSport.webp",
-        product_url: "https://www.prorido.com/product/range-rover-sport/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "range rover velar": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/RangeRoverVelar.webp",
-        product_url: "https://www.prorido.com/product/range-rover-velar/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "mercedes g 400 wagon": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesG400Wagon.png",
-        product_url: "https://www.prorido.com/product/mercedes-g-wagon-400/",
+        product_url: "",
         luggage: "4 medium + 4 small"
     },
     "range rover evoque": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/RangeRoverEvoque.webp",
-        product_url: "https://www.prorido.com/product/range-rover-evoque/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "rolls royce ghost": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/RollsRoyce.webp",
-        product_url: "https://www.prorido.com/product/rolls-royce/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "tempo traveller": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/TempoTraveller.webp",
-        product_url: "https://www.prorido.com/product/tempo-traveller/",
+        product_url: "",
         luggage: "6 medium + 6 small"
     },
     "force urbania": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ForceUrbania.png",
-        product_url: "https://www.prorido.com/product/force-urbania/",
+        product_url: "",
         luggage: "6 medium + 6 small"
     },
     "premium coach": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/PremiumCoach25Seater.png",
-        product_url: "https://www.prorido.com/product/premium-coach-25-seater/",
+        product_url: "",
         luggage: "12+ large total"
     },
     "premium bus 21 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/PremiumBus21seaterwithotilets.webp",
-        product_url: "https://www.prorido.com/product/premium-bus-21-seater/",
+        product_url: "",
         luggage: "10+ large total"
     },
     "premium bus 50 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/PremiumBus50Seater.webp",
-        product_url: "https://www.prorido.com/product/premium-bus-50-seater/",
+        product_url: "",
         luggage: "18+ large total"
     },
     "premium bus 33 sleeper": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/PremiumBus33sleeper.webp",
-        product_url: "https://www.prorido.com/product/premium-bus-33-sleeper/",
+        product_url: "",
         luggage: "15+ large total"
     },
     "sleeper coach 33 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/SleeperCoach33seater.webp",
-        product_url: "https://www.prorido.com/product/sleeper-coach-33-seater/",
+        product_url: "",
         luggage: "15+ large total"
     },
     "volvo bus 55 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Volvobus55Seater.webp",
-        product_url: "https://www.prorido.com/product/volvo-bus-55-seater/",
+        product_url: "",
         luggage: "20+ large total"
     },
     "volvo bus 52 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Volvobus52Seater.webp",
-        product_url: "https://www.prorido.com/product/volvo-bus-52-seater/",
+        product_url: "",
         luggage: "20+ large total"
     },
     "volvo bus 45 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Volvobus45Seater.webp",
-        product_url: "https://www.prorido.com/product/volvo-bus-45-seater/",
+        product_url: "",
         luggage: "18+ large total"
     },
     "premium bus 40 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/PremiumBus40Seater.webp",
-        product_url: "https://www.prorido.com/product/premium-bus-40-seater/",
+        product_url: "",
         luggage: "16+ large total"
     },
     "premium bus 45 seater": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/PremiumBus45Seater.webp",
-        product_url: "https://www.prorido.com/product/premium-bus-45-seater/",
+        product_url: "",
         luggage: "18+ large total"
     },
     "lexus lx570": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Lexus-ES-300H_F3QVView-1.png",
-        product_url: "https://www.prorido.com/product/lexus-lx570/",
+        product_url: "",
         luggage: "4 medium + 3 small"
     },
     "bentley": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/RollsRoyce.webp",
-        product_url: "https://www.prorido.com/product/bentley-flying-spur/",
+        product_url: "",
         luggage: "3 medium + 3 small"
     },
     "byd": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BMW_i4__electric.png",
-        product_url: "https://www.prorido.com/product/byd-ev/",
+        product_url: "",
         luggage: "3 medium + 2 small"
     },
     "olectra": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/PremiumBus40Seater.webp",
-        product_url: "https://www.prorido.com/product/olectra-x2-electric-bus/",
+        product_url: "",
         luggage: "16+ large total"
     },
     "scania": {
         image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Volvobus55Seater.webp",
-        product_url: "https://www.prorido.com/product/scania-luxury-coach/",
+        product_url: "",
         luggage: "20+ large total"
     }
 };

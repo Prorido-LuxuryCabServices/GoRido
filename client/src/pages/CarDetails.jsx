@@ -31,7 +31,7 @@ import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';
 import AvailabilityCalendar14Days from '../components/AvailabilityCalendar14Days';
-import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags } from '../data/carUsp';
+import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
 
 const SEGMENT_ICONS = {
   all: Layers,
@@ -62,7 +62,7 @@ const CarDetails = () => {
   if (!car) return <Loader />;
 
   const specifications = [
-    { icon: Users, label: `${car.seating_capacity || 4} Passenger Seats` },
+    { icon: Users, label: `${getSeatLabel(car)} Seats` },
     { icon: Briefcase, label: `${getCarLuggageBags(car)} Luggage Bags` },
     { icon: ShieldCheck, label: 'Verified Driver' },
     { icon: CheckCircle2, label: 'Clean AC Fleet' },
@@ -261,7 +261,7 @@ const CarDetails = () => {
               <span className="text-xs font-bold text-gray-400 uppercase">Fares for this car</span>
               <div className="flex items-baseline justify-between mt-2">
                 <div>
-                  <span className="text-[11px] text-gray-400 block">Airport (50 km / 2 hrs)</span>
+                  <span className="text-[11px] text-gray-400 block">Airport (up to 50 km or 2 hrs)</span>
                   <p className="text-2xl sm:text-3xl font-extrabold text-gray-900">
                     {currency}{car.airport_base_price || (car.category === 'Sedan' ? 2985 : car.category === 'SUV' ? 3485 : 4285)}
                   </p>
@@ -295,8 +295,8 @@ const CarDetails = () => {
                   className="w-full rounded-xl border border-borderColor bg-white px-3.5 py-2.5 text-sm text-gray-800 outline-none focus:border-primary font-medium"
                 >
                   <option value="outstation_roundtrip">🔄 Outstation Round-Trip (Min 300 km/day)</option>
-                  <option value="airport_transfer">✈️ Airport Transfer (50 km / 2 hrs)</option>
-                  <option value="local_hourly">⏱️ Hourly City Rental (8, 10 or 12 hrs)</option>
+                  <option value="airport_transfer">✈️ Airport Transfer (up to 50 km or 2 hrs)</option>
+                  <option value="local_hourly">⏱️ Hourly City Rental (up to 8 hrs, up to 12 hrs or full day)</option>
                 </select>
               </div>
 
@@ -348,7 +348,7 @@ const CarDetails = () => {
             </a>
 
             <p className="mt-3 text-center text-xs text-gray-400">
-              Pay online, or pay the driver at pickup
+              Pay online, securely
             </p>
           </ScrollBlurReveal>
         </div>

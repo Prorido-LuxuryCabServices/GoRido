@@ -31,7 +31,7 @@ export const FLEET_SEGMENTS = [
     fleetModels: 'Dzire, Amaze, Etios, Aura, Ertiga, Carens, Honda City',
     startingPerKm: 18,
     idealFor: 'Airport runs, family trips and daily travel',
-    highlights: ['Lowest per-km rate', 'AC car', 'Verified driver', 'Room for 2 to 3 bags'],
+    highlights: ['Budget per-km rate', 'AC car', 'Verified driver', 'Room for 2 to 3 bags'],
   },
   {
     id: 'premium',
@@ -76,7 +76,7 @@ export const FLEET_SEGMENTS = [
     fleetModels: 'Tempo Traveller (9 to 19 seats), Force Urbania, Kia Carnival',
     startingPerKm: 35,
     idealFor: 'Group trips, pilgrimages and weddings',
-    highlights: ['8 to 18 seats', 'Pushback seats', 'Room for everyone’s bags', 'One driver, one bill'],
+    highlights: ['8 to 18 seats', 'Pushback seats', 'Room for 6 to 10 bags', 'One driver, one bill'],
   },
   {
     id: 'luxury-coach',

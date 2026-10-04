@@ -34,7 +34,7 @@ const FeaturedSection = () => {
  >
  <FeaturedFleetPattern />
  <ScrollBlurReveal duration={0.7} yOffset={24} blur="10px">
- <Title title='Pick your cab' subTitle='From an economy sedan to a Tempo Traveller: seats, bags and the per-km rate on every card.'/>
+ <Title title='Top 6 Cabs, Budget to Premium' subTitle='From an economy sedan to a Tempo Traveller: seats, bags and the per-km rate on every card.'/>
  </ScrollBlurReveal>
 
  {/* One car from each tier, cheapest first; swipe sideways on phones */}

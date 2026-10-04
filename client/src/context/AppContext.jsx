@@ -37,7 +37,7 @@ export const AppProvider = ({ children }) => {
         customerEmail: '',
         additionalRequirements: '',
         couponCode: '',
-        paymentMethod: 'pay_on_pickup'
+        paymentMethod: 'online'
     });
 
     const [cars, setCars] = useState([]);

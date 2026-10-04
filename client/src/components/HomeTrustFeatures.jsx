@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import AnimatedCounter from './AnimatedCounter';
+import { FLEET_RATES } from '../data/fleetRates';
+import { ALL_ROUTES } from '../data/routeCatalog';
 import PaymentLogosStrip from './PaymentLogos';
 import { ScrollBlurReveal, BlurRevealItem } from './animations/ScrollBlurReveal';
 import { StatsCounterPattern } from './ContextualBgPatterns';
@@ -19,8 +21,12 @@ import {
 const STATS = [
  { end: 100, suffix: '+', label: 'Cities served' },
  { end: 100, suffix: '+', label: 'Airports covered' },
+ { end: ALL_ROUTES.length, label: 'Intercity routes with fares' },
+ { end: Math.floor(FLEET_RATES.length / 10) * 10, suffix: '+', label: 'Vehicle models' },
+ { end: 8, label: 'Fleet segments' },
  { end: 18, prefix: '₹', suffix: '/km', label: 'Sedan outstation rate' },
- { end: 24, suffix: 'x7', label: 'WhatsApp booking help' },
+ { end: 6, suffix: ' hrs', label: 'Driver details before the trip' },
+ { end: 24, suffix: '/7', label: 'WhatsApp support' },
 ];
 
 // Practical, measurable promises only: each one is something the booking flow actually does
@@ -31,18 +37,18 @@ const USPS = [
  icon: Scale,
  },
  {
- title: 'Fare fixed once you book',
+ title: 'Fare locked once you confirm reservation',
  desc: 'No surge for rain or rush hour. Tolls, permits and parking are paid at actuals, with receipts.',
  icon: ShieldCheck,
  },
  {
- title: 'Driver details before pickup',
- desc: "Once your driver is assigned, you get their name, mobile number and car number before the trip starts.",
+ title: 'Driver details 6 hours prior to the trip',
+ desc: "You get the driver's name, mobile number and car number on WhatsApp 6 hours before the trip.",
  icon: Clock,
  },
  {
- title: 'Pay the driver or pay online',
- desc: 'Pay cash or UPI to the driver at pickup, or pay online by UPI, card or NetBanking.',
+ title: 'Pay online, securely',
+ desc: 'Pay by credit or debit card, UPI or NetBanking when you confirm your booking.',
  icon: Wallet,
  logos: true,
  },
@@ -52,7 +58,7 @@ const USPS = [
  icon: ReceiptText,
  },
  {
- title: 'Real people on WhatsApp, 24x7',
+ title: '24/7 WhatsApp support',
  desc: 'Message us to book, change a trip or ask about a fare, day or night.',
  icon: MessageCircle,
  },
@@ -69,21 +75,21 @@ const HomeTrustFeatures = () => {
  <span>Why GoRido</span>
  </div>
  <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
- A cab with driver, at a fair and clear price
+ A cab with driver, at a fair price and transparent pricing
  </h2>
  <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
- No frills and no confusion: a clean car, a verified driver and a fare you can check line by line.
+ No frills and no confusion: a clean car, a verified driver and a transparent fare.
  </p>
  </ScrollBlurReveal>
 
  {/* Measurable numbers */}
- <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
+ <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-center">
  {STATS.map((stat, i) => (
  <BlurRevealItem
  key={stat.label}
  index={i}
  stagger={0.06}
- className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs"
+ className="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs"
  >
  <div className="text-2xl sm:text-3xl font-extrabold text-[#1D61F2] tracking-tight">
  <AnimatedCounter end={stat.end} prefix={stat.prefix || ''} suffix={stat.suffix} duration={1400} />

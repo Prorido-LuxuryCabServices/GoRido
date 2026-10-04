@@ -109,7 +109,7 @@ const ManageServices = () => {
     <div className="px-4 py-8 md:px-10 w-full min-h-screen bg-light/20">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <Title
-          title="Manage Mobility Services"
+          title="Manage Services"
           subTitle="Configure GoRido service offerings, package descriptions, starting tariffs, and active availability."
         />
         <button
@@ -184,7 +184,7 @@ const ManageServices = () => {
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-borderColor max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-borderColor/60 pb-3">
               <h3 className="text-xl font-bold text-gray-900">
-                {editingService ? 'Edit Mobility Service' : 'Add New Service'}
+                {editingService ? 'Edit Service' : 'Add New Service'}
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
@@ -230,7 +230,7 @@ const ManageServices = () => {
                     <option value="outstation_roundtrip">Outstation Round-Trip</option>
                     <option value="local_hourly">Local Hourly Rental</option>
                     <option value="airport_transfer">Airport Transfer</option>
-                    <option value="corporate">Corporate Mobility</option>
+                    <option value="corporate">Corporate</option>
                     <option value="wedding">Weddings & Events</option>
                   </select>
                 </div>

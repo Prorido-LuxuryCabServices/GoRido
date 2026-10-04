@@ -836,7 +836,7 @@ export const createManualBooking = async (req, res) => {
             vendorCompany = "",
             vendorPhone = "",
             paymentStatus = "pending",
-            paymentMethod = "pay_on_pickup",
+            paymentMethod = "offline",
             notes = ""
         } = req.body;
 
@@ -928,7 +928,7 @@ export const createManualBooking = async (req, res) => {
             status: "confirmed",
             paymentStatus: paymentStatus || "pending",
             source: "admin",
-            paymentMethod: paymentMethod || "pay_on_pickup",
+            paymentMethod: paymentMethod || "offline",
             driverName: driverName.trim(),
             driverPhone: driverPhone.trim(),
             vehicleNumber: (vehicleNumber || "").trim().toUpperCase(),

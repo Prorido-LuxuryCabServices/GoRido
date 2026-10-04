@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Briefcase, Clock, MessageCircle, Plane, Users } from 'lucide-react';
+import { ArrowRight, Briefcase, Clock, MessageCircle, Users } from 'lucide-react';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import LocationMap from '../components/LocationMap';
+import { mapsSearchUrl } from '../utils/mapsLinks';
 import NotFound from './NotFound';
 import { AIRPORTS_BY_STATE, airportPath, findAirport } from '../data/airportPages';
 import { cityName, cityPagePath, roundTripDays, routesFrom } from '../data/routeCatalog';
@@ -24,18 +26,13 @@ const AirportPage = () => {
     { name: 'Airports', url: '/airports' },
     { name: `${city} (${airport.code})`, url: airportPath(airport.code) },
   ];
-  const charges = [
-    ['Airport entry fee', airport.entryFee],
-    ['Parking (first 30 min)', airport.parking],
-    ['Toll on the way', airport.toll],
-  ].filter(([, v]) => v);
   const routes = airport.cityKey ? routesFrom(airport.cityKey).slice(0, 6) : [];
   const sameState = (AIRPORTS_BY_STATE[state] || []).filter((a) => a.code !== airport.code);
 
   const faqs = [
     {
       q: `How much is a cab from ${city} airport?`,
-      a: `A sedan costs ${inr(SEDAN.airport)} for a pickup or drop at ${name}, covering ${AIRPORT_INCLUDED.label}. Extra kilometres are charged at ${inr(SEDAN.perKm)}/km. Airport parking and tolls are added at actuals.`,
+      a: `A sedan costs ${inr(SEDAN.airport)} for a pickup or drop at ${name}, covering ${AIRPORT_INCLUDED.label}. Extra kilometres are charged at ${inr(SEDAN.perKm)}/km. Airport parking and tolls are added at actuals on the next screen.`,
     },
     {
       q: 'What happens if my flight is late?',
@@ -45,17 +42,28 @@ const AirportPage = () => {
     },
     {
       q: 'When do I get the driver details?',
-      a: "You get the driver's name, mobile number and car number before the pickup.",
+      a: "You get the driver's name, mobile number and car number 6 hours before the trip.",
     },
   ];
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
+    '@graph': [
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+      {
+        '@type': 'Airport',
+        name,
+        iataCode: airport.code,
+        address: { '@type': 'PostalAddress', addressLocality: city, addressRegion: state, addressCountry: 'IN' },
+        hasMap: mapsSearchUrl(`${name}, ${city}, ${state}, India`),
+      },
+    ],
   };
 
   return (
@@ -77,7 +85,7 @@ const AirportPage = () => {
         </h1>
         <p className="mt-2 text-sm sm:text-base text-gray-600">{name}</p>
         <p className="mt-3 max-w-2xl text-sm sm:text-base text-gray-600">
-          Pickup from or drop to the airport at one flat fare covering {AIRPORT_INCLUDED.label}. You get the driver's details before pickup.
+          Pickup from or drop to the airport at one flat fare covering {AIRPORT_INCLUDED.label}. You get the driver's details 6 hours before pickup.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -128,24 +136,11 @@ const AirportPage = () => {
 
       <section className="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-borderColor bg-white p-5">
-            <h2 className="flex items-center gap-2 font-extrabold text-gray-900">
-              <Plane size={18} className="text-primary" /> Airport charges
-            </h2>
-            <p className="mt-1 text-xs text-gray-500">Paid at actuals and shown as separate lines on your bill.</p>
-            {charges.length > 0 ? (
-              <dl className="mt-3 divide-y divide-slate-100 text-sm">
-                {charges.map(([k, v]) => (
-                  <div key={k} className="flex justify-between py-2">
-                    <dt className="text-gray-600">{k}</dt>
-                    <dd className="font-semibold text-gray-900">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="mt-3 text-sm text-gray-600">No separate entry fee or parking charge for pickups at this airport.</p>
-            )}
-          </div>
+          <LocationMap
+            title={`${city} airport on the map`}
+            address={`${name} (${airport.code}), ${city}, ${state}, India`}
+            query={`${name}, ${city}, ${state}, India`}
+          />
           <div className="rounded-2xl border border-borderColor bg-white p-5">
             <h2 className="flex items-center gap-2 font-extrabold text-gray-900">
               <Clock size={18} className="text-primary" /> Pickup details
@@ -162,7 +157,7 @@ const AirportPage = () => {
                 </li>
               )}
               <li>Share your flight number so the pickup is planned around your landing.</li>
-              <li>Driver name, mobile and car number reach you before pickup.</li>
+              <li>Driver name, mobile and car number reach you 6 hours before pickup.</li>
             </ul>
           </div>
         </div>

@@ -8,7 +8,9 @@ const couponSchema = new mongoose.Schema({
     minBookingAmount: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },
     description: { type: String, default: "" },
-    expiresAt: { type: Date }
+    expiresAt: { type: Date },
+    // Only coupons marked public (with an end date) are announced, with a countdown, on the homepage
+    isPublic: { type: Boolean, default: false }
 }, { timestamps: true });
 
 const Coupon = mongoose.model("Coupon", couponSchema);

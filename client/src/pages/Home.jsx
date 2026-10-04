@@ -10,6 +10,7 @@ import ServiceCards from '../components/ServiceCards';
 import PopularRoutesAirports from '../components/PopularRoutesAirports';
 import Testimonial from '../components/Testimonial';
 import HomeFaqSection from '../components/HomeFaqSection';
+import LiveOfferStrip from '../components/LiveOfferStrip';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
@@ -48,7 +49,7 @@ const Home = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "AutoRental",
-    "name": "GoRido",
+    "name": "GoRido Premium Cabs",
     "image": "https://gorido.in/favicon.svg",
     "url": "https://gorido.in",
  "telephone": "+919873041678",
@@ -63,8 +64,8 @@ const Home = () => {
  return (
  <main className="overflow-x-clip">
  <SEO
- title="GoRido | Cab with Driver for Outstation, Airport & Hourly Trips"
- description="Outstation round trips from ₹18/km, airport cabs and 8-hour city packages with a verified driver in 100+ cities. See the full fare breakup before you book."
+ title="GoRido Premium Cabs | Book Outstation Cabs, Airport Taxi & Car Rental with Driver"
+ description="Book outstation cabs from ₹18/km, airport taxi and hourly car rental with a verified driver. Serving across India in 100+ cities with a transparent fare before you pay."
  schema={schema}
  />
 
@@ -73,6 +74,9 @@ const Home = () => {
 
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
+
+ {/* Real numbers only: bookings in the last 24 hours and a live offer countdown (hidden when there is nothing real to show) */}
+ <LiveOfferStrip />
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />
@@ -240,15 +244,15 @@ const Home = () => {
  </div>
  </BlurRevealItem>
 
- {/* Card 3: Clear GST & Toll Bills */}
+ {/* Card 3: Transparent billing */}
  <BlurRevealItem index={2} className="flex items-start gap-4 p-4 sm:p-4.5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-amber-200/50 transition-all">
  <div className="w-11 h-11 rounded-2xl bg-amber-100/80 flex items-center justify-center shrink-0 text-amber-600 ">
  <FileText size={20} className="stroke-[2.2]" />
  </div>
  <div>
- <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Clear GST &amp; Toll Bills</h3>
+ <h3 className="font-bold text-slate-900 text-sm sm:text-[15px] tracking-tight">Transparent billing</h3>
  <p className="text-xs sm:text-[13px] text-slate-500 mt-1 leading-relaxed">
- Tolls, state taxes, and GST bills are clearly listed so you always know what you are paying for.
+ Every line of your bill is listed, so you always know what you are paying for.
  </p>
  </div>
  </BlurRevealItem>

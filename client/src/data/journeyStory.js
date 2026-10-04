@@ -9,7 +9,7 @@ export const JOURNEY_CHAPTERS = [
     label: 'Pickup',
     title: 'Your Driver Arrives',
     badgeIcon: '🟢',
-    badge: 'Verified driver • Car number shared before pickup',
+    badge: 'Verified driver • Car number shared 6 hours before',
     heading: 'A Clean Car And A Polite Driver At Your Door',
     description:
       "You get the driver's name, mobile number and car number before the trip. He arrives in uniform, greets the family and loads the bags.",

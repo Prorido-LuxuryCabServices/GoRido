@@ -1,4 +1,4 @@
-// GST home-state logic for GoRido Mobility Solutions Pvt. Ltd.
+// GST home-state logic for GoRido Premium Cabs
 // Per founder confirmation: registered home state is Uttarakhand.
 // Rule: service inside the home state -> CGST + SGST. Service outside it -> IGST.
 // NOTE: COMPANY_GSTIN / COMPANY_ADDRESS should be set as real env vars for the

@@ -97,10 +97,10 @@ const AvailabilityCalendar14Days = ({
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
           <CalendarIcon size={14} className="text-primary" />
-          <span>Next 14 Days Availability</span>
+          <span>Available</span>
         </span>
         <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">
-          Live Status
+          Available
         </span>
       </div>
 

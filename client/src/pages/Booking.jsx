@@ -4,6 +4,8 @@ import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
 import { Search, LocateFixed, Plane as LucidePlane, ChevronDown, ArrowLeftRight, X, CreditCard, ShieldCheck, CheckCircle } from 'lucide-react';
 import PaymentLogosStrip from '../components/PaymentLogos';
+import { lookupFlightTimes } from '../utils/flightLookup';
+import LiveOfferStrip from '../components/LiveOfferStrip';
 import { useAppContext } from '../context/AppContext';
 import { allAirportsData } from '../data/airportsData';
 import SEO from '../components/SEO';
@@ -110,7 +112,7 @@ const Icons = {
 
 const SERVICE_TOOLTIPS = {
   outstation_roundtrip: 'Round-trip intercity cab travel with fixed daily km allowances, doorstep pickup, and verified driver.',
-  airport_transfer: 'Dedicated point-to-point airport transfers with real-time flight delay tracking and zero surge fees.',
+  airport_transfer: 'Airport pickups and drops at one flat fare up to 50 km or 2 hours, planned around your flight, with no surge.',
   local_hourly: 'Book a car + driver by the hour for shopping, meetings, or errands within your city. Driver stays on standby.',
 };
 
@@ -136,11 +138,11 @@ const popularCities = [
  "Chandigarh", "Jaipur", "Agra", "Mumbai", "Pune", "Bengaluru", "Hyderabad"
 ];
 
-// The client's rate sheet has three city packages: 8/80, 10/100 and 12/120
+// City packages: up to 8 hours, up to 12 hours, or the full day
 const hourlyPackages = [
- { id: '8hr80km', label: '8 Hours / 80 KM', hours: 8, km: 80, desc: 'A working day in the city' },
- { id: '10hr100km', label: '10 Hours / 100 KM', hours: 10, km: 100, desc: 'A long day with more stops' },
- { id: '12hr120km', label: '12 Hours / 120 KM', hours: 12, km: 120, desc: 'Weddings, events and late evenings' }
+ { id: '8hr80km', label: 'Up to 8 Hours / 80 KM', hours: 8, km: 80, desc: 'A working day in the city' },
+ { id: '12hr120km', label: 'Up to 12 Hours / 120 KM', hours: 12, km: 120, desc: 'Weddings, events and late evenings' },
+ { id: 'fullday300km', label: 'Full Day / 300 KM', hours: 24, km: 300, desc: 'The whole day, with room for more stops' }
 ];
 
 const TIME_SLOTS = [
@@ -421,10 +423,10 @@ const Booking = () => {
  const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
  const [customerEmail, setCustomerEmail] = useState(user?.email || '');
  const [flightNumber, setFlightNumber] = useState('');
+ const [flightNote, setFlightNote] = useState('');
  const [driverNotes, setDriverNotes] = useState('');
  const [couponCode, setCouponCode] = useState('');
  const [appliedCoupon, setAppliedCoupon] = useState(null);
- const [paymentMethod, setPaymentMethod] = useState('pay_on_pickup');
  const [selectedGateway, setSelectedGateway] = useState('razorpay');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
  const [isSubmitting, setIsSubmitting] = useState(false);
@@ -574,7 +576,7 @@ const Booking = () => {
         tierId: 'standard',
         name: 'Sedan',
         models: 'Amaze, City, Ciaz, Dzire or equivalent',
-        seats: '4 passengers',
+        seats: '4+1 seats',
         maxSeats: 4,
         luggage: '2-3 bags',
         ac: 'AC',
@@ -589,7 +591,7 @@ const Booking = () => {
         tierId: 'premium',
         name: 'SUV / MUV',
         models: 'Fortuner, Camry, Kia Carnival, Hycross or equivalent',
-        seats: '6-7 passengers',
+        seats: '6+1 / 7+1 seats',
         maxSeats: 7,
         luggage: '4-5 bags',
         ac: 'AC with rear vents',
@@ -604,7 +606,7 @@ const Booking = () => {
         tierId: 'electric-ev',
         name: 'Electric Car',
         models: 'BYD EV, BMW i4 / i7 / iX, Mercedes EQS S or equivalent',
-        seats: '4-5 passengers',
+        seats: '4+1 seats',
         maxSeats: 5,
         luggage: '3 bags',
         ac: 'AC',
@@ -649,7 +651,7 @@ const Booking = () => {
         tierId: 'executive-luxury',
         name: 'Premium Sedan / SUV',
         models: 'Mercedes S/E Class, GLE/GLS, BMW X7/X5 or equivalent',
-        seats: '4-5 passengers',
+        seats: '4+1 seats',
         maxSeats: 5,
         luggage: '3 bags',
         ac: 'Climate control',
@@ -664,7 +666,7 @@ const Booking = () => {
         tierId: 'mid-luxury',
         name: 'Luxury Sedan / SUV',
         models: 'Maybach, Range Rovers, G Wagon, Defender or equivalent',
-        seats: '4-5 passengers',
+        seats: '4+1 seats',
         maxSeats: 5,
         luggage: '4 bags',
         ac: 'Climate control',
@@ -679,7 +681,7 @@ const Booking = () => {
         tierId: 'ultra-luxury',
         name: 'Ultra Luxury Sedan / SUV',
         models: 'Rolls Royce, Lexus LX570, Bentley or equivalent',
-        seats: '4 passengers',
+        seats: '4+1 seats',
         maxSeats: 4,
         luggage: '3-4 bags',
         ac: 'Climate control',
@@ -1055,8 +1057,8 @@ const Booking = () => {
       }
 
       const finalPrice = getFinalPrice();
-      const chosenMethod = paymentMethod === 'online' ? selectedGateway : 'pay_on_pickup';
-      const chosenGateway = paymentMethod === 'online' ? selectedGateway : 'none';
+      const chosenMethod = selectedGateway;
+      const chosenGateway = selectedGateway;
 
       const payload = {
         car: selectedCar?._id || cars[0]?._id,
@@ -1086,13 +1088,8 @@ const Booking = () => {
 
       const bookingId = data.bookingId;
 
-      if (paymentMethod === 'online') {
-        await handleOnlinePayment(bookingId);
-        navigate(`/booking-confirmation/${bookingId}`);
-      } else {
-        toast.success('Cab booked successfully!');
-        navigate(`/booking-confirmation/${bookingId}`);
-      }
+      await handleOnlinePayment(bookingId);
+      navigate(`/booking-confirmation/${bookingId}`);
     } catch (err) {
       console.error('Booking submission error:', err);
       toast.error(err.response?.data?.message || err.message || 'Network error occurred');
@@ -1101,25 +1098,38 @@ const Booking = () => {
     }
   };
 
+  // Flight number -> date and time (works when the server has a flight-data key; otherwise stays manual)
+  const handleFlightLookup = async () => {
+    if (!flightNumber.trim()) return;
+    const hit = await lookupFlightTimes(axios, flightNumber, pickupDate, airportTripType === 'airport_drop' ? 'drop' : 'pickup');
+    if (!hit) return;
+    // Round up to the next half hour slot the form offers (never past 11:30 PM)
+    const [hh, mm] = hit.time.split(':').map(Number);
+    const mins = Math.min(23 * 60 + 30, Math.ceil((hh * 60 + mm) / 30) * 30);
+    const h24 = Math.floor(mins / 60);
+    const slot = `${String(h24 % 12 || 12).padStart(2, '0')}:${mins % 60 === 0 ? '00' : '30'} ${h24 >= 12 ? 'PM' : 'AM'}`;
+    setPickupDate(hit.date);
+    setPickupTime(slot);
+    setFlightNote(`${hit.label}. Date and time filled in.`);
+  };
+
   const confirmBtnText = () => {
-    if (isSubmitting) {
-      return paymentMethod === 'online' ? 'Opening secure payment...' : 'Securing Your Driver...';
-    }
-    if (paymentMethod === 'online') {
-      return `Pay Online (UPI / Card) • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
-    }
-    return `Confirm Ride • ${currency}${getFinalPrice().toLocaleString('en-IN')} (Pay on Pickup)`;
+    if (isSubmitting) return 'Opening secure payment...';
+    return `Pay Online (UPI / Card) • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
   };
 
  return (
  <main className="relative overflow-hidden min-h-screen bg-[#F8FAFC] pt-6 sm:pt-8 pb-24 sm:pb-12 px-3 sm:px-6 lg:px-8 transition-colors duration-200">
  <DispatchBookingPattern />
  <SEO
- title="Book Cab Online | Transparent Fares - GoRido"
- description="Book airport cabs, outstation round-trip cabs, and hourly rentals with transparent fixed fares. No login required. Fast 30-second confirmation."
+ title="Book a Cab Online: Outstation, Airport Taxi & Hourly | GoRido Premium Cabs"
+ description="Book airport cabs, outstation round-trip cabs, and hourly rentals with a transparent fare that is locked once you confirm your reservation."
  />
 
  <div className="max-w-6xl mx-auto space-y-5">
+
+ {/* Real offer countdown and booking count (hidden when there is nothing real to show) */}
+ <LiveOfferStrip className="rounded-2xl overflow-hidden" />
 
  {/* Top Trust & Assistance Banner */}
  <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm shadow-xs transition-colors">
@@ -1687,14 +1697,14 @@ const Booking = () => {
  <h2 className="text-base sm:text-lg font-bold text-slate-800 ">Choose Your Cab</h2>
  <p className="text-xs text-slate-500 font-normal">
  {serviceType === 'airport_transfer'
- ? 'Real-time tariff including terminal parking, FastTag toll, and flight delay tracking.'
+ ? 'One flat fare up to 50 km or 2 hours. Airport parking and tolls are added at actuals.'
  : serviceType.startsWith('outstation')
  ? `Estimated highway distance: ~${estimatedDistance} km. Tolls calculated transparently for the actual route.`
- : 'Transparent package tariff with zero advance security deposit needed.'}
+ : 'Transparent package fare, shown before you pay.'}
  </p>
  </div>
  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0 self-start sm:self-auto">
- <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>Driver details before pickup</span>
+ <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>Driver details 6 hours prior to the trip</span>
  </span>
  </div>
 
@@ -2133,7 +2143,7 @@ const Booking = () => {
  <div className="flex justify-between items-center text-slate-600">
  <span>Included Package Allowances</span>
  <span className="font-medium text-slate-800">
- {selectedPackage.hours <= 4 ? '40 KM • 4 Hours' : selectedPackage.hours <= 8 ? `${selectedCar?.city_included_km_1 || 80} KM • 8 Hours` : selectedPackage.hours <= 10 ? `${selectedCar?.city_included_km_2 || 100} KM • 10 Hours` : selectedPackage.hours <= 12 ? `${selectedCar?.city_included_km_3 || 120} KM • 12 Hours` : `${selectedCar?.city_full_day_km || 300} KM • 24 Hours`}
+ {selectedPackage.hours <= 4 ? '40 KM • 4 Hours' : selectedPackage.hours <= 8 ? `${selectedCar?.city_included_km_1 || 80} KM • 8 Hours` : selectedPackage.hours <= 12 ? `${selectedCar?.city_included_km_3 || 120} KM • 12 Hours` : `${selectedCar?.city_full_day_km || 300} KM • 24 Hours`}
  </span>
  </div>
  <div className="flex justify-between items-center text-slate-600">
@@ -2264,7 +2274,7 @@ const Booking = () => {
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-emerald-800 font-medium">
  <div className="flex items-center gap-1.5">
  <Icons.Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
- <span>Live flight delay tracking & auto time adjustment</span>
+ <span>Pickup planned around your flight time</span>
  </div>
  <div className="flex items-center gap-1.5">
  <Icons.Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -2356,8 +2366,9 @@ const Booking = () => {
  </div>
  {serviceType === 'airport_transfer' && (
  <div>
- <label className="block text-xs font-medium text-slate-700 mb-1">Flight Number (for Free Delay Tracking)</label>
- <input type="text" value={flightNumber} onChange={(e) => setFlightNumber(e.target.value)} placeholder="e.g. 6E 2134 / AI 302" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+ <label className="block text-xs font-medium text-slate-700 mb-1">Flight Number</label>
+ <input type="text" value={flightNumber} onChange={(e) => { setFlightNumber(e.target.value); setFlightNote(''); }} onBlur={handleFlightLookup} placeholder="e.g. 6E 2134 / AI 302" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
+ {flightNote && <p className="mt-1 text-[11px] font-medium text-emerald-700" role="status">{flightNote}</p>}
  </div>
  )}
  </div>
@@ -2391,53 +2402,21 @@ const Booking = () => {
                     </span>
                   </div>
 
-                  {/* Primary Method: Pay on Pickup vs Pay Online */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod('pay_on_pickup')}
-                      className={`p-3.5 rounded-xl border text-left flex flex-col cursor-pointer transition ${
-                        paymentMethod === 'pay_on_pickup'
-                          ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-400'
-                          : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/60'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                          💵 Pay to Driver on Pickup
-                        </span>
-                        {paymentMethod === 'pay_on_pickup' && (
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">Selected</span>
-                        )}
-                      </div>
-                      <span className="text-[11px] text-slate-500 mt-1 font-normal">
-                        Zero advance deposit. Pay cash or driver's UPI QR when your ride begins.
+                  {/* Payment is online only */}
+                  <div className="p-3.5 rounded-xl border border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-400 flex flex-col">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                        💳 Pay Online
                       </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => { setPaymentMethod('online'); setShowPaymentModal(true); }}
-                      className={`p-3.5 rounded-xl border text-left flex flex-col cursor-pointer transition ${
-                        paymentMethod === 'online'
-                          ? 'border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-400'
-                          : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/60'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                          💳 Pay Online Now
-                        </span>
-                        <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">GST Invoice</span>
-                      </div>
-                      <span className="text-[11px] text-slate-500 mt-1 font-normal">
-                        Pay by UPI, card or NetBanking. Refunds follow our cancellation policy.
-                      </span>
-                    </button>
+                      <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">GST Invoice</span>
+                    </div>
+                    <span className="text-[11px] text-slate-500 mt-1 font-normal">
+                      Pay by credit or debit card, UPI or NetBanking. Refunds follow our cancellation policy.
+                    </span>
                   </div>
 
                   {/* Online Payment Gateway Selection & Trust Badges */}
-                  {paymentMethod === 'online' && (
+                  {(
                     <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
@@ -2453,7 +2432,7 @@ const Booking = () => {
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-slate-700 font-medium">Selected:</span>
                           <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs">
-                            Razorpay (UPI, Cards, NetBanking)
+                            Secure online payment (Cards, UPI, NetBanking)
                           </span>
                         </div>
                         <button
@@ -2479,16 +2458,14 @@ const Booking = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full py-3.5 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 ${
-                      paymentMethod === 'online' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-emerald-600 hover:bg-emerald-700'
-                    }`}
+                    className="w-full py-3.5 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700"
                   >
                     <span>{confirmBtnText()}</span>
                     <Icons.ArrowRight className="w-4 h-4 text-white" />
                   </button>
                   <p className="text-center text-[11px] text-slate-400 mt-2 flex items-center justify-center gap-1 font-normal">
                     <Icons.Lock className="w-3 h-3 text-slate-400" />
-                    <span>Secure payment by Razorpay • Commercial cab • Verified driver</span>
+                    <span>Secure online payment • Commercial cab • Verified driver</span>
                   </p>
                 </div>
  </form>
@@ -2506,11 +2483,11 @@ const Booking = () => {
  faqs={[
  {
  q: "How soon will I receive my driver and cab details after booking?",
- a: "Once a driver is assigned, you get their name, mobile number and the car number on WhatsApp before the pickup."
+ a: "Once a driver is assigned, you get their name, mobile number and the car number on WhatsApp 6 hours before the trip."
  },
  {
- q: "Can I pay cash or UPI directly to the driver on pickup?",
- a: "Yes! You can choose 'Pay Cash/UPI to Driver on Pickup' with zero advance deposit required. Alternatively, you can pay online securely via UPI, Credit/Debit cards, or NetBanking."
+ q: "How do I pay?",
+ a: "Payment is online. Pay securely by credit or debit card (Visa, Mastercard, Amex, Diners, RuPay), UPI or NetBanking while confirming your booking."
  },
  {
  q: "What is your trip modification and cancellation policy?",
@@ -2518,7 +2495,7 @@ const Booking = () => {
  },
  {
  q: "What happens if my flight is delayed for an airport booking?",
- a: "For airport transfers, our automated dispatch software tracks your flight number in real time. We automatically adjust your driver's arrival time, and your 15-minute complimentary waiting time begins only from the actual wheel-touchdown time."
+ a: "Share your flight number when you book and the pickup is planned around your landing time. If the flight is late, message us on WhatsApp and we will tell the driver. Free waiting time after landing is included; after that, waiting is charged at the rate shown in your booking."
  },
  {
  q: "Are toll taxes, parking fees, and driver allowances included?",

@@ -317,7 +317,7 @@ const MyBookings = () => {
                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
                           isPaid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600'
                         }`}>
-                          {isPaid ? 'Paid' : 'Pay on Pickup'}
+                          {isPaid ? 'Paid' : 'Payment pending'}
                         </span>
                         {booking.flightNumber && booking.flightNumber !== 'N/A' && (
                           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
@@ -368,7 +368,7 @@ const MyBookings = () => {
                       ) : booking.status !== 'cancelled' ? (
                         <p className="text-[11px] text-gray-400 italic flex items-center gap-1">
                           <Car size={13} className="text-slate-400 shrink-0" />
-                          <span>Driver will be assigned & sent via SMS/WhatsApp before pickup.</span>
+                          <span>Driver details are sent via WhatsApp 6 hours before the trip.</span>
                         </p>
                       ) : null}
                     </div>

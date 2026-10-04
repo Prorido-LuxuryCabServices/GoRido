@@ -3,6 +3,7 @@ import crypto from "crypto";
 import Booking from "../models/Booking.js";
 import Enquiry from "../models/Enquiry.js";
 import { syncBooking } from "../services/crmSync.js";
+import { isEstimateExpired } from "../utils/estimateValidity.js";
 
 // =========================================================================
 // 1. Gateway Instances & Configuration
@@ -64,7 +65,7 @@ export const createPaymentOrder = async (req, res) => {
         }
 
         if (gateway !== "razorpay") {
-            return res.json({ success: false, message: "This payment option is not available yet. Please pay with UPI, card or NetBanking via Razorpay, or pay the driver on pickup." });
+            return res.json({ success: false, message: "This payment option is not available yet. Please pay with a card, UPI or NetBanking." });
         }
         if (booking.paymentStatus === "paid") {
             return res.json({ success: false, message: "This booking is already paid" });
@@ -116,7 +117,7 @@ export const createPaymentOrder = async (req, res) => {
             });
         } else {
             if (process.env.NODE_ENV === "production") {
-                return res.json({ success: false, message: "Online payment is temporarily unavailable. Please choose Pay on Pickup or contact us on WhatsApp." });
+                return res.json({ success: false, message: "Online payment is temporarily unavailable. Please try again shortly or contact us on WhatsApp." });
             }
             // Test Mode Fallback (development only)
             const mockOrderId = `order_test_${Date.now()}_${Math.random().toString(36).substring(7)}`;
@@ -285,6 +286,9 @@ export const createEstimatePaymentOrder = async (req, res) => {
         const enquiry = await Enquiry.findOne({ estimateToken });
         if (!enquiry) {
             return res.status(404).json({ success: false, message: "Estimate quote not found or expired" });
+        }
+        if (isEstimateExpired(enquiry)) {
+            return res.json({ success: false, message: "This estimate has expired. Please message us on WhatsApp for a fresh quote." });
         }
 
         const amountInPaise = Math.round(Number(enquiry.estimateAmount) * 100);

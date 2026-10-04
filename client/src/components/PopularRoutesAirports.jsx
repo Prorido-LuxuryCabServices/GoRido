@@ -108,7 +108,7 @@ const PopularRoutesAirports = () => {
             Top Intercity Cabs &amp; <span className="text-[#1D61F2]">Airport Transfers</span>
           </h2>
           <p className="text-slate-500 text-xs sm:text-sm md:text-base mt-2 leading-relaxed">
-            Our most booked city pairs and airport rides. Tap a route or an airport to see its page and the full fare breakup.
+            The top {ROUTES.length} intercity routes and top {airports.length} airports across India in 100+ cities. Tap one to see its page and the full fare breakup.
           </p>
         </ScrollBlurReveal>
 
@@ -118,7 +118,7 @@ const PopularRoutesAirports = () => {
             <div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
                 <MapPin size={16} className="text-[#1D61F2]" />
-                <span>Popular Intercity Routes</span>
+                <span>Top {ROUTES.length} Intercity Routes</span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">India &gt; state &gt; city &gt; route</p>
             </div>
@@ -189,7 +189,7 @@ const PopularRoutesAirports = () => {
           <ScrollBlurReveal yOffset={16} blur="8px" className="flex items-center justify-between mb-4">
             <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
               <Plane size={16} className="text-[#1D61F2]" />
-              <span>Top Indian Airports</span>
+              <span>Top {airports.length} Indian Airports</span>
             </h3>
             <Link to="/airports" className="text-xs text-[#1D61F2] font-bold hover:underline py-2 pl-2">
               All {AIRPORTS.length} airports →

@@ -105,7 +105,7 @@ const bookingSchema = new mongoose.Schema({
     paymentMethod: {
         type: String,
         enum: ["razorpay", "phonepe", "gpay", "openbook", "pay_on_pickup", "offline"],
-        default: "pay_on_pickup"
+        default: "razorpay"
     },
     paymentGateway: {
         type: String,

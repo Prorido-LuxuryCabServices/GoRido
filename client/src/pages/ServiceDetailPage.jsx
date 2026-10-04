@@ -239,10 +239,10 @@ const ServiceDetailPage = () => {
       {/* ============================================================ */}
       {/* 1. HERO SECTION                                              */}
       {/* ============================================================ */}
-      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-10 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 lg:pt-5 lg:pb-10 rounded-b-[2.5rem] bg-gradient-to-b from-sky-50/70 via-white/0 to-transparent">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Left Column: Hero Content */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             {/* Category Tag */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-slate-200 shadow-sm text-xs sm:text-sm font-semibold text-slate-700">
               <Sparkles className="w-4 h-4 text-amber-500" />
@@ -316,7 +316,7 @@ const ServiceDetailPage = () => {
 
               <div className="relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-xl">
                 {/* Hero Image / Video */}
-                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
+                <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-slate-900">
                   {service.heroVideo ? (
                     <video
                       key={service.heroVideo}
@@ -519,9 +519,9 @@ const ServiceDetailPage = () => {
                     onChange={(e) => setHourlyHours(e.target.value)}
                     className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
                   >
-                    <option value="8hr80km">8 hrs / 80 km</option>
-                    <option value="10hr100km">10 hrs / 100 km</option>
-                    <option value="12hr120km">12 hrs / 120 km</option>
+                    <option value="8hr80km">Up to 8 hrs / 80 km</option>
+                    <option value="12hr120km">Up to 12 hrs / 120 km</option>
+                    <option value="fullday300km">Full day / 300 km</option>
                   </select>
                 </div>
               </div>
@@ -869,7 +869,7 @@ const ServiceDetailPage = () => {
       </section>
 
       {/* ============================================================ */}
-      {/* 5. MOBILITY BLOGS & TRAVEL INSIGHTS SECTION                  */}
+      {/* 5. TRAVEL BLOGS SECTION                             */}
       {/* ============================================================ */}
       <section id="blogs" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200/80 overflow-hidden">
         <BlogEditorialPattern />

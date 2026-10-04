@@ -5,6 +5,20 @@ import { CheckCircle2, ShieldCheck, Clock, CreditCard, ChevronRight, ArrowLeft }
 import { useAppContext } from '../context/AppContext';
 import SEO from '../components/SEO';
 
+// Counts down to the server's real expiry time for this quote
+const useCountdown = (iso) => {
+  const [left, setLeft] = useState(() => (iso ? new Date(iso).getTime() - Date.now() : 0));
+  useEffect(() => {
+    if (!iso) return undefined;
+    const tick = () => setLeft(new Date(iso).getTime() - Date.now());
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [iso]);
+  return left;
+};
+const two = (n) => String(n).padStart(2, '0');
+
 const EstimatePayment = () => {
   const { token } = useParams();
   const navigate = useNavigate();
@@ -14,6 +28,7 @@ const EstimatePayment = () => {
   const [estimate, setEstimate] = useState(null);
   const [selectedGateway, setSelectedGateway] = useState('razorpay');
   const [isProcessing, setIsProcessing] = useState(false);
+  const msLeft = useCountdown(estimate?.expiresAt);
 
   useEffect(() => {
     const fetchEstimate = async () => {
@@ -160,6 +175,7 @@ const EstimatePayment = () => {
   }
 
   const isAlreadyPaid = estimate.status === 'paid' || Boolean(estimate.convertedBookingId);
+  const isExpired = !isAlreadyPaid && Boolean(estimate.expiresAt) && msLeft <= 0;
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] py-10 px-4 sm:px-6 lg:px-8">
@@ -204,6 +220,22 @@ const EstimatePayment = () => {
             </div>
           </div>
 
+          {/* Real deadline: this quote is valid for 24 hours after it was sent */}
+          {!isAlreadyPaid && estimate.expiresAt && (
+            <div className={`px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold ${isExpired ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'}`}>
+              {isExpired ? (
+                <span>This quote has expired. Message us on WhatsApp for a fresh one.</span>
+              ) : (
+                <>
+                  <span>This quote is valid for 24 hours from the time it was sent.</span>
+                  <span className="font-mono tabular-nums bg-white/70 border border-amber-200 rounded-md px-2 py-0.5">
+                    {two(Math.floor(msLeft / 3600000))}:{two(Math.floor((msLeft % 3600000) / 60000))}:{two(Math.floor((msLeft % 60000) / 1000))} left
+                  </span>
+                </>
+              )}
+            </div>
+          )}
+
           {/* Status Alert if Already Settled */}
           {isAlreadyPaid && (
             <div className="bg-emerald-50 border-b border-emerald-100 p-4 flex items-center justify-between gap-3 text-emerald-800 text-xs sm:text-sm">
@@ -233,7 +265,7 @@ const EstimatePayment = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                 <div>
                   <span className="text-slate-400 block text-[11px]">Primary Requirement / Route</span>
-                  <p className="font-bold text-slate-800 mt-0.5">{estimate.subject || 'Custom Mobility Service'}</p>
+                  <p className="font-bold text-slate-800 mt-0.5">{estimate.subject || 'Custom Cab Service'}</p>
                 </div>
                 <div>
                   <span className="text-slate-400 block text-[11px]">Contact Details</span>
@@ -320,7 +352,7 @@ const EstimatePayment = () => {
                 {/* Pay Button */}
                 <button
                   type="button"
-                  disabled={isProcessing}
+                  disabled={isProcessing || isExpired}
                   onClick={handlePayNow}
                   className="w-full py-4 mt-4 bg-primary hover:bg-primary-dull text-white text-sm sm:text-base font-bold rounded-2xl shadow-xl shadow-primary/25 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >

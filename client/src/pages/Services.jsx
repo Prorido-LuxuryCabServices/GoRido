@@ -90,11 +90,11 @@ const fallbackServices = [
     tagline: "A car and driver for your day in the city",
     description: "Meetings, shopping, hospital visits or a family day out: keep the car as long as your package lasts and stop wherever you need inside the city.",
     priceLabel: inr(SEDAN.h8),
-    priceNote: "sedan · 8 hrs / 80 km",
+    priceNote: "sedan · up to 8 hrs / 80 km",
     features: [
-      `8 hrs / 80 km from ${inr(SEDAN.h8)}`,
-      `10 hrs / 100 km from ${inr(SEDAN.h10)}`,
-      `12 hrs / 120 km from ${inr(SEDAN.h12)}`,
+      `Up to 8 hrs / 80 km from ${inr(SEDAN.h8)}`,
+      `Up to 12 hrs / 120 km from ${inr(SEDAN.h12)}`,
+      `Full day / 300 km from ${inr(SEDAN.fullDay)}`,
       `Extra hour ${inr(SEDAN.extraHour)} · extra km ${inr(SEDAN.perKm)}`
     ],
     image: "/story-journey/step2-comfort.webp"
@@ -114,7 +114,7 @@ const fallbackServices = [
     features: [
       `8-seater: ${inr(tempo9.rate.perKm)}/km outstation`,
       `11–18 seater: ${inr(tempo12.rate.perKm)}/km outstation`,
-      `In the city: 8 hrs / 80 km from ${inr(tempo9.rate.h8)}`,
+      `In the city: up to 8 hrs / 80 km from ${inr(tempo9.rate.h8)}`,
       "Pushback seats and room for luggage"
     ],
     image: vanRentalImg
@@ -130,7 +130,7 @@ const fallbackServices = [
     tagline: "Cabs for your team, billed to your company",
     description: "Airport runs, client visits and outstation travel for employees, on the same per-km and package rates. GST invoices carry your company name and GSTIN.",
     priceLabel: inr(SEDAN.h8),
-    priceNote: "sedan · 8 hrs / 80 km",
+    priceNote: "sedan · up to 8 hrs / 80 km",
     features: [
       "Same published rates as retail",
       "GST invoice with your company GSTIN",
@@ -150,9 +150,9 @@ const fallbackServices = [
     tagline: "Cars for guests, family and the couple",
     description: "Book several cabs together for guest pickups, family movement and the wedding car. Each car is priced on the hourly package, so you know the cost of every vehicle.",
     priceLabel: inr(SEDAN.h8),
-    priceNote: "per sedan · 8 hrs / 80 km",
+    priceNote: "per sedan · up to 8 hrs / 80 km",
     features: [
-      `Sedan ${inr(SEDAN.h8)} · SUV ${inr(SUV.h8)} (8 hrs / 80 km)`,
+      `Sedan ${inr(SEDAN.h8)} · SUV ${inr(SUV.h8)} (up to 8 hrs / 80 km)`,
       "Several cars on one booking",
       "Tempo Travellers for guests",
       "Decoration can be arranged at extra cost"
@@ -170,11 +170,11 @@ const fallbackServices = [
     tagline: "Buses for 20 to 54 people",
     description: "For weddings, school and college trips, pilgrimages and office offsites. One booking moves the whole group, with a driver who knows long highway runs.",
     priceLabel: inr(COACH_TIERS[0].rate.h8),
-    priceNote: "20-seater · 8 hrs / 80 km",
+    priceNote: "20-seater · up to 8 hrs / 80 km",
     features: [
       `20–24 seater: ${inr(COACH_TIERS[0].rate.perKm)}/km outstation`,
       `32–54 seater: ${inr(COACH_TIERS[1].rate.perKm)}/km outstation`,
-      `In the city from ${inr(COACH_TIERS[0].rate.h8)} (8 hrs / 80 km)`,
+      `In the city from ${inr(COACH_TIERS[0].rate.h8)} (up to 8 hrs / 80 km)`,
       "Luggage space for the whole group"
     ],
     image: charterCoachImg
@@ -190,11 +190,11 @@ const fallbackServices = [
     tagline: "For the occasional special day",
     description: "Camry, Fortuner, Mercedes and BMW with a driver, for a wedding, an important guest or a family celebration. Same clear packages as the rest of our fleet.",
     priceLabel: inr(LUXURY_TIERS[0].rate.h8),
-    priceNote: "Camry · 8 hrs / 80 km",
+    priceNote: "Camry · up to 8 hrs / 80 km",
     features: [
       `Camry / Fortuner from ${inr(LUXURY_TIERS[0].rate.h8)}`,
       `Mercedes E / BMW 5 from ${inr(LUXURY_TIERS[1].rate.h8)}`,
-      "8, 10 and 12 hour packages",
+      "Up to 8 hrs, up to 12 hrs or full day",
       "Outstation on per-km rates"
     ],
     image: luxuryCarImg
@@ -378,7 +378,7 @@ const Services = () => {
   return (
     <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative w-full min-h-screen overflow-hidden bg-slate-50/50 pb-20 sm:pb-8">
       <SEO
-        title="Cab Services and Fares: Outstation, Airport, Hourly | GoRido"
+        title="Cab Booking: Outstation Cabs, Airport Taxi & Hourly Car Rental | GoRido Premium Cabs"
         description="Outstation round trips from ₹18/km, airport cabs from ₹2,985 and 8-hour city packages from ₹2,800, all with a verified driver. Tempo Travellers, buses and wedding cars too."
         schema={schema}
       />
@@ -601,7 +601,7 @@ const Services = () => {
               </div>
               <h3 className="text-lg font-bold text-gray-900">Packages</h3>
               <p className="text-gray-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                City: 8 hrs / 80 km, 10 hrs / 100 km or 12 hrs / 120 km. Airport: {AIRPORT_INCLUDED.label} at one flat fare. Extra hours and km are charged at the listed rate.
+                City: up to 8 hrs / 80 km, up to 12 hrs / 120 km or full day / 300 km. Airport: one flat fare for {AIRPORT_INCLUDED.label}. Extra hours and km are charged at the listed rate.
               </p>
             </div>
 
@@ -684,7 +684,7 @@ const Services = () => {
           },
           {
             q: "Which hourly packages can I book in the city?",
-            a: `8 hrs / 80 km, 10 hrs / 100 km and 12 hrs / 120 km. A sedan starts at ${inr(SEDAN.h8)} for 8 hrs / 80 km. Extra hours are ${inr(SEDAN.extraHour)} each and extra km ${inr(SEDAN.perKm)} each for a sedan.`
+            a: `Up to 8 hrs / 80 km, up to 12 hrs / 120 km and full day / 300 km. A sedan starts at ${inr(SEDAN.h8)} for up to 8 hrs / 80 km. Extra hours are ${inr(SEDAN.extraHour)} each and extra km ${inr(SEDAN.perKm)} each for a sedan.`
           },
           {
             q: "Do I get a GST invoice?",

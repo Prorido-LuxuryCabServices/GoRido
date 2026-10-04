@@ -534,9 +534,9 @@ const Hero = () => {
  onChange={(e) => setHourlyPackage(e.target.value)}
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none cursor-pointer appearance-none pr-6"
  >
- <option value="8hr80km" className=" ">8 Hours / 80 KM</option>
- <option value="10hr100km" className=" ">10 Hours / 100 KM</option>
- <option value="12hr120km" className=" ">12 Hours / 120 KM</option>
+ <option value="8hr80km" className=" ">Up to 8 Hours / 80 KM</option>
+ <option value="12hr120km" className=" ">Up to 12 Hours / 120 KM</option>
+ <option value="fullday300km" className=" ">Full Day / 300 KM</option>
  </select>
  <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" />
  </>

@@ -18,7 +18,8 @@ const ManageCoupons = () => {
     minBookingAmount: 1000,
     description: '',
     expiresAt: '',
-    isActive: true
+    isActive: true,
+    isPublic: false
   };
 
   const [form, setForm] = useState(initialForm);
@@ -56,7 +57,8 @@ const ManageCoupons = () => {
       minBookingAmount: coupon.minBookingAmount,
       description: coupon.description || '',
       expiresAt: coupon.expiresAt ? new Date(coupon.expiresAt).toISOString().split('T')[0] : '',
-      isActive: coupon.isActive !== undefined ? coupon.isActive : true
+      isActive: coupon.isActive !== undefined ? coupon.isActive : true,
+      isPublic: Boolean(coupon.isPublic)
     });
     setModalOpen(true);
   };
@@ -319,6 +321,20 @@ const ManageCoupons = () => {
                 />
                 <label htmlFor="isActive" className="text-xs font-bold text-slate-700 cursor-pointer">
                   Activate this coupon immediately
+                </label>
+              </div>
+
+              <div className="flex items-start gap-2">
+                <input
+                  type="checkbox"
+                  id="isPublic"
+                  checked={form.isPublic}
+                  onChange={(e) => setForm({ ...form, isPublic: e.target.checked })}
+                  className="mt-0.5 rounded text-primary focus:ring-primary h-4 w-4 cursor-pointer"
+                />
+                <label htmlFor="isPublic" className="text-xs font-bold text-slate-700 cursor-pointer">
+                  Announce on the homepage with a countdown
+                  <span className="block font-normal text-slate-500">Needs an end date. The countdown runs to that date, so the offer really ends then.</span>
                 </label>
               </div>
 

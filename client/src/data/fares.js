@@ -123,11 +123,11 @@ export const SUV = TIERS[1].rate;
 
 // Package definitions (same for every vehicle; prices differ by vehicle)
 export const HOURLY_PACKAGES = [
-  { key: 'h8', hours: 8, km: 80, label: '8 hrs / 80 km' },
-  { key: 'h10', hours: 10, km: 100, label: '10 hrs / 100 km' },
-  { key: 'h12', hours: 12, km: 120, label: '12 hrs / 120 km' },
+  { key: 'h8', hours: 8, km: 80, label: 'Up to 8 hrs / 80 km' },
+  { key: 'h12', hours: 12, km: 120, label: 'Up to 12 hrs / 120 km' },
+  { key: 'fullDay', hours: 24, km: 300, label: 'Full day / 300 km' },
 ];
-export const AIRPORT_INCLUDED = { km: 50, hours: 2, label: '50 km / 2 hrs' };
+export const AIRPORT_INCLUDED = { km: 50, hours: 2, label: 'up to 50 km or 2 hrs' };
 export const OUTSTATION_MIN_KM_PER_DAY = 300;
 export const GST_RATE = 0.05;
 

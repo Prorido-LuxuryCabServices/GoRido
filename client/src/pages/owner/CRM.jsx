@@ -399,7 +399,7 @@ const LeadDrawer = ({ id, onClose, onChanged, axios, cars, currency }) => {
                     <Field label="Vehicle number"><input className={inputCls} value={convert.vehicleNumber} onChange={(e) => setConvert((p) => ({ ...p, vehicleNumber: e.target.value }))} /></Field>
                     <Field label="Payment">
                       <select className={inputCls} value={convert.paymentStatus} onChange={(e) => setConvert((p) => ({ ...p, paymentStatus: e.target.value }))}>
-                        <option value="pending">To be collected</option>
+                        <option value="pending">Payment pending</option>
                         <option value="paid">Already paid</option>
                       </select>
                     </Field>

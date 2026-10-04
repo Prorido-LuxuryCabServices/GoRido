@@ -109,7 +109,7 @@ const BusinessEnquiry = () => {
         email: form.email,
         phone: form.phone,
         serviceType: 'business_enquiry',
-        subject: `Corporate B2B Enquiry: ${form.companyName} (${form.city})`,
+        subject: `Corporate Enquiry: ${form.companyName} (${form.city})`,
         message: `Company: ${form.companyName} | City: ${form.city} | Monthly Budget: ${form.monthlyBudget} | Fleet Requirement: ${form.fleetRequirement} | Requirements: ${form.message || 'N/A'}`
       };
 
@@ -131,7 +131,7 @@ const BusinessEnquiry = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#F4F8FF] via-white to-[#F8FAFC] relative overflow-x-hidden text-slate-800">
       <SEO
-        title="Corporate Car Rental & Business Mobility Enquiries | GoRido"
+        title="Corporate Cab Booking & Car Rental with Driver for Business | GoRido Premium Cabs"
         description="Connect with GoRido for enterprise cab rentals, daily employee commute fleets, CXO airport transfers, and GST-compliant corporate travel accounts."
       />
 
@@ -292,7 +292,7 @@ const BusinessEnquiry = () => {
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Core Mobility Requirement
+                  Main Requirement
                 </label>
                 <select
                   value={form.fleetRequirement}

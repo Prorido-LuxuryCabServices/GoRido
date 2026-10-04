@@ -338,7 +338,7 @@ const BookingConfirmation = () => {
                 <h3 className="font-bold text-gray-900 text-base">Payment Summary</h3>
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${isPaid ? 'bg-green-600 text-white' : 'bg-amber-500 text-white'
                   }`}>
-                  {isPaid ? 'PAID (Razorpay)' : 'PAY ON PICKUP'}
+                  {isPaid ? 'PAID' : 'PAYMENT PENDING'}
                 </span>
               </div>
 
@@ -538,7 +538,7 @@ const BookingConfirmation = () => {
               <span className="text-2xl font-black tracking-tight text-primary">GoRido</span>
             </div>
             <p className="text-[10px] font-bold tracking-wider uppercase text-slate-500">Cab With Driver · Outstation · Airport · Hourly</p>
-            <p className="text-xs text-slate-600 mt-0.5 font-medium">GoRido Mobility Solutions Pvt. Ltd.</p>
+            <p className="text-xs text-slate-600 mt-0.5 font-medium">GoRido Premium Cabs</p>
             {COMPANY.address && <p className="text-[11px] text-slate-500">{COMPANY.address}</p>}
             <p className="text-[11px] text-slate-500">{COMPANY.gstin ? `GSTIN: ${COMPANY.gstin} • ` : ''}SAC: 9966</p>
           </div>
@@ -705,15 +705,15 @@ const BookingConfirmation = () => {
             <p className="font-bold text-slate-700 uppercase tracking-wider text-[10px] mb-1">PAYMENT & BANK INFO</p>
             {COMPANY.bankAccount && COMPANY.bankIfsc ? (
               <>
-                <p className="text-slate-600">Account: GoRido Mobility Solutions Pvt. Ltd.</p>
+                <p className="text-slate-600">Account: GoRido Premium Cabs</p>
                 {COMPANY.bankName && <p className="text-slate-600">Bank: {COMPANY.bankName}</p>}
                 <p className="text-slate-600">A/C: {COMPANY.bankAccount} • IFSC: {COMPANY.bankIfsc}</p>
               </>
             ) : (
-              <p className="text-slate-600">Pay online from this page (UPI / card) or pay the driver on pickup.</p>
+              <p className="text-slate-600">Pay online from this page (card / UPI / NetBanking).</p>
             )}
             <p className="text-slate-500 text-[11px] mt-2">
-              Payment Method: {booking.paymentMethod ? booking.paymentMethod.toUpperCase() : 'ONLINE / CASH'}
+              Payment Method: {booking.paymentMethod ? booking.paymentMethod === 'razorpay' ? 'ONLINE' : booking.paymentMethod.toUpperCase() : 'ONLINE'}
             </p>
           </div>
 

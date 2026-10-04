@@ -41,7 +41,7 @@ const contactCards = [
   {
     icon: MapPin,
     title: 'Operations Network',
-    lines: ['Serving Pan-India', 'Operating Across 100+ Cities'],
+    lines: ['Serving across India in 100+ cities', 'Book a cab 24/7 on WhatsApp'],
     accent: 'from-blue-500/10 to-indigo-500/10 text-blue-600 border-blue-200',
     glow: 'from-blue-500/20 to-indigo-500/10'
   },
@@ -125,13 +125,13 @@ const Contact = () => {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact GoRido Support",
-    "description": "Get in touch with GoRido customer support, outstation cab reservations, and corporate mobility inquiries."
+    "description": "Get in touch with GoRido customer support, outstation cab reservations, and corporate cab booking enquiries."
   };
 
   return (
     <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="bg-slate-50/50">
       <SEO
-        title="Contact Us & 24/7 Support Desk"
+        title="Contact GoRido Premium Cabs: 24/7 Cab Booking Support on WhatsApp"
         description="Have questions regarding your GoRido car rental or need help booking an outstation cab? Contact our 24/7 customer support desk."
         schema={schema}
       />
@@ -171,7 +171,7 @@ const Contact = () => {
                 <CheckCircle2 size={13} className="text-emerald-500" /> Direct Phone Assistance
               </span>
               <span className="flex items-center gap-1.5 bg-white/90 backdrop-blur-xs border border-slate-200 px-3 py-1.5 rounded-full shadow-xs">
-                <CheckCircle2 size={13} className="text-emerald-500" /> Pan-India Coverage
+                <CheckCircle2 size={13} className="text-emerald-500" /> Serving across India
               </span>
             </div>
           </MotionDiv>
@@ -294,7 +294,7 @@ const Contact = () => {
                         <ShieldCheck size={16} />
                       </div>
                       <div>
-                        <p className="font-bold text-slate-900">Driver details before pickup</p>
+                        <p className="font-bold text-slate-900">Driver details 6 hours prior to the trip</p>
                         <p className="text-slate-500 text-xs">Name, mobile and car number on WhatsApp</p>
                       </div>
                     </div>
@@ -354,7 +354,7 @@ const Contact = () => {
                     Tell Us About Your Journey
                   </h2>
                   <p className="text-gray-500 text-sm mt-1">
-                    Fill out the details below and an assigned mobility specialist will respond promptly.
+                    Fill out the details below and our team will respond promptly.
                   </p>
                 </div>
 
@@ -420,7 +420,7 @@ const Contact = () => {
                   <option value="outstation_roundtrip">Outstation Round-Trip (2-Way)</option>
                   <option value="local_hourly">Hourly City Rental</option>
                   <option value="airport_transfer">Airport Transfer (Pick / Drop)</option>
-                  <option value="corporate">Corporate / Business Mobility</option>
+                  <option value="corporate">Corporate / Business Travel</option>
                   <option value="wedding">Weddings & Luxury Fleet</option>
                   <option value="general">General Enquiry</option>
                 </select>
@@ -477,10 +477,10 @@ const Contact = () => {
           <div className="p-6 sm:p-8 bg-slate-50/70 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-primary text-xs font-bold uppercase tracking-wider">
-                Pan-India Operations & Regional Hubs
+                Serving across India in 100+ cities
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 mt-1">
-                GoRido Mobility Network
+                GoRido Premium Cabs
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">
                 100+ cities across India · bookings 24x7

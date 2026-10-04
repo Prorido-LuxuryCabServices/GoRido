@@ -18,12 +18,12 @@ export const loadRazorpayScript = () =>
 export async function payBookingWithRazorpay({ axios, bookingId, customer = {}, onMessage = () => {} }) {
   const loaded = await loadRazorpayScript();
   if (!loaded) {
-    onMessage('error', 'Payment window could not load. Check your internet and try again, or pay the driver on pickup.');
+    onMessage('error', 'Payment window could not load. Check your internet and try again, or message us on WhatsApp.');
     return 'unavailable';
   }
   const { data: order } = await axios.post('/api/payment/create-order', { bookingId, gateway: 'razorpay' });
   if (!order?.success) {
-    onMessage('error', order?.message || 'Online payment is not available right now. You can pay the driver on pickup.');
+    onMessage('error', order?.message || 'Online payment is not available right now. Please try again shortly or message us on WhatsApp.');
     return 'unavailable';
   }
 

@@ -6,7 +6,7 @@ import { PlaneTakeoff, Route, Clock, Users, Snowflake, ArrowRight, MessageCircle
 import { motion } from 'motion/react';
 import TiltCard from './animations/TiltCard';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
-import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags } from '../data/carUsp';
+import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
 import AvailabilityCalendar14Days from './AvailabilityCalendar14Days';
 
 const MotionDiv = motion.div;
@@ -143,12 +143,6 @@ const CarCard = ({ car, index = 0 }) => {
                   {currency}{tierInfo.perKm}/km
                 </span>
                 <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
-                <span className="block text-[9px] font-medium text-slate-500 mt-0.5">
-                  Min 300 km/day
-                </span>
-                <span className="block text-[9px] font-medium text-slate-500">
-                  Day DA: +{currency}{tierInfo.dayDA}
-                </span>
               </div>
             </div>
 
@@ -170,7 +164,7 @@ const CarCard = ({ car, index = 0 }) => {
               <div className="grid grid-cols-2 gap-2 text-xs text-slate-700">
                 <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
                   <Users size={14} className="text-primary shrink-0" />
-                  <span className="font-semibold text-slate-900">{car.seating_capacity || 4} Seats</span>
+                  <span className="font-semibold text-slate-900">{getSeatLabel(car)} Seats</span>
                 </div>
                 <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
                   <Briefcase size={14} className="text-primary shrink-0" />
@@ -195,11 +189,11 @@ const CarCard = ({ car, index = 0 }) => {
               >
                 <span className="flex items-center gap-1.5">
                   <CalendarIcon size={12} className="text-primary" />
-                  <span>Next 14 Days Availability</span>
+                  <span>Available</span>
                 </span>
                 <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/80 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Live Status</span>
+                  <span>Available</span>
                 </span>
               </button>
             </div>

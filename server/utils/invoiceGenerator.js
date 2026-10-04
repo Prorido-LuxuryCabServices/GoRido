@@ -38,7 +38,7 @@ export const generateInvoicePDF = (booking, stream) => {
     // Brand Logo & Subtitle
     doc.fillColor(primaryColor).fontSize(24).font("Helvetica-Bold").text("GoRido", 52, 48);
     doc.fillColor(mutedColor).fontSize(8).font("Helvetica").text("CAB WITH DRIVER · OUTSTATION · AIRPORT · HOURLY", 52, 74);
-    doc.fillColor(darkColor).fontSize(7.5).font("Helvetica").text("GoRido Mobility Solutions Private Limited", 52, 85);
+    doc.fillColor(darkColor).fontSize(7.5).font("Helvetica").text("GoRido Premium Cabs", 52, 85);
 
     // Invoice Meta (Top Right)
     doc.fillColor(darkColor).fontSize(13).font("Helvetica-Bold").text("TAX INVOICE", 380, 48, { align: "right" });
@@ -63,7 +63,7 @@ export const generateInvoicePDF = (booking, stream) => {
 
     // Left Column: Service Provider Info
     doc.fillColor(mutedColor).fontSize(7).font("Helvetica-Bold").text("SERVICE PROVIDER (SUPPLIER)", 48, y + 8);
-    doc.fillColor(darkColor).fontSize(9).font("Helvetica-Bold").text("GoRido Mobility Solutions Pvt. Ltd.", 48, y + 19);
+    doc.fillColor(darkColor).fontSize(9).font("Helvetica-Bold").text("GoRido Premium Cabs", 48, y + 19);
     doc.fillColor(mutedColor).fontSize(7.5).font("Helvetica");
     const [addressLine1, addressLine2] = (process.env.COMPANY_ADDRESS || "Uttarakhand, India").split("|");
     doc.text(addressLine1.trim(), 48, y + 30);
@@ -220,19 +220,19 @@ export const generateInvoicePDF = (booking, stream) => {
     doc.fillColor(darkColor).fontSize(7.5).font("Helvetica");
     if (bankAccount && bankIfsc) {
         doc.text(`Bank: ${bankName}`, 36, taxBoxY + 20);
-        doc.text("Account Name: GoRido Mobility Solutions Pvt Ltd", 36, taxBoxY + 31);
+        doc.text("Account Name: GoRido Premium Cabs", 36, taxBoxY + 31);
         doc.text(`Account No: ${bankAccount}`, 36, taxBoxY + 42);
         doc.text(`IFSC: ${bankIfsc}`, 36, taxBoxY + 53);
     } else {
-        doc.text("Pay online from your GoRido booking page (UPI / card),", 36, taxBoxY + 20);
-        doc.text("or pay the driver on pickup.", 36, taxBoxY + 31);
+        doc.text("Pay online from your GoRido booking page", 36, taxBoxY + 20);
+        doc.text("(card / UPI / NetBanking).", 36, taxBoxY + 31);
     }
     doc.text(`Booking Reference: ${booking._id}`, 36, taxBoxY + 64);
 
     // 6. Signatory & Compliance Note
     y = taxBoxY + 106;
     doc.fillColor(mutedColor).fontSize(7).font("Helvetica").text("This is a computer-generated digital tax invoice in accordance with Rule 46 of the CGST Rules, 2017.", 36, y);
-    doc.text("Authorized Signatory: GoRido Mobility Solutions Pvt. Ltd.", 380, y, { align: "right" });
+    doc.text("Authorized Signatory: GoRido Premium Cabs", 380, y, { align: "right" });
 
     // 7. Footer Terms (Dynamically positioned, guaranteed safe on 1 page)
     y += 18;

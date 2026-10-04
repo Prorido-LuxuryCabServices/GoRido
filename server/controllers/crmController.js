@@ -358,7 +358,7 @@ export const sendLeadEstimate = async (req, res) => {
         await lead.save();
 
         const estimateUrl = `${clientUrl()}/estimate/${lead.estimateToken}`;
-        const greeting = `Hi ${lead.firstName}, here is your GoRido estimate for ${trip.pickupLocation || "your trip"}${trip.dropLocation ? ` to ${trip.dropLocation}` : ""}: Rs ${amount.toLocaleString("en-IN")}. Review it and pay securely here: ${estimateUrl}`;
+        const greeting = `Hi ${lead.firstName}, here is your GoRido estimate for ${trip.pickupLocation || "your trip"}${trip.dropLocation ? ` to ${trip.dropLocation}` : ""}: Rs ${amount.toLocaleString("en-IN")}. The quote is valid for 24 hours. Review it and pay securely here: ${estimateUrl}`;
         const phone = String(lead.phone || "").replace(/\D/g, "");
         res.json({
             success: true,
@@ -438,7 +438,7 @@ export const convertLead = async (req, res) => {
             basePrice: fare?.basePrice || price,
             status: "confirmed",
             paymentStatus: ["paid", "pending"].includes(b.paymentStatus) ? b.paymentStatus : "pending",
-            paymentMethod: b.paymentStatus === "paid" ? "offline" : "pay_on_pickup",
+            paymentMethod: "offline",
             paymentGateway: "manual",
             driverName,
             driverPhone: String(b.driverPhone || "").trim(),

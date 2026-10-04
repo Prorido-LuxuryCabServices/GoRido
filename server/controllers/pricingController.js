@@ -673,7 +673,7 @@ export const getCoupons = async (req, res) => {
 // API: Admin Save Coupon
 export const saveCoupon = async (req, res) => {
     try {
-        const { id, code, discountPercentage, maxDiscount, minBookingAmount, isActive, description, expiresAt } = req.body;
+        const { id, code, discountPercentage, maxDiscount, minBookingAmount, isActive, description, expiresAt, isPublic } = req.body;
 
         if (!code || !discountPercentage) {
             return res.json({ success: false, message: "Code and discount percentage are required" });
@@ -687,12 +687,12 @@ export const saveCoupon = async (req, res) => {
         if (id) {
             coupon = await Coupon.findByIdAndUpdate(
                 id,
-                { code: code.toUpperCase().trim(), discountPercentage, maxDiscount, minBookingAmount, isActive, description, expiresAt },
+                { code: code.toUpperCase().trim(), discountPercentage, maxDiscount, minBookingAmount, isActive, description, expiresAt, isPublic: Boolean(isPublic) },
                 { new: true }
             );
         } else {
             coupon = await Coupon.create({
-                code: code.toUpperCase().trim(), discountPercentage, maxDiscount, minBookingAmount, isActive, description, expiresAt
+                code: code.toUpperCase().trim(), discountPercentage, maxDiscount, minBookingAmount, isActive, description, expiresAt, isPublic: Boolean(isPublic)
             });
         }
 

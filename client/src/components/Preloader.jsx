@@ -324,7 +324,7 @@ const Preloader = ({ onFinish }) => {
                   <span className="text-blue-600 font-bold">&#10003;</span> Verified Drivers
                 </span>
                 <span className="bg-white/90 border border-blue-100 shadow-xs px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 flex items-center gap-1.5">
-                  <span className="text-blue-600 font-bold">&#10003;</span> Transparent Fixed Fares
+                  <span className="text-blue-600 font-bold">&#10003;</span> Transparent Fares, Locked at Booking
                 </span>
               </div>
             </div>

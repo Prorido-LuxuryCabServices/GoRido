@@ -50,7 +50,7 @@ const steps = [
  {
  number: '04',
  title: 'Enjoy Your Journey',
- desc: 'Receive your driver details on SMS & WhatsApp before pickup. Travel comfortably.',
+ desc: 'Receive your driver details on WhatsApp 6 hours before the trip. Travel comfortably.',
  icon: CheckCircle2,
  badgeColor: 'bg-violet-50 text-violet-600 border-violet-100',
  borderHover: 'hover:border-violet-300',

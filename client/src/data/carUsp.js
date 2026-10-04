@@ -21,9 +21,9 @@ export const getCarComfortUsp = (car) => {
   if (name.includes('fortuner')) return 'High Ground Clearance & Command Seating';
   if (name.includes('mercedes') || name.includes('bmw') || name.includes('audi')) return 'Extra comfort for special trips';
   if (name.includes('camry')) return 'Quiet hybrid with a roomy back seat';
-  if (name.includes('ertiga') || name.includes('carens') || name.includes('rumion')) return 'Seats 6 with room for bags';
+  if (name.includes('ertiga') || name.includes('carens') || name.includes('rumion')) return 'Seats 6+1 with room for 3 bags';
   if (name.includes('city') || name.includes('ciaz') || name.includes('verna')) return 'Roomy back seat and big boot';
-  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura')) return 'Lowest fare · fits 4 people and 2 bags';
+  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura')) return 'Budget option · fits 4 people and 2 bags';
   if (cat.includes('sedan')) return 'Comfortable back seat for 3';
   if (cat.includes('suv')) return 'High seating and a big boot';
   return 'Everyday value for city and highway';
@@ -36,12 +36,20 @@ export const getCarIdealFor = (car) => {
   const seats = car.seating_capacity || 4;
 
   if (seats >= 12) return 'Groups, wedding guests and pilgrimages';
-  if (seats >= 7) return 'Big families, hill trips and lots of luggage';
-  if (seats === 6) return 'Small groups and airport runs with bags';
+  if (name.includes('crysta') || name.includes('innova') || name.includes('hycross') || name.includes('invicto')) {
+    return 'Comfort, big families and outstation trips';
+  }
+  if (seats >= 7) return 'Big families and hill trips (up to 4 bags)';
+  if (name.includes('ertiga') || name.includes('carens') || name.includes('rumion') || seats === 6) {
+    return 'Budget travel with more bags (up to 3 bags)';
+  }
   if (name.includes('mercedes') || name.includes('bmw') || name.includes('audi') || name.includes('camry')) {
     return 'Weddings, business guests and special occasions';
   }
-  if (cat.includes('sedan')) return 'Airport runs, couples and small families';
+  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura') || name.includes('etios')) {
+    return '2-person rides, budget trips and short trips';
+  }
+  if (cat.includes('sedan')) return 'Couples, small families and airport runs';
   return 'City rides and budget outstation trips';
 };
 
@@ -53,3 +61,6 @@ export const getCarLuggageBags = (car) => {
   if (seats >= 6) return 3;
   return 2;
 };
+
+/** Seats as customers read them: passengers + the driver, e.g. "4+1", "6+1", "7+1" */
+export const getSeatLabel = (car) => `${car?.seating_capacity || 4}+1`;

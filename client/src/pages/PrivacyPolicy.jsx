@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">1. Information We Collect</h2>
             <p>
-              When you reserve a journey with GoRido, we collect personal information necessary to deliver exceptional mobility services. This includes your full name, email address, mobile contact number, pickup and drop-off coordinates, travel dates, and optional special travel requirements.
+              When you reserve a journey with GoRido, we collect personal information necessary to deliver our cab services. This includes your full name, email address, mobile contact number, pickup and drop-off coordinates, travel dates, and optional special travel requirements.
             </p>
           </section>
 

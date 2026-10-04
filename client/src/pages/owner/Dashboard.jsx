@@ -117,7 +117,7 @@ const Dashboard = () => {
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-borderColor/60">
             <div>
               <h2 className="text-lg font-bold text-gray-900">Recent Booking Requests</h2>
-              <p className="text-xs text-gray-400">Latest customer reservations across all mobility services</p>
+              <p className="text-xs text-gray-400">Latest customer reservations across all services</p>
             </div>
             <Link
               to="/owner/manage-bookings"

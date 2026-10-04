@@ -17,7 +17,7 @@ import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/Scrol
 import TiltCard from '../components/animations/TiltCard';
 import { FLEET_SEGMENTS, getSegmentById, getSegmentForCar } from '../data/fleetSegmentsData';
 import { CarsCatalogPattern, VehicleGuidePattern } from '../components/ContextualBgPatterns';
-import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags } from '../data/carUsp';
+import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
 
 const SEGMENT_ICONS = {
  all: Layers,
@@ -39,9 +39,9 @@ const MotionDiv = ({ children, className = '', style = {}, delay = 0, yOffset = 
 
 // Card label in the client's order: Economy, Spacious, Premium ... Luxury
 const FIT_GUIDE = [
-  { title: 'Economy sedan', cars: 'Dzire, Etios, Aura, Ciaz', people: '4 passengers', bags: '2 bags', ideal: 'Couples, small families, airport runs and budget trips.', seats: '4-5', icon: CarIcon, color: 'text-emerald-600', bg: 'bg-emerald-50/50', border: 'border-emerald-200/70' },
-  { title: 'Spacious SUV', cars: 'Ertiga, Carens, Innova', people: '6 passengers', bags: '3 to 4 bags', ideal: 'Family outstation trips, airport runs with luggage, small groups.', seats: '6-7', icon: Users, color: 'text-blue-600', bg: 'bg-blue-50/50', border: 'border-blue-200/70' },
-  { title: 'Innova Crysta / Hycross', cars: 'Toyota Innova Crysta, Hycross', people: '7 passengers', bags: '4 to 5 bags', ideal: 'Long highway travel, hill stations and maximum comfort.', seats: '6-7', icon: Sparkles, color: 'text-amber-600', bg: 'bg-amber-50/50', border: 'border-amber-200/70' },
+  { title: 'Economy sedan', cars: 'Dzire, Etios, Aura, Ciaz', people: '4+1 seats', bags: '2 bags', ideal: 'Couples, small families, airport runs and budget trips.', seats: '4-5', icon: CarIcon, color: 'text-emerald-600', bg: 'bg-emerald-50/50', border: 'border-emerald-200/70' },
+  { title: 'Spacious SUV', cars: 'Ertiga, Carens, Innova', people: '6+1 seats', bags: '3 to 4 bags', ideal: 'Family outstation trips, airport runs with luggage, small groups.', seats: '6-7', icon: Users, color: 'text-blue-600', bg: 'bg-blue-50/50', border: 'border-blue-200/70' },
+  { title: 'Innova Crysta / Hycross', cars: 'Toyota Innova Crysta, Hycross', people: '7+1 seats', bags: '4 to 5 bags', ideal: 'Long highway travel, hill stations and maximum comfort.', seats: '6-7', icon: Sparkles, color: 'text-amber-600', bg: 'bg-amber-50/50', border: 'border-amber-200/70' },
   { title: 'Tempo Traveller & bus', cars: 'Tempo Traveller, Urbania, buses', people: '8 to 54 passengers', bags: 'Large luggage space', ideal: 'Big families, pilgrimages, weddings and office outings.', seats: '8+', icon: Bus, color: 'text-violet-600', bg: 'bg-violet-50/50', border: 'border-violet-200/70' },
 ];
 
@@ -173,7 +173,7 @@ const Cars = () => {
  <div className="relative overflow-hidden bg-light/30 min-h-screen pb-24 sm:pb-16 transition-colors duration-200">
  <CarsCatalogPattern />
  <SEO
- title="Explore Vehicle Fleet & Transparent Pricing"
+ title="Car Rental with Driver: 70+ Cars, Sedan to Tempo Traveller | GoRido Premium Cabs"
  description="Browse GoRido's cabs: sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day fares with verified professional drivers."
  schema={schema}
  />
@@ -287,7 +287,7 @@ const Cars = () => {
           </div>
           <div className="hidden lg:flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 rounded-full shrink-0">
             <CheckCircle2 size={15} className="text-emerald-600" />
-            <span>Pay online or pay the driver</span>
+            <span>Pay online, securely</span>
           </div>
         </div>
 
@@ -385,7 +385,7 @@ const Cars = () => {
               </div>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/70 px-2 py-0.5 rounded-md">Way 04</span>
-                <span className="text-[11px] font-semibold text-amber-600">B2B & Events</span>
+                <span className="text-[11px] font-semibold text-amber-600">Corporate & Events</span>
               </div>
               <h3 className="text-base font-bold text-slate-900">Custom Group Quote</h3>
               <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
@@ -665,13 +665,7 @@ const Cars = () => {
  {currency}{car.extra_km_rate || car.pricePerKm || 18}/km
  </span>
  <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
- <span className="block text-[9px] font-medium text-slate-500 mt-0.5">
- Min 300 km/day
- </span>
- <span className="block text-[9px] font-medium text-slate-500">
- Day DA: +{currency}{car.driver_allowance_day || (car.category === 'Sedan' ? 500 : car.category === 'SUV' ? 600 : 750)}
- </span>
- </div>
+  </div>
  </div>
 
                   {/* Specs & USPs Grid */}
@@ -680,7 +674,7 @@ const Cars = () => {
                     <div className="grid grid-cols-2 gap-2 text-xs font-medium text-slate-700">
                       <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
                         <Users size={15} className="text-primary shrink-0" />
-                        <span className="font-semibold text-slate-900">{car.seating_capacity || 4} Passengers</span>
+                        <span className="font-semibold text-slate-900">{getSeatLabel(car)} Seats</span>
                       </div>
                       <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
                         <Briefcase size={15} className="text-primary shrink-0" />
@@ -717,7 +711,7 @@ const Cars = () => {
                 </button>
                 <a
                   href={`https://wa.me/919873041678?text=${encodeURIComponent(
-                    `Hi GoRido! I want to book the ${cleanCarName(car)} (${car.seating_capacity || 4} seater). Please share the fare and availability.`
+                    `Hi GoRido! I want to book the ${cleanCarName(car)} (${getSeatLabel(car)} seater). Please share the fare and availability.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

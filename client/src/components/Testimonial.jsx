@@ -17,7 +17,7 @@ const testimonials = [
  "Needed a cab for a quick same-day business trip to Agra. Clean sedan, working phone charger, and smooth fast-tag toll transit throughout.",
  },
 {
- name: "Karan Johar",
+ name: "Karan Joshi",
  initial: "K",
  location: "Chandigarh",
  route: "Chandigarh ➔ Shimla",
@@ -221,15 +221,12 @@ const Testimonial = () => {
  </p>
  </ScrollBlurReveal>
 
- {/* Desktop: grid of 5. Phones: swipe sideways */}
- <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 sm:pb-0 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 sm:gap-4 sm:overflow-visible">
- {testimonials.map((item, idx) => (
- <BlurRevealItem
- key={idx}
- index={idx}
- stagger={0.04}
- className="w-[82%] max-w-80 shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink bg-white/95 backdrop-blur-xs rounded-xl sm:rounded-2xl p-4 sm:p-4.5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 flex flex-col justify-between group"
- >
+ {/* One line of reviews that keeps moving (the list runs twice so the loop has no gap); pauses on hover or touch */}
+ <div className="testimonial-marquee relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 overflow-hidden py-2">
+ <div className="testimonial-track flex w-max gap-3 sm:gap-4 px-4">
+ {[0, 1].map((copy) =>
+ testimonials.map((item, idx) => (
+ <div key={`${copy}-${idx}`} aria-hidden={copy === 1 ? "true" : undefined} className="w-72 sm:w-80 shrink-0 bg-white/95 rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all duration-200 flex flex-col justify-between group">
  <div>
  {/* User Header */}
  <div className="flex items-center gap-3 mb-3">
@@ -295,10 +292,11 @@ const Testimonial = () => {
  <MapPin size={11} className="text-blue-500 shrink-0" />
  <span className="font-semibold text-slate-700 truncate">{item.route}</span>
  </div>
- </BlurRevealItem>
- ))}
  </div>
- <p className="sm:hidden text-center text-[11px] text-slate-400 mt-1">Swipe for more →</p>
+ ))
+ )}
+ </div>
+ </div>
 
  {/* Trust Footer Bar */}
  <ScrollBlurReveal yOffset={16} blur="8px" className="mt-10 pt-6 border-t border-slate-200/60 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-600 font-medium text-center">

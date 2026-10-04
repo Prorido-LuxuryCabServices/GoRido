@@ -200,7 +200,7 @@ const ManageEnquiries = () => {
     if (!estimateEnquiry || !generatedLink) return '#';
     const phone = (estimateEnquiry.phone || '').replace(/\D/g, '');
     const cleanPhone = phone.length === 10 ? `91${phone}` : phone;
-    const msg = `Hello ${estimateEnquiry.firstName || 'Customer'}, here is your customized cab quote from GoRido Mobility:\n\n` +
+    const msg = `Hello ${estimateEnquiry.firstName || 'Customer'}, here is your customized cab quote from GoRido Premium Cabs:\n\n` +
       `🚗 Vehicle: ${vehicleClass}\n` +
       `💰 Total Quoted Fare: ₹${estimateAmount}\n` +
       `🛡️ Inclusions: ${inclusions}\n\n` +

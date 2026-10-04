@@ -6,6 +6,7 @@ import Car from "../models/Car.js";
 import User from "../models/User.js";
 import { sendCustomerEnquiryNotificationEmail } from "../utils/emailService.js";
 import { syncBooking, syncLead } from "../services/crmSync.js";
+import { estimateExpiry, isEstimateExpired } from "../utils/estimateValidity.js";
 
 const getRazorpayInstance = () => {
     const key_id = process.env.RAZORPAY_KEY_ID;
@@ -175,6 +176,8 @@ export const getEstimateByToken = async (req, res) => {
                 details: enquiry.estimateDetails || enquiry.estimate?.description,
                 status,
                 sentAt: enquiry.estimateSentAt || enquiry.estimate?.sentAt,
+                expiresAt: estimateExpiry(enquiry.estimateSentAt || enquiry.estimate?.sentAt),
+                expired: isEstimateExpired(enquiry),
                 convertedBookingId: enquiry.convertedBookingId,
                 car: enquiry.estimate?.car
             }
@@ -345,6 +348,9 @@ export const createEstimateOrder = async (req, res) => {
         const enquiry = await Enquiry.findOne({ estimateToken: token });
         if (!enquiry || enquiry.estimate?.status !== "sent") {
             return res.json({ success: false, message: "This estimate is not available for payment" });
+        }
+        if (isEstimateExpired(enquiry)) {
+            return res.json({ success: false, message: "This estimate has expired. Please message us on WhatsApp for a fresh quote." });
         }
 
         const amount = enquiry.estimate.amount;

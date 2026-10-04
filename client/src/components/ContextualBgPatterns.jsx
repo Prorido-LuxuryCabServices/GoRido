@@ -129,7 +129,7 @@ export const BlogEditorialPattern = () => (
   </div>
 );
 
-// 3. BUSINESS ENQUIRY PAGE: Enterprise Mobility Circuit & Fleet Telematics
+// 3. BUSINESS ENQUIRY PAGE: Corporate Circuit & Fleet Telematics
 export const CorporateFleetPattern = () => (
   <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
     <div className="absolute -top-24 right-10 w-[44rem] h-[44rem] bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
@@ -181,7 +181,7 @@ export const CorporateFleetPattern = () => (
       {/* Enterprise SLA Tag Motif */}
       <g transform="translate(100, 320)" opacity="0.3">
         <rect x="0" y="0" width="130" height="24" rx="12" stroke="currentColor" strokeWidth="1" fill="currentColor" fillOpacity="0.04" />
-        <text x="65" y="16" fill="currentColor" textAnchor="middle" fontSize="9" fontWeight="bold" letterSpacing="0.05em">GST COMPLIANT B2B</text>
+        <text x="65" y="16" fill="currentColor" textAnchor="middle" fontSize="9" fontWeight="bold" letterSpacing="0.05em">GST INVOICE</text>
       </g>
     </svg>
   </div>

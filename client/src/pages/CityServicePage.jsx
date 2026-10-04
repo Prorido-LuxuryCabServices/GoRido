@@ -20,7 +20,7 @@ const CITY_SERVICES = {
     bookingType: 'local_hourly',
     title: (c) => `Hourly Cab Rental in ${c} with Driver: 8 hrs from ${inr(SEDAN.h8)} | GoRido`,
     description: (c) =>
-      `Book a cab with driver in ${c} for 8, 10 or 12 hours. Sedan from ${inr(SEDAN.h8)} for 8 hrs / 80 km, SUV and Innova Crysta too. Stops anywhere in the city.`,
+      `Book a cab with driver in ${c} for up to 8 hours, up to 12 hours or a full day. Sedan from ${inr(SEDAN.h8)} for up to 8 hrs / 80 km, SUV and Innova Crysta too. Stops anywhere in the city.`,
     h1: (c) => `Hourly cab rental in ${c}`,
     intro: (c) =>
       `A car and driver for your day in ${c}: meetings, shopping, hospital visits or a family day out. Keep the car for the whole package and stop wherever you need inside the city.`,
@@ -31,7 +31,7 @@ const CITY_SERVICES = {
     bookingType: 'outstation_roundtrip',
     title: (c) => `Tempo Traveller in ${c} with Driver: ${inr(GROUP_TIERS[0].rate.perKm)}/km | GoRido`,
     description: (c) =>
-      `Hire a Tempo Traveller or Force Urbania in ${c} for 8 to 18 people. Outstation from ${inr(GROUP_TIERS[0].rate.perKm)}/km, city use from ${inr(GROUP_TIERS[0].rate.h8)} for 8 hrs / 80 km.`,
+      `Hire a Tempo Traveller or Force Urbania in ${c} for 8 to 18 people. Outstation from ${inr(GROUP_TIERS[0].rate.perKm)}/km, city use from ${inr(GROUP_TIERS[0].rate.h8)} for up to 8 hrs / 80 km.`,
     h1: (c) => `Tempo Traveller in ${c}`,
     intro: (c) =>
       `One vehicle for the whole family or group from ${c}, for pilgrimages, hill trips, weddings and office outings. Pushback seats, AC and room for everyone's bags.`,
@@ -64,7 +64,7 @@ const CityServicePage = () => {
     ? [
         {
           q: `How much is an hourly cab in ${city}?`,
-          a: `A sedan costs ${inr(SEDAN.h8)} for 8 hrs / 80 km, ${inr(SEDAN.h10)} for 10 hrs / 100 km and ${inr(SEDAN.h12)} for 12 hrs / 120 km. 5% GST is extra.`,
+          a: `A sedan costs ${inr(SEDAN.h8)} for up to 8 hrs / 80 km, ${inr(SEDAN.h12)} for up to 12 hrs / 120 km and ${inr(SEDAN.fullDay)} for a full day / 300 km. 5% GST is extra.`,
         },
         {
           q: 'What if I need more time or kilometres?',
@@ -78,7 +78,7 @@ const CityServicePage = () => {
     : [
         {
           q: `How much does a Tempo Traveller cost in ${city}?`,
-          a: `Outstation trips are ${inr(GROUP_TIERS[0].rate.perKm)}/km for an 8-seater and ${inr(GROUP_TIERS[1].rate.perKm)}/km for 11 to 18 seats, on a minimum of 300 km a day plus driver allowance. In the city, an 8-seater costs ${inr(GROUP_TIERS[0].rate.h8)} for 8 hrs / 80 km.`,
+          a: `Outstation trips are ${inr(GROUP_TIERS[0].rate.perKm)}/km for an 8-seater and ${inr(GROUP_TIERS[1].rate.perKm)}/km for 11 to 18 seats, on a minimum of 300 km a day plus driver allowance. In the city, an 8-seater costs ${inr(GROUP_TIERS[0].rate.h8)} for up to 8 hrs / 80 km.`,
         },
         {
           q: 'Is it always a round trip?',
@@ -171,7 +171,7 @@ const CityServicePage = () => {
                   <th className="px-4 py-3 font-semibold">Vehicle</th>
                   <th className="px-4 py-3 font-semibold">Outstation</th>
                   <th className="px-4 py-3 font-semibold">Driver allowance</th>
-                  <th className="px-4 py-3 font-semibold">City 8 hrs / 80 km</th>
+                  <th className="px-4 py-3 font-semibold">City, up to 8 hrs / 80 km</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

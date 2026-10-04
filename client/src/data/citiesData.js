@@ -1,4 +1,4 @@
-// Structured data for all 100 cities served by GoRido Pan-India cab network
+// Structured data for all 100 cities served by GoRido cab network across India
 // Includes verified airports, key business/leisure corridors, base transfer fares, regional categories (North, South, East, West, Central), and authentic landmark imagery.
 
 export const allCitiesData = [
@@ -42,7 +42,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Metro Hub",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502643/gorido/cities/gurgaon.jpg",
-    "description": "Executive mobility for Fortune 500 tech hubs, financial centres and luxury condominiums."
+    "description": "Cabs for tech hubs, financial centres and business travel."
   },
   {
     "id": "noida",
@@ -83,7 +83,7 @@ export const allCitiesData = [
     "featured": true,
     "tag": "Clean City",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502645/gorido/cities/chandigarh.jpg",
-    "description": "Gatekeeper to Himachal hill retreats and premier tri-city corporate executive mobility."
+    "description": "Gatekeeper to Himachal hill retreats and tri-city business travel."
   },
   {
     "id": "jaipur",
@@ -731,7 +731,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Metro Hub",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502679/gorido/cities/coimbatore.jpg",
-    "description": "Gateway to the Nilgiris (Ooty) with premium textile, healthcare, and engineering mobility."
+    "description": "Gateway to the Nilgiris (Ooty) with premium textile, healthcare, and engineering travel."
   },
   {
     "id": "madurai",
@@ -1072,7 +1072,7 @@ export const allCitiesData = [
     "featured": false,
     "tag": "Heritage",
     "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502696/gorido/cities/thrissur.jpg",
-    "description": "Guruvayur temple VIP pilgrimage and gold banking finance executive mobility."
+    "description": "Guruvayur temple VIP pilgrimage and gold banking and finance business travel."
   },
   {
     "id": "kollam",

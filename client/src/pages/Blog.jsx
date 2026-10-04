@@ -41,7 +41,7 @@ const articles = [
     title: 'How GoRido Outstation Round-Trip Pricing Works',
     category: 'Booking Guide',
     date: 'Aug 12, 2024',
-    author: 'Mobility Insights',
+    author: 'GoRido Travel Desk',
     readTime: '6 min read',
     image: assets.blog_oneway_intercity,
     summary: 'Outstation bookings on GoRido are always round trips. Here is how the per-km rate, kilometres and driver allowance add up.',
@@ -78,13 +78,13 @@ const articles = [
     title: 'Maximizing Efficiency with Hourly City Driver Rentals',
     category: 'Travel Tips',
     date: 'Jul 29, 2024',
-    author: 'City Mobility Desk',
+    author: 'GoRido City Desk',
     readTime: '4 min read',
     image: assets.blog_chauffeur_city,
     summary: 'Why booking an 8hr/80km dedicated driver cab is superior to calling multiple on-demand rides for multi-stop days.',
     content: `When you have back-to-back client meetings, wedding shopping, or doctor appointments across town, summoning individual rides after every stop creates unnecessary friction and surge pricing.
     
-    An hourly package (8 hrs / 80 km, 10 hrs / 100 km or 12 hrs / 120 km) gives you a car and driver for the day. Leave your shopping bags or files securely in the car while you attend to your engagements.`
+    An hourly package (up to 8 hrs / 80 km, up to 12 hrs / 120 km or full day / 300 km) gives you a car and driver for the day. Leave your shopping bags or files securely in the car while you attend to your engagements.`
   },
   {
     id: 'dynamic-pricing-explained',
@@ -176,7 +176,7 @@ const Blog = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "GoRido Mobility & Travel Insights Blog",
+    "name": "GoRido Premium Cabs Travel Blog",
     "description": "Guides, outstation road trip advice, and dynamic pricing insights from GoRido."
   };
 
@@ -383,7 +383,7 @@ const Blog = () => {
 
       {/* Travel & Blog FAQs Section */}
       <PageFaqSection
-        badge="Travel & Mobility FAQs"
+        badge="Travel & Cab Booking FAQs"
         title="Frequently Asked Questions for Travelers"
         subtitle="Insights on planning scenic highway itineraries, understanding interstate border taxes, and traveling safely."
         faqs={[

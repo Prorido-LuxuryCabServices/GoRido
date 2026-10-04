@@ -32,8 +32,8 @@ import {
 
 const servicesList = [
   { name: 'Outstation Cabs', desc: 'Round trips from ₹18/km', path: '/services/intercity-outstation-cabs', icon: Route, iconColor: 'text-violet-600 bg-violet-50' },
-  { name: 'Airport Cab Transfer', desc: 'Flat fare for 50 km / 2 hrs', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
-  { name: 'Hourly City Rental', desc: '8, 10 or 12 hour packages', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
+  { name: 'Airport Cab Transfer', desc: 'Flat fare up to 50 km or 2 hours', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
+  { name: 'Hourly City Rental', desc: 'Up to 8 hrs, up to 12 hrs or full day', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
   { name: 'Wedding Cars', desc: 'Cars for guests, family and the couple', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
   { name: 'Tempo Traveller', desc: 'Vans for 8 to 18 people', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
   { name: 'Bus Hire', desc: 'Buses for 20 to 54 people', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
@@ -209,9 +209,6 @@ const Navbar = () => {
     }`}
   >
     <span>Corporate</span>
-    <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-600 border border-blue-200/60 leading-none">
-      B2B
-    </span>
   </Link>
 
   {/* Contact & More Dropdown */}
@@ -692,7 +689,6 @@ const Navbar = () => {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="block text-xs font-bold text-slate-900">Corporate Bookings</span>
-                  <span className="text-[9px] font-extrabold px-1.5 py-0.2 bg-blue-600 text-white rounded">B2B</span>
                 </div>
                 <span className="block text-[10px] text-slate-500 mt-0.5">Corporate Fleet &amp; Travel</span>
               </div>

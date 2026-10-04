@@ -47,14 +47,16 @@ const SEO = ({
       link.setAttribute('href', href);
     };
 
-    const currentUrl = canonical || (typeof window !== 'undefined' ? window.location.href.split('?')[0] : 'https://gorido.in');
+    // Always point search engines at gorido.in, even when the page is opened on a *.vercel.app address
+    const onVercel = typeof window !== 'undefined' && /\.vercel\.app$/i.test(window.location.hostname);
+    const currentUrl = canonical || (typeof window !== 'undefined' ? `https://gorido.in${window.location.pathname}` : 'https://gorido.in');
 
     // 2. Standard Meta Tags
     updateMetaTag('description', description);
     updateMetaTag('keywords', keywords);
     updateMetaTag(
       'robots',
-      noindex
+      noindex || onVercel
         ? 'noindex, nofollow'
         : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
     );
@@ -65,7 +67,7 @@ const SEO = ({
     updateMetaTag('og:type', 'website', 'property');
     updateMetaTag('og:url', currentUrl, 'property');
     updateMetaTag('og:image', image, 'property');
-    updateMetaTag('og:site_name', 'GoRido Mobility', 'property');
+    updateMetaTag('og:site_name', 'GoRido Premium Cabs', 'property');
     updateMetaTag('og:locale', 'en_IN', 'property');
 
     // 4. Twitter Card
@@ -84,7 +86,7 @@ const SEO = ({
     const orgSchema = {
       '@context': 'https://schema.org',
       '@type': 'AutoRental',
-      name: 'GoRido Car Rental & Mobility',
+      name: 'GoRido Premium Cabs',
       url: 'https://gorido.in',
       logo: 'https://gorido.in/assets/logo.svg',
       telephone: '+919873041678',

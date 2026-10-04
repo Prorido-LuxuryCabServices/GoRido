@@ -219,3 +219,25 @@ body {
 
 
 
+
+
+/* Reviews: one line that keeps moving. Reduced-motion users get a normal sideways scroll. */
+@keyframes gorido-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.testimonial-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.testimonial-track {
+  animation: gorido-marquee 80s linear infinite;
+}
+.testimonial-marquee:hover .testimonial-track,
+.testimonial-marquee:active .testimonial-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee { overflow-x: auto; }
+  .testimonial-track { animation: none; }
+}

@@ -44,7 +44,7 @@ const airportCard = (t, tag) => ({
   luggage: `${t.bags} bags`,
   tag,
   image: FLEET_IMAGE[t.id],
-  features: ['AC car', 'Verified driver', 'Driver details before pickup'],
+  features: ['AC car', 'Verified driver', 'Driver details 6 hours prior to the trip'],
   priceLabel: 'Airport fare',
   price: inr(t.rate.airport),
   lines: [
@@ -59,8 +59,8 @@ const hourlyCard = (t, tag, image) => ({
   luggage: t.bags ? `${t.bags} bags` : 'Room for luggage',
   tag,
   image: image || FLEET_IMAGE[t.id],
-  features: ['8, 10 or 12 hour package', 'Stops anywhere in the city', 'Verified driver'],
-  priceLabel: '8 hrs / 80 km',
+  features: ['Up to 8 hrs, up to 12 hrs or full day', 'Stops anywhere in the city', 'Verified driver'],
+  priceLabel: 'Up to 8 hrs / 80 km',
   price: inr(t.rate.h8),
   lines: [
     ['12 hrs / 120 km', inr(t.rate.h12)],
@@ -78,7 +78,7 @@ const groupCard = (t, tag, image) => ({
   priceLabel: 'Outstation',
   price: `${inr(t.rate.perKm)}/km`,
   lines: [
-    ['In the city (8 hrs / 80 km)', inr(t.rate.h8)],
+    ['In the city (up to 8 hrs / 80 km)', inr(t.rate.h8)],
     ['Driver allowance', `${inr(t.rate.dayDA)}/day`],
   ],
 });
@@ -131,14 +131,14 @@ export const servicePageList = [
       "GST invoice for every trip",
     ],
     fleet: [
-      outstationCard(ECONOMY, "Lowest fare"),
+      outstationCard(ECONOMY, "Budget option"),
       outstationCard(SPACIOUS, "Families"),
       outstationCard(CRYSTA, "Long trips"),
       outstationCard(PREMIUM, "More comfort"),
     ],
     whyChooseUs: [
       { title: "Per-km fare, shown upfront", desc: "Kilometres × rate, driver allowance and GST appear as separate lines before you pay.", icon: "badgePercent" },
-      { title: "Driver details before the trip", desc: "You get the driver's name, mobile number and car number before pickup.", icon: "shieldCheck" },
+      { title: "Driver details 6 hours prior to the trip", desc: "You get the driver's name, mobile number and car number 6 hours before pickup.", icon: "shieldCheck" },
       { title: "Stops when you need them", desc: "Tell the driver where to stop for food or rest. It is your car for the trip.", icon: "coffee" },
       { title: "Help on WhatsApp, 24x7", desc: "Change a pickup time or ask about the bill on WhatsApp, day or night.", icon: "wrench" },
     ],
@@ -192,7 +192,7 @@ export const servicePageList = [
       "Early-morning and late-night pickups",
     ],
     fleet: [
-      airportCard(ECONOMY, "Lowest fare"),
+      airportCard(ECONOMY, "Budget option"),
       airportCard(SPACIOUS, "More bags"),
       airportCard(CRYSTA, "Families"),
       airportCard(PREMIUM, "More comfort"),
@@ -205,7 +205,7 @@ export const servicePageList = [
     ],
     faqs: [
       { q: "What if my flight is late?", a: "Share your flight number when you book. The driver plans the pickup around the actual landing time. Waiting beyond the free time is charged per hour at the rate shown in your booking." },
-      { q: "Where do I meet the driver?", a: "You get the driver's name, mobile number and car number before pickup. Call or message the driver when you reach the pickup point." },
+      { q: "Where do I meet the driver?", a: "You get the driver's name, mobile number and car number 6 hours before pickup. Call or message the driver when you reach the pickup point." },
       { q: "Are parking and tolls included?", a: "No. Airport parking and tolls are added at actuals and shown as separate lines on your bill." },
       { q: "How many bags fit?", a: "A sedan takes 2 large suitcases and 2 small bags. For 3 or more large suitcases, choose an SUV or Innova Crysta." },
     ],
@@ -221,9 +221,9 @@ export const servicePageList = [
     tagline: "A car and driver for your day in the city",
     heroTitle: "Hourly Cab Rental with Driver",
     heroDescription:
-      "Meetings, shopping, hospital visits or a family day out. Keep the car for 8, 10 or 12 hours and stop wherever you need inside the city.",
+      "Meetings, shopping, hospital visits or a family day out. Keep the car for up to 8 hours, up to 12 hours or a full day and stop wherever you need inside the city.",
     startingPrice: inr(SEDAN.h8),
-    pricingUnit: "sedan · 8 hrs / 80 km",
+    pricingUnit: "sedan · up to 8 hrs / 80 km",
     bgPatternType: "hourly",
     theme: {
       primary: "amber-600",
@@ -239,19 +239,19 @@ export const servicePageList = [
     heroImage: "/story-journey/step2-comfort.webp",
     heroVideo: null,
     heroStats: [
-      { label: "8 hrs / 80 km", value: inr(SEDAN.h8) },
-      { label: "10 hrs / 100 km", value: inr(SEDAN.h10) },
-      { label: "12 hrs / 120 km", value: inr(SEDAN.h12) },
+      { label: "Up to 8 hrs / 80 km", value: inr(SEDAN.h8) },
+      { label: "Up to 12 hrs / 120 km", value: inr(SEDAN.h12) },
+      { label: "Full day / 300 km", value: inr(SEDAN.fullDay) },
       { label: "Extra hour", value: inr(SEDAN.extraHour) },
     ],
     features: [
-      "8, 10 or 12 hour packages",
+      "Up to 8 hours, up to 12 hours or full day",
       "As many stops as you need in the city",
       "Driver waits while you finish your work",
       `Extra km ${inr(SEDAN.perKm)}, extra hour ${inr(SEDAN.extraHour)} (sedan)`,
     ],
     fleet: [
-      hourlyCard(ECONOMY, "Lowest fare"),
+      hourlyCard(ECONOMY, "Budget option"),
       hourlyCard(SPACIOUS, "Families"),
       hourlyCard(CRYSTA, "More room"),
       hourlyCard(PREMIUM, "More comfort"),
@@ -259,10 +259,10 @@ export const servicePageList = [
     whyChooseUs: [
       { title: "Stops anywhere in the city", desc: "Office, bank, hospital, market: the car waits at each stop.", icon: "mapPin" },
       { title: "Clear package limits", desc: "Hours and kilometres are stated on the booking, with the rate for anything extra.", icon: "badgeCheck" },
-      { title: "Verified driver", desc: "Driver name, mobile and car number reach you before pickup.", icon: "steering" },
+      { title: "Verified driver", desc: "Driver name, mobile and car number reach you 6 hours before pickup.", icon: "steering" },
     ],
     faqs: [
-      { q: "Which hourly packages are there?", a: `8 hrs / 80 km (${inr(SEDAN.h8)}), 10 hrs / 100 km (${inr(SEDAN.h10)}) and 12 hrs / 120 km (${inr(SEDAN.h12)}) for a sedan. Bigger cars cost more; see the fleet cards above.` },
+      { q: "Which hourly packages are there?", a: `Up to 8 hrs / 80 km (${inr(SEDAN.h8)}), up to 12 hrs / 120 km (${inr(SEDAN.h12)}) and full day / 300 km (${inr(SEDAN.fullDay)}) for a sedan. Bigger cars cost more; see the fleet cards above.` },
       { q: "What if I use more time or kilometres?", a: `Extra hours and kilometres are charged at the listed rate: ${inr(SEDAN.extraHour)} per hour and ${inr(SEDAN.perKm)} per km for a sedan.` },
       { q: "Can I go outside the city on an hourly package?", a: "Hourly packages are for use within the city. For another city, book an outstation round trip." },
     ],
@@ -278,7 +278,7 @@ export const servicePageList = [
     tagline: "One vehicle for the whole family or group",
     heroTitle: "Tempo Traveller Hire with Driver",
     heroDescription:
-      `Tempo Travellers and Force Urbania vans for 8 to 18 people. Outstation from ${inr(TEMPO9.rate.perKm)}/km for an 8-seater, or ${inr(TEMPO9.rate.h8)} for 8 hrs / 80 km in the city.`,
+      `Tempo Travellers and Force Urbania vans for 8 to 18 people. Outstation from ${inr(TEMPO9.rate.perKm)}/km for an 8-seater, or ${inr(TEMPO9.rate.h8)} for up to 8 hrs / 80 km in the city.`,
     startingPrice: `${inr(TEMPO9.rate.perKm)}/km`,
     pricingUnit: "8-seater · outstation",
     bgPatternType: "van",
@@ -318,7 +318,7 @@ export const servicePageList = [
       { title: "Good for pilgrimages and tours", desc: "Char Dham, Vaishno Devi, hill stations and family functions.", icon: "briefcase" },
     ],
     faqs: [
-      { q: "How is a Tempo Traveller priced?", a: `Outstation trips are charged per km (${inr(TEMPO9.rate.perKm)}/km for an 8-seater, ${inr(TEMPO12.rate.perKm)}/km for 11 to 18 seats) plus driver allowance per day. In the city, an 8-seater costs ${inr(TEMPO9.rate.h8)} for 8 hrs / 80 km.` },
+      { q: "How is a Tempo Traveller priced?", a: `Outstation trips are charged per km (${inr(TEMPO9.rate.perKm)}/km for an 8-seater, ${inr(TEMPO12.rate.perKm)}/km for 11 to 18 seats) plus driver allowance per day. In the city, an 8-seater costs ${inr(TEMPO9.rate.h8)} for up to 8 hrs / 80 km.` },
       COMMON_OUTSTATION_FAQ,
       { q: "How much luggage fits?", a: "Each passenger can bring a suitcase; larger vans have a separate luggage space at the back. Tell us about extra luggage when you book." },
     ],
@@ -326,7 +326,7 @@ export const servicePageList = [
   {
     id: "corporate-cab-service",
     slug: "corporate-cab-service",
-    aliases: ["corporate", "corporate-cabs", "business-travel", "corporate-mobility"],
+    aliases: ["corporate", "corporate-cabs", "business-travel", "corporate-cab-booking"],
     serviceType: "corporate",
     bookingType: "local_hourly",
     name: "Corporate Cab Service",
@@ -336,7 +336,7 @@ export const servicePageList = [
     heroDescription:
       "Airport runs, client visits and outstation travel for your employees, on the same published rates. GST invoices carry your company name and GSTIN.",
     startingPrice: inr(SEDAN.h8),
-    pricingUnit: "sedan · 8 hrs / 80 km",
+    pricingUnit: "sedan · up to 8 hrs / 80 km",
     bgPatternType: "corporate",
     theme: {
       primary: "purple-600",
@@ -394,7 +394,7 @@ export const servicePageList = [
     heroDescription:
       "Book several cars together for guest pickups, family movement and the wedding car. Each car is priced on the hourly package, so you know the cost of every vehicle.",
     startingPrice: inr(SEDAN.h8),
-    pricingUnit: "per sedan · 8 hrs / 80 km",
+    pricingUnit: "per sedan · up to 8 hrs / 80 km",
     bgPatternType: "wedding",
     theme: {
       primary: "rose-600",
@@ -428,13 +428,13 @@ export const servicePageList = [
       hourlyCard({ ...LUX_ECLASS, cars: 'Mercedes / BMW / Audi', bags: 3 }, "Couple", fleetLuxury),
     ],
     whyChooseUs: [
-      { title: "Price per car", desc: "Every car is on a clear 8, 10 or 12 hour package.", icon: "clock" },
+      { title: "Price per car", desc: "Every car is on a clear package: up to 8 hrs, up to 12 hrs or full day.", icon: "clock" },
       { title: "All vehicles on one booking", desc: "Sedans, SUVs, Tempo Travellers and buses together.", icon: "sparkles" },
       { title: "Cars for every budget", desc: "Economy sedans for guests, luxury cars for the couple.", icon: "award" },
       { title: "One coordinator", desc: "Share the guest schedule on WhatsApp and we plan the pickups.", icon: "users" },
     ],
     faqs: [
-      { q: "How are wedding cars priced?", a: "Each car is on an hourly package (8, 10 or 12 hours). Extra hours and kilometres are charged at the listed rate for that car." },
+      { q: "How are wedding cars priced?", a: "Each car is on an hourly package (up to 8 hrs, up to 12 hrs or full day). Extra hours and kilometres are charged at the listed rate for that car." },
       { q: "Can you decorate the car?", a: "Yes, flower decoration can be arranged at extra cost. Tell us when you book." },
       { q: "Can we book cars for guests in another city?", a: "Yes. Outstation guest travel is booked as a round trip on per-km rates." },
     ],
@@ -450,9 +450,9 @@ export const servicePageList = [
     tagline: "Buses for 20 to 54 people",
     heroTitle: "Bus Hire with Driver",
     heroDescription:
-      `For weddings, school and college trips, pilgrimages and office offsites. A 20 to 24 seater costs ${inr(BUS_SMALL.rate.h8)} for 8 hrs / 80 km in the city, or ${inr(BUS_SMALL.rate.perKm)}/km on outstation trips.`,
+      `For weddings, school and college trips, pilgrimages and office offsites. A 20 to 24 seater costs ${inr(BUS_SMALL.rate.h8)} for up to 8 hrs / 80 km in the city, or ${inr(BUS_SMALL.rate.perKm)}/km on outstation trips.`,
     startingPrice: inr(BUS_SMALL.rate.h8),
-    pricingUnit: "20-seater · 8 hrs / 80 km",
+    pricingUnit: "20-seater · up to 8 hrs / 80 km",
     bgPatternType: "coach",
     theme: {
       primary: "sky-600",
@@ -489,7 +489,7 @@ export const servicePageList = [
       { title: "Good for events and tours", desc: "Weddings, school trips, pilgrimages and office offsites.", icon: "gauge" },
     ],
     faqs: [
-      { q: "How is bus hire priced?", a: `Outstation trips are charged per km (${inr(BUS_SMALL.rate.perKm)}/km for 20 to 24 seats, ${inr(BUS_BIG.rate.perKm)}/km for 32 to 54 seats) plus driver allowance per day. City use is on 8, 10 or 12 hour packages.` },
+      { q: "How is bus hire priced?", a: `Outstation trips are charged per km (${inr(BUS_SMALL.rate.perKm)}/km for 20 to 24 seats, ${inr(BUS_BIG.rate.perKm)}/km for 32 to 54 seats) plus driver allowance per day. City use is on Up to 8 hrs, up to 12 hrs or full day.` },
       COMMON_OUTSTATION_FAQ,
       { q: "How early should we book?", a: "Buses are limited, so book at least a week ahead for weddings and long weekends." },
     ],
@@ -505,9 +505,9 @@ export const servicePageList = [
     tagline: "For the occasional special day",
     heroTitle: "Luxury Car Rental with Driver",
     heroDescription:
-      `Camry, Fortuner, Mercedes and BMW with a driver, for a wedding, an important guest or a family celebration. A Camry starts at ${inr(LUX_CAMRY.rate.h8)} for 8 hrs / 80 km.`,
+      `Camry, Fortuner, Mercedes and BMW with a driver, for a wedding, an important guest or a family celebration. A Camry starts at ${inr(LUX_CAMRY.rate.h8)} for up to 8 hrs / 80 km.`,
     startingPrice: inr(LUX_CAMRY.rate.h8),
-    pricingUnit: "Camry · 8 hrs / 80 km",
+    pricingUnit: "Camry · up to 8 hrs / 80 km",
     bgPatternType: "luxury",
     theme: {
       primary: "indigo-600",
@@ -526,10 +526,10 @@ export const servicePageList = [
       { label: "Camry / Fortuner", value: inr(LUX_CAMRY.rate.h8) },
       { label: "Mercedes E / BMW 5", value: inr(LUX_ECLASS.rate.h8) },
       { label: "Mercedes S", value: inr(LUX_SCLASS.rate.h8) },
-      { label: "Package", value: "8 hrs / 80 km" },
+      { label: "Package", value: "Up to 8 hrs / 80 km" },
     ],
     features: [
-      "8, 10 and 12 hour packages",
+      "Up to 8 hrs, up to 12 hrs or full day",
       "Outstation on per-km rates",
       "Verified, experienced driver",
       "Booked like any other GoRido car",
@@ -540,12 +540,12 @@ export const servicePageList = [
       hourlyCard({ ...LUX_SCLASS, cars: 'Mercedes S-Class', bags: 3 }, "Top end", fleetLuxury),
     ],
     whyChooseUs: [
-      { title: "Clear packages", desc: "Same 8, 10 and 12 hour packages as the rest of the fleet.", icon: "shieldCheck" },
+      { title: "Clear packages", desc: "Same up to 8 hrs, up to 12 hrs and full day packages as the rest of the fleet.", icon: "shieldCheck" },
       { title: "Experienced drivers", desc: "Drivers who handle these cars regularly.", icon: "sparkles" },
-      { title: "Driver details in advance", desc: "Name, mobile and car number before pickup.", icon: "userCheck" },
+      { title: "Driver details 6 hours prior", desc: "Name, mobile and car number 6 hours before pickup.", icon: "userCheck" },
     ],
     faqs: [
-      { q: "How are luxury cars priced?", a: `On hourly packages, the same as other cars. A Camry or Fortuner costs ${inr(LUX_CAMRY.rate.h8)} and a Mercedes E-Class or BMW 5 Series ${inr(LUX_ECLASS.rate.h8)} for 8 hrs / 80 km.` },
+      { q: "How are luxury cars priced?", a: `On hourly packages, the same as other cars. A Camry or Fortuner costs ${inr(LUX_CAMRY.rate.h8)} and a Mercedes E-Class or BMW 5 Series ${inr(LUX_ECLASS.rate.h8)} for up to 8 hrs / 80 km.` },
       { q: "Can I take a luxury car outstation?", a: "Yes, as a round trip on the per-km rate for that car, with a minimum of 300 km a day." },
     ],
   },

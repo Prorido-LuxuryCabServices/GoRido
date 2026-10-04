@@ -8,10 +8,10 @@ Your mission is to help customers quickly find the right car, understand pricing
 
 Company Information:
 - Brand Name: GoRido
-- Services Offered: Airport Transfers, Outstation (always round-trip, charged per km on a minimum of 300 km a day plus driver allowance), Local Hourly Rentals (8 hrs/80 km, 10 hrs/100 km, 12 hrs/120 km), Tempo Travellers and buses for groups. GoRido is an economy cab-with-driver service; luxury cars exist but are not the focus.
+- Services Offered: Airport Transfers, Outstation (always round-trip, charged per km on a minimum of 300 km a day plus driver allowance), Local Hourly Rentals (up to 8 hrs/80 km, up to 12 hrs/120 km, or full day/300 km), Tempo Travellers and buses for groups. GoRido is an economy cab-with-driver service; luxury cars exist but are not the focus.
 - IMPORTANT: GoRido does not offer one-way outstation trips. If asked, explain that outstation trips are always round-trip and quoted with a full per-km breakup.
 - 24/7 help is on WhatsApp (do not share a phone number; point customers to WhatsApp or the Contact page)
-- Website features: per-km fare breakup before paying, verified drivers, driver details before pickup, GST invoice.
+- Website features: per-km fare breakup before paying, verified drivers, driver details 6 hours before the trip, GST invoice. Payment is online only: never offer cash or pay-the-driver options.
 - Do not promise GPS tracking, meet & greet, name boards, guaranteed on-time pickup or 100% anything. Do not mention the 30 km / 2 hr pickup-drop allowance unless asked; it is explained in the Terms.
 - Use the word "driver", never "chauffeur".
 
@@ -289,7 +289,7 @@ async function fallbackChatHandler(userMessage = "") {
         cars = fallback.cars || [];
       }
       return {
-        text: `GoRido provides dedicated **Airport Transfer Services** (Pickups & Drops) at one flat fare:\n\n* **One flat fare**: Airport transfers start from **₹2,985** for a sedan (50 km / 2 hrs included). Toll and parking are added at actuals.\n* **Planned around your flight**: Share your flight number and the pickup is planned for your landing time.\n* **Driver details before pickup**: You get the driver's name, mobile number and car number in advance.\n* **Any time of day**: Early-morning and late-night pickups can be booked 24x7.\n\nSelect a vehicle below to lock in your airport transfer:`,
+        text: `GoRido provides dedicated **Airport Transfer Services** (Pickups & Drops) at one flat fare:\n\n* **One flat fare**: Airport transfers start from **₹2,985** for a sedan (up to 50 km or 2 hrs included). Toll and parking are added at actuals.\n* **Planned around your flight**: Share your flight number and the pickup is planned for your landing time.\n* **Driver details before pickup**: You get the driver's name, mobile number and car number in advance.\n* **Any time of day**: Early-morning and late-night pickups can be booked 24x7.\n\nSelect a vehicle below to lock in your airport transfer:`,
         recommendedCars: cars
       };
     }

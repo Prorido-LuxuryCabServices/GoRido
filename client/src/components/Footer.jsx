@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { assets } from "../assets/assets";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
+import { routesFrom, cityName } from "../data/routeCatalog";
 import {
   MapPin,
   Phone,
@@ -38,11 +39,24 @@ const popularRoutes = [
   { name: "Hyderabad to Vijayawada Cabs", slug: "hyderabad-to-vijayawada-cab" },
 ];
 
+// More routes for visitors and search engines: from each big city, a spread of 4 trips between 100 and 500 km
+const FOOTER_ORIGINS = ['delhi', 'mumbai', 'bengaluru', 'chennai', 'hyderabad', 'pune', 'jaipur', 'chandigarh', 'ahmedabad', 'kolkata', 'lucknow', 'dehradun'];
+const spreadRoutes = FOOTER_ORIGINS.flatMap((from) => {
+  const list = routesFrom(from).filter((r) => r.km >= 100 && r.km <= 500);
+  const step = Math.max(1, Math.floor(list.length / 4));
+  return [0, 1, 2, 3].map((i) => list[i * step]).filter(Boolean).map((r) => ({
+    name: `${cityName(r.from)} to ${cityName(r.to)} Cabs`,
+    slug: r.slug,
+  }));
+});
+const footerRoutes = [...popularRoutes, ...spreadRoutes].filter((r, i, all) => all.findIndex((x) => x.slug === r.slug) === i);
+
 const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
 const Footer = () => {
+  const [showAllRoutes, setShowAllRoutes] = useState(false);
   return (
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-800/80 pt-16 pb-24 md:pb-12 text-sm relative overflow-hidden">
       {/* Subtle Background Glow Elements */}
@@ -116,7 +130,7 @@ const Footer = () => {
             </Link>
 
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              Cabs with a verified driver for outstation round trips, airport runs and hourly city use, at a per-km fare you can check line by line.
+              Cabs with a verified driver for outstation round trips, airport runs and hourly city use, at a transparent per-km fare.
             </p>
 
             {/* Trust Micro-Badges */}
@@ -162,7 +176,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Column 2: Mobility Services & Tariffs (Col 2) */}
+          {/* Column 2: Services & Tariffs (Col 2) */}
           <div className="lg:col-span-2">
             <h2 className="text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
@@ -220,7 +234,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 3: Pan-India Coverage (Airports & Cities) (Col 2) */}
+          {/* Column 3: Coverage (Airports & Cities) (Col 2) */}
           <div className="lg:col-span-2">
             <h2 className="text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
@@ -376,23 +390,32 @@ const Footer = () => {
             </Link>
           </div>
           <div className="flex flex-wrap gap-2">
-            {popularRoutes.map((route, i) => (
+            {footerRoutes.map((route, i) => (
               <Link
-                key={i}
+                key={route.slug}
                 to={`/route/${route.slug}`}
-                className="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800/80 hover:border-blue-500/50 hover:bg-slate-900 text-xs text-slate-300 hover:text-white transition-all duration-150"
+                className={`${!showAllRoutes && i >= 16 ? 'hidden sm:inline-block ' : ''}px-3 py-2 sm:py-1.5 rounded-lg bg-slate-900/80 border border-slate-800/80 hover:border-blue-500/50 hover:bg-slate-900 text-xs text-slate-300 hover:text-white transition-all duration-150`}
               >
                 {route.name}
               </Link>
             ))}
           </div>
+          {!showAllRoutes && footerRoutes.length > 16 && (
+            <button
+              type="button"
+              onClick={() => setShowAllRoutes(true)}
+              className="sm:hidden mt-3 px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-blue-300"
+            >
+              Show all {footerRoutes.length} routes
+            </button>
+          )}
         </motion.div>
 
         {/* Bottom Bar: Security Badges, Legal Links, Copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-400">
           {/* Copyright */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <span>© {new Date().getFullYear()} GoRido</span>
+            <span>© {new Date().getFullYear()} GoRido Premium Cabs</span>
             <span className="hidden sm:inline text-slate-700">•</span>
             <span className="text-slate-400">All rights reserved.</span>
           </div>

@@ -37,7 +37,7 @@ const faqGroups = [
     accent: 'border-blue-500 text-blue-600 bg-blue-50',
     tag: 'Reservations',
     questions: [
-      ['How do I book an outstation cab or rental with GoRido?', 'Pick the service (outstation round trip, hourly city rental or airport transfer), enter your pickup, destination and dates, choose a car and check the fare breakup. You can pay online or pay the driver at pickup. Your driver\'s details reach you on WhatsApp before the trip.'],
+      ['How do I book an outstation cab or rental with GoRido?', 'Pick the service (outstation round trip, hourly city rental or airport transfer), enter your pickup, destination and dates, choose a car and check the fare breakup. You pay online while confirming. Your driver\'s details reach you on WhatsApp 6 hours before the trip.'],
       ['How does GoRido calculate outstation road trip pricing?', 'Outstation trips are calculated on a transparent round-trip basis with a 300 km daily minimum, charged per km. Driver allowance is transparently itemized upfront with zero hidden surcharges.'],
       ['Are the cabs clean and air-conditioned?', 'All GoRido vehicles undergo a comprehensive 40-point safety check, regular mechanical servicing, and cleaning before every trip. Working air conditioning is guaranteed.'],
       ['Can I choose a specific car model like Innova Crysta or Honda City?', 'Yes, during Step 3 of our booking wizard, you can select the exact car model and view its seating capacity, baggage allowance, fuel type, and photos.'],
@@ -62,7 +62,7 @@ const faqGroups = [
     tag: 'Airport Flights',
     questions: [
       ['What happens if my flight is delayed?', 'Our operations system automatically tracks your flight number in real time. Your driver will adjust their arrival time accordingly, and we include 15 minutes of complimentary waiting time from the actual flight touch-down.'],
-      ['Where will I meet my driver at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details and live tracking links are SMSed 2 hours before pickup.'],
+      ['Where will I meet my driver at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details are sent on WhatsApp 6 hours before pickup.'],
       ['Is there sufficient luggage space in airport cabs?', 'Yes. Our Sedan models accommodate 2-3 standard suitcases, while our SUV and Innova models easily hold 4-6 large suitcases.'],
     ],
   },
@@ -72,7 +72,7 @@ const faqGroups = [
     accent: 'border-purple-500 text-purple-600 bg-purple-50',
     tag: 'Payments & GST',
     questions: [
-      ['What payment methods does GoRido accept?', 'We accept all major Credit/Debit Cards, UPI (Google Pay, PhonePe, Paytm), Netbanking, and Wallets via secure Razorpay checkout. We also offer "Pay on Pickup" cash options.'],
+      ['What payment methods does GoRido accept?', 'We accept credit and debit cards (Visa, Mastercard, Amex, Diners, RuPay), UPI and NetBanking through a secure online checkout. All payments are made online.'],
       ['Will I receive an official GST Tax Invoice for business reimbursement?', 'Yes! Immediately after booking confirmation, you can view and download or print a compliant GST tax invoice from your confirmation page or "My Bookings" portal.'],
       ['Is my online payment secure?', 'All transactions are processed through Razorpay with 256-bit SSL encryption and strict PCI-DSS compliance.'],
     ],
@@ -270,7 +270,7 @@ const Faq = () => {
               Still Need Assistance?
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight text-slate-900">Our 24/7 support desk is here for you.</h2>
-            <p className="text-slate-600 text-sm mt-2">Get direct answers from our mobility coordinators in minutes.</p>
+            <p className="text-slate-600 text-sm mt-2">Get direct answers from our support team in minutes.</p>
           </div>
           <Link
             to="/contact"

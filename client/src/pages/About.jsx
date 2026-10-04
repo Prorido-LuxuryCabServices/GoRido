@@ -11,15 +11,15 @@ import { GROUP_TIERS, SEDAN, SUV, inr } from '../data/fares';
 
 const SERVICES = [
   { to: '/services/intercity-outstation-cabs', icon: Route, title: 'Outstation round trips', text: `Same car and driver there and back, ${inr(SEDAN.perKm)}/km for a sedan.` },
-  { to: '/services/airport-cab-transfer', icon: Plane, title: 'Airport pickup & drop', text: `${AIRPORTS.length} airports, sedan ${inr(SEDAN.airport)} for 50 km / 2 hrs.` },
-  { to: '/services/hourly-city-cabs', icon: Clock, title: 'Hourly in the city', text: `8, 10 or 12 hour packages, sedan from ${inr(SEDAN.h8)}.` },
+  { to: '/services/airport-cab-transfer', icon: Plane, title: 'Airport pickup & drop', text: `${AIRPORTS.length} airports, sedan ${inr(SEDAN.airport)} for up to 50 km or 2 hrs.` },
+  { to: '/services/hourly-city-cabs', icon: Clock, title: 'Hourly in the city', text: `up to 8 hrs, up to 12 hrs or full day, sedan from ${inr(SEDAN.h8)}.` },
   { to: '/services/private-group-van-rental', icon: Users, title: 'Tempo Travellers & buses', text: `Groups of 8 to 54, Tempo Traveller from ${inr(GROUP_TIERS[0].rate.perKm)}/km.` },
 ];
 
 const PROMISES = [
   { icon: FileText, title: 'Fare breakup before you pay', text: 'Kilometres × rate, driver allowance and GST as separate lines. Tolls, parking and permits at actuals, with receipts.' },
-  { icon: ShieldCheck, title: 'Driver details before pickup', text: "Name, mobile number and car number reach you before the trip starts." },
-  { icon: Wallet, title: 'Pay the way you like', text: 'Pay the driver in cash or UPI, or pay online by UPI, card or NetBanking.' },
+  { icon: ShieldCheck, title: 'Driver details 6 hours prior to the trip', text: "Name, mobile number and car number reach you 6 hours before the trip starts." },
+  { icon: Wallet, title: 'Pay online, securely', text: 'Pay by credit or debit card, UPI or NetBanking when you confirm your booking.' },
   { icon: MessageCircle, title: 'Real people on WhatsApp, 24x7', text: 'Book, change a pickup time or ask about a bill, day or night.' },
 ];
 
@@ -28,7 +28,7 @@ const About = () => {
   return (
     <main className="relative bg-light/30 pb-20">
       <SEO
-        title="About GoRido: Cabs with Driver at a Fair, Clear Price"
+        title="About GoRido Premium Cabs: Cab Booking at a Fair Price and Transparent Pricing"
         description={`GoRido runs cabs with a verified driver for outstation round trips, airport transfers and hourly city use in 100+ Indian cities. Sedan ${inr(SEDAN.perKm)}/km, fare breakup before you pay.`}
         breadcrumbs={breadcrumbs}
       />
@@ -39,11 +39,11 @@ const About = () => {
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary">About GoRido</p>
             <h1 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight">
-              A cab with a driver, at a <span className="text-primary">fair and clear</span> price
+              A cab with a driver, at a fair price and <span className="text-primary">transparent pricing</span>
             </h1>
             <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
               GoRido is an economy cab-with-driver service. We are not the cheapest at any cost, and we are not a luxury service either: you get a clean
-              car, a verified driver and a fare you can check line by line.
+              car, a verified driver and a transparent fare.
             </p>
             <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
               Most of our customers book outstation round trips: a family going to another city for a wedding, a pilgrimage or a weekend away. The same
@@ -106,10 +106,10 @@ const About = () => {
             with a minimum of 300 km for each day, plus the driver allowance for each day ({inr(SEDAN.dayDA)} for a sedan).
           </p>
           <p>
-            <strong className="text-gray-900">Airport:</strong> one flat fare for 50 km / 2 hrs ({inr(SEDAN.airport)} for a sedan).
+            <strong className="text-gray-900">Airport:</strong> one flat fare for up to 50 km or 2 hrs ({inr(SEDAN.airport)} for a sedan).
           </p>
           <p>
-            <strong className="text-gray-900">City:</strong> 8 hrs / 80 km, 10 hrs / 100 km or 12 hrs / 120 km packages.
+            <strong className="text-gray-900">City:</strong> up to 8 hrs / 80 km, up to 12 hrs / 120 km or full day / 300 km packages.
           </p>
           <p>Tolls, parking and state permits are paid at actuals. 5% GST is added and shown on a proper tax invoice.</p>
         </div>

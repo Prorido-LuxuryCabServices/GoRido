@@ -510,7 +510,7 @@ const ManageBookings = () => {
                   <option value="">-- No Vendor Partner (Internal Fleet / Direct Driver) --</option>
                   {vendors.map((v) => (
                     <option key={v._id} value={v._id}>
-                      {v.companyName || v.name} ({v.city || 'Pan-India'}) - {v.phone}
+                      {v.companyName || v.name} ({v.city || 'All India'}) - {v.phone}
                     </option>
                   ))}
                 </select>
@@ -937,7 +937,7 @@ const ManageBookings = () => {
                     <option value="">-- GoRido Direct Fleet --</option>
                     {vendors.map((v) => (
                       <option key={v._id} value={v._id}>
-                        {v.companyName || v.name} ({v.city || 'Pan-India'})
+                        {v.companyName || v.name} ({v.city || 'All India'})
                       </option>
                     ))}
                   </select>

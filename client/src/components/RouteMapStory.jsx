@@ -27,7 +27,7 @@ import { MAP_H, WAYPOINTS, drawMapFrame, pointAt, renderBaseMap } from './story/
 
 const PLACES = ['Pickup · Home, Delhi', 'Yamuna Expressway', 'Agra · Driver waits', 'Back home · Delhi'];
 const NOTES = [
-  '✓ Driver name, mobile & car number sent before pickup',
+  '✓ Driver name, mobile & car number sent 6 hours before pickup',
   '✓ AC cabin · steady highway driving · stops when you need',
   '✓ Same car, same driver for the drive back',
   `✓ ₹${SAMPLE_TRIP.perKm}/km × ${SAMPLE_TRIP.km} km + driver + GST · tolls at actuals`,

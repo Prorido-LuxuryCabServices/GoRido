@@ -81,7 +81,7 @@ export const createBooking = async (req, res) => {
             distanceKm = 0,
             packageHours = 8,
             couponCode = "",
-            paymentMethod = "pay_on_pickup",
+            paymentMethod = "razorpay",
             bookingMode = "category",
             bookedSegment = "standard",
             bookedTierName = "",
@@ -203,8 +203,9 @@ export const createBooking = async (req, res) => {
             couponCode: couponCode ? couponCode.toUpperCase() : "",
             price: calculatedPrice,
             fareBreakdown: fareBreakdownData,
-            paymentMethod,
-            paymentStatus: paymentMethod === "razorpay" ? "pending" : "pending",
+            // Customers pay online only; a stale client sending the old cash option is treated as online
+            paymentMethod: paymentMethod === "pay_on_pickup" ? "razorpay" : paymentMethod,
+            paymentStatus: "pending",
             status: "pending"
         });
 
