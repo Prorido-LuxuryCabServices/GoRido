@@ -1,0 +1,502 @@
+[
+  {
+    "id": "delhi",
+    "name": "Delhi NCR",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502641/gorido/cities/delhi.jpg"
+  },
+  {
+    "id": "gurgaon",
+    "name": "Gurugram",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502643/gorido/cities/gurgaon.jpg"
+  },
+  {
+    "id": "noida",
+    "name": "Noida",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502644/gorido/cities/noida.jpg"
+  },
+  {
+    "id": "chandigarh",
+    "name": "Chandigarh",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502645/gorido/cities/chandigarh.jpg"
+  },
+  {
+    "id": "jaipur",
+    "name": "Jaipur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502646/gorido/cities/jaipur.jpg"
+  },
+  {
+    "id": "udaipur",
+    "name": "Udaipur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502647/gorido/cities/udaipur.jpg"
+  },
+  {
+    "id": "jodhpur",
+    "name": "Jodhpur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502648/gorido/cities/jodhpur.jpg"
+  },
+  {
+    "id": "amritsar",
+    "name": "Amritsar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502649/gorido/cities/amritsar.jpg"
+  },
+  {
+    "id": "dehradun",
+    "name": "Dehradun",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502650/gorido/cities/dehradun.jpg"
+  },
+  {
+    "id": "haridwar",
+    "name": "Haridwar",
+    "image": "https://i.pinimg.com/originals/ab/b1/8a/abb18a7fefd97e4f89cefdaf5188203a.jpg"
+  },
+  {
+    "id": "rishikesh",
+    "name": "Rishikesh",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502653/gorido/cities/rishikesh.jpg"
+  },
+  {
+    "id": "shimla",
+    "name": "Shimla",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502655/gorido/cities/shimla.jpg"
+  },
+  {
+    "id": "manali",
+    "name": "Manali",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502656/gorido/cities/manali.jpg"
+  },
+  {
+    "id": "dharamshala",
+    "name": "Dharamshala",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502657/gorido/cities/dharamshala.jpg"
+  },
+  {
+    "id": "agra",
+    "name": "Agra",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502658/gorido/cities/agra.jpg"
+  },
+  {
+    "id": "varanasi",
+    "name": "Varanasi",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502659/gorido/cities/varanasi.jpg"
+  },
+  {
+    "id": "lucknow",
+    "name": "Lucknow",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502660/gorido/cities/lucknow.jpg"
+  },
+  {
+    "id": "kanpur",
+    "name": "Kanpur",
+    "image": "https://i.pinimg.com/originals/81/83/b3/8183b3167aa2c94c67c5b626db8159cf.jpg"
+  },
+  {
+    "id": "prayagraj",
+    "name": "Prayagraj",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502662/gorido/cities/prayagraj.jpg"
+  },
+  {
+    "id": "ayodhya",
+    "name": "Ayodhya",
+    "image": "https://i.pinimg.com/originals/eb/08/5c/eb085c4b872e4836eaacc44f89cb0530.jpg"
+  },
+  {
+    "id": "mathura",
+    "name": "Mathura",
+    "image": "https://i.pinimg.com/originals/ef/51/e7/ef51e7d7c4b5b6ed8aae024db58563b6.jpg"
+  },
+  {
+    "id": "nainital",
+    "name": "Nainital",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502665/gorido/cities/nainital.jpg"
+  },
+  {
+    "id": "mussoorie",
+    "name": "Mussoorie",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502666/gorido/cities/mussoorie.jpg"
+  },
+  {
+    "id": "jammu",
+    "name": "Jammu",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502667/gorido/cities/jammu.jpg"
+  },
+  {
+    "id": "srinagar",
+    "name": "Srinagar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502668/gorido/cities/srinagar.jpg"
+  },
+  {
+    "id": "ludhiana",
+    "name": "Ludhiana",
+    "image": "https://i.pinimg.com/originals/9a/3d/3d/9a3d3d349d80ac670bfd048aa6aa46f0.jpg"
+  },
+  {
+    "id": "jalandhar",
+    "name": "Jalandhar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502670/gorido/cities/jalandhar.jpg"
+  },
+  {
+    "id": "ghaziabad",
+    "name": "Ghaziabad",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502671/gorido/cities/ghaziabad.jpg"
+  },
+  {
+    "id": "faridabad",
+    "name": "Faridabad",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502672/gorido/cities/faridabad.jpg"
+  },
+  {
+    "id": "rohtak",
+    "name": "Rohtak",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502673/gorido/cities/rohtak.jpg"
+  },
+  {
+    "id": "bengaluru",
+    "name": "Bengaluru",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502674/gorido/cities/bengaluru.jpg"
+  },
+  {
+    "id": "chennai",
+    "name": "Chennai",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502675/gorido/cities/chennai.jpg"
+  },
+  {
+    "id": "hyderabad",
+    "name": "Hyderabad",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502676/gorido/cities/hyderabad.jpg"
+  },
+  {
+    "id": "kochi",
+    "name": "Kochi",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502677/gorido/cities/kochi.jpg"
+  },
+  {
+    "id": "thiruvananthapuram",
+    "name": "Thiruvananthapuram",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502678/gorido/cities/thiruvananthapuram.jpg"
+  },
+  {
+    "id": "coimbatore",
+    "name": "Coimbatore",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502679/gorido/cities/coimbatore.jpg"
+  },
+  {
+    "id": "madurai",
+    "name": "Madurai",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502680/gorido/cities/madurai.jpg"
+  },
+  {
+    "id": "mysore",
+    "name": "Mysuru",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502681/gorido/cities/mysore.jpg"
+  },
+  {
+    "id": "visakhapatnam",
+    "name": "Visakhapatnam",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502682/gorido/cities/visakhapatnam.jpg"
+  },
+  {
+    "id": "vijayawada",
+    "name": "Vijayawada",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502683/gorido/cities/vijayawada.jpg"
+  },
+  {
+    "id": "mangalore",
+    "name": "Mangaluru",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502684/gorido/cities/mangalore.jpg"
+  },
+  {
+    "id": "kozhikode",
+    "name": "Kozhikode",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502685/gorido/cities/kozhikode.jpg"
+  },
+  {
+    "id": "tirupati",
+    "name": "Tirupati",
+    "image": "https://i.pinimg.com/originals/a6/28/d3/a628d3045c2d86d45ad6c9392e9c0f57.jpg"
+  },
+  {
+    "id": "puducherry",
+    "name": "Puducherry",
+    "image": "https://i.pinimg.com/originals/a4/7c/7d/a47c7de6440921a1452e5424a2bf4a57.jpg"
+  },
+  {
+    "id": "ooty",
+    "name": "Ooty",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502688/gorido/cities/ooty.jpg"
+  },
+  {
+    "id": "kodaikanal",
+    "name": "Kodaikanal",
+    "image": "https://i.pinimg.com/originals/77/f1/56/77f156a3227b03dbfa0c819279e488e2.jpg"
+  },
+  {
+    "id": "warangal",
+    "name": "Warangal",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502690/gorido/cities/warangal.jpg"
+  },
+  {
+    "id": "guntur",
+    "name": "Guntur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502691/gorido/cities/guntur.jpg"
+  },
+  {
+    "id": "hubli",
+    "name": "Hubli",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502692/gorido/cities/hubli.jpg"
+  },
+  {
+    "id": "belgaum",
+    "name": "Belagavi",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502693/gorido/cities/belgaum.jpg"
+  },
+  {
+    "id": "salem",
+    "name": "Salem",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502694/gorido/cities/salem.jpg"
+  },
+  {
+    "id": "trichy",
+    "name": "Tiruchirappalli",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502695/gorido/cities/trichy.jpg"
+  },
+  {
+    "id": "thrissur",
+    "name": "Thrissur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502696/gorido/cities/thrissur.jpg"
+  },
+  {
+    "id": "kollam",
+    "name": "Kollam",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502697/gorido/cities/kollam.jpg"
+  },
+  {
+    "id": "mumbai",
+    "name": "Mumbai",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502698/gorido/cities/mumbai.jpg"
+  },
+  {
+    "id": "pune",
+    "name": "Pune",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502698/gorido/cities/pune.jpg"
+  },
+  {
+    "id": "ahmedabad",
+    "name": "Ahmedabad",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502700/gorido/cities/ahmedabad.jpg"
+  },
+  {
+    "id": "surat",
+    "name": "Surat",
+    "image": "https://i.pinimg.com/originals/4c/8d/c5/4c8dc5502dbbd18317bbaabb3d09765f.jpg"
+  },
+  {
+    "id": "vadodara",
+    "name": "Vadodara",
+    "image": "https://i.pinimg.com/originals/e3/95/db/e395db2867bea9065ade7582bd2896c4.jpg"
+  },
+  {
+    "id": "rajkot",
+    "name": "Rajkot",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502703/gorido/cities/rajkot.jpg"
+  },
+  {
+    "id": "nagpur",
+    "name": "Nagpur",
+    "image": "https://i.pinimg.com/originals/df/b3/aa/dfb3aa417cb7e8450764e1ee284a115b.jpg"
+  },
+  {
+    "id": "nashik",
+    "name": "Nashik",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502705/gorido/cities/nashik.jpg"
+  },
+  {
+    "id": "aurangabad",
+    "name": "Chhatrapati Sambhaji Nagar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502707/gorido/cities/aurangabad.jpg"
+  },
+  {
+    "id": "goa-north",
+    "name": "Goa (North - MOPA)",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502707/gorido/cities/goa-north.jpg"
+  },
+  {
+    "id": "goa-south",
+    "name": "Goa (South - Dabolim)",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502708/gorido/cities/goa-south.jpg"
+  },
+  {
+    "id": "kolhapur",
+    "name": "Kolhapur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502709/gorido/cities/kolhapur.jpg"
+  },
+  {
+    "id": "solapur",
+    "name": "Solapur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502710/gorido/cities/solapur.jpg"
+  },
+  {
+    "id": "shirdi",
+    "name": "Shirdi",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502711/gorido/cities/shirdi.jpg"
+  },
+  {
+    "id": "mahabaleshwar",
+    "name": "Mahabaleshwar",
+    "image": "https://i.pinimg.com/originals/83/77/2c/83772cb614adc599673d43cfb3c25b69.jpg"
+  },
+  {
+    "id": "lonavala",
+    "name": "Lonavala",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502713/gorido/cities/lonavala.jpg"
+  },
+  {
+    "id": "jamnagar",
+    "name": "Jamnagar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502714/gorido/cities/jamnagar.jpg"
+  },
+  {
+    "id": "bhavnagar",
+    "name": "Bhavnagar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502715/gorido/cities/bhavnagar.jpg"
+  },
+  {
+    "id": "gandhinagar",
+    "name": "Gandhinagar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502717/gorido/cities/gandhinagar.jpg"
+  },
+  {
+    "id": "vapi",
+    "name": "Vapi",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502718/gorido/cities/vapi.jpg"
+  },
+  {
+    "id": "kolkata",
+    "name": "Kolkata",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502719/gorido/cities/kolkata.jpg"
+  },
+  {
+    "id": "bhubaneswar",
+    "name": "Bhubaneswar",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502720/gorido/cities/bhubaneswar.jpg"
+  },
+  {
+    "id": "patna",
+    "name": "Patna",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502721/gorido/cities/patna.jpg"
+  },
+  {
+    "id": "ranchi",
+    "name": "Ranchi",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502722/gorido/cities/ranchi.jpg"
+  },
+  {
+    "id": "guwahati",
+    "name": "Guwahati",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502723/gorido/cities/guwahati.jpg"
+  },
+  {
+    "id": "siliguri",
+    "name": "Siliguri",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502724/gorido/cities/siliguri.jpg"
+  },
+  {
+    "id": "cuttack",
+    "name": "Cuttack",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502725/gorido/cities/cuttack.jpg"
+  },
+  {
+    "id": "puri",
+    "name": "Puri",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502726/gorido/cities/puri.jpg"
+  },
+  {
+    "id": "jamshedpur",
+    "name": "Jamshedpur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502727/gorido/cities/jamshedpur.jpg"
+  },
+  {
+    "id": "dhanbad",
+    "name": "Dhanbad",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502728/gorido/cities/dhanbad.jpg"
+  },
+  {
+    "id": "asansol",
+    "name": "Asansol",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502729/gorido/cities/asansol.jpg"
+  },
+  {
+    "id": "durgapur",
+    "name": "Durgapur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502730/gorido/cities/durgapur.jpg"
+  },
+  {
+    "id": "darjeeling",
+    "name": "Darjeeling",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502731/gorido/cities/darjeeling.jpg"
+  },
+  {
+    "id": "gangtok",
+    "name": "Gangtok",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502732/gorido/cities/gangtok.jpg"
+  },
+  {
+    "id": "shillong",
+    "name": "Shillong",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502733/gorido/cities/shillong.jpg"
+  },
+  {
+    "id": "gaya",
+    "name": "Gaya",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502733/gorido/cities/gaya.jpg"
+  },
+  {
+    "id": "muzaffarpur",
+    "name": "Muzaffarpur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502735/gorido/cities/muzaffarpur.jpg"
+  },
+  {
+    "id": "bhagalpur",
+    "name": "Bhagalpur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502736/gorido/cities/bhagalpur.jpg"
+  },
+  {
+    "id": "indore",
+    "name": "Indore",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502737/gorido/cities/indore.jpg"
+  },
+  {
+    "id": "bhopal",
+    "name": "Bhopal",
+    "image": "https://i.pinimg.com/originals/59/a1/c6/59a1c62addaf62401b05129ad9ca4196.jpg"
+  },
+  {
+    "id": "gwalior",
+    "name": "Gwalior",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502739/gorido/cities/gwalior.jpg"
+  },
+  {
+    "id": "jabalpur",
+    "name": "Jabalpur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502740/gorido/cities/jabalpur.jpg"
+  },
+  {
+    "id": "raipur",
+    "name": "Raipur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502741/gorido/cities/raipur.jpg"
+  },
+  {
+    "id": "ujjain",
+    "name": "Ujjain",
+    "image": "https://i.pinimg.com/originals/5d/dd/62/5ddd62ea0b3d5ed5e50884f938db2027.jpg"
+  },
+  {
+    "id": "bilaspur",
+    "name": "Bilaspur",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502743/gorido/cities/bilaspur.jpg"
+  },
+  {
+    "id": "rewa",
+    "name": "Rewa",
+    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502743/gorido/cities/rewa.jpg"
+  }
+]

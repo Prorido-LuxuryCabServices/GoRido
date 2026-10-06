@@ -205,7 +205,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502651/gorido/cities/haridwar.jpg",
+    "image": "https://i.pinimg.com/originals/ab/b1/8a/abb18a7fefd97e4f89cefdaf5188203a.jpg",
     "description": "Sacred Ganges pilgrimage transfers and SIDCUL industrial corporate travel."
   },
   {
@@ -366,7 +366,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502661/gorido/cities/kanpur.jpg",
+    "image": "https://i.pinimg.com/originals/81/83/b3/8183b3167aa2c94c67c5b626db8159cf.jpg",
     "description": "Textile and heavy industrial business corridors connected to Lucknow expressway."
   },
   {
@@ -406,7 +406,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502663/gorido/cities/ayodhya.jpg",
+    "image": "https://i.pinimg.com/originals/eb/08/5c/eb085c4b872e4836eaacc44f89cb0530.jpg",
     "description": "VIP pilgrim escorts, darshan protocol vehicles, and direct airport connectivity."
   },
   {
@@ -426,7 +426,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502664/gorido/cities/mathura.jpg",
+    "image": "https://i.pinimg.com/originals/ef/51/e7/ef51e7d7c4b5b6ed8aae024db58563b6.jpg",
     "description": "Devotional temple circuits with calm, vegetarian, English/Hindi fluent drivers."
   },
   {
@@ -526,7 +526,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502669/gorido/cities/ludhiana.jpg",
+    "image": "https://i.pinimg.com/originals/9a/3d/3d/9a3d3d349d80ac670bfd048aa6aa46f0.jpg",
     "description": "Export industrialists, wedding convoys, and highway connectivity across Punjab."
   },
   {
@@ -870,7 +870,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502686/gorido/cities/tirupati.jpg",
+    "image": "https://i.pinimg.com/originals/a6/28/d3/a628d3045c2d86d45ad6c9392e9c0f57.jpg",
     "description": "VIP Darshan hill climb protocol vehicles and Sri City international industrial zone transit."
   },
   {
@@ -891,7 +891,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Coastal",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502687/gorido/cities/puducherry.jpg",
+    "image": "https://i.pinimg.com/originals/a4/7c/7d/a47c7de6440921a1452e5424a2bf4a57.jpg",
     "description": "Driver-led luxury cruising along the East Coast Road into colonial White Town."
   },
   {
@@ -931,7 +931,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502689/gorido/cities/kodaikanal.jpg",
+    "image": "https://i.pinimg.com/originals/77/f1/56/77f156a3227b03dbfa0c819279e488e2.jpg",
     "description": "Misty pine forest holidays and lake promenade transfers with vetted hill drivers."
   },
   {
@@ -1175,7 +1175,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Port Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502701/gorido/cities/surat.jpg",
+    "image": "https://i.pinimg.com/originals/4c/8d/c5/4c8dc5502dbbd18317bbaabb3d09765f.jpg",
     "description": "World's largest Diamond Bourse protocol transfers and Hazira deepwater industrial port transit."
   },
   {
@@ -1196,7 +1196,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502702/gorido/cities/vadodara.jpg",
+    "image": "https://i.pinimg.com/originals/e3/95/db/e395db2867bea9065ade7582bd2896c4.jpg",
     "description": "Prime hub for Statue of Unity (Ekta Nagar) VIP luxury day trips and industrial petrochemical transit."
   },
   {
@@ -1236,7 +1236,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "HQ Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502704/gorido/cities/nagpur.jpg",
+    "image": "https://i.pinimg.com/originals/df/b3/aa/dfb3aa417cb7e8450764e1ee284a115b.jpg",
     "description": "MIHAN aerospace SEZ logistics, tiger reserve jungle safaris, and zero-mile geographic center transit."
   },
   {
@@ -1397,7 +1397,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502712/gorido/cities/mahabaleshwar.jpg",
+    "image": "https://i.pinimg.com/originals/83/77/2c/83772cb614adc599673d43cfb3c25b69.jpg",
     "description": "Ghat road luxury escapes for Mumbai & Pune elites into western ghats retreats."
   },
   {
@@ -1905,7 +1905,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502738/gorido/cities/bhopal.jpg",
+    "image": "https://i.pinimg.com/originals/59/a1/c6/59a1c62addaf62401b05129ad9ca4196.jpg",
     "description": "State capital administrative transport, Sanchi Stupa heritage tours, and lakeside luxury."
   },
   {
@@ -1986,7 +1986,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502742/gorido/cities/ujjain.jpg",
+    "image": "https://i.pinimg.com/originals/5d/dd/62/5ddd62ea0b3d5ed5e50884f938db2027.jpg",
     "description": "Direct airport transfers from Indore to Mahakal Lok VIP Bhasma Aarti darshan."
   },
   {
