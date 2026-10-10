@@ -48,14 +48,23 @@ export const AppProvider = ({ children }) => {
     const fetchUser = async () => {
         try {
             const { data } = await axios.get('/api/user/data');
-            if (data.success) {
+            if (data.success && data.user) {
                 setUser(data.user);
                 setIsOwner(data.user.role === 'owner' || data.user.role === 'admin');
             } else {
                 setUser(null);
+                setIsOwner(false);
+                localStorage.removeItem('token');
+                setToken(null);
+                axios.defaults.headers.common['Authorization'] = '';
             }
         } catch (error) {
             console.error("fetchUser error:", error.message);
+            setUser(null);
+            setIsOwner(false);
+            localStorage.removeItem('token');
+            setToken(null);
+            axios.defaults.headers.common['Authorization'] = '';
         }
     };
 

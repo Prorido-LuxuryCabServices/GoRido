@@ -29,10 +29,10 @@ const Login = () => {
 
   // If already logged in, dismiss modal immediately
   useEffect(() => {
-    if (token || user || localStorage.getItem('token')) {
+    if (user) {
       setShowLogin(false);
     }
-  }, [token, user]);
+  }, [user]);
 
   // Carousel slide index: 0, 1, 2
   const [slideIdx, setSlideIdx] = useState(0);
@@ -178,17 +178,23 @@ const Login = () => {
         setToken(data.token);
         if (data.user) setUser(data.user);
         toast.success(
-          authMode === "email_login" 
+          data.user?.role === 'owner' || data.user?.role === 'admin'
+            ? "Welcome Administrator! Accessing Fleet & Admin Panel..."
+            : authMode === "email_login" 
             ? "Signed in successfully!" 
             : `Account created successfully! ${referralCode ? 'Referral bonus (+200 pts) applied 🎉' : '+100 pts welcome bonus 🎉'}`
         );
         handleClose();
-        navigate('/');
+        if (data.user?.role === 'owner' || data.user?.role === 'admin') {
+          navigate('/owner');
+        } else {
+          navigate('/');
+        }
       } else {
-        toast.error(data.message);
+        toast.error(data.message || "Authentication failed");
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || error.message || "Authentication error");
     } finally {
       setIsLoading(false);
     }
@@ -517,10 +523,54 @@ const Login = () => {
               </div>
             </div>
 
-            {/* Account Badge: Customer Account */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-[#1D61F2] rounded-full mb-4 border border-blue-100 text-xs font-bold tracking-wide uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-[#1D61F2]" />
-              <span>Customer Account</span>
+            {/* Top Navigation Tabs: Mobile | Email & Admin | Fleet Partner */}
+            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-2xl mb-4 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => {
+                  setAccountType("rider");
+                  setAuthMode("mobile");
+                }}
+                className={`flex-1 py-2 px-2 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                  accountType === "rider" && (authMode === "mobile" || authMode === "mobile_step2")
+                    ? "bg-white text-[#1D61F2] shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>Mobile</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAccountType("rider");
+                  setAuthMode("email_login");
+                }}
+                className={`flex-1 py-2 px-2 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                  accountType === "rider" && (authMode === "email_login" || authMode === "email_register" || authMode === "forgot_email" || authMode === "forgot_otp")
+                    ? "bg-white text-[#1D61F2] shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Email / Admin</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAccountType("partner");
+                }}
+                className={`flex-1 py-2 px-2 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                  accountType === "partner"
+                    ? "bg-white text-[#1D61F2] shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Fleet Partner</span>
+              </button>
             </div>
 
             {/* CASE 1: RIDER - MOBILE ENTRY */}
@@ -693,7 +743,7 @@ const Login = () => {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="text-lg font-bold text-slate-900">
-                    {authMode === "email_login" ? "Sign in with Email" : "Create GoRido Account"}
+                    {authMode === "email_login" ? "Sign in with Email / Admin" : "Create GoRido Account"}
                   </h4>
                   <button
                     type="button"
@@ -703,6 +753,12 @@ const Login = () => {
                     Use Mobile instead
                   </button>
                 </div>
+
+                {authMode === "email_login" && (
+                  <p className="text-xs text-slate-500 mb-3">
+                    Customers &amp; Administrators can sign in below. Admin credentials automatically unlock the Admin &amp; Fleet Panel.
+                  </p>
+                )}
 
                 <form onSubmit={onEmailSubmit} className="space-y-3">
                   {authMode === "email_register" && (

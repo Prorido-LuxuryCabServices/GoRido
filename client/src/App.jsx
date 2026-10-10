@@ -120,7 +120,7 @@ const App = () => {
       <div className="relative w-full max-w-full overflow-x-clip min-h-screen">
         <ScrollToAnchor />
         <Toaster position="top-right" />
-        {showLogin && !isLoggedIn && (
+        {showLogin && (
           <Suspense fallback={null}>
             <Login />
           </Suspense>

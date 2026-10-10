@@ -34,7 +34,7 @@ export const requestOwnerAccess = async (req, res) => {
         const reqPhone = phone || req.user.phone || "";
 
         // If user is already the primary admin or owner
-        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'rshekhar418@gmail.com' || reqEmail.toLowerCase() === 'hussainasghar017@gmail.com') {
+        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'cs@gorido.in' || reqEmail.toLowerCase() === 'rshekhar418@gmail.com' || reqEmail.toLowerCase() === 'hussainasghar017@gmail.com') {
             return res.json({
                 success: true,
                 isAlreadyOwner: true,
