@@ -235,6 +235,8 @@ const Testimonial = () => {
  <img
  src={getCloudinaryUrl(item.image)}
  alt={item.name}
+ loading="lazy"
+ decoding="async"
  className="w-full h-full object-cover object-center"
  onError={(e) => {
  e.currentTarget.style.display = 'none';

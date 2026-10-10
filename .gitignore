@@ -5,8 +5,8 @@ dist/
 .env.local
 !.env.example
 
-# Raw downloaded video assets in root
-/*.mp4
+# Raw downloaded video assets
+*.mp4
 /videos/
 /scratch/
 /client/scratch/

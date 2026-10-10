@@ -79,8 +79,8 @@ export const computeFareBreakdown = async ({
     let includedKm = rule ? rule.includedKm : 0;
     let includedHours = 8;
     let perHourRate = rule ? rule.perHourRate : (car ? car.extra_hour_rate || 240 : 240);
-    let driverAllowance = rule ? rule.driverAllowance : (car ? car.driver_allowance_day || 500 : 500);
-    const nightChargeAmount = rule ? rule.nightCharge : (car ? car.driver_allowance_night || 500 : 500);
+    let driverAllowance = (car && car.driver_allowance_day !== undefined) ? car.driver_allowance_day : (rule ? rule.driverAllowance : 500);
+    const nightChargeAmount = (car && car.driver_allowance_night !== undefined) ? car.driver_allowance_night : (rule ? rule.nightCharge : 500);
     const gstPercentage = rule ? rule.gstPercentage : 5;
 
     let basePrice = 0;
@@ -124,8 +124,9 @@ export const computeFareBreakdown = async ({
                 const effectiveKm = Math.max(totalTravelWithGarageKm, includedKm);
                 extraKmCharges = Math.max(0, effectiveKm - includedKm) * perKmRate;
 
-                // 2-hour garage buffer added to standard operational duty package (totalDays * 12 hrs + 2 hrs buffer)
-                includedHours = (totalDays * 12) + 2;
+                // Outstation includes 24 hours per calendar day as per CSV specifications
+                const dailyHours = car.outstation_included_hours || 24;
+                includedHours = totalDays * dailyHours;
 
                 if (pickupDate && pickupTime) {
                     try {
@@ -210,7 +211,7 @@ export const computeFareBreakdown = async ({
                 const effectiveKm = Math.max(totalTravelWithGarageKm, minKm);
                 extraKmCharges = Math.max(0, effectiveKm - minKm) * perKmRate;
                 allowance = driverAllowance * totalDays;
-                includedHours = (totalDays * 12) + 2;
+                includedHours = totalDays * 24;
                 if (pickupDate && pickupTime) {
                     try {
                         const startDt = parseDateTime(pickupDate, pickupTime);
@@ -355,6 +356,7 @@ export const computeFareBreakdown = async ({
         permitCharges,
         subtotal: Math.round(subtotal),
         discountAmount: Math.round(discountAmount),
+        taxableAmount: Math.round(taxableAmount),
         taxAmount: Math.round(taxAmount),
         gstPercentage,
         taxBreakup,
