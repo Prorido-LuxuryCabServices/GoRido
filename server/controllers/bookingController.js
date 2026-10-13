@@ -282,23 +282,34 @@ export const trackBooking = async (req, res) => {
             });
         }
 
-        const trimmedId = String(bookingId).trim();
+        const trimmedId = String(bookingId).trim().replace(/^#/, "");
         const trimmedIdentifier = String(identifier).trim().toLowerCase();
         const identifierDigits = trimmedIdentifier.replace(/\D/g, "");
 
-        // Validate MongoDB ObjectId format
-        if (!/^[0-9a-fA-F]{24}$/.test(trimmedId)) {
+        let booking = null;
+        if (/^[0-9a-fA-F]{24}$/.test(trimmedId)) {
+            booking = await Booking.findById(trimmedId).populate("car user");
+        } else if (/^[0-9a-fA-F]{6,12}$/i.test(trimmedId)) {
+            // Find recent candidate bookings matching phone or email and match the suffix
+            const query = {};
+            if (trimmedIdentifier.includes("@")) {
+                query.customerEmail = new RegExp(`^${trimmedIdentifier}$`, "i");
+            } else if (identifierDigits.length >= 10) {
+                query.customerPhone = new RegExp(`${identifierDigits.slice(-10)}$`);
+            }
+            const candidates = await Booking.find(query).sort({ createdAt: -1 }).limit(15).populate("car user");
+            booking = candidates.find(b => b._id.toString().toLowerCase().endsWith(trimmedId.toLowerCase()));
+        } else {
             return res.status(400).json({
                 success: false,
-                message: "Please enter a valid 24-character Booking ID from your confirmation screen or SMS/email."
+                message: "Please enter a valid Booking ID (e.g., DE7C2625 or 24-character ID) from your confirmation screen."
             });
         }
 
-        const booking = await Booking.findById(trimmedId).populate("car user");
         if (!booking) {
             return res.status(404).json({
                 success: false,
-                message: "No booking found with this Booking ID. Please verify and try again."
+                message: "No booking found matching this Reference ID and customer details. Please verify and try again."
             });
         }
 
