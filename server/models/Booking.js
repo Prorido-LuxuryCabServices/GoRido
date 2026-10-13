@@ -99,9 +99,17 @@ const bookingSchema = new mongoose.Schema({
     },
     paymentStatus: {
         type: String,
-        enum: ["pending", "paid", "failed", "refunded"],
+        enum: ["pending", "partially_paid", "paid", "failed", "refunded"],
         default: "pending"
     },
+    paymentOption: {
+        type: String,
+        enum: ["full", "partial"],
+        default: "full"
+    },
+    advanceAmount: { type: Number, default: 0 },
+    remainingAmount: { type: Number, default: 0 },
+    amountPaid: { type: Number, default: 0 },
     paymentMethod: {
         type: String,
         enum: ["razorpay", "phonepe", "gpay", "openbook", "pay_on_pickup", "offline"],

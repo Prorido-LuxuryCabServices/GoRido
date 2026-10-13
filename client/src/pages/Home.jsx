@@ -81,6 +81,9 @@ const Home = () => {
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <FeaturedSection />
 
+ {/* Popular Ways to Ride with GoRido: the services, each linking to its own page */}
+ <ServiceCards />
+
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
  <HomeTrustFeatures />
 
@@ -368,8 +371,6 @@ const Home = () => {
  </div>
  </section>
 
- {/* Popular Ways to Ride with GoRido: the services, each linking to its own page */}
- <ServiceCards />
 
  {/* Popular routes and airports: the section the client liked (no rates here) */}
  <PopularRoutesAirports />

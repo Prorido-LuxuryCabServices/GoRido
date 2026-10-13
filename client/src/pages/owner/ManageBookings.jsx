@@ -387,12 +387,15 @@ const ManageBookings = () => {
                       className={`px-2 py-1 rounded-lg text-xs font-bold uppercase outline-none border cursor-pointer ${
                         booking.paymentStatus === 'paid'
                           ? 'bg-green-50 text-green-700 border-green-200'
+                          : booking.paymentStatus === 'partially_paid'
+                          ? 'bg-blue-50 text-blue-700 border-blue-200'
                           : booking.paymentStatus === 'failed'
                           ? 'bg-red-50 text-red-700 border-red-200'
                           : 'bg-amber-50 text-amber-700 border-amber-200'
                       }`}
                     >
                       <option value="pending">Pending</option>
+                      <option value="partially_paid">Partially Paid (20%)</option>
                       <option value="paid">Paid</option>
                       <option value="failed">Failed</option>
                       <option value="refunded">Refunded</option>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Lock,
@@ -17,7 +17,10 @@ import {
   AlertCircle,
   MessageCircle,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  Search,
+  FileText,
+  ShieldCheck
 } from 'lucide-react';
 import { assets } from '../assets/assets';
 import Title from '../components/Title';
@@ -50,6 +53,43 @@ const MyBookings = () => {
   const [modifyReturnDate, setModifyReturnDate] = useState('');
   const [modifyPickupTime, setModifyPickupTime] = useState('10:00 AM');
   const [isModifying, setIsModifying] = useState(false);
+
+  // Guest Booking Tracker State
+  const navigate = useNavigate();
+  const [guestTab, setGuestTab] = useState('track');
+  const [trackBookingId, setTrackBookingId] = useState('');
+  const [trackIdentifier, setTrackIdentifier] = useState('');
+  const [isTrackLoading, setIsTrackLoading] = useState(false);
+
+  const handleTrackBooking = async (e) => {
+    e.preventDefault();
+    const cleanId = trackBookingId.trim();
+    const cleanIden = trackIdentifier.trim();
+
+    if (!cleanId || !cleanIden) {
+      toast.error('Please enter both your Booking ID and registered Mobile or Email');
+      return;
+    }
+
+    try {
+      setIsTrackLoading(true);
+      const { data } = await axios.post('/api/bookings/track', {
+        bookingId: cleanId,
+        identifier: cleanIden
+      });
+
+      if (data.success && data.booking) {
+        toast.success('Booking verified! Loading your trip details & invoice...');
+        navigate(`/booking-confirmation/${data.booking._id}`);
+      } else {
+        toast.error(data.message || 'No booking found with these details');
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message || 'Verification failed. Please check your Booking ID.');
+    } finally {
+      setIsTrackLoading(false);
+    }
+  };
 
   const fetchMyBookings = async () => {
     try {
@@ -187,7 +227,7 @@ const MyBookings = () => {
     if (booking.status === 'cancelled') return -1;
     if (booking.status === 'completed') return 4;
     if (booking.driverName) return 3;
-    if (booking.status === 'confirmed' || booking.paymentStatus === 'paid') return 2;
+    if (booking.status === 'confirmed' || booking.paymentStatus === 'paid' || booking.paymentStatus === 'partially_paid') return 2;
     return 1;
   };
 
@@ -216,19 +256,131 @@ const MyBookings = () => {
         </div>
 
         {!user ? (
-          <div className="mt-12 bg-white rounded-3xl p-10 sm:p-14 text-center border border-borderColor shadow-sm max-w-lg mx-auto">
-            <Lock size={44} className="mx-auto text-primary mb-2" />
-            <h3 className="text-xl font-bold text-gray-900 mt-4">Sign In to View Bookings</h3>
-            <p className="text-gray-500 text-sm mt-2 leading-relaxed">
-              Please login with your account to access your upcoming rides, travel receipts, and trip history.
-            </p>
-            <button
-              onClick={() => setShowLogin(true)}
-              className="mt-6 px-8 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer inline-flex items-center gap-1.5 active:scale-95"
-            >
-              <span>Sign In / Register</span>
-              <ArrowRight size={13} />
-            </button>
+          <div className="mt-10 bg-white rounded-3xl border border-slate-200/80 shadow-md max-w-xl mx-auto overflow-hidden">
+            {/* Header Tabs */}
+            <div className="grid grid-cols-2 p-1.5 bg-slate-100/90 border-b border-slate-200 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setGuestTab('track')}
+                className={`py-2.5 px-3 rounded-2xl flex items-center justify-center gap-2 transition cursor-pointer ${
+                  guestTab === 'track'
+                    ? 'bg-white text-primary shadow-xs font-extrabold'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Search size={14} className="shrink-0" />
+                <span>Track Guest Booking</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setGuestTab('login')}
+                className={`py-2.5 px-3 rounded-2xl flex items-center justify-center gap-2 transition cursor-pointer ${
+                  guestTab === 'login'
+                    ? 'bg-white text-primary shadow-xs font-extrabold'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <User size={14} className="shrink-0" />
+                <span>GoRido Account</span>
+              </button>
+            </div>
+
+            {/* Tab 1: Track Guest Booking */}
+            {guestTab === 'track' ? (
+              <div className="p-6 sm:p-8">
+                <div className="text-center mb-6">
+                  <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-3">
+                    <FileText size={24} />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900">Track Ride or Download Invoice</h3>
+                  <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
+                    Booked without signing in? Enter your Booking ID and registered phone number or email to view live driver dispatch and download your tax receipt.
+                  </p>
+                </div>
+
+                <form onSubmit={handleTrackBooking} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      Booking ID <span className="text-rose-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={trackBookingId}
+                        onChange={(e) => setTrackBookingId(e.target.value)}
+                        placeholder="e.g. 67ad183f0694e9..."
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-primary focus:bg-white transition"
+                        required
+                      />
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1">Found on your booking confirmation screen or SMS/email</p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      Registered Mobile Number or Email <span className="text-rose-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={trackIdentifier}
+                        onChange={(e) => setTrackIdentifier(e.target.value)}
+                        placeholder="e.g. 9876543210 or name@example.com"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-primary focus:bg-white transition"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isTrackLoading}
+                    className="w-full py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-sm cursor-pointer flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-50 mt-2"
+                  >
+                    {isTrackLoading ? (
+                      <span>Searching Booking...</span>
+                    ) : (
+                      <>
+                        <Search size={14} />
+                        <span>Find Booking &amp; Invoice</span>
+                        <ArrowRight size={14} />
+                      </>
+                    )}
+                  </button>
+
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <span className="flex items-center gap-1">
+                      <ShieldCheck size={13} className="text-emerald-600" />
+                      Encrypted verification
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowLogin(true)}
+                      className="text-primary hover:underline font-bold"
+                    >
+                      Have an account? Sign In →
+                    </button>
+                  </div>
+                </form>
+              </div>
+            ) : (
+              /* Tab 2: Account Sign In */
+              <div className="p-8 sm:p-12 text-center">
+                <Lock size={44} className="mx-auto text-primary mb-2" />
+                <h3 className="text-xl font-bold text-gray-900 mt-4">Sign In with Your Account</h3>
+                <p className="text-gray-500 text-xs mt-2 leading-relaxed max-w-sm mx-auto">
+                  Login to unlock your complete ride history, earn loyalty reward credits, and store multiple passenger profiles.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowLogin(true)}
+                  className="mt-6 px-8 py-3 bg-primary hover:bg-primary-dull text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer inline-flex items-center gap-1.5 active:scale-95"
+                >
+                  <span>Sign In / Register</span>
+                  <ArrowRight size={13} />
+                </button>
+              </div>
+            )}
           </div>
         ) : loading ? (
           <div className="text-center py-20 text-gray-500 font-medium">Loading your reservations...</div>
@@ -315,9 +467,13 @@ const MyBookings = () => {
                           Status: {booking.status}
                         </span>
                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
-                          isPaid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600'
+                          isPaid
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            : booking.paymentStatus === 'partially_paid'
+                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                            : 'bg-gray-100 text-gray-600'
                         }`}>
-                          {isPaid ? 'Paid' : 'Payment pending'}
+                          {isPaid ? 'Paid in Full' : booking.paymentStatus === 'partially_paid' ? '20% Advance Paid' : 'Payment pending'}
                         </span>
                         {booking.flightNumber && booking.flightNumber !== 'N/A' && (
                           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">

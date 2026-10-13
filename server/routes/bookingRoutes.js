@@ -10,7 +10,8 @@ import {
     submitReview,
     modifyBooking,
     getBookedDates,
-    downloadInvoice
+    downloadInvoice,
+    trackBooking
 } from "../controllers/bookingController.js";
 import { assignDriver, assignVendor, createManualBooking } from "../controllers/ownerController.js";
 import { protect, protectOptional, authorizeRoles } from "../middleware/auth.js";
@@ -22,6 +23,7 @@ const bookingRouter = express.Router();
 
 bookingRouter.post('/check-availability', checkAvailabilityOfCar);
 bookingRouter.post('/create', protectOptional, createBooking);
+bookingRouter.post('/track', trackBooking);
 bookingRouter.post('/manual-create', adminOnly, createManualBooking);
 bookingRouter.get('/user', protect, getUserBookings);
 bookingRouter.get('/owner', adminOnly, getOwnerBookings);

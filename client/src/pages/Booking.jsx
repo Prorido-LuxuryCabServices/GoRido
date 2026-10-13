@@ -102,6 +102,11 @@ const Icons = {
  <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
  </svg>
  ),
+ Edit: ({ className = "w-3.5 h-3.5 text-slate-400" }) => (
+ <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+ <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+ </svg>
+ ),
  Location: ({ className = "w-3.5 h-3.5 text-slate-400" }) => (
  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
  <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -206,6 +211,15 @@ const Booking = () => {
  const [hourlyCity, setHourlyCity] = useState(searchParams.get('pickupLocation') || 'Dehradun');
  const [hourlyAddress, setHourlyAddress] = useState(''); // exact address for hourly
  const hourlyAddressInputRef = useRef(null);
+
+  // Step 2 Quick Edit Address & Passenger Form Google Maps input refs
+  const step2FromCityRef = useRef(null);
+  const step2ToCityRef = useRef(null);
+  const step2PickupAddressRef = useRef(null);
+  const step2CityAddressRef = useRef(null);
+  const step2HourlyCityRef = useRef(null);
+  const step2HourlyAddressRef = useRef(null);
+  const step2ContactPickupRef = useRef(null);
 
  const hasIncomingSearchParams = Boolean(
  searchParams.get('pickupLocation') || searchParams.get('dropLocation') ||
@@ -336,6 +350,38 @@ const Booking = () => {
 
     // 5. Hourly pickup address
     attachAutocomplete(hourlyAddressInputRef, (addr) => setHourlyAddress(addr));
+
+    // 6. Step 2 Quick Edit Pickup City
+    attachAutocomplete(step2FromCityRef, (addr) => {
+      setFromCity(addr);
+      if (toCity) calculateGoogleRoadDistance(addr, toCity);
+    });
+
+    // 7. Step 2 Quick Edit Destination City
+    attachAutocomplete(step2ToCityRef, (addr) => {
+      setToCity(addr);
+      if (fromCity) calculateGoogleRoadDistance(fromCity, addr);
+    });
+
+    // 8. Step 2 Quick Edit Doorstep Pickup Address
+    attachAutocomplete(step2PickupAddressRef, (addr) => {
+      setPickupAddress(addr);
+    });
+
+    // 9. Step 2 Quick Edit Airport Address
+    attachAutocomplete(step2CityAddressRef, (addr) => {
+      setCityAddress(addr);
+    });
+
+    // 10. Step 2 Quick Edit Hourly Address
+    attachAutocomplete(step2HourlyAddressRef, (addr) => {
+      setHourlyAddress(addr);
+    });
+
+    // 11. Step 2 Passenger Contact Form Doorstep Address
+    attachAutocomplete(step2ContactPickupRef, (addr) => {
+      setPickupAddress(addr);
+    });
   };
 
   if (window.google?.maps?.places) {
@@ -411,7 +457,50 @@ const Booking = () => {
  return 1;
  }, [pickupDate, returnDate]);
 
- const [step, setStep] = useState(1);
+ const initialStep = searchParams.get('step') === '2' ? 2 : 1;
+ const [step, setStep] = useState(initialStep);
+ const [isEditingAddressInStep2, setIsEditingAddressInStep2] = useState(false);
+
+ // History-synchronized step navigation so browser Back button does not leave the page
+ const goToStep = useCallback((newStep, replace = false) => {
+   setStep(newStep);
+   try {
+     const url = new URL(window.location.href);
+     if (newStep === 2) {
+       url.searchParams.set('step', '2');
+       if (replace) {
+         window.history.replaceState({ step: 2 }, '', url.toString());
+       } else {
+         window.history.pushState({ step: 2 }, '', url.toString());
+       }
+     } else {
+       url.searchParams.delete('step');
+       if (replace) {
+         window.history.replaceState({ step: 1 }, '', url.toString());
+       } else {
+         window.history.pushState({ step: 1 }, '', url.toString());
+       }
+     }
+   } catch (e) {
+     // Fallback if browser history API is unavailable
+   }
+ }, []);
+
+ // Listen for browser/phone Back & Forward buttons
+ useEffect(() => {
+   const handlePopState = () => {
+     const params = new URLSearchParams(window.location.search);
+     const stepInUrl = params.get('step');
+     if (stepInUrl === '2') {
+       setStep(2);
+     } else {
+       setStep(1);
+     }
+   };
+   window.addEventListener('popstate', handlePopState);
+   return () => window.removeEventListener('popstate', handlePopState);
+ }, []);
+
  const [selectedCar, setSelectedCar] = useState(null);
  const [calculatedFare, setCalculatedFare] = useState(null);
  const [liveFares, setLiveFares] = useState({});
@@ -427,6 +516,7 @@ const Booking = () => {
  const [driverNotes, setDriverNotes] = useState('');
  const [couponCode, setCouponCode] = useState('');
  const [appliedCoupon, setAppliedCoupon] = useState(null);
+ const [paymentPlan, setPaymentPlan] = useState('partial'); // 'partial' (20% advance token) or 'full' (100% online)
  const [selectedGateway, setSelectedGateway] = useState('razorpay');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
  const [isSubmitting, setIsSubmitting] = useState(false);
@@ -764,7 +854,7 @@ const Booking = () => {
  } else {
  setCalculatedFare(matchedTier.getPrice());
  }
- setStep(2);
+ goToStep(2, true);
  return;
  }
  }
@@ -777,7 +867,7 @@ const Booking = () => {
       setBookingMode('individual');
       setSelectedTier(null);
       setCalculatedFare(calculateCarPrice(found));
-      setStep(2);
+      goToStep(2, true);
       return;
     }
   }
@@ -923,12 +1013,6 @@ const Booking = () => {
   const handleSelectTier = (tier) => {
     if (!validateAddressesFilled()) return;
 
-    if (!user && !token) {
-      toast.error('Please sign in or create an account to book your cab');
-      setShowLogin(true);
-      return;
-    }
-
     if (passengerCount > (tier.maxSeats || 4)) {
       toast.error(`"${tier.name}" accommodates up to ${tier.maxSeats || 4} passengers. Please select a tier suitable for ${passengerCount} passengers like Premium SUV or Van.`);
       return;
@@ -944,25 +1028,94 @@ const Booking = () => {
       setCalculatedFare(tier.getPrice());
       setSelectedFareBreakdown(null);
     }
-    setStep(2);
+    goToStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Persist selected car and booking draft in sessionStorage so user never loses state on refresh
+  useEffect(() => {
+    try {
+      if (selectedCar) {
+        const draft = {
+          selectedCarId: selectedCar._id,
+          selectedCar,
+          selectedTierId: selectedTier?.tierId || null,
+          bookingMode,
+          serviceType,
+          fromCity,
+          toCity,
+          pickupAddress,
+          cityAddress,
+          hourlyCity,
+          hourlyAddress,
+          pickupDate,
+          pickupTime,
+        };
+        sessionStorage.setItem('gorido_booking_draft', JSON.stringify(draft));
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [selectedCar, selectedTier, bookingMode, serviceType, fromCity, toCity, pickupAddress, cityAddress, hourlyCity, hourlyAddress, pickupDate, pickupTime]);
+
+  // Restore draft if user refreshes without query params
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('gorido_booking_draft');
+      if (raw && !selectedCar && !searchParams.get('carId') && !searchParams.get('tier')) {
+        const draft = JSON.parse(raw);
+        if (draft.selectedCar) {
+          setSelectedCar(draft.selectedCar);
+          if (draft.bookingMode) setBookingMode(draft.bookingMode);
+          if (draft.fromCity && !searchParams.get('from')) setFromCity(draft.fromCity);
+          if (draft.toCity && !searchParams.get('to')) setToCity(draft.toCity);
+          if (draft.pickupAddress) setPickupAddress(draft.pickupAddress);
+          if (draft.cityAddress) setCityAddress(draft.cityAddress);
+          if (draft.hourlyCity) setHourlyCity(draft.hourlyCity);
+          if (draft.hourlyAddress) setHourlyAddress(draft.hourlyAddress);
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+
   const handleSelectIndividualCar = (car) => {
     if (!validateAddressesFilled()) return;
-
-    if (!user && !token) {
-      toast.error('Please sign in or create an account to book your cab');
-      setShowLogin(true);
-      return;
-    }
 
     setSelectedCar(car);
     setSelectedTier(null);
     setBookingMode('individual');
     setCalculatedFare(calculateCarPrice(car));
     setSelectedFareBreakdown(null);
-    setStep(2);
+    goToStep(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // 1-Click Resume: Continue to Step 2 with currently chosen car without having to scroll and pick again
+  const handleContinueWithSelectedCar = () => {
+    if (!selectedCar) return;
+    if (!validateAddressesFilled()) return;
+
+    if (bookingMode === 'category' && selectedTier) {
+      if (passengerCount > (selectedTier.maxSeats || 4)) {
+        toast.error(`"${selectedTier.name}" accommodates up to ${selectedTier.maxSeats || 4} passengers. Please select a larger vehicle.`);
+        return;
+      }
+      const live = liveFares[selectedTier.tierId];
+      if (serviceType === 'airport_transfer' && live?.fareBreakdown) {
+        setCalculatedFare(live.fareBreakdown.totalPayable);
+        setSelectedFareBreakdown(live.fareBreakdown);
+      } else {
+        setCalculatedFare(selectedTier.getPrice());
+        setSelectedFareBreakdown(null);
+      }
+    } else {
+      setCalculatedFare(calculateCarPrice(selectedCar));
+      setSelectedFareBreakdown(null);
+    }
+    goToStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1024,12 +1177,6 @@ const Booking = () => {
   const handleConfirmBooking = async (e) => {
     e.preventDefault();
 
-    if (!user && !token) {
-      toast.error('Please sign in to your GoRido account to confirm this booking');
-      setShowLogin(true);
-      return;
-    }
-
     if (!validateAddressesFilled()) return;
 
     if ((serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (!pickupAddress || !pickupAddress.trim())) {
@@ -1079,6 +1226,7 @@ const Booking = () => {
         additionalRequirements: driverNotes,
         paymentMethod: chosenMethod,
         paymentGateway: chosenGateway,
+        paymentOption: paymentPlan,
         price: finalPrice, couponCode: appliedCoupon?.code || '',
         extraKm: Number(extraKm) || 0
       };
@@ -1115,7 +1263,12 @@ const Booking = () => {
 
   const confirmBtnText = () => {
     if (isSubmitting) return 'Opening secure payment...';
-    return `Pay Online (UPI / Card) • ${currency}${getFinalPrice().toLocaleString('en-IN')} → Confirm`;
+    const total = getFinalPrice();
+    if (paymentPlan === 'partial') {
+      const advance = total > 500 ? Math.max(500, Math.round(total * 0.20)) : total;
+      return `Pay 20% Advance (${currency}${advance.toLocaleString('en-IN')}) • Confirm Cab →`;
+    }
+    return `Pay Full Online (${currency}${total.toLocaleString('en-IN')}) • Confirm Cab →`;
   };
 
  return (
@@ -1147,18 +1300,25 @@ const Booking = () => {
  </div>
  </div>
 
- {/* Stepper Indicator */}
- <div className="flex items-center justify-center gap-2 sm:gap-4 text-xs font-medium">
- <div onClick={() => setStep(1)} className={`flex items-center gap-2 cursor-pointer transition px-3.5 py-1.5 rounded-full ${step === 1 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-700 '}`}>
- <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">1</span>
- <span>Select Route & Cab</span>
- </div>
- <span className="text-slate-300 "><Icons.ArrowRight className="w-3 h-3 text-slate-300 " /></span>
- <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full ${step === 2 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-500 '}`}>
- <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">2</span>
- <span>Fast Confirmation</span>
- </div>
- </div>
+        {/* Stepper Indicator */}
+        <div className="flex items-center justify-center gap-2 sm:gap-4 text-xs font-medium">
+          <div onClick={() => goToStep(1)} className={`flex items-center gap-2 cursor-pointer transition px-3.5 py-1.5 rounded-full ${step === 1 ? 'bg-primary text-white font-semibold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+            <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">1</span>
+            <span>Select Route & Cab</span>
+          </div>
+          <span className="text-slate-300 "><Icons.ArrowRight className="w-3 h-3 text-slate-300 " /></span>
+          <div
+            onClick={() => {
+              if (selectedCar) {
+                handleContinueWithSelectedCar();
+              }
+            }}
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full transition ${step === 2 ? 'bg-primary text-white font-semibold' : selectedCar ? 'bg-slate-100 hover:bg-teal-50 text-slate-700 cursor-pointer border border-teal-200/60' : 'bg-slate-100 text-slate-400 opacity-60'}`}
+          >
+            <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">2</span>
+            <span>Fast Confirmation</span>
+          </div>
+        </div>
 
  {/* ======================== STEP 1 ======================== */}
  {step === 1 && (
@@ -1688,6 +1848,53 @@ const Booking = () => {
  </div>
  )}
 
+ {/* STICKY SELECTED VEHICLE RESUME BAR (Never lose your chosen car when editing address) */}
+ {selectedCar && (
+   <div className="sticky top-16 sm:top-20 z-20 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-3.5 sm:p-4 shadow-xl border border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
+     <div className="flex items-center gap-3 min-w-0">
+       <div className="w-14 h-11 bg-white/10 rounded-xl p-1 border border-white/10 flex items-center justify-center shrink-0">
+         <img src={getCarDisplayImage(selectedCar)} alt={selectedCar.name} className="max-h-full max-w-full object-contain" />
+       </div>
+       <div className="min-w-0">
+         <div className="flex items-center gap-2 flex-wrap">
+           <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300 bg-teal-950/90 px-2 py-0.5 rounded-full border border-teal-500/40">
+             Your Selected Cab
+           </span>
+           <h3 className="text-sm font-bold text-white truncate">
+             {bookingMode === 'category' ? (selectedTier?.name || selectedCar?.segment_name || 'Category Tier Cab') : (selectedCar.name || `${selectedCar.brand} ${selectedCar.model}`)}
+           </h3>
+         </div>
+         <div className="text-xs text-slate-300 mt-0.5 flex items-center gap-2 flex-wrap">
+           <span>Fare for current route: <strong className="text-emerald-400 font-bold">{currency}{getFinalPrice().toLocaleString('en-IN')}</strong></span>
+           <span className="text-slate-500 hidden sm:inline">•</span>
+           <span className="text-slate-400 text-[11px] truncate hidden sm:inline">{bookingMode === 'category' ? selectedTier?.models : `${selectedCar.brand} ${selectedCar.model}`}</span>
+         </div>
+       </div>
+     </div>
+     <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+       <button
+         type="button"
+         onClick={() => {
+           setSelectedCar(null);
+           setSelectedTier(null);
+           setSelectedFareBreakdown(null);
+           toast.success('Cleared vehicle selection. Please choose a cab below.');
+         }}
+         className="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
+       >
+         Change Cab
+       </button>
+       <button
+         type="button"
+         onClick={handleContinueWithSelectedCar}
+         className="px-4 py-2 bg-gradient-to-r from-teal-500 to-[#008ba3] hover:brightness-110 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+       >
+         <span>Continue with this Cab ➔</span>
+       </button>
+     </div>
+   </div>
+ )}
+
  {/* CAB PRICE COMPARISON & SELECTION SECTION */}
  <div className="space-y-4">
  {/* Header & Booking Mode Selector */}
@@ -1749,11 +1956,14 @@ const Booking = () => {
  const isRecommended = passengerCount >= 5 && (tier.tierId === 'premium' || tier.tierId === 'luxury-van');
  const isCapacityExceeded = passengerCount > (tier.maxSeats || 4);
  const tierFare = liveFares[tier.tierId]?.fareBreakdown;
+ const isTierSelected = selectedTier?.tierId === tier.tierId;
  return (
  <div
  key={tier.tierId}
  className={`bg-white rounded-2xl p-4 sm:p-5 border shadow-xs hover:shadow-md transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
- isCapacityExceeded
+ isTierSelected
+ ? 'border-[#008ba3] ring-2 ring-[#008ba3]/40 bg-teal-50/20 shadow-md'
+ : isCapacityExceeded
  ? 'border-slate-200 bg-slate-50/40 opacity-80'
  : isRecommended
  ? 'border-amber-300 ring-1 ring-amber-200 '
@@ -1775,6 +1985,12 @@ const Booking = () => {
  <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${tier.badgeColor}`}>
  {tier.badge}
  </span>
+ {isTierSelected && (
+   <span className="text-[10px] font-bold text-teal-800 bg-teal-100 border border-teal-300 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
+     <Icons.Check className="w-3 h-3 text-[#008ba3]" />
+     Currently Selected
+   </span>
+ )}
  {isCapacityExceeded ? (
  <span className="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
  ⚠️ Exceeds capacity (Max {tier.maxSeats} passengers)
@@ -1835,10 +2051,12 @@ const Booking = () => {
  className={`px-5 py-2 text-xs font-semibold rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 ${
  isCapacityExceeded
  ? 'bg-slate-200 hover:bg-slate-300 text-slate-600'
+ : isTierSelected
+ ? 'bg-emerald-600 hover:bg-emerald-700 text-white ring-2 ring-emerald-300 shadow-sm'
  : 'bg-primary hover:bg-primary-dull text-white'
  }`}
  >
- <span>{isCapacityExceeded ? 'Exceeds Capacity' : 'Book Now'}</span>
+ <span>{isCapacityExceeded ? 'Exceeds Capacity' : isTierSelected ? '✓ Selected (Continue ➔)' : 'Book Now'}</span>
  <Icons.ArrowRight className={`w-3.5 h-3.5 ${isCapacityExceeded ? 'text-slate-500' : 'text-white'}`} />
  </button>
  </div>
@@ -1904,10 +2122,15 @@ const Booking = () => {
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
  {filteredFleetCars.map((car) => {
  const carPrice = calculateCarPrice(car);
+ const isCarSelected = bookingMode === 'individual' && selectedCar?._id === car._id;
  return (
  <div
  key={car._id}
- className="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-primary/60 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3"
+ className={`rounded-2xl p-4 transition flex flex-col justify-between gap-3 ${
+   isCarSelected
+     ? 'bg-teal-50/20 border-2 border-[#008ba3] shadow-md ring-2 ring-teal-200'
+     : 'bg-white border border-slate-200/80 hover:border-primary/60 shadow-xs hover:shadow-md'
+ }`}
  >
  <div>
  <div className="w-full h-36 bg-gradient-to-b from-slate-50 to-slate-100/60 rounded-2xl p-3 border border-slate-100 flex items-center justify-center overflow-hidden mb-3">
@@ -1918,9 +2141,17 @@ const Booking = () => {
  />
  </div>
  <div className="flex items-center justify-between gap-2">
- <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-md">
- {car.segment_name || car.category || 'Luxury'}
- </span>
+ <div className="flex items-center gap-1.5 flex-wrap">
+   <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-md">
+     {car.segment_name || car.category || 'Luxury'}
+   </span>
+   {isCarSelected && (
+     <span className="text-[10px] font-bold text-teal-800 bg-teal-100 border border-teal-300 px-2 py-0.5 rounded-md flex items-center gap-1">
+       <Icons.Check className="w-3 h-3 text-[#008ba3]" />
+       Selected
+     </span>
+   )}
+ </div>
  <span className="text-[10px] text-slate-400 font-mono">
  {car.brand}
  </span>
@@ -1952,9 +2183,13 @@ const Booking = () => {
  <button
  type="button"
  onClick={() => handleSelectIndividualCar(car)}
- className="px-3 sm:px-3.5 py-1.5 bg-primary hover:bg-primary-dull text-white text-xs font-semibold rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0"
+ className={`px-3 sm:px-3.5 py-1.5 text-xs font-semibold rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0 ${
+   isCarSelected
+     ? 'bg-[#008ba3] hover:bg-[#00738a] text-white ring-2 ring-teal-200'
+     : 'bg-primary hover:bg-primary-dull text-white'
+ }`}
  >
- <span>Book Car</span>
+ <span>{isCarSelected ? '✓ Selected (Continue)' : 'Book Car'}</span>
  <Icons.ArrowRight className="w-3 h-3 text-white" />
  </button>
  </div>
@@ -1969,9 +2204,24 @@ const Booking = () => {
  )}
 
  {/* ======================== STEP 2 ======================== */}
+ {/* Fallback loader if on Step 2 while vehicle resolves */}
+ {step === 2 && !selectedCar && (
+ <div className="bg-white rounded-2xl p-8 border border-slate-200/80 text-center space-y-3">
+ <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+ <p className="text-sm font-semibold text-slate-700">Loading your selected vehicle...</p>
+ <button
+ type="button"
+ onClick={() => goToStep(1)}
+ className="text-xs text-primary font-semibold hover:underline cursor-pointer"
+ >
+ Or browse cabs in Step 1
+ </button>
+ </div>
+ )}
+
  {step === 2 && selectedCar && (
  <MotionDiv initial={{ opacity: 0, scale: 0.99 }} animate={{ opacity: 1, scale: 1 }} className="space-y-5">
- <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-primary transition cursor-pointer">
+ <button type="button" onClick={() => goToStep(1)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-primary transition cursor-pointer">
  <span>←</span><span>Change Service or Cab</span>
  </button>
 
@@ -2007,54 +2257,229 @@ const Booking = () => {
  </div>
 
  
-          {/* Confirmed Route & Destination Card */}
-          <div className="bg-slate-50/90 rounded-xl p-3 sm:p-3.5 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-            <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200/80 flex items-center justify-center shrink-0 text-[#008ba3]">
-                <Icons.Location className="w-3.5 h-3.5 text-[#008ba3]" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Confirmed Route:</span>
-                  {serviceType === 'airport_transfer' ? (
-                    <span className="font-bold text-slate-800 text-xs sm:text-sm">
-                      {airportTripType === 'airport_pickup' ? `${selectedAirport} ➔ ${cityAddress || 'City Drop'}` : `${cityAddress || 'City Pickup'} ➔ ${selectedAirport}`}
-                    </span>
-                  ) : serviceType === 'local_hourly' ? (
-                    <span className="font-bold text-slate-800 text-xs sm:text-sm">
-                      {hourlyCity} City Limits ({selectedPackage?.label || 'Hourly Rental'})
-                    </span>
-                  ) : (
-                    <div className="flex items-center gap-1.5 flex-wrap font-bold text-slate-800 text-xs sm:text-sm">
-                      <span>{fromCity || 'Pickup City'}</span>
-                      <span className="text-[#008ba3]">➔</span>
-                      <span>{toCity || 'Destination'}</span>
-                      <span className="text-[10px] font-bold text-teal-800 bg-teal-100/70 px-2 py-0.5 rounded-md border border-teal-200">
-                        Round-Trip
+          {/* Confirmed Route & Destination Card with Quick Inline Editor */}
+          <div className="bg-slate-50/90 rounded-xl p-3 sm:p-3.5 border border-slate-200/80 text-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200/80 flex items-center justify-center shrink-0 text-[#008ba3]">
+                  <Icons.Location className="w-3.5 h-3.5 text-[#008ba3]" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Confirmed Route:</span>
+                    {serviceType === 'airport_transfer' ? (
+                      <span className="font-bold text-slate-800 text-xs sm:text-sm">
+                        {airportTripType === 'airport_pickup' ? `${selectedAirport} ➔ ${cityAddress || 'City Drop'}` : `${cityAddress || 'City Pickup'} ➔ ${selectedAirport}`}
                       </span>
-                    </div>
+                    ) : serviceType === 'local_hourly' ? (
+                      <span className="font-bold text-slate-800 text-xs sm:text-sm">
+                        {hourlyCity} City Limits ({selectedPackage?.label || 'Hourly Rental'})
+                      </span>
+                    ) : (
+                      <div className="flex items-center gap-1.5 flex-wrap font-bold text-slate-800 text-xs sm:text-sm">
+                        <span>{fromCity || 'Pickup City'}</span>
+                        <span className="text-[#008ba3]">➔</span>
+                        <span>{toCity || 'Destination'}</span>
+                        <span className="text-[10px] font-bold text-teal-800 bg-teal-100/70 px-2 py-0.5 rounded-md border border-teal-200">
+                          {serviceType === 'outstation_oneway' ? 'One-Way' : 'Round-Trip'}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  {serviceType.startsWith('outstation') && pickupAddress && (
+                    <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                      <span className="font-medium text-slate-600">Doorstep Pickup:</span> {pickupAddress}
+                    </p>
+                  )}
+                  {serviceType === 'local_hourly' && hourlyAddress && (
+                    <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                      <span className="font-medium text-slate-600">Pickup Address:</span> {hourlyAddress}
+                    </p>
                   )}
                 </div>
-                {serviceType.startsWith('outstation') && pickupAddress && (
-                  <p className="text-[11px] text-slate-500 mt-0.5 truncate">
-                    <span className="font-medium text-slate-600">Doorstep Pickup:</span> {pickupAddress}
-                  </p>
-                )}
-                {serviceType === 'local_hourly' && hourlyAddress && (
-                  <p className="text-[11px] text-slate-500 mt-0.5 truncate">
-                    <span className="font-medium text-slate-600">Pickup Address:</span> {hourlyAddress}
-                  </p>
-                )}
+              </div>
+              <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsEditingAddressInStep2(!isEditingAddressInStep2)}
+                  className="px-2.5 py-1 bg-white border border-teal-200 hover:border-teal-400 text-[#008ba3] rounded-lg text-xs font-semibold cursor-pointer transition shadow-2xs flex items-center gap-1"
+                >
+                  <Icons.Edit className="w-3 h-3 text-[#008ba3]" />
+                  <span>{isEditingAddressInStep2 ? 'Close Editor' : 'Quick Edit Address'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { goToStep(1); setIsEditingRoute(true); }}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-primary hover:underline cursor-pointer"
+                  title="Return to Step 1 to change routes or cabs without losing your details"
+                >
+                  <span>Full Route Options</span>
+                  <Icons.ArrowRight className="w-3 h-3 text-slate-400" />
+                </button>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => { setStep(1); setIsEditingRoute(true); }}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#008ba3] hover:underline self-start sm:self-center cursor-pointer shrink-0"
-            >
-              <span>Change Route</span>
-              <Icons.ArrowRight className="w-3 h-3 text-[#008ba3]" />
-            </button>
+
+            {/* Expandable Quick Inline Address Editor right in Step 2 */}
+            {isEditingAddressInStep2 && (
+              <div className="pt-3 border-t border-slate-200/80 bg-white rounded-xl p-3 border space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-800">Quick Edit Address / Pickup Point</span>
+                  <span className="text-[11px] text-emerald-600 font-medium">✓ Your selected vehicle remains preserved</span>
+                </div>
+
+                {serviceType.startsWith('outstation') && (
+                  <div className="space-y-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="text-[11px] font-semibold text-slate-700 flex items-center gap-1">
+                            <Icons.Location className="w-3 h-3 text-[#008ba3]" />
+                            <span>Pickup City / Area</span>
+                          </label>
+                          <span className="text-[10px] text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded font-medium border border-teal-200/50">Google Maps</span>
+                        </div>
+                        <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition">
+                          <input
+                            ref={step2FromCityRef}
+                            type="text"
+                            value={fromCity}
+                            onChange={(e) => setFromCity(e.target.value)}
+                            className="w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 font-medium"
+                            placeholder="e.g. Delhi NCR, Jaipur, Chandigarh"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleDetectGps(setFromCity, step2FromCityRef, 'step2-from-gps')}
+                            title="Auto-detect current location"
+                            className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition ml-1 shrink-0"
+                          >
+                            <LocateFixed className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="text-[11px] font-semibold text-slate-700 flex items-center gap-1">
+                            <Icons.Location className="w-3 h-3 text-[#008ba3]" />
+                            <span>Destination City / Drop</span>
+                          </label>
+                          <span className="text-[10px] text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded font-medium border border-teal-200/50">Google Maps</span>
+                        </div>
+                        <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition">
+                          <input
+                            ref={step2ToCityRef}
+                            type="text"
+                            value={toCity}
+                            onChange={(e) => setToCity(e.target.value)}
+                            className="w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 font-medium"
+                            placeholder="Type destination (e.g. Dehradun, Agra, Manali)"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="text-[11px] font-semibold text-slate-700 flex items-center gap-1">
+                          <Icons.Location className="w-3 h-3 text-emerald-600" />
+                          <span>Doorstep Pickup Address / Society / Landmark</span>
+                        </label>
+                        <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded font-medium border border-emerald-200/50">Google Maps Autocomplete</span>
+                      </div>
+                      <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition">
+                        <input
+                          ref={step2PickupAddressRef}
+                          type="text"
+                          value={pickupAddress}
+                          onChange={(e) => setPickupAddress(e.target.value)}
+                          className="w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 font-medium"
+                          placeholder="House/Flat no., Building name, Society, Landmark"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleDetectGps(setPickupAddress, step2PickupAddressRef, 'step2-pickup-gps')}
+                          title="Auto-detect current doorstep address"
+                          className="p-0.5 text-emerald-600 hover:text-emerald-800 cursor-pointer rounded transition ml-1 shrink-0"
+                        >
+                          <LocateFixed className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {serviceType === 'airport_transfer' && (
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="text-[11px] font-semibold text-slate-700 flex items-center gap-1">
+                        <Icons.Location className="w-3 h-3 text-[#008ba3]" />
+                        <span>{airportTripType === 'airport_pickup' ? 'City Drop Address' : 'City Pickup Address'}</span>
+                      </label>
+                      <span className="text-[10px] text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded font-medium border border-teal-200/50">Google Maps</span>
+                    </div>
+                    <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition">
+                      <input
+                        ref={step2CityAddressRef}
+                        type="text"
+                        value={cityAddress}
+                        onChange={(e) => setCityAddress(e.target.value)}
+                        className="w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 font-medium"
+                        placeholder="Hotel, Building, Landmark, Apartment"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleDetectGps(setCityAddress, step2CityAddressRef, 'step2-city-gps')}
+                        title="Auto-detect location"
+                        className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition ml-1 shrink-0"
+                      >
+                        <LocateFixed className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {serviceType === 'local_hourly' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="text-[11px] font-medium text-slate-600 block mb-1">City</label>
+                      <input
+                        type="text"
+                        value={hourlyCity}
+                        onChange={(e) => setHourlyCity(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-primary"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-slate-600 block mb-1">Exact Pickup Address</label>
+                      <input
+                        type="text"
+                        value={hourlyAddress}
+                        onChange={(e) => setHourlyAddress(e.target.value)}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-primary"
+                        placeholder="Hotel, Society, Landmark"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (serviceType.startsWith('outstation') && fromCity && toCity) {
+                        calculateGoogleRoadDistance(fromCity, toCity);
+                      }
+                      setIsEditingAddressInStep2(false);
+                      toast.success('Address updated! Retaining your selected vehicle.');
+                    }}
+                    className="px-3.5 py-1.5 bg-[#008ba3] hover:bg-[#00738a] text-white rounded-lg text-xs font-semibold cursor-pointer transition shadow-2xs"
+                  >
+                    ✓ Done & Keep Selected Cab
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
@@ -2364,6 +2789,65 @@ const Booking = () => {
  <label className="block text-xs font-medium text-slate-700 mb-1">Email Address (for GST Receipt)</label>
  <input type="email" value={customerEmail} onChange={(e) => setCustomerEmail(e.target.value)} placeholder="e.g. rahul@gmail.com" className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal" />
  </div>
+ {serviceType.startsWith('outstation') && (
+   <div className="sm:col-span-2">
+     <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center justify-between">
+       <span>Doorstep Pickup Address in {fromCity} <span className="text-red-500">*</span></span>
+       <span className="text-[11px] text-slate-400 font-normal">House / Flat no., Society, Landmark</span>
+     </label>
+     <div className="flex items-center bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-1.5 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition">
+       <input
+         ref={step2ContactPickupRef}
+         type="text"
+         required
+         value={pickupAddress}
+         onChange={(e) => setPickupAddress(e.target.value)}
+         placeholder="e.g. Flat 402, Sunshine Heights, MG Road, near Metro station"
+         className="w-full bg-transparent py-1 text-xs sm:text-sm text-slate-800 outline-none font-normal placeholder:text-slate-400"
+       />
+       <button
+         type="button"
+         onClick={() => handleDetectGps(setPickupAddress, step2ContactPickupRef, 'step2-contact-gps')}
+         title="Auto-detect current location"
+         className="p-1 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition shrink-0 ml-1"
+       >
+         <LocateFixed className="w-4 h-4" />
+       </button>
+     </div>
+   </div>
+ )}
+ {serviceType === 'airport_transfer' && (
+   <div className="sm:col-span-2">
+     <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center justify-between">
+       <span>{airportTripType === 'airport_pickup' ? 'City Drop Address' : 'City Pickup Address'} <span className="text-red-500">*</span></span>
+       <span className="text-[11px] text-slate-400 font-normal">Hotel, Apartment, Office or Landmark</span>
+     </label>
+     <input
+       type="text"
+       required
+       value={cityAddress}
+       onChange={(e) => setCityAddress(e.target.value)}
+       placeholder="e.g. JW Marriott Hotel, Senapati Bapat Road"
+       className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
+     />
+   </div>
+ )}
+ {serviceType === 'local_hourly' && (
+   <div className="sm:col-span-2">
+     <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center justify-between">
+       <span>Exact Pickup Address in {hourlyCity} <span className="text-red-500">*</span></span>
+       <span className="text-[11px] text-slate-400 font-normal">House / Hotel / Office address</span>
+     </label>
+     <input
+       type="text"
+       required
+       value={hourlyAddress}
+       onChange={(e) => setHourlyAddress(e.target.value)}
+       placeholder="e.g. Rajpur Road, Near Clock Tower"
+       className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal"
+     />
+   </div>
+ )}
  {serviceType === 'airport_transfer' && (
  <div>
  <label className="block text-xs font-medium text-slate-700 mb-1">Flight Number</label>
@@ -2393,72 +2877,160 @@ const Booking = () => {
  )}
  </div>
 
-                {/* Payment Method */}
+                {/* Payment Option Selector (Option 2: 20% Token Advance vs 100% Full Payment) */}
                 <div className="pt-2 border-t border-slate-100 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-slate-800">Payment Option</label>
+                    <label className="block text-xs font-semibold text-slate-800">Select How You Wish to Pay</label>
                     <span className="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
-                      <Icons.Shield className="w-3 h-3" /> Secure payment
+                      <Icons.Shield className="w-3 h-3" /> 100% Safe & Secure
                     </span>
                   </div>
 
-                  {/* Payment is online only */}
-                  <div className="p-3.5 rounded-xl border border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-400 flex flex-col">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                        💳 Pay Online
-                      </span>
-                      <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">GST Invoice</span>
-                    </div>
-                    <span className="text-[11px] text-slate-500 mt-1 font-normal">
-                      Pay by credit or debit card, UPI or NetBanking. Refunds follow our cancellation policy.
-                    </span>
-                  </div>
+                  {(() => {
+                    const currentTotal = getFinalPrice();
+                    const advanceAmt = currentTotal > 500 ? Math.max(500, Math.round(currentTotal * 0.20)) : currentTotal;
+                    const remainAmt = Math.max(0, currentTotal - advanceAmt);
 
-                  {/* Online Payment Gateway Selection & Trust Badges */}
-                  {(
-                    <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
-                          Online Payment Method
-                        </span>
-                        <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-100">
-                          Zero Convenience Fee
-                        </span>
-                      </div>
-
-                      {/* Selected Method Bar + Trigger Window Button */}
-                      <div className="flex items-center justify-between p-3 bg-white rounded-xl border border-blue-200 shadow-2xs">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs text-slate-700 font-medium">Selected:</span>
-                          <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs">
-                            Secure online payment (Cards, UPI, NetBanking)
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setShowPaymentModal(true)}
-                          className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition shadow-2xs cursor-pointer"
+                    return (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {/* Choice 1: 20% Advance Online */}
+                        <div
+                          onClick={() => setPaymentPlan('partial')}
+                          className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex flex-col justify-between relative ${
+                            paymentPlan === 'partial'
+                              ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-500/20 shadow-xs'
+                              : 'border-slate-200 bg-white hover:border-slate-300'
+                          }`}
                         >
-                          Select Option
-                        </button>
-                      </div>
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="text-xs font-bold text-slate-900">Pay 20% Advance Online</span>
+                                <span className="text-[10px] font-extrabold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">
+                                  ⭐ Recommended
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-slate-600 mt-1 font-medium">
+                                Lock and confirm your cab now. Pay remaining to the driver on pickup.
+                              </p>
+                            </div>
+                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                              paymentPlan === 'partial' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
+                            }`}>
+                              {paymentPlan === 'partial' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                            </div>
+                          </div>
 
-                      {/* Authentic Vector Trust Logos */}
-                      <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                        <span className="text-[11px] text-slate-500 font-semibold shrink-0">Accepted Payment Methods:</span>
-                        <PaymentLogosStrip className="scale-95 origin-center sm:origin-right" />
+                          <div className="mt-3 pt-2.5 border-t border-slate-200/80 space-y-1">
+                            <div className="flex items-center justify-between text-xs">
+                              <span className="text-slate-600">Pay Now (Razorpay):</span>
+                              <span className="font-extrabold text-indigo-700 text-sm">
+                                {currency}{advanceAmt.toLocaleString('en-IN')}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between text-[11px]">
+                              <span className="text-slate-500">Pay Driver on Pickup:</span>
+                              <span className="font-semibold text-slate-700">
+                                {currency}{remainAmt.toLocaleString('en-IN')} (Cash/UPI)
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Choice 2: 100% Full Payment Online */}
+                        <div
+                          onClick={() => setPaymentPlan('full')}
+                          className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex flex-col justify-between relative ${
+                            paymentPlan === 'full'
+                              ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-500/20 shadow-xs'
+                              : 'border-slate-200 bg-white hover:border-slate-300'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="text-xs font-bold text-slate-900">Pay 100% Full Online</span>
+                                <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">
+                                  100% Prepaid
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-slate-600 mt-1 font-medium">
+                                Complete trip paid upfront. Zero exchange of money during pickup or drop.
+                              </p>
+                            </div>
+                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                              paymentPlan === 'full' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
+                            }`}>
+                              {paymentPlan === 'full' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                            </div>
+                          </div>
+
+                          <div className="mt-3 pt-2.5 border-t border-slate-200/80 space-y-1">
+                            <div className="flex items-center justify-between text-xs">
+                              <span className="text-slate-600">Pay Now (Razorpay):</span>
+                              <span className="font-extrabold text-slate-900 text-sm">
+                                {currency}{currentTotal.toLocaleString('en-IN')}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between text-[11px]">
+                              <span className="text-slate-500">Pay Driver on Pickup:</span>
+                              <span className="font-semibold text-emerald-600">
+                                {currency}0 (Fully Settled)
+                              </span>
+                            </div>
+                          </div>
+                        </div>
                       </div>
+                    );
+                  })()}
+
+                  {/* Trust Banner with Accepted Methods */}
+                  <div className="p-3 bg-slate-50/90 rounded-xl border border-slate-200/80 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] text-slate-600 font-semibold flex items-center gap-1.5">
+                        <Icons.Shield className="w-3.5 h-3.5 text-emerald-600" />
+                        Razorpay Secure Checkout (UPI, Cards & NetBanking)
+                      </span>
+                      <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                        Zero Gateway Surcharge
+                      </span>
                     </div>
-                  )}
+                    <div className="pt-1.5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2">
+                      <span className="text-[10px] text-slate-500 font-medium">Accepted Payment Modes:</span>
+                      <PaymentLogosStrip className="scale-90 origin-center sm:origin-right" />
+                    </div>
+                  </div>
                 </div>
 
                 {/* Confirm CTA */}
-                <div className="pt-3">
+                <div className="pt-3 space-y-2.5">
+                  {/* ⚠️ Razorpay ₹5L limit warning for full payment on high-value trips */}
+                  {paymentPlan === 'full' && getFinalPrice() > 500000 && (
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-start gap-2.5">
+                      <span className="text-amber-600 text-base shrink-0 mt-0.5">⚠️</span>
+                      <div>
+                        <p className="text-xs font-bold text-amber-800">
+                          Online payment limit exceeded
+                        </p>
+                        <p className="text-[11px] text-amber-700 mt-0.5 leading-relaxed">
+                          Razorpay's single-transaction limit is <strong>₹5,00,000</strong>. This trip's full fare of <strong>{currency}{getFinalPrice().toLocaleString('en-IN')}</strong> exceeds that. Please switch to{' '}
+                          <button
+                            type="button"
+                            onClick={() => setPaymentPlan('partial')}
+                            className="font-bold text-indigo-700 underline cursor-pointer"
+                          >
+                            Pay 20% Advance
+                          </button>{' '}
+                          (₹{(getFinalPrice() > 500 ? Math.max(500, Math.round(getFinalPrice() * 0.20)) : getFinalPrice()).toLocaleString('en-IN')} now) and pay the rest to the driver.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-3.5 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700"
+                    disabled={isSubmitting || (paymentPlan === 'full' && getFinalPrice() > 500000)}
+                    className="w-full py-3.5 text-white text-sm font-semibold rounded-xl shadow-xs transition active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:cursor-not-allowed"
                   >
                     <span>{confirmBtnText()}</span>
                     <Icons.ArrowRight className="w-4 h-4 text-white" />

@@ -126,12 +126,23 @@ const aiLimiter = rateLimit({
     message: { success: false, message: "AI assistant limit reached. Please try again shortly." }
 });
 
+const paymentLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 25, // 25 order/payment attempts per 15 minutes per IP
+    skip: isLocalOrDev,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "Too many payment attempts. Please wait a few minutes before trying again." }
+});
+
 // Apply Limiters
 app.use("/api", globalLimiter);
 app.use("/api/user/login", authLimiter);
 app.use("/api/user/register", authLimiter);
 app.use("/api/user/forgot-password", authLimiter);
 app.use("/api/user/reset-password", authLimiter);
+app.use("/api/payment/create-order", paymentLimiter);
+app.use("/api/payment/verify", paymentLimiter);
 app.use("/api/ai", aiLimiter);
 
 // API Routes
@@ -149,6 +160,25 @@ app.use('/api/airports', airportRouter);
 app.use('/api/crm', crmRouter);
 app.use('/api/stats', statsRouter);
 app.use('/api/flights', flightRouter);
+
+// 404 Catch-All Handler for API endpoints
+app.use("/api", (req, res) => {
+    res.status(404).json({ success: false, message: `API route not found: ${req.method} ${req.originalUrl}` });
+});
+
+// Global Production Error Handling Middleware
+app.use((err, req, res, next) => {
+    console.error("Unhandled Server Error:", err);
+    const statusCode = err.statusCode || err.status || 500;
+    const message = process.env.NODE_ENV === "production"
+        ? "An internal server error occurred. Please try again later."
+        : (err.message || "Internal Server Error");
+
+    res.status(statusCode).json({
+        success: false,
+        message
+    });
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`GoRido Server running on port ${PORT}`));

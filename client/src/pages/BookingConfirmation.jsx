@@ -148,6 +148,7 @@ const BookingConfirmation = () => {
   );
   const confirmationCode = (booking._id || 'GORIDO').slice(-8).toUpperCase();
   const isPaid = booking.paymentStatus === 'paid';
+  const isPartiallyPaid = booking.paymentStatus === 'partially_paid';
 
   return (
     <main className="relative overflow-hidden bg-light/40 px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 min-h-screen">
@@ -336,9 +337,11 @@ const BookingConfirmation = () => {
             <section className="rounded-2xl border border-borderColor p-6 bg-light/20">
               <div className="flex justify-between items-center">
                 <h3 className="font-bold text-gray-900 text-base">Payment Summary</h3>
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${isPaid ? 'bg-green-600 text-white' : 'bg-amber-500 text-white'
-                  }`}>
-                  {isPaid ? 'PAID' : 'PAYMENT PENDING'}
+                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
+                  isPaid ? 'bg-green-600 text-white' :
+                  isPartiallyPaid ? 'bg-blue-600 text-white' : 'bg-amber-500 text-white'
+                }`}>
+                  {isPaid ? 'PAID IN FULL' : isPartiallyPaid ? '20% ADVANCE PAID (CONFIRMED)' : 'PAYMENT PENDING'}
                 </span>
               </div>
 
@@ -395,11 +398,35 @@ const BookingConfirmation = () => {
                     <dd>- {currency}{booking.discountAmount || booking.fareBreakdown?.discount}</dd>
                   </div>
                 )}
-                <div className="border-t border-borderColor pt-3">
+                <div className="border-t border-borderColor pt-3 space-y-2">
                   <div className="flex justify-between items-baseline">
-                    <dt className="font-bold text-gray-900 text-sm">Total Paid / Due:</dt>
-                    <dd className="text-xl font-extrabold text-primary">{currency}{booking.price}</dd>
+                    <dt className="font-bold text-gray-900 text-sm">Total Trip Fare:</dt>
+                    <dd className="text-lg font-bold text-gray-900">{currency}{Number(booking.price || 0).toLocaleString('en-IN')}</dd>
                   </div>
+                  {isPartiallyPaid ? (
+                    <>
+                      <div className="flex justify-between items-center text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                        <dt className="text-xs font-bold flex items-center gap-1">
+                          ✓ 20% Advance Paid Online:
+                        </dt>
+                        <dd className="text-sm font-extrabold">{currency}{Number(booking.amountPaid || booking.advanceAmount || Math.round((booking.price || 0) * 0.2)).toLocaleString('en-IN')}</dd>
+                      </div>
+                      <div className="flex justify-between items-center text-blue-900 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200">
+                        <dt className="text-xs font-bold flex items-center gap-1">
+                          💵 Due to Driver on Pickup:
+                        </dt>
+                        <dd className="text-sm font-extrabold">{currency}{Number(booking.remainingAmount || Math.max(0, (booking.price || 0) - Math.round((booking.price || 0) * 0.2))).toLocaleString('en-IN')} (Cash/UPI)</dd>
+                      </div>
+                      <p className="text-[11px] text-gray-500 font-medium">
+                        Your cab reservation is fully confirmed. Please pay the remaining balance directly to the driver upon vehicle arrival.
+                      </p>
+                    </>
+                  ) : (
+                    <div className="flex justify-between items-baseline">
+                      <dt className="font-bold text-gray-900 text-sm">Total Paid:</dt>
+                      <dd className="text-xl font-extrabold text-primary">{currency}{Number(booking.price || 0).toLocaleString('en-IN')}</dd>
+                    </div>
+                  )}
                   {booking.serviceType === 'airport_transfer' && (
                     <p className="text-[11px] text-emerald-600 font-medium mt-1">
                       ✓ Terminal pickup, toll, parking and wait time are listed in your fare breakup.
@@ -499,14 +526,14 @@ const BookingConfirmation = () => {
             >
               <span>WhatsApp Updates</span>
             </a>
-            {!isPaid && booking.status !== 'cancelled' && (
+            {!isPaid && !isPartiallyPaid && booking.status !== 'cancelled' && (
               <button
                 type="button"
                 onClick={handlePayNow}
                 disabled={paying}
                 className="rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 px-6 py-3 text-center text-xs font-bold text-white transition shadow-xs cursor-pointer"
               >
-                {paying ? 'Opening payment…' : `Pay Now ${currency}${Number(booking.price || 0).toLocaleString('en-IN')} (UPI / Card)`}
+                {paying ? 'Opening payment…' : `Pay Advance ${currency}${Number(booking.advanceAmount || booking.price || 0).toLocaleString('en-IN')} (UPI / Card)`}
               </button>
             )}
             <button
@@ -560,9 +587,15 @@ const BookingConfirmation = () => {
               <span className={`inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider ${
                 booking.paymentStatus === 'paid'
                   ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                  : booking.paymentStatus === 'partially_paid'
+                  ? 'bg-blue-100 text-blue-800 border border-blue-300'
                   : 'bg-amber-100 text-amber-800 border border-amber-300'
               }`}>
-                {booking.paymentStatus === 'paid' ? '● PAYMENT CONFIRMED' : '○ PAYMENT PENDING'}
+                {booking.paymentStatus === 'paid'
+                  ? '● PAID IN FULL'
+                  : booking.paymentStatus === 'partially_paid'
+                  ? '● 20% ADVANCE PAID (BALANCE ON PICKUP)'
+                  : '○ PAYMENT PENDING'}
               </span>
             </div>
           </div>

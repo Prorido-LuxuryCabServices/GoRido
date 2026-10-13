@@ -17,7 +17,8 @@ import {
  Zap,
  Car,
  Star,
- ArrowLeftRight
+ ArrowLeftRight,
+ X
 } from 'lucide-react';
 import { allAirportsData } from '../data/airportsData';
 import { useAppContext } from '../context/AppContext';
@@ -68,61 +69,106 @@ const Hero = () => {
  const dropInputRef = useRef(null);
  const airportInputRef = useRef(null);
 
+ const autoPickupRef = useRef(null);
+ const autoDropRef = useRef(null);
+ const autoAirportRef = useRef(null);
+
  const todayStr = new Date().toISOString().split('T')[0];
 
- // Google Maps Places Autocomplete Integration
+ // Google Maps Places Autocomplete Integration with Safe Cleanup
  useEffect(() => {
- const initPlaces = () => {
- if (!window.google || !window.google.maps || !window.google.maps.places) return;
+   let timer = null;
 
- const options = {
- componentRestrictions: { country: 'in' },
- fields: ['address_components', 'formatted_address', 'geometry', 'name'],
- };
+   const cleanupAutocomplete = () => {
+     try {
+       if (window.google?.maps?.event) {
+         if (autoPickupRef.current) {
+           window.google.maps.event.clearInstanceListeners(autoPickupRef.current);
+           autoPickupRef.current = null;
+         }
+         if (autoDropRef.current) {
+           window.google.maps.event.clearInstanceListeners(autoDropRef.current);
+           autoDropRef.current = null;
+         }
+         if (autoAirportRef.current) {
+           window.google.maps.event.clearInstanceListeners(autoAirportRef.current);
+           autoAirportRef.current = null;
+         }
+       }
+     } catch (err) {
+       console.warn('Autocomplete cleanup error:', err);
+     }
+   };
 
- if (pickupInputRef.current) {
- const autoPickup = new window.google.maps.places.Autocomplete(pickupInputRef.current, options);
- autoPickup.addListener('place_changed', () => {
- const place = autoPickup.getPlace();
- const placeName = place.name || place.formatted_address || pickupInputRef.current.value;
- setPickupLocation(placeName);
- });
- }
+   cleanupAutocomplete();
 
- if (dropInputRef.current) {
- const autoDrop = new window.google.maps.places.Autocomplete(dropInputRef.current, options);
- autoDrop.addListener('place_changed', () => {
- const place = autoDrop.getPlace();
- const placeName = place.name || place.formatted_address || dropInputRef.current.value;
- setDropLocation(placeName);
- });
- }
+   const initPlaces = () => {
+     if (!window.google?.maps?.places) return;
 
- if (airportInputRef.current) {
- const autoAirport = new window.google.maps.places.Autocomplete(airportInputRef.current, options);
- autoAirport.addListener('place_changed', () => {
- const place = autoAirport.getPlace();
- const placeName = place.name || place.formatted_address || airportInputRef.current.value;
- setAirportAddress(placeName);
- });
- }
- };
+     const options = {
+       componentRestrictions: { country: 'in' },
+       fields: ['address_components', 'formatted_address', 'geometry', 'name'],
+     };
 
- if (window.google && window.google.maps && window.google.maps.places) {
- initPlaces();
- } else {
- let count = 0;
- const timer = setInterval(() => {
- count++;
- if (window.google && window.google.maps && window.google.maps.places) {
- clearInterval(timer);
- initPlaces();
- } else if (count >= 10) {
- clearInterval(timer);
- }
- }, 500);
- return () => clearInterval(timer);
- }
+     try {
+       if (pickupInputRef.current && !autoPickupRef.current) {
+         autoPickupRef.current = new window.google.maps.places.Autocomplete(pickupInputRef.current, options);
+         autoPickupRef.current.addListener('place_changed', () => {
+           const place = autoPickupRef.current?.getPlace();
+           const placeName = place?.name || place?.formatted_address || pickupInputRef.current?.value || '';
+           if (placeName) setPickupLocation(placeName);
+         });
+       }
+     } catch (err) {
+       console.warn('Pickup autocomplete init error:', err);
+     }
+
+     try {
+       if (dropInputRef.current && !autoDropRef.current) {
+         autoDropRef.current = new window.google.maps.places.Autocomplete(dropInputRef.current, options);
+         autoDropRef.current.addListener('place_changed', () => {
+           const place = autoDropRef.current?.getPlace();
+           const placeName = place?.name || place?.formatted_address || dropInputRef.current?.value || '';
+           if (placeName) setDropLocation(placeName);
+         });
+       }
+     } catch (err) {
+       console.warn('Drop autocomplete init error:', err);
+     }
+
+     try {
+       if (airportInputRef.current && !autoAirportRef.current) {
+         autoAirportRef.current = new window.google.maps.places.Autocomplete(airportInputRef.current, options);
+         autoAirportRef.current.addListener('place_changed', () => {
+           const place = autoAirportRef.current?.getPlace();
+           const placeName = place?.name || place?.formatted_address || airportInputRef.current?.value || '';
+           if (placeName) setAirportAddress(placeName);
+         });
+       }
+     } catch (err) {
+       console.warn('Airport autocomplete init error:', err);
+     }
+   };
+
+   if (window.google?.maps?.places) {
+     initPlaces();
+   } else {
+     let count = 0;
+     timer = setInterval(() => {
+       count++;
+       if (window.google?.maps?.places) {
+         clearInterval(timer);
+         initPlaces();
+       } else if (count >= 10) {
+         clearInterval(timer);
+       }
+     }, 500);
+   }
+
+   return () => {
+     if (timer) clearInterval(timer);
+     cleanupAutocomplete();
+   };
  }, [activeTab]);
 
  // Close airport dropdown on outside click
@@ -435,13 +481,27 @@ const Hero = () => {
  <input
  ref={airportInputRef}
  type="text"
+ name="gorido_airport_locality_address"
  value={airportAddress}
  onChange={(e) => setAirportAddress(e.target.value)}
+ onInput={(e) => setAirportAddress(e.target.value)}
  placeholder="Search address, hotel, or locality..."
- autoComplete="off"
+ autoComplete="nope"
+ autoCorrect="off"
+ spellCheck="false"
  className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
  required
  />
+ {airportAddress && (
+ <button
+ type="button"
+ onClick={() => setAirportAddress('')}
+ title="Clear address"
+ className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer rounded transition shrink-0"
+ >
+ <X className="w-3.5 h-3.5" />
+ </button>
+ )}
  <button
  type="button"
  onClick={handleGetLocation}
@@ -496,10 +556,12 @@ const Hero = () => {
  <input
  ref={pickupInputRef}
  type="text"
+ name="gorido_pickup_city"
  value={pickupLocation}
  onChange={(e) => setPickupLocation(e.target.value)}
+ onInput={(e) => setPickupLocation(e.target.value)}
  placeholder="Type pickup city or area (e.g. Delhi, Gurgaon)..."
- autoComplete="off"
+ autoComplete="nope"
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400"
  required
  />
@@ -546,10 +608,12 @@ const Hero = () => {
  <input
  ref={dropInputRef}
  type="text"
+ name="gorido_drop_city"
  value={dropLocation}
  onChange={(e) => setDropLocation(e.target.value)}
+ onInput={(e) => setDropLocation(e.target.value)}
  placeholder="Type destination city (e.g. Jaipur, Agra)..."
- autoComplete="off"
+ autoComplete="nope"
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400"
  required
  />

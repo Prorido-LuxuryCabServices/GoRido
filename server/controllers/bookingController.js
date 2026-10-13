@@ -82,6 +82,7 @@ export const createBooking = async (req, res) => {
             packageHours = 8,
             couponCode = "",
             paymentMethod = "razorpay",
+            paymentOption = "full",
             bookingMode = "category",
             bookedSegment = "standard",
             bookedTierName = "",
@@ -203,8 +204,15 @@ export const createBooking = async (req, res) => {
             couponCode: couponCode ? couponCode.toUpperCase() : "",
             price: calculatedPrice,
             fareBreakdown: fareBreakdownData,
-            // Customers pay online only; a stale client sending the old cash option is treated as online
-            paymentMethod: paymentMethod === "pay_on_pickup" ? "razorpay" : paymentMethod,
+            paymentOption: paymentOption === "partial" ? "partial" : "full",
+            advanceAmount: paymentOption === "partial"
+                ? (calculatedPrice > 500 ? Math.max(500, Math.round(calculatedPrice * 0.20)) : calculatedPrice)
+                : calculatedPrice,
+            remainingAmount: paymentOption === "partial"
+                ? Math.max(0, calculatedPrice - (calculatedPrice > 500 ? Math.max(500, Math.round(calculatedPrice * 0.20)) : calculatedPrice))
+                : 0,
+            amountPaid: 0,
+            paymentMethod: "razorpay",
             paymentStatus: "pending",
             status: "pending"
         });
@@ -262,6 +270,62 @@ export const getBookingById = async (req, res) => {
     }
 };
 
+// API to track/lookup a booking for guest users (verified by Booking ID + matching Phone or Email)
+export const trackBooking = async (req, res) => {
+    try {
+        const { bookingId, identifier } = req.body;
+
+        if (!bookingId || !identifier) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide both your Booking ID and your registered phone number or email."
+            });
+        }
+
+        const trimmedId = String(bookingId).trim();
+        const trimmedIdentifier = String(identifier).trim().toLowerCase();
+        const identifierDigits = trimmedIdentifier.replace(/\D/g, "");
+
+        // Validate MongoDB ObjectId format
+        if (!/^[0-9a-fA-F]{24}$/.test(trimmedId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter a valid 24-character Booking ID from your confirmation screen or SMS/email."
+            });
+        }
+
+        const booking = await Booking.findById(trimmedId).populate("car user");
+        if (!booking) {
+            return res.status(404).json({
+                success: false,
+                message: "No booking found with this Booking ID. Please verify and try again."
+            });
+        }
+
+        // Verification check against phone or email to protect customer privacy
+        const bookingPhoneDigits = (booking.customerPhone || "").replace(/\D/g, "");
+        const bookingEmail = (booking.customerEmail || "").trim().toLowerCase();
+
+        const phoneMatches = identifierDigits.length >= 10 && bookingPhoneDigits.endsWith(identifierDigits.slice(-10));
+        const emailMatches = trimmedIdentifier.includes("@") && bookingEmail === trimmedIdentifier;
+
+        if (!phoneMatches && !emailMatches) {
+            return res.status(401).json({
+                success: false,
+                message: "Verification failed. The phone number or email does not match the details for this booking."
+            });
+        }
+
+        res.json({
+            success: true,
+            booking
+        });
+    } catch (error) {
+        console.error("trackBooking error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 // API to Cancel User Booking
 export const cancelUserBooking = async (req, res) => {
     try {
@@ -273,7 +337,7 @@ export const cancelUserBooking = async (req, res) => {
             return res.json({ success: false, message: "Booking not found" });
         }
 
-        if (booking.user.toString() !== userId.toString()) {
+        if (!booking.user || booking.user.toString() !== userId.toString()) {
             return res.json({ success: false, message: "Unauthorized" });
         }
 

@@ -68,15 +68,33 @@ export const createPaymentOrder = async (req, res) => {
             return res.json({ success: false, message: "This payment option is not available yet. Please pay with a card, UPI or NetBanking." });
         }
         if (booking.paymentStatus === "paid") {
-            return res.json({ success: false, message: "This booking is already paid" });
+            return res.json({ success: false, message: "This booking is already fully paid" });
         }
 
-        // Always charge the fare the server calculated for this booking, never an amount sent by the browser
-        const payable = Number(booking.price) || 0;
+        // Determine payable amount: 20% advance token vs full payment
+        let payable = Number(booking.price) || 0;
+        if (booking.paymentOption === "partial" && booking.advanceAmount > 0) {
+            payable = Number(booking.advanceAmount);
+        }
+
         if (payable <= 0) {
-            return res.json({ success: false, message: "Could not determine the amount for this booking" });
+            return res.json({ success: false, message: "Could not determine the payable amount for this booking" });
         }
         const amountInPaise = Math.round(payable * 100);
+
+        // ── Razorpay hard ceiling: Standard accounts max out at ₹5,00,000 per transaction ──
+        // If the payable exceeds this, the order create would return BAD_REQUEST_ERROR.
+        // We catch it early and advise the customer to switch to the 20% Advance plan.
+        const RAZORPAY_MAX_PAISE = 50_000_000; // ₹5,00,000
+        if (amountInPaise > RAZORPAY_MAX_PAISE) {
+            // If the booking is already on partial, the advance is > ₹5L which means total fare > ₹25L.
+            // In that edge case we cannot process online at all — the customer must pay on delivery or split.
+            const isTryingPartial = booking.paymentOption === "partial";
+            const message = isTryingPartial
+                ? `This trip's 20% advance token (₹${payable.toLocaleString("en-IN")}) exceeds Razorpay's single-transaction limit of ₹5,00,000. Please contact GoRido on WhatsApp to arrange a manual payment or bank transfer.`
+                : `Razorpay's online payment limit is ₹5,00,000 per transaction. This trip's full fare (₹${payable.toLocaleString("en-IN")}) exceeds that limit. Please choose the "Pay 20% Advance Online" option instead — you'll pay ₹${Math.round(Number(booking.advanceAmount || payable * 0.2)).toLocaleString("en-IN")} now and settle the rest with the driver.`;
+            return res.status(400).json({ success: false, message });
+        }
         const receipt = `rcpt_${booking._id.toString().slice(-8)}`;
 
         // Route D: Razorpay (Default & Primary)
@@ -92,7 +110,10 @@ export const createPaymentOrder = async (req, res) => {
                 notes: {
                     bookingId: booking._id.toString(),
                     serviceType: booking.serviceType || "rental",
-                    captureMode
+                    captureMode,
+                    paymentOption: booking.paymentOption || "full",
+                    advanceAmount: String(booking.advanceAmount || 0),
+                    remainingAmount: String(booking.remainingAmount || 0)
                 }
             };
 
@@ -113,7 +134,11 @@ export const createPaymentOrder = async (req, res) => {
                 currency: order.currency,
                 key: process.env.RAZORPAY_KEY_ID,
                 captureMode,
-                isLive: true
+                isLive: true,
+                paymentOption: booking.paymentOption || "full",
+                payableAmount: payable,
+                advanceAmount: booking.advanceAmount || 0,
+                remainingAmount: booking.remainingAmount || 0
             });
         } else {
             if (process.env.NODE_ENV === "production") {
@@ -142,7 +167,8 @@ export const createPaymentOrder = async (req, res) => {
         }
     } catch (error) {
         console.error("Payment create order error:", error);
-        res.status(500).json({ success: false, message: error.message });
+        const description = error?.error?.description || error?.message || "Payment gateway could not initialize the order";
+        res.status(error?.statusCode || 400).json({ success: false, message: description });
     }
 };
 
@@ -198,8 +224,10 @@ export const verifyPayment = async (req, res) => {
 
         if (isSignatureValid) {
             const isManualHold = booking.captureMode === "manual_hold";
+            const isPartial = booking.paymentOption === "partial";
 
-            booking.paymentStatus = "paid";
+            booking.paymentStatus = isPartial ? "partially_paid" : "paid";
+            booking.amountPaid = isPartial ? (booking.advanceAmount || booking.price) : booking.price;
             booking.status = "confirmed";
             booking.paymentGateway = gateway;
             booking.paymentMethod = gateway;
@@ -215,11 +243,13 @@ export const verifyPayment = async (req, res) => {
             await booking.save();
             syncBooking(booking, "booking.paid");
 
+            const successMsg = isPartial
+                ? `Advance token of ₹${booking.advanceAmount?.toLocaleString('en-IN')} paid successfully! Cab confirmed. Remaining ₹${booking.remainingAmount?.toLocaleString('en-IN')} payable to driver on pickup.`
+                : (isManualHold ? "Payment authorized and placed on 24h hold. Booking confirmed!" : "Payment captured successfully and booking confirmed!");
+
             return res.json({
                 success: true,
-                message: isManualHold 
-                    ? "Payment authorized and placed on 24h hold. Booking confirmed!" 
-                    : "Payment captured successfully and booking confirmed!",
+                message: successMsg,
                 booking
             });
         } else {

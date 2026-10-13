@@ -22,10 +22,32 @@ import { useAppContext } from '../context/AppContext';
 import toast from 'react-hot-toast';
 import ooty2 from '../services-media/ooty-2.webp';
 import ooty3 from '../services-media/sd_6976b246170e6.webp';
+import { useLocation } from 'react-router-dom';
 import ooty4 from '../services-media/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
 
 const Login = () => {
   const { setShowLogin, axios, setToken, setUser, user, token, navigate } = useAppContext();
+  const location = useLocation();
+
+  // Smart post-login navigation: preserves current booking / form page without losing state
+  const handlePostAuthNavigation = (loggedUser) => {
+    handleClose();
+    if (loggedUser?.role === 'owner' || loggedUser?.role === 'admin') {
+      navigate('/owner');
+      return;
+    }
+    const searchParams = new URLSearchParams(location.search);
+    const redirectParam = searchParams.get('redirect');
+    if (redirectParam) {
+      navigate(redirectParam);
+      return;
+    }
+    // Only navigate to home if the user is on the dedicated /login route
+    // If they were on /booking or any other page, stay there so all filled details are preserved!
+    if (location.pathname === '/login') {
+      navigate('/');
+    }
+  };
 
   // If already logged in, dismiss modal immediately
   useEffect(() => {
@@ -115,8 +137,7 @@ const Login = () => {
         setToken(res.data.token);
         if (res.data.user) setUser(res.data.user);
         toast.success(`Welcome to GoRido, ${res.data.user?.name || userName}!`);
-        handleClose();
-        navigate('/');
+        handlePostAuthNavigation(res.data.user || { name: userName });
       } else {
         toast.error(res.data.message || "Failed to authenticate");
       }
@@ -148,8 +169,7 @@ const Login = () => {
         setToken(data.token);
         if (data.user) setUser(data.user);
         toast.success(`Welcome to GoRido, ${data.user?.name || googleName}!`);
-        handleClose();
-        navigate('/');
+        handlePostAuthNavigation(data.user || { name: googleName });
       } else {
         toast.error(data.message || "Google sign-in failed");
       }
@@ -184,12 +204,7 @@ const Login = () => {
             ? "Signed in successfully!" 
             : `Account created successfully! ${referralCode ? 'Referral bonus (+200 pts) applied 🎉' : '+100 pts welcome bonus 🎉'}`
         );
-        handleClose();
-        if (data.user?.role === 'owner' || data.user?.role === 'admin') {
-          navigate('/owner');
-        } else {
-          navigate('/');
-        }
+        handlePostAuthNavigation(data.user);
       } else {
         toast.error(data.message || "Authentication failed");
       }
