@@ -1,0 +1,38 @@
+id,name,city,state,terminal,parking_charge_30,parking_charge_1,parking_charge_2,parking_charge_4,entry_fee,free_wait,overstay_penalty,toll_bus_30m,toll_car
+1,Delhi IGI T1,Delhi,New Delhi,T1,200,250,350,450,150,30,0,250,170
+2,Delhi IGI T2,Delhi,New Delhi,T2,250,250,350,450,150,30,0,250,170
+3,Delhi IGI T3,Delhi,New Delhi,T3,270,400,500,600,150,30,0,250,170
+4,Mumbai CSMIA T1,Mumbai,Maharashtra,T1,250,400,500,600,0,30,0,400,310
+5,Mumbai CSMIA T2,Mumbai,Maharashtra,T2,300,500,650,800,0,30,0,500,310
+6,Bengaluru KIA T1,Bengaluru,Karnataka,T1,0,100,200,300,0,30,150-300,200,120
+7,Bengaluru KIA T2,Bengaluru,Karnataka,T2,0,100,200,300,0,30,150-300,200,120
+8,Hyderabad RGIA,Hyderabad,Telangana,Main,200,200,400,600,0,30,0,400,200
+9,Kolkata NSC Bose,Kolkata,West Bengal,Main,100,100,100,200,0,30,0,200,150
+10,Chennai MAA,Chennai,Tamil Nadu,Main,150,150,150,300,0,30,0,350,110
+11,Pune PNQ,Pune,Maharashtra,Main,90,100,200,300,0,30,0,200,140
+12,Jaipur JAI,Jaipur,Rajasthan,Main,90,100,180,250,0,30,0,180,150
+13,Ahmedabad AMD,Ahmedabad,Gujarat,Main,90,100,200,300,0,30,0,200,130
+14,Chandigarh IXC,Chandigarh,Chandigarh,Main,100,100,200,300,0,30,0,400,135
+15,Lucknow LKO,Lucknow,Uttar Pradesh,Main,90,100,200,300,0,30,0,180,175
+16,Indore IDR,Indore,Madhya Pradesh,Main,80,90,150,200,0,30,0,150,145
+17,Nagpur NAG,Nagpur,Maharashtra,Main,90,100,160,220,0,30,0,160,155
+18,Surat STV,Surat,Gujarat,Main,80,90,140,180,0,30,0,150,140
+19,Vadodara BDQ,Vadodara,Gujarat,Main,80,90,135,180,0,30,0,150,135
+20,Coimbatore CJB,Coimbatore,Tamil Nadu,Main,90,100,150,220,0,30,0,180,110
+21,Dehradun DED,Dehradun,Uttarakhand,Main,35,35,35,50,0,30,500,50,145
+22,Visakhapatnam VTZ,Visakhapatnam,Andhra Pradesh,Main,90,100,155,220,0,30,0,170,145
+23,Patna PAT,Patna,Bihar,Main,80,90,140,180,0,30,0,150,140
+24,Ranchi IXR,Ranchi,Jharkhand,Main,90,100,145,200,0,30,0,160,145
+25,Agra AGR,Agra,Uttar Pradesh,Main,80,90,130,170,0,30,0,140,130
+26,Goa GOI,Vasco da Gama,Goa,Main,90,100,155,220,0,30,0,170,155
+27,Goa MOA,Pernem,Goa,Main,90,100,155,220,0,30,0,170,155
+28,Kochi COK,Kochi,Kerala,Main,90,100,145,200,0,30,0,180,145
+29,Udaipur UDR,Udaipur,Rajasthan,Main,80,90,130,170,0,30,0,140,130
+30,Varanasi VNS,Varanasi,Uttar Pradesh,Main,80,90,145,190,0,30,0,140,145
+31,Bhopal BHO,Bhopal,Madhya Pradesh,Main,90,100,150,220,0,30,0,160,150
+32,Kanpur KNU,Kanpur,Uttar Pradesh,Main,80,90,140,180,0,30,0,140,155
+33,Mysore MYQ,Mysore,Karnataka,Main,80,90,125,180,0,30,0,150,125
+34,Thiruvananthapuram TRV,Thiruvananthapuram,Kerala,Main,90,100,140,200,0,30,0,180,140
+35,Puducherry PY,Puducherry,Puducherry,Main,75,85,115,150,0,30,0,130,115
+36,Guwahati GAU,Guwahati,Assam,Main,90,100,155,220,0,30,0,170,155
+37,Bhubaneswar BBI,Bhubaneswar,Odisha,Main,90,100,150,220,0,30,0,170,150

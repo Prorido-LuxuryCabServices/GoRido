@@ -4,6 +4,7 @@ import Booking from "../models/Booking.js";
 import Enquiry from "../models/Enquiry.js";
 import { syncBooking } from "../services/crmSync.js";
 import { isEstimateExpired } from "../utils/estimateValidity.js";
+import { sendBookingConfirmationEmail } from "../utils/emailService.js";
 
 // =========================================================================
 // 1. Gateway Instances & Configuration
@@ -242,6 +243,17 @@ export const verifyPayment = async (req, res) => {
             }
             await booking.save();
             syncBooking(booking, "booking.paid");
+
+            // Dispatch confirmation email to customer upon successful payment
+            Booking.findById(booking._id).populate("car").then(populated => {
+                const targetEmail = populated?.customerEmail || booking.customerEmail;
+                if (targetEmail) {
+                    sendBookingConfirmationEmail({
+                        booking: populated || booking,
+                        customerEmail: targetEmail
+                    }).catch(err => console.error("Post-payment email error:", err.message));
+                }
+            }).catch(e => console.error("Error populating booking for email:", e.message));
 
             const successMsg = isPartial
                 ? `Advance token of ₹${booking.advanceAmount?.toLocaleString('en-IN')} paid successfully! Cab confirmed. Remaining ₹${booking.remainingAmount?.toLocaleString('en-IN')} payable to driver on pickup.`

@@ -53,7 +53,13 @@ async function runAudit() {
     console.log('📌 1. Database Health & Integrity Check:');
     try {
         const dbStart = Date.now();
-        await mongoose.connect(process.env.MONGODB_URI);
+        let connStr = process.env.MONGODB_URI.trim();
+        if (connStr.includes('.mongodb.net') && !connStr.includes('.mongodb.net/')) {
+            connStr = `${connStr}/car-rental`;
+        } else if (connStr.endsWith('.mongodb.net/')) {
+            connStr = `${connStr}car-rental`;
+        }
+        await mongoose.connect(connStr);
         const dbLatency = Date.now() - dbStart;
         reportPass(`MongoDB Atlas connected successfully (Latency: ${dbLatency}ms)`);
 

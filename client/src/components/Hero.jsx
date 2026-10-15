@@ -282,7 +282,7 @@ const Hero = () => {
  };
 
  return (
- <div id="hero" className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 border-b border-borderColor/50 bg-white">
+ <div id="hero" className="relative z-10 overflow-x-clip pt-6 pb-12 sm:pt-10 sm:pb-16 border-b border-borderColor/50 bg-white">
  {/* Hero Background Video */}
  <div className="absolute top-0 right-0 w-full lg:w-[60%] xl:w-[56%] h-[360px] sm:h-[440px] lg:h-[500px] pointer-events-none select-none z-0 overflow-hidden">
   <video
@@ -371,11 +371,11 @@ const Hero = () => {
  initial={{ opacity: 0, y: 20 }}
  animate={{ opacity: 1, y: 0 }}
  transition={{ duration: 0.5, delay: 0.25 }}
- className="scroll-mt-24 mt-8 sm:mt-10 bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 overflow-hidden transition-colors"
+ className="scroll-mt-24 mt-8 sm:mt-10 bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 transition-colors"
  >
  <div className="grid grid-cols-1 lg:grid-cols-12">
  {/* Left Tabs (Desktop: vertical, Mobile: horizontal scrollable pills) */}
- <div className="lg:col-span-3 bg-slate-50/80 p-2.5 sm:p-3.5 border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible no-scrollbar">
+ <div className="lg:col-span-3 bg-slate-50/80 p-2.5 sm:p-3.5 border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible no-scrollbar rounded-t-2xl sm:rounded-t-3xl lg:rounded-tr-none lg:rounded-l-2xl sm:lg:rounded-l-3xl">
  {tabOptions.map((tab) => {
  const isSelected = activeTab === tab.id;
  const IconComp = tab.Icon;
@@ -514,7 +514,7 @@ const Hero = () => {
  </div>
 
  {/* Pickup Date */}
- <div className="sm:col-span-1 lg:col-span-6">
+ <div className="sm:col-span-1 lg:col-span-6 relative z-20">
  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
  Pickup Date
  </label>
@@ -623,7 +623,7 @@ const Hero = () => {
  </div>
 
  {/* Pickup Date */}
- <div className="sm:col-span-1 lg:col-span-3">
+ <div className="sm:col-span-1 lg:col-span-3 relative z-20">
  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
  Pickup Date
  </label>
@@ -633,13 +633,13 @@ const Hero = () => {
  </div>
 
  {/* Return Date (for Round Trip) or Pickup Time */}
- <div className="sm:col-span-1 lg:col-span-3">
+ <div className="sm:col-span-1 lg:col-span-3 relative z-20">
  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
  {activeTab === 'outstation_roundtrip' ? 'Return Date' : 'Pickup Time'}
  </label>
  <div className="relative bg-white rounded-xl p-3 border border-slate-200 hover:border-slate-300 focus-within:border-[#1D61F2] focus-within:ring-2 focus-within:ring-blue-500/15 transition flex items-center gap-2">
  {activeTab === 'outstation_roundtrip' ? (
- <DatePicker value={returnDate} onChange={setReturnDate} min={pickupDate || todayStr} icon={RotateCw} />
+ <DatePicker value={returnDate} onChange={setReturnDate} min={pickupDate || todayStr} icon={RotateCw} align="right" />
  ) : (
  <>
  <Clock className="w-4 h-4 text-slate-400 shrink-0" />

@@ -21,8 +21,18 @@ const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
  * Lightweight calendar dropdown. Controlled via `value` (YYYY-MM-DD string) and `onChange`.
  * `min` (YYYY-MM-DD) disables earlier dates.
  */
-const DatePicker = ({ value, onChange, min, icon: Icon = CalendarIcon, iconClassName = 'w-4 h-4 text-slate-400 shrink-0', textClassName = 'text-slate-800', placeholder = 'Select date' }) => {
+const DatePicker = ({ 
+  value, 
+  onChange, 
+  min, 
+  icon: Icon = CalendarIcon, 
+  iconClassName = 'w-4 h-4 text-slate-400 shrink-0', 
+  textClassName = 'text-slate-800', 
+  placeholder = 'Select date',
+  align = 'left'
+}) => {
   const [open, setOpen] = useState(false);
+  const [openUpward, setOpenUpward] = useState(false);
   const selected = parseDateStr(value);
   const minDate = parseDateStr(min);
   const [viewMonth, setViewMonth] = useState(() => selected || minDate || new Date());
@@ -31,6 +41,19 @@ const DatePicker = ({ value, onChange, min, icon: Icon = CalendarIcon, iconClass
   useEffect(() => {
     if (selected) setViewMonth(selected);
   }, [value]);
+
+  useEffect(() => {
+    if (open && containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      // If less than 330px space below and ample space above, open upward
+      if (spaceBelow < 330 && rect.top > 330) {
+        setOpenUpward(true);
+      } else {
+        setOpenUpward(false);
+      }
+    }
+  }, [open]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -86,7 +109,11 @@ const DatePicker = ({ value, onChange, min, icon: Icon = CalendarIcon, iconClass
       </button>
 
       {open && (
-        <div className="absolute z-30 top-full left-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-[0_16px_40px_-12px_rgba(15,23,42,0.25)] p-4">
+        <div 
+          className={`absolute z-50 ${openUpward ? 'bottom-full mb-2' : 'top-full mt-2'} ${
+            align === 'right' ? 'right-0 left-auto' : 'left-0'
+          } w-72 max-w-[calc(100vw-2rem)] bg-white rounded-2xl border border-slate-200/90 shadow-[0_20px_50px_-10px_rgba(15,23,42,0.22)] p-4`}
+        >
           <div className="flex items-center justify-between mb-3">
             <button
               type="button"
@@ -125,11 +152,11 @@ const DatePicker = ({ value, onChange, min, icon: Icon = CalendarIcon, iconClass
                   onClick={() => handleSelect(d)}
                   className={`aspect-square rounded-lg text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                     isSelected
-                      ? 'bg-[#1D61F2] text-white shadow-sm'
+                      ? 'bg-[#1D61F2] text-white shadow-sm font-bold'
                       : disabled
                       ? 'text-slate-300 cursor-not-allowed'
                       : isToday
-                      ? 'bg-blue-50 text-[#1D61F2] border border-blue-200'
+                      ? 'bg-blue-50 text-[#1D61F2] border border-blue-200 font-bold'
                       : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
