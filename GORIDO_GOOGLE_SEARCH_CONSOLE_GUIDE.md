@@ -1,3 +1,132 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  body, .markdown-body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: #1e293b !important;
+    line-height: 1.7 !important;
+    max-width: 960px !important;
+    margin: 0 auto !important;
+    padding: 36px 28px !important;
+    background-color: #f8fafc !important;
+  }
+
+  h1 {
+    font-size: 2.2rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    padding-bottom: 14px !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  h2 {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    color: #1d4ed8 !important;
+    margin-top: 38px !important;
+    margin-bottom: 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding-bottom: 8px !important;
+  }
+
+  h3 {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: #2563eb !important;
+    margin-top: 24px !important;
+  }
+
+  blockquote {
+    background: #eff6ff !important;
+    border-left: 4px solid #3b82f6 !important;
+    padding: 14px 18px !important;
+    border-radius: 8px !important;
+    color: #1e40af !important;
+    margin: 18px 0 !important;
+    font-size: 0.95rem !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin: 22px 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 4px 16px -3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  th {
+    background: #1e40af !important;
+    color: #ffffff !important;
+    padding: 14px 16px !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    font-size: 0.9rem !important;
+  }
+
+  td {
+    padding: 13px 16px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    font-size: 0.92rem !important;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc !important;
+  }
+
+  tr:hover td {
+    background: #eff6ff !important;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace !important;
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+    padding: 2px 7px !important;
+    border-radius: 6px !important;
+    font-size: 0.88em !important;
+    font-weight: 600 !important;
+  }
+
+  pre {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    padding: 20px 24px !important;
+    border-radius: 12px !important;
+    overflow-x: auto !important;
+    border: 1px solid #334155 !important;
+    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  pre code {
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+  }
+
+  ul, ol {
+    padding-left: 24px !important;
+    margin: 14px 0 !important;
+  }
+
+  li {
+    margin-bottom: 8px !important;
+  }
+
+  hr {
+    border: none !important;
+    height: 1px !important;
+    background: #e2e8f0 !important;
+    margin: 36px 0 !important;
+  }
+</style>
+
 # 🚗 Google Search Console Master Guide (GoRido ke liye)
 
 > **Document Type:** Business & Technical Handover Guide  
