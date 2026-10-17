@@ -79,16 +79,24 @@ const Home = () => {
  <LiveOfferStrip />
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
- <FeaturedSection />
+ <div className="content-auto">
+   <FeaturedSection />
+ </div>
 
  {/* Popular Ways to Ride with GoRido: the services, each linking to its own page */}
- <ServiceCards />
+ <div className="content-auto">
+   <ServiceCards />
+ </div>
 
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
- <HomeTrustFeatures />
+ <div className="content-auto">
+   <HomeTrustFeatures />
+ </div>
 
  {/* The 8 fleet segments, economy first and luxury last */}
- <FleetSegmentsShowcase />
+ <div className="content-auto">
+   <FleetSegmentsShowcase />
+ </div>
 
  {/* Transparent Pricing Engine Section */}
  <section id="pricing" className="relative scroll-mt-28 py-12 lg:py-16 overflow-hidden bg-gradient-to-b from-slate-50/70 via-blue-50/20 to-white border-y border-slate-100 ">
@@ -373,15 +381,17 @@ const Home = () => {
 
 
  {/* Popular routes and airports: the section the client liked (no rates here) */}
- <PopularRoutesAirports />
+ <div className="content-auto">
+   <PopularRoutesAirports />
+ </div>
 
  {/* Customer stories: the human angle the client liked */}
- <div id="testimonials" className="scroll-mt-24">
+ <div id="testimonials" className="scroll-mt-24 content-auto">
  <Testimonial />
  </div>
 
  {/* Frequently Asked Questions */}
- <div id="faq" className="scroll-mt-24">
+ <div id="faq" className="scroll-mt-24 content-auto">
  <HomeFaqSection />
  </div>
  </main>

@@ -9,6 +9,7 @@ import { DispatchBookingPattern } from '../components/ContextualBgPatterns';
 import { getCarDisplayImage } from '../data/carViewImages';
 import toast from 'react-hot-toast';
 import { payBookingWithRazorpay } from '../utils/razorpayCheckout';
+import { trackBookingSuccess } from '../utils/analytics';
 
 // Registration and bank details come from build-time env; nothing is shown until they are set
 const COMPANY = {
@@ -37,8 +38,16 @@ const BookingConfirmation = () => {
     const fetchBooking = async () => {
       try {
         const { data } = await axios.get(`/api/bookings/${bookingId}`);
-        if (data.success) {
+        if (data.success && data.booking) {
           setBooking(data.booking);
+          // Fire macro conversion for GA4 / GTM
+          trackBookingSuccess({
+            bookingId: data.booking.bookingId || data.booking._id || bookingId,
+            value: data.booking.finalAmount || data.booking.estimatedAmount || data.booking.totalPrice || 0,
+            currency: 'INR',
+            serviceType: data.booking.serviceType || 'cab_rental',
+            carName: data.booking.carId?.name || data.booking.carName || 'Cab',
+          });
         } else {
           setNotFound(true);
           toast.error(data.message || 'Booking not found');

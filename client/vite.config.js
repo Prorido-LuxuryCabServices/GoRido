@@ -27,6 +27,12 @@ export default defineConfig({
             if (id.includes('motion')) {
               return 'vendor-motion';
             }
+            if (id.includes('three')) {
+              return 'vendor-three';
+            }
+            if (id.includes('gsap') || id.includes('lenis')) {
+              return 'vendor-animations';
+            }
             if (id.includes('axios') || id.includes('react-hot-toast')) {
               return 'vendor-utils';
             }

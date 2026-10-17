@@ -3,6 +3,7 @@ import { assets } from "../assets/assets";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { routesFrom, cityName } from "../data/routeCatalog";
+import { trackContactClick } from "../utils/analytics";
 import {
   MapPin,
   Phone,
@@ -346,6 +347,7 @@ const Footer = () => {
                   href="https://api.whatsapp.com/send?phone=919873041678&text=Hi%20GoRido%2C%20I%20need%20help%20with%20a%20cab%20booking."
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackContactClick({ channel: 'whatsapp', location: 'footer' })}
                   className="text-slate-200 hover:text-white font-semibold transition"
                 >
                   Chat on WhatsApp

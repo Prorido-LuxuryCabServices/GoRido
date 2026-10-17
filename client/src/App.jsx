@@ -63,6 +63,7 @@ import ScrollToAnchor from './components/ScrollToAnchor';
 import Preloader from './components/Preloader';
 import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
+import { trackPageView } from './utils/analytics';
 
 // Smooth loading spinner fallback for lazy loaded routes
 const PageLoadingFallback = () => (
@@ -77,16 +78,26 @@ const App = () => {
   const location = useLocation();
   const isOwnerPath = location.pathname.startsWith('/owner');
 
-  // Show preloader on opening or refreshing the website (root route '/'), not on other routes
+  // Track page views in Google Tag Manager / GA4 on every route transition
+  useEffect(() => {
+    trackPageView(location.pathname + location.search);
+  }, [location.pathname, location.search]);
+
+  // Show preloader only once per browsing session to prevent repetitive loading freezes
   const [isLoading, setIsLoading] = useState(() => {
     try {
-      return window.location.pathname === '/' || window.location.pathname === '';
+      const isRoot = window.location.pathname === '/' || window.location.pathname === '';
+      const hasSeen = sessionStorage.getItem('gorido_preloader_seen');
+      return isRoot && !hasSeen;
     } catch {
       return false;
     }
   });
 
   const handlePreloaderFinish = useCallback(() => {
+    try {
+      sessionStorage.setItem('gorido_preloader_seen', 'true');
+    } catch (_) {}
     setIsLoading(false);
   }, []);
 

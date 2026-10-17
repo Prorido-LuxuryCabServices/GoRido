@@ -31,13 +31,16 @@ const ScrollToAnchor = () => {
         if (element) {
           // Compute element top position with sticky navbar compensation
           const navbarHeight = 84;
-          const elementRect = element.getBoundingClientRect();
-          const targetY = elementRect.top + window.pageYOffset - navbarHeight;
-
-          window.scrollTo({
-            top: Math.max(0, targetY),
-            behavior: 'smooth',
-          });
+          if (window.lenis) {
+            window.lenis.scrollTo(element, { offset: -navbarHeight });
+          } else {
+            const elementRect = element.getBoundingClientRect();
+            const targetY = elementRect.top + window.pageYOffset - navbarHeight;
+            window.scrollTo({
+              top: Math.max(0, targetY),
+              behavior: 'smooth',
+            });
+          }
           lastScrolledHash.current = hash;
           return true;
         }
@@ -56,12 +59,16 @@ const ScrollToAnchor = () => {
         return () => clearInterval(timer);
       }
     } else {
-      // Clean page transition with no hash: scroll smoothly to top
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'instant',
-      });
+      // Clean page transition with no hash: scroll instantly to top
+      if (window.lenis) {
+        window.lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: 'instant',
+        });
+      }
       lastScrolledHash.current = '';
     }
   }, [pathname, hash]);

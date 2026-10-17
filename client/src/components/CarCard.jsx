@@ -8,6 +8,7 @@ import TiltCard from './animations/TiltCard';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
 import AvailabilityCalendar14Days from './AvailabilityCalendar14Days';
+import { trackSelectCar, trackContactClick } from '../utils/analytics';
 
 const MotionDiv = motion.div;
 
@@ -63,6 +64,16 @@ const CarCard = ({ car, index = 0 }) => {
         pickupLocation: car.location || 'Delhi'
       }));
     }
+
+    // Track Car Selection for GA4 / GTM
+    trackSelectCar({
+      carId: car._id,
+      carName: `${car.brand || ''} ${car.model || ''}`.trim() || carName,
+      carType: tierInfo.tier,
+      pricePerKm: tierInfo.perKm,
+      estimatedTotal: tierInfo.startingAirport,
+    });
+
     navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&serviceType=outstation_roundtrip&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
     window.scrollTo(0, 0);
   };
@@ -70,11 +81,11 @@ const CarCard = ({ car, index = 0 }) => {
   return (
     /* ── Scroll-reveal wrapper (slide up + blur fade in, staggered by index) ── */
     <MotionDiv
-      initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, delay: index * 0.10, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full h-full"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3), ease: [0.22, 1, 0.36, 1] }}
+      className="w-full h-full will-change-transform"
     >
       <TiltCard
         onClick={() => {
@@ -227,6 +238,7 @@ const CarCard = ({ car, index = 0 }) => {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackContactClick({ channel: 'whatsapp', location: 'car_card' })}
             className="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition flex items-center justify-center shrink-0 cursor-pointer"
             title="Instant WhatsApp Booking Inquiry"
           >

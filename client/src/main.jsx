@@ -4,6 +4,11 @@ import App from './App.jsx'
 import {BrowserRouter} from 'react-router-dom'
 import {AppProvider} from './context/AppContext.jsx'
 import {MotionConfig} from 'motion/react'
+import { initAnalytics } from './utils/analytics.js'
+import SmoothScroll from './components/SmoothScroll.jsx'
+
+// Initialize tracking (GTM / GA4 / Clarity) non-blockingly
+initAnalytics();
 // Ensure dark mode classes and local storage tokens are removed
 try {
   localStorage.removeItem('gorido-theme');
@@ -18,7 +23,9 @@ createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <AppProvider>
       <MotionConfig viewport={{once: true}}>
-        <App />
+        <SmoothScroll>
+          <App />
+        </SmoothScroll>
       </MotionConfig>
     </AppProvider>
   </BrowserRouter>,

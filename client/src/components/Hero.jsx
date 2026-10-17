@@ -27,6 +27,7 @@ import { assets } from '../assets/assets';
 import PaymentLogosStrip from './PaymentLogos';
 import { toast } from 'react-hot-toast';
 import DatePicker from './DatePicker';
+import { trackSearchCabs } from '../utils/analytics';
 
 const MotionDiv = motion.div;
 
@@ -72,8 +73,29 @@ const Hero = () => {
  const autoPickupRef = useRef(null);
  const autoDropRef = useRef(null);
  const autoAirportRef = useRef(null);
+ const heroVideoRef = useRef(null);
 
  const todayStr = new Date().toISOString().split('T')[0];
+
+ // Pause background video when scrolled offscreen to conserve GPU and eliminate scroll lag
+ useEffect(() => {
+   const video = heroVideoRef.current;
+   if (!video || !('IntersectionObserver' in window)) return;
+
+   const observer = new IntersectionObserver(
+     ([entry]) => {
+       if (entry.isIntersecting) {
+         video.play().catch(() => {});
+       } else {
+         video.pause();
+       }
+     },
+     { threshold: 0.1 }
+   );
+
+   observer.observe(video);
+   return () => observer.disconnect();
+ }, []);
 
  // Google Maps Places Autocomplete Integration with Safe Cleanup
  useEffect(() => {
@@ -277,6 +299,17 @@ const Hero = () => {
  pickupTime,
  }).toString();
 
+  // Track Search Cabs event in GA4 & GTM
+  trackSearchCabs({
+    serviceType: activeTab,
+    pickupLocation: finalPickup,
+    dropLocation: finalDrop,
+    pickupDate,
+    returnDate: activeTab === 'outstation_roundtrip' ? returnDate : pickupDate,
+    pickupTime,
+    airport: activeTab === 'airport_transfer' ? selectedAirport : '',
+  });
+
  navigate(`/booking?${query}`);
  window.scrollTo(0, 0);
  };
@@ -286,6 +319,7 @@ const Hero = () => {
  {/* Hero Background Video */}
  <div className="absolute top-0 right-0 w-full lg:w-[60%] xl:w-[56%] h-[360px] sm:h-[440px] lg:h-[500px] pointer-events-none select-none z-0 overflow-hidden">
   <video
+    ref={heroVideoRef}
     autoPlay
     loop
     muted
