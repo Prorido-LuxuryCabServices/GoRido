@@ -8,14 +8,20 @@ async function run() {
   console.log('Using SMTP_USER:', smtpUser);
   console.log('Using SMTP_PASS:', smtpPass ? 'Present (length: ' + smtpPass.length + ')' : 'MISSING');
 
+  const port = Number(process.env.SMTP_PORT) || 587;
+  const isSecure = port === 465;
+
   const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true, // SSL
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: port,
+    secure: isSecure,
     auth: {
       user: smtpUser,
       pass: smtpPass
     },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
     logger: true,
     debug: true
   });
