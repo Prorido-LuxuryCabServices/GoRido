@@ -41,7 +41,7 @@ Everything on GoRido has been designed with **Unified Access Architecture**. You
 | **Master Admin Email** | `admin@gorido.in` | Primary production credential |
 | **Master Password** | `Admin@123` | Initial administrator password |
 | **Alternative Admin** | `admin@meetmind.ai` (Password: `Admin@123`) | Backup authorized credential |
-| **Emergency Owner Email** | `cs@gorido.in` / `hussainasghar017@gmail.com` | Whitelisted owner override |
+| **Emergency Owner Email** | `cs@gorido.in` / `rshekhar418@gmail.com` | Whitelisted owner override |
 
 #### 📂 Direct Admin Module URLs (After Login):
 

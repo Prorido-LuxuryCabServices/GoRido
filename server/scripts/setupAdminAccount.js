@@ -55,21 +55,25 @@ async function setupAdmin() {
       console.log('Updated admin@meetmind.ai with password and role: admin');
     }
 
-    // 3. Also update hussainasghar017@gmail.com with role: owner
-    const hussain = await db.collection('users').findOne({ email: 'hussainasghar017@gmail.com' });
-    if (hussain) {
-      await db.collection('users').updateOne(
-        { email: 'hussainasghar017@gmail.com' },
-        { $set: { password: hashedPassword, role: 'owner' } }
-      );
-      console.log('Updated hussainasghar017@gmail.com with password and role: owner');
-    }
+    // 3. Also update rshekhar418@gmail.com with role: owner
+    await db.collection('users').updateOne(
+      { email: 'rshekhar418@gmail.com' },
+      { 
+        $set: { 
+          name: 'R Shekhar (Admin)', 
+          password: hashedPassword, 
+          role: 'owner' 
+        } 
+      },
+      { upsert: true }
+    );
+    console.log('Configured rshekhar418@gmail.com with password and role: owner');
 
     console.log('\n--- SUCCESS ---');
     console.log('Admin Account Ready:');
     console.log('Email: admin@gorido.in');
     console.log('Password:', defaultPassword);
-    console.log('Alternative Email: admin@meetmind.ai');
+    console.log('Alternative Email: rshekhar418@gmail.com');
     console.log('Alternative Password:', defaultPassword);
 
     await mongoose.disconnect();

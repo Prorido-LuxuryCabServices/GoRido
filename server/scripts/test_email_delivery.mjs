@@ -25,16 +25,16 @@ async function run() {
     await transporter.verify();
     console.log('Connection verified successfully.');
 
-    console.log('Sending email to hussainasghar017@gmail.com...');
+    console.log('Sending email to rshekhar418@gmail.com...');
     const info = await transporter.sendMail({
       from: `"GoRido Support" <${smtpUser}>`,
-      to: 'hussainasghar017@gmail.com',
+      to: 'rshekhar418@gmail.com',
       subject: `GoRido Booking Confirmation DE7C2625 [TEST]`,
-      text: 'Hello Hussain,\n\nThis is a test booking confirmation email for booking #DE7C2625.\nRoute: Delhi to Agra\nStatus: Confirmed / Partially Paid\nTotal: INR 9,862\nAdvance Paid: INR 1,972\nRemaining Balance: INR 7,890 (Cash to driver)\n\nWarm regards,\nGoRido Team',
+      text: 'Hello R Shekhar,\n\nThis is a test booking confirmation email for booking #DE7C2625.\nRoute: Delhi to Agra\nStatus: Confirmed / Partially Paid\nTotal: INR 9,862\nAdvance Paid: INR 1,972\nRemaining Balance: INR 7,890 (Cash to driver)\n\nWarm regards,\nGoRido Team',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="color: #2563eb;">GoRido Booking Confirmed 🎉</h2>
-          <p>Hello <strong>Hussain Asghar</strong>,</p>
+          <p>Hello <strong>R Shekhar</strong>,</p>
           <p>Your booking <strong>#DE7C2625</strong> is confirmed.</p>
           <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
             <tr><td style="padding: 6px 0;"><strong>Route:</strong></td><td>Delhi to Agra (Round-trip)</td></tr>

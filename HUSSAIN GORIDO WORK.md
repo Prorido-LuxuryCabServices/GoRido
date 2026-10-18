@@ -149,7 +149,7 @@
 | Checklist | Access Type | Done / Not Done | Login Email | Default Password | Role / Permissions | Direct URL |
 | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
 | [x] | **Primary Admin Account** | **✔ Done** | `admin@gorido.in` | `Admin@123` | Full Owner & Admin Suite | `/owner` |
-| [x] | **Alternative Admin Account**| **✔ Done** | `hussainasghar017@gmail.com` | `Admin@123` | Full Owner & Admin Suite | `/owner` |
+| [x] | **Alternative Admin Account**| **✔ Done** | `rshekhar418@gmail.com` | `Admin@123` | Full Owner & Admin Suite | `/owner` |
 | [x] | **Fleet Partner Portal** | **✔ Done** | Registered Partner Email | Partner Password | Partner Fleet & Driver Management | `/owner` |
 
 #### **Booking Lifecycle Workflow Checklist**

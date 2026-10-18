@@ -23,7 +23,7 @@ export const syncGoogleSheetFleet = async (req, res) => {
     }
 };
 
-// API to Request Owner / Partner Access (Dispatches email to hussainasghar017@gmail.com)
+// API to Request Owner / Partner Access (Dispatches email to rshekhar418@gmail.com)
 export const requestOwnerAccess = async (req, res) => {
     try {
         const { _id, email: userEmail, name: userName } = req.user;
@@ -34,7 +34,7 @@ export const requestOwnerAccess = async (req, res) => {
         const reqPhone = phone || req.user.phone || "";
 
         // If user is already the primary admin or owner
-        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'cs@gorido.in' || reqEmail.toLowerCase() === 'rshekhar418@gmail.com' || reqEmail.toLowerCase() === 'hussainasghar017@gmail.com') {
+        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'cs@gorido.in' || reqEmail.toLowerCase() === 'rshekhar418@gmail.com') {
             return res.json({
                 success: true,
                 isAlreadyOwner: true,
@@ -54,7 +54,7 @@ export const requestOwnerAccess = async (req, res) => {
             status: "pending"
         });
 
-        // Dispatch email notification to hussainasghar017@gmail.com
+        // Dispatch email notification to rshekhar418@gmail.com
         const emailResult = await sendOwnerAccessRequestEmail({
             name: reqName,
             email: reqEmail,
@@ -70,7 +70,7 @@ export const requestOwnerAccess = async (req, res) => {
 
         res.json({
             success: true,
-            message: "Access request submitted! An email has been sent to hussainasghar017@gmail.com for review."
+            message: "Access request submitted! An email has been sent to rshekhar418@gmail.com for review."
         });
     } catch (error) {
         console.error("Owner access request error:", error);
@@ -78,7 +78,7 @@ export const requestOwnerAccess = async (req, res) => {
     }
 };
 
-// API to View all Owner Access Requests (For Hussain in Admin Panel)
+// API to View all Owner Access Requests (For Admin Panel)
 export const getOwnerRequests = async (req, res) => {
     try {
         const requests = await OwnerRequest.find({}).populate('user', 'name email role').sort({ createdAt: -1 });
@@ -117,11 +117,11 @@ export const rejectOwnerRequest = async (req, res) => {
     }
 };
 
-// Protected Role Switch (Only allows hussainasghar017@gmail.com or already verified owners)
+// Protected Role Switch (Only allows rshekhar418@gmail.com or already verified owners)
 export const changeRoleToOwner = async (req, res) => {
     try {
         const { _id, email, role } = req.user;
-        if (email?.toLowerCase() === 'hussainasghar017@gmail.com' || role === 'owner' || role === 'admin') {
+        if (email?.toLowerCase() === 'rshekhar418@gmail.com' || role === 'owner' || role === 'admin') {
             await User.findByIdAndUpdate(_id, { role: "owner" });
             return res.json({ success: true, message: "Welcome to GoRido Admin Panel." });
         }

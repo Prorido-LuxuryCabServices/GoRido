@@ -45,7 +45,7 @@
 | **Login URL** | `https://gorido.in/` → Click **Sign In** → Select **Email / Admin** tab |
 | **Primary Email** | `admin@gorido.in` |
 | **Password** | `Admin@123` |
-| **Alternative Email** | `hussainasghar017@gmail.com` |
+| **Alternative Email** | `rshekhar418@gmail.com` |
 | **Alternative Password** | `Admin@123` |
 | **Role** | Owner / Full Admin Access |
 

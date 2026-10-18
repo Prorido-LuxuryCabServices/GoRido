@@ -53,7 +53,7 @@ const OwnerAccessRequest = () => {
           navigate('/owner');
         } else {
           setSubmitted(true);
-          toast.success('Request sent! Email notification dispatched to hussainasghar017@gmail.com');
+          toast.success('Request sent! Email notification dispatched to rshekhar418@gmail.com');
         }
       } else {
         toast.error(data.message || 'Failed to submit request');
@@ -84,7 +84,7 @@ const OwnerAccessRequest = () => {
             Request Owner & Admin Access
           </h1>
           <p className="text-sm sm:text-base text-gray-600 max-w-xl mx-auto">
-            To ensure the highest safety and driver standards, all fleet owner accounts require review by administrator <strong className="text-gray-900">hussainasghar017@gmail.com</strong>.
+            To ensure the highest safety and driver standards, all fleet owner accounts require review by administrator <strong className="text-gray-900">rshekhar418@gmail.com</strong>.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ const OwnerAccessRequest = () => {
               <h2 className="text-2xl font-bold text-gray-900">Request Dispatched to Admin</h2>
               <p className="text-sm text-gray-600 max-w-md mx-auto">
                 An email alert with your profile and fleet details has been sent to{' '}
-                <strong className="text-gray-900">hussainasghar017@gmail.com</strong>.
+                <strong className="text-gray-900">rshekhar418@gmail.com</strong>.
               </p>
               <p className="text-xs text-gray-500 pt-2">
                 Once reviewed and approved, your account role will be upgraded to <strong>Owner</strong> with full access to the Admin Dashboard.
@@ -242,8 +242,8 @@ const OwnerAccessRequest = () => {
                   className="w-full py-3.5 bg-primary hover:bg-primary-dull text-white font-bold text-sm rounded-xl shadow-sm transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting
-                    ? 'Sending Request to hussainasghar017@gmail.com...'
-                    : 'Send Request to hussainasghar017@gmail.com'}
+                    ? 'Sending Request to rshekhar418@gmail.com...'
+                    : 'Send Request to rshekhar418@gmail.com'}
                 </button>
               </div>
             </form>
