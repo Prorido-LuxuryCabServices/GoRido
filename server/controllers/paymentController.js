@@ -23,7 +23,7 @@ const getRazorpayInstance = () => {
 export const getAvailableGateways = async (req, res) => {
     try {
         const defaultGateway = "razorpay";
-        const captureMode = process.env.PAYMENT_CAPTURE_MODE || "automated"; // automated vs manual_hold
+        const captureMode = process.env.PAYMENT_CAPTURE_MODE || "manual_hold"; // automated vs manual_hold
 
         // Only Razorpay is a real, signature-verified integration. Its checkout already covers
         // UPI (GPay, PhonePe, Paytm), cards and NetBanking. PhonePe / OpenBook direct gateways
@@ -54,7 +54,8 @@ export const getAvailableGateways = async (req, res) => {
 // =========================================================================
 export const createPaymentOrder = async (req, res) => {
     try {
-        const { bookingId, gateway = "razorpay", captureMode = "automated" } = req.body;
+        const defaultCapture = process.env.PAYMENT_CAPTURE_MODE || "manual_hold";
+        const { bookingId, gateway = "razorpay", captureMode = defaultCapture } = req.body;
 
         if (!bookingId) {
             return res.json({ success: false, message: "Booking ID is required" });
@@ -337,10 +338,12 @@ export const createEstimatePaymentOrder = async (req, res) => {
         const razorpay = getRazorpayInstance();
 
         if (gateway === "razorpay" && razorpay) {
+            const isManualHold = (process.env.PAYMENT_CAPTURE_MODE || "manual_hold") === "manual_hold";
             const order = await razorpay.orders.create({
                 amount: amountInPaise,
                 currency: "INR",
                 receipt: `est_${enquiry._id.toString().slice(-8)}`,
+                payment_capture: isManualHold ? 0 : 1,
                 notes: {
                     enquiryId: enquiry._id.toString(),
                     customerEmail: enquiry.email,
@@ -444,6 +447,11 @@ export const handleRazorpayWebhook = async (req, res) => {
                     booking.razorpayPaymentId = payment.id;
                     booking.gatewayPaymentId = payment.id;
                     booking.captureStatus = eventType === "payment.authorized" ? "authorized" : "captured";
+                    if (eventType === "payment.authorized" && !booking.authorizedAt) {
+                        booking.authorizedAt = new Date();
+                    } else if (eventType === "payment.captured" && !booking.capturedAt) {
+                        booking.capturedAt = new Date();
+                    }
                     await booking.save();
                     syncBooking(booking, "booking.paid");
                 }

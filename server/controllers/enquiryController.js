@@ -255,8 +255,10 @@ export const convertEstimateToBooking = async (req, res) => {
             gatewayPaymentId: paymentId,
             razorpayPaymentId: paymentId,
             razorpayOrderId: orderId,
-            captureStatus: "captured",
-            capturedAt: new Date(),
+            captureMode: (process.env.PAYMENT_CAPTURE_MODE || "manual_hold"),
+            captureStatus: (process.env.PAYMENT_CAPTURE_MODE === "automated") ? "captured" : "authorized",
+            authorizedAt: (process.env.PAYMENT_CAPTURE_MODE === "automated") ? null : new Date(),
+            capturedAt: (process.env.PAYMENT_CAPTURE_MODE === "automated") ? new Date() : null,
             driverName: enquiry.assignedDriver || "Assigned on schedule",
             additionalRequirements: `Estimate Quote #${enquiry._id.toString().slice(-6)}: ${enquiry.estimateDetails}`,
             source: "estimate",
@@ -357,10 +359,12 @@ export const createEstimateOrder = async (req, res) => {
         const razorpay = getRazorpayInstance();
 
         if (razorpay) {
+            const isManualHold = (process.env.PAYMENT_CAPTURE_MODE || "manual_hold") === "manual_hold";
             const order = await razorpay.orders.create({
                 amount: Math.round(amount * 100),
                 currency: "INR",
                 receipt: `est_${enquiry._id.toString().slice(-8)}`,
+                payment_capture: isManualHold ? 0 : 1,
                 notes: { enquiryId: enquiry._id.toString() }
             });
             enquiry.estimate.razorpayOrderId = order.id;
@@ -434,6 +438,10 @@ export const verifyEstimatePayment = async (req, res) => {
             razorpayOrderId,
             razorpayPaymentId: razorpayPaymentId || `pay_sim_${Date.now()}`,
             razorpaySignature: razorpaySignature || "test_signature",
+            captureMode: (process.env.PAYMENT_CAPTURE_MODE || "manual_hold"),
+            captureStatus: (process.env.PAYMENT_CAPTURE_MODE === "automated") ? "captured" : "authorized",
+            authorizedAt: (process.env.PAYMENT_CAPTURE_MODE === "automated") ? null : new Date(),
+            capturedAt: (process.env.PAYMENT_CAPTURE_MODE === "automated") ? new Date() : null,
             source: "estimate",
             leadId: enquiry._id
         });

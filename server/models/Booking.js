@@ -123,12 +123,12 @@ const bookingSchema = new mongoose.Schema({
     captureMode: {
         type: String,
         enum: ["automated", "manual_hold"],
-        default: "automated"
+        default: "manual_hold"
     },
     captureStatus: {
         type: String,
         enum: ["authorized", "captured", "refunded", "voided"],
-        default: "captured"
+        default: "authorized"
     },
     authorizedAt: { type: Date, default: null },
     capturedAt: { type: Date, default: null },

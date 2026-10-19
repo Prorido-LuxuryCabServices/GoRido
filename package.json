@@ -1,0 +1,11 @@
+{
+  "name": "car-rental-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:hold": "npm --prefix server run test:hold",
+    "test:e2e": "npm --prefix server run test:e2e",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev"
+  }
+}

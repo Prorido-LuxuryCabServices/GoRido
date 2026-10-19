@@ -10,7 +10,9 @@
     "seed:fleet": "node scripts/seedFleet.js",
     "seed:airports": "node scripts/seedAirports.js",
     "seed:all": "node scripts/seedAirports.js && node scripts/seedFleet.js",
-    "backup:cloudinary": "node scripts/downloadCloudinaryBackup.js"
+    "backup:cloudinary": "node scripts/downloadCloudinaryBackup.js",
+    "test:hold": "node scripts/testPaymentHold.js",
+    "test:e2e": "node scripts/testE2EFlow.js"
   },
   "keywords": [],
   "author": "",

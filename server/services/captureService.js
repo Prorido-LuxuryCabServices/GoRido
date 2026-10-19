@@ -58,12 +58,12 @@ export const runPaymentCaptureJob = async () => {
         //   • paymentGateway is razorpay (we only capture via Razorpay API)
         // ----------------------------------------------------------------
         const eligibleBookings = await Booking.find({
-            paymentStatus:  "paid",
+            paymentStatus:  { $in: ["paid", "partially_paid"] },
             captureStatus:  "authorized",
             captureMode:    "manual_hold",
             paymentGateway: "razorpay",
             authorizedAt:   { $lte: cutoff24h, $exists: true, $ne: null },
-        }).select("_id razorpayPaymentId price authorizedAt customerName customerPhone");
+        }).select("_id razorpayPaymentId price paymentOption advanceAmount amountPaid authorizedAt customerName customerPhone");
 
         if (eligibleBookings.length === 0) {
             console.log(`[CaptureService] ✅ No payments due for capture this run.`);
@@ -83,11 +83,14 @@ export const runPaymentCaptureJob = async () => {
         for (const booking of eligibleBookings) {
             const bookingId  = booking._id.toString();
             const paymentId  = booking.razorpayPaymentId;
-            const amountPaise = Math.round((booking.price || 0) * 100);
+            const payableAmount = booking.paymentOption === "partial" && booking.advanceAmount > 0
+                ? Number(booking.advanceAmount)
+                : Number(booking.amountPaid || booking.price || 0);
+            const amountPaise = Math.round(payableAmount * 100);
 
             // Safety: skip if amount is invalid
             if (!amountPaise || amountPaise <= 0) {
-                console.warn(`[CaptureService] ⚠️  Booking ${bookingId} — invalid amount (${booking.price}). Skipping.`);
+                console.warn(`[CaptureService] ⚠️  Booking ${bookingId} — invalid amount (${payableAmount}). Skipping.`);
                 skipped++;
                 continue;
             }
@@ -106,10 +109,10 @@ export const runPaymentCaptureJob = async () => {
                 // --------------------------------------------------------
                 if (razorpay) {
                     await razorpay.payments.capture(paymentId, amountPaise, "INR");
-                    console.log(`[CaptureService] ✅ Captured payment ${paymentId} for booking ${bookingId} — ₹${booking.price}`);
+                    console.log(`[CaptureService] ✅ Captured payment ${paymentId} for booking ${bookingId} — ₹${payableAmount}`);
                 } else {
                     // No live Razorpay credentials — log and mark captured for test mode only
-                    console.log(`[CaptureService] 🧪 TEST MODE — Would capture payment ${paymentId} for booking ${bookingId} — ₹${booking.price}`);
+                    console.log(`[CaptureService] 🧪 TEST MODE — Would capture payment ${paymentId} for booking ${bookingId} — ₹${payableAmount}`);
                 }
 
                 // --------------------------------------------------------
