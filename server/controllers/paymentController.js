@@ -297,8 +297,11 @@ export const capturePayment = async (req, res) => {
 
         const razorpay = getRazorpayInstance();
         if (razorpay && booking.paymentGateway === "razorpay" && booking.razorpayPaymentId) {
-            try {
-                const amountInPaise = Math.round(booking.price * 100);
+                let payable = Number(booking.price) || 0;
+                if (booking.paymentOption === "partial" && booking.advanceAmount > 0) {
+                    payable = Number(booking.advanceAmount);
+                }
+                const amountInPaise = Math.round(payable * 100);
                 await razorpay.payments.capture(booking.razorpayPaymentId, amountInPaise, "INR");
             } catch (captureErr) {
                 console.warn("Razorpay capture API call:", captureErr.message);
