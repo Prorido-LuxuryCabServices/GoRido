@@ -448,13 +448,16 @@ const Booking = () => {
  }, [pickupDate]);
 
  const totalTripDays = useMemo(() => {
- if (pickupDate && returnDate) {
- const p = new Date(pickupDate);
- const r = new Date(returnDate);
- const diff = Math.ceil((r.getTime() - p.getTime()) / (1000 * 60 * 60 * 24));
- return Math.max(1, diff);
- }
- return 1;
+  if (pickupDate && returnDate) {
+    const pStr = String(pickupDate).split('T')[0];
+    const rStr = String(returnDate).split('T')[0];
+    if (pStr === rStr) return 1;
+    const p = new Date(pStr);
+    const r = new Date(rStr);
+    const diff = Math.round((r.getTime() - p.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+    return Math.max(1, diff);
+  }
+  return 1;
  }, [pickupDate, returnDate]);
 
  const initialStep = searchParams.get('step') === '2' ? 2 : 1;
@@ -518,7 +521,6 @@ const Booking = () => {
  const [appliedCoupon, setAppliedCoupon] = useState(null);
  const [paymentPlan, setPaymentPlan] = useState('partial'); // 'partial' (20% advance token) or 'full' (100% online)
  const [selectedGateway, setSelectedGateway] = useState('razorpay');
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
  const [isSubmitting, setIsSubmitting] = useState(false);
 
  useEffect(() => {
@@ -3075,113 +3077,6 @@ const Booking = () => {
  }
  ]}
  />
- 
-      {/* 💳 Online Payment Method Selection Modal Window */}
-      {showPaymentModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-100 overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
-            {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
-                  💳
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 leading-tight">
-                    Select Online Payment Method
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Amount Payable: <span className="font-extrabold text-blue-600">{currency}{getFinalPrice().toLocaleString('en-IN')}</span> (refunds as per cancellation policy)
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowPaymentModal(false)}
-                className="w-8 h-8 rounded-full bg-white hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition border border-slate-200 cursor-pointer"
-                title="Close"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Modal Body: Payment Gateways & Methods */}
-            <div className="p-5 space-y-3">
-              <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                Select your preferred way to pay:
-              </p>
-
-              {/* Option 1: Unified Razorpay Gateway (Recommended) */}
-              <div
-                onClick={() => setSelectedGateway('razorpay')}
-                className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex items-start justify-between ${
-                  selectedGateway === 'razorpay'
-                    ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-500 shadow-xs'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-center shrink-0 mt-0.5">
-                    <img src="/payment-logos/razorpay.svg" alt="Razorpay" className="h-4 w-auto max-w-[28px] object-contain" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900">All-in-One Razorpay Checkout</span>
-                      <span className="text-[10px] bg-blue-100 text-blue-700 font-bold px-1.5 py-0.5 rounded">Recommended</span>
-                    </div>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Pay using any UPI App, Credit/Debit Card, or NetBanking in a single secure popup.
-                    </p>
-                    <div className="flex items-center gap-1.5 mt-2">
-                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
-                        <img src="/payment-logos/upi.svg" alt="UPI" className="h-3 w-auto object-contain" />
-                      </div>
-                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
-                        <img src="/payment-logos/gpay.svg" alt="GPay" className="h-3 w-auto object-contain" />
-                      </div>
-                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
-                        <img src="/payment-logos/phonepe.svg" alt="PhonePe" className="h-3 w-auto object-contain" />
-                      </div>
-                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
-                        <img src="/payment-logos/visa.svg" alt="Visa" className="h-2.5 w-auto object-contain" />
-                      </div>
-                      <div className="h-5 px-1.5 rounded bg-slate-100 flex items-center justify-center">
-                        <img src="/payment-logos/mastercard.svg" alt="Mastercard" className="h-3 w-auto object-contain" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1 shrink-0 ${
-                  selectedGateway === 'razorpay' ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300'
-                }`}>
-                  {selectedGateway === 'razorpay' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                </div>
-              </div>
-
-              <p className="text-[11px] text-slate-500 leading-relaxed">
-                Google Pay, PhonePe, Paytm and every other UPI app work inside the Razorpay checkout.
-              </p>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="px-5 py-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
-                🔒 256-Bit SSL Encrypted & PCI-DSS Compliant
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPaymentModal(false);
-                  toast.success('Razorpay selected: pay by UPI, card or NetBanking');
-                }}
-                className="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer"
-              >
-                Continue with Razorpay
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
  );
 };

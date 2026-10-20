@@ -148,36 +148,13 @@ const Login = () => {
     }
   };
 
-  // Quick Google Sign In
-  const handleGoogleAuth = async () => {
-    setIsLoading(true);
-    try {
-      const userGoogleEmail = window.prompt("Enter your Google Account email for instant sign-in:", email || "user@gmail.com");
-      if (!userGoogleEmail || !userGoogleEmail.trim()) {
-        setIsLoading(false);
-        return;
-      }
-      const cleanEmail = userGoogleEmail.trim().toLowerCase();
-      const googleName = cleanEmail.split('@')[0];
-      const { data } = await axios.post('/api/user/google-auth', {
-        email: cleanEmail,
-        name: googleName
-      });
-      if (data.success) {
-        localStorage.setItem('token', data.token);
-        axios.defaults.headers.common['Authorization'] = `Bearer ${data.token}`;
-        setToken(data.token);
-        if (data.user) setUser(data.user);
-        toast.success(`Welcome to GoRido, ${data.user?.name || googleName}!`);
-        handlePostAuthNavigation(data.user || { name: googleName });
-      } else {
-        toast.error(data.message || "Google sign-in failed");
-      }
-    } catch (err) {
-      toast.error(err.response?.data?.message || err.message || "Google authentication failed");
-    } finally {
-      setIsLoading(false);
-    }
+  // Quick Google Sign In (Guarded)
+  const handleGoogleAuth = () => {
+    toast("Google One-Tap is being configured. Please use Mobile Number or Email to sign in.", {
+      icon: "ℹ️",
+      duration: 3500
+    });
+    setActiveTab("email");
   };
 
   // Standard Email Login / Register

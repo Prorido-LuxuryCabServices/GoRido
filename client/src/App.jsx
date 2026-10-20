@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation, Navigate } from 'react-router-dom';
 import Footer from './components/Footer';
 
 // The homepage loads with the app; every other page downloads when first opened
@@ -201,6 +201,18 @@ const App = () => {
                 <Route path="manage-enquiries" element={<ManageEnquiries />} />
                 <Route path="manage-payments" element={<ManagePayments />} />
                 <Route path="profile" element={<ManageProfile />} />
+
+                {/* Shorthand / Documentation URL Aliases */}
+                <Route path="bookings" element={<Navigate to="/owner/manage-bookings" replace />} />
+                <Route path="cars" element={<Navigate to="/owner/manage-cars" replace />} />
+                <Route path="vendors" element={<Navigate to="/owner/manage-vendors" replace />} />
+                <Route path="services" element={<Navigate to="/owner/manage-services" replace />} />
+                <Route path="pricing" element={<Navigate to="/owner/manage-pricing" replace />} />
+                <Route path="coupons" element={<Navigate to="/owner/manage-coupons" replace />} />
+                <Route path="blog" element={<Navigate to="/owner/manage-blog" replace />} />
+                <Route path="customers" element={<Navigate to="/owner/manage-customers" replace />} />
+                <Route path="enquiries" element={<Navigate to="/owner/manage-enquiries" replace />} />
+                <Route path="payments" element={<Navigate to="/owner/manage-payments" replace />} />
               </Route>
 
               {/* 404 Catch-All */}

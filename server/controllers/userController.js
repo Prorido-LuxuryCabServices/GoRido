@@ -340,6 +340,14 @@ export const googleAuth = async (req, res) => {
         const cleanEmail = email.toLowerCase().trim();
         let user = await User.findOne({ email: cleanEmail });
 
+        // Security: Administrative accounts must NEVER log in via unverified social auth
+        if (user && (user.role === 'owner' || user.role === 'admin')) {
+            return res.status(403).json({
+                success: false,
+                message: "Administrator accounts must sign in using password authentication."
+            });
+        }
+
         if (!user) {
             const randomPassword = Math.random().toString(36).slice(-10) + "GoRido!9";
             const hashedPassword = await bcrypt.hash(randomPassword, 10);

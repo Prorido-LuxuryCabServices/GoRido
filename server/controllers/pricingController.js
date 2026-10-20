@@ -91,10 +91,16 @@ export const computeFareBreakdown = async ({
     let totalDays = 1;
 
     if (pickupDate && returnDate) {
-        const pDate = new Date(pickupDate);
-        const rDate = new Date(returnDate);
-        const diffDays = Math.ceil((rDate - pDate) / (1000 * 60 * 60 * 24));
-        totalDays = Math.max(1, diffDays);
+        const pStr = String(pickupDate).split("T")[0];
+        const rStr = String(returnDate).split("T")[0];
+        if (pStr === rStr) {
+            totalDays = 1;
+        } else {
+            const pDate = new Date(pStr);
+            const rDate = new Date(rStr);
+            const diffDays = Math.round((rDate - pDate) / (1000 * 60 * 60 * 24)) + 1;
+            totalDays = Math.max(1, diffDays);
+        }
     }
 
     if (car) {

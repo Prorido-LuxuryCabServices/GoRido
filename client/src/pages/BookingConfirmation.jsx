@@ -41,12 +41,14 @@ const BookingConfirmation = () => {
         if (data.success && data.booking) {
           setBooking(data.booking);
           // Fire macro conversion for GA4 / GTM
+          const b = data.booking;
+          const carDisplayName = b.car?.name || `${b.car?.brand || ''} ${b.car?.model || ''}`.trim() || b.bookedTierName || 'Cab';
           trackBookingSuccess({
-            bookingId: data.booking.bookingId || data.booking._id || bookingId,
-            value: data.booking.finalAmount || data.booking.estimatedAmount || data.booking.totalPrice || 0,
+            bookingId: b.bookingId || b._id || bookingId,
+            value: b.price || b.totalAmount || 0,
             currency: 'INR',
-            serviceType: data.booking.serviceType || 'cab_rental',
-            carName: data.booking.carId?.name || data.booking.carName || 'Cab',
+            serviceType: b.serviceType || 'cab_rental',
+            carName: carDisplayName,
           });
         } else {
           setNotFound(true);
