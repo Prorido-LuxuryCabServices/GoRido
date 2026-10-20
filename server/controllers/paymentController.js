@@ -297,6 +297,7 @@ export const capturePayment = async (req, res) => {
 
         const razorpay = getRazorpayInstance();
         if (razorpay && booking.paymentGateway === "razorpay" && booking.razorpayPaymentId) {
+            try {
                 let payable = Number(booking.price) || 0;
                 if (booking.paymentOption === "partial" && booking.advanceAmount > 0) {
                     payable = Number(booking.advanceAmount);
