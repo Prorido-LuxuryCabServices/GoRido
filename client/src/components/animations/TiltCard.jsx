@@ -39,6 +39,12 @@ export const TiltCard = ({
     damping: 22,
   });
 
+  const glowBackground = useTransform(
+    [glowX, glowY],
+    ([x, y]) =>
+      `radial-gradient(circle at ${x}% ${y}%, ${glowColor} 0%, transparent 65%)`
+  );
+
   const handleMouseMove = (e) => {
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -76,11 +82,7 @@ export const TiltCard = ({
           <motion.div
             className="absolute inset-0 rounded-[inherit] pointer-events-none z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             style={{
-              background: useTransform(
-                [glowX, glowY],
-                ([x, y]) =>
-                  `radial-gradient(circle at ${x}% ${y}%, ${glowColor} 0%, transparent 65%)`
-              ),
+              background: glowBackground,
             }}
           />
         )}

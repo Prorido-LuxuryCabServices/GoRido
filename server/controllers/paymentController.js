@@ -198,7 +198,7 @@ export const verifyPayment = async (req, res) => {
             return res.json({ success: false, message: "Booking not found" });
         }
 
-        if (booking.paymentStatus === "paid") {
+        if (booking.paymentStatus === "paid" || booking.paymentStatus === "partially_paid") {
             return res.json({ success: true, message: "Payment already confirmed", booking });
         }
 
@@ -445,19 +445,35 @@ export const handleRazorpayWebhook = async (req, res) => {
                     : await Booking.findOne({ $or: [{ razorpayOrderId: orderId }, { gatewayOrderId: orderId }] });
 
                 if (booking) {
-                    booking.paymentStatus = "paid";
+                    const isManualHold = eventType === "payment.authorized";
+                    const isPartial = booking.paymentOption === "partial";
+
+                    booking.paymentStatus = isPartial ? "partially_paid" : "paid";
+                    booking.amountPaid = isPartial ? (booking.advanceAmount || booking.price) : booking.price;
                     booking.status = "confirmed";
                     booking.paymentGateway = "razorpay";
+                    booking.paymentMethod = "razorpay";
                     booking.razorpayPaymentId = payment.id;
                     booking.gatewayPaymentId = payment.id;
-                    booking.captureStatus = eventType === "payment.authorized" ? "authorized" : "captured";
-                    if (eventType === "payment.authorized" && !booking.authorizedAt) {
+                    booking.captureStatus = isManualHold ? "authorized" : "captured";
+                    if (isManualHold && !booking.authorizedAt) {
                         booking.authorizedAt = new Date();
-                    } else if (eventType === "payment.captured" && !booking.capturedAt) {
+                    } else if (!isManualHold && !booking.capturedAt) {
                         booking.capturedAt = new Date();
                     }
                     await booking.save();
                     syncBooking(booking, "booking.paid");
+
+                    // Dispatch confirmation email to customer upon successful payment
+                    Booking.findById(booking._id).populate("car").then(populated => {
+                        const targetEmail = populated?.customerEmail || booking.customerEmail;
+                        if (targetEmail) {
+                            sendBookingConfirmationEmail({
+                                booking: populated || booking,
+                                customerEmail: targetEmail
+                            }).catch(err => console.error("Webhook post-payment email error:", err.message));
+                        }
+                    }).catch(e => console.error("Error populating booking for webhook email:", e.message));
                 }
             }
         } else if (eventType === "payment.failed") {

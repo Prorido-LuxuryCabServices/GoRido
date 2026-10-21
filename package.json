@@ -6,6 +6,7 @@
     "test:hold": "npm --prefix server run test:hold",
     "test:e2e": "npm --prefix server run test:e2e",
     "dev:server": "npm --prefix server run dev",
-    "dev:client": "npm --prefix client run dev"
+    "dev:client": "npm --prefix client run dev",
+    "report": "node scripts/serveAuditReport.js"
   }
 }

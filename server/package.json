@@ -12,7 +12,9 @@
     "seed:all": "node scripts/seedAirports.js && node scripts/seedFleet.js",
     "backup:cloudinary": "node scripts/downloadCloudinaryBackup.js",
     "test:hold": "node scripts/testPaymentHold.js",
-    "test:e2e": "node scripts/testE2EFlow.js"
+    "test:e2e": "node scripts/testE2EFlow.js",
+    "test:regression": "node scripts/testRegressionSuite.js",
+    "test": "node scripts/testPaymentHold.js && node scripts/testRegressionSuite.js && node scripts/testE2EFlow.js"
   },
   "keywords": [],
   "author": "",

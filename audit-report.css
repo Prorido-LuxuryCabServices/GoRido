@@ -1,0 +1,550 @@
+/* ==========================================================================
+   GoRido Audit Report — Executive Markdown Stylesheet
+   Designed for: FULL_STACK_AUDIT_REPORT.md
+   Supports: VS Code Markdown Preview, Markdown Preview Enhanced, Pandoc,
+             Marked.js, HTML exports, and high-fidelity PDF printing.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@600;700;800&display=swap');
+
+:root {
+  /* Color Palette - Executive Dark Theme (GoRido Brand Colors) */
+  --bg-primary: #090d16;
+  --bg-secondary: #0f172a;
+  --bg-surface: #131d33;
+  --bg-card: rgba(19, 29, 51, 0.75);
+  --bg-code: #0b1120;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --brand-emerald: #10b981;
+  --brand-emerald-dark: #059669;
+  --brand-teal: #14b8a6;
+  --brand-cyan: #06b6d4;
+  --brand-blue: #3b82f6;
+  --brand-indigo: #6366f1;
+  
+  /* Status Colors */
+  --status-pass-bg: rgba(16, 185, 129, 0.15);
+  --status-pass-border: rgba(16, 185, 129, 0.4);
+  --status-pass-text: #34d399;
+  
+  --status-fail-bg: rgba(239, 68, 68, 0.15);
+  --status-fail-border: rgba(239, 68, 68, 0.4);
+  --status-fail-text: #f87171;
+  
+  --status-warn-bg: rgba(245, 158, 11, 0.15);
+  --status-warn-border: rgba(245, 158, 11, 0.4);
+  --status-warn-text: #fbbf24;
+
+  --border-subtle: #1e293b;
+  --border-highlight: #334155;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+  --shadow-glow: 0 0 35px -5px rgba(16, 185, 129, 0.2);
+}
+
+/* ==========================================================================
+   Page & Document Layout
+   ========================================================================== */
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: -0.011em;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container Wrapper */
+body, .markdown-body, .vscode-body {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 48px 36px 96px;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-highlight);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-emerald-dark);
+}
+
+/* ==========================================================================
+   Typography & Headings
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.02em;
+}
+
+/* Main Document Title (H1) */
+h1 {
+  font-size: 2.35rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 40%, var(--brand-emerald) 80%, var(--brand-teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 20px;
+  margin-top: 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+  position: relative;
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-emerald), var(--brand-cyan));
+  border-radius: 9999px;
+  box-shadow: 0 0 12px var(--brand-emerald);
+}
+
+/* Section Headings (H2) */
+h2 {
+  font-size: 1.6rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f1f5f9;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  background: var(--brand-emerald);
+  border-radius: 3px;
+  box-shadow: 0 0 8px var(--brand-emerald);
+}
+
+/* Sub-headings (H3) */
+h3 {
+  font-size: 1.25rem;
+  color: #e2e8f0;
+  margin-top: 1.6em;
+}
+
+h4 {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.2em;
+  color: #cbd5e1;
+}
+
+/* Strong / Bold Accents */
+strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Horizontal Dividers */
+hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-highlight) 30%, var(--border-highlight) 70%, transparent);
+  margin: 40px 0;
+}
+
+/* Links */
+a {
+  color: var(--brand-emerald);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(16, 185, 129, 0.4);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--brand-teal);
+  border-bottom-style: solid;
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+}
+
+/* ==========================================================================
+   Data Tables
+   ========================================================================== */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 28px 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+th {
+  background: linear-gradient(180deg, #192540 0%, #131d33 100%);
+  color: #f8fafc;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-highlight);
+}
+
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:nth-child(even) td {
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+tr:hover td {
+  background-color: rgba(30, 41, 59, 0.6);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Status Badges & Pills (Automatic Highlighting)
+   ========================================================================== */
+
+/* PASS Badge */
+strong:has(+ text:is("")),
+td strong:only-child,
+strong {
+  /* general badge styling inherits */
+}
+
+/* Specific text-based badges in tables */
+td:has(strong):contains("PASS"),
+td:contains("100% PASS") strong,
+strong:contains("PASS") {
+  color: var(--status-pass-text);
+  background: var(--status-pass-bg);
+  border: 1px solid var(--status-pass-border);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+}
+
+td strong:contains("FAIL") {
+  color: var(--status-fail-text);
+  background: var(--status-fail-bg);
+  border: 1px solid var(--status-fail-border);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  display: inline-block;
+}
+
+td strong:contains("NOT VERIFIED") {
+  color: var(--status-warn-text);
+  background: var(--status-warn-bg);
+  border: 1px solid var(--status-warn-border);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Code Blocks & Terminal Snippets
+   ========================================================================== */
+
+/* Inline Code */
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.88em;
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #38bdf8;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Fenced Code Blocks */
+pre {
+  background-color: var(--bg-code) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  overflow-x: auto;
+  margin: 24px 0;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+pre::before {
+  content: "";
+  display: block;
+  height: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: radial-gradient(circle at 6px 5px, #ef4444 3.5px, transparent 4px),
+              radial-gradient(circle at 18px 5px, #f59e0b 3.5px, transparent 4px),
+              radial-gradient(circle at 30px 5px, #10b981 3.5px, transparent 4px);
+  background-repeat: no-repeat;
+}
+
+pre code {
+  background: transparent !important;
+  color: #e2e8f0;
+  padding: 0;
+  border: none;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  display: block;
+}
+
+/* Code Diff Colors */
+pre code .token.inserted,
+pre code:contains("+") {
+  color: #34d399;
+}
+pre code .token.deleted,
+pre code:contains("-") {
+  color: #f87171;
+}
+
+/* ==========================================================================
+   Blockquotes & GitHub Alerts
+   ========================================================================== */
+
+blockquote {
+  margin: 24px 0;
+  padding: 16px 20px 16px 22px;
+  background-color: var(--bg-surface);
+  border-left: 4px solid var(--brand-emerald);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: #cbd5e1;
+  box-shadow: var(--shadow-card);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* GitHub Alert Variants */
+blockquote:has(strong:contains("NOTE")),
+blockquote:has(p:first-child:contains("[!NOTE]")) {
+  border-left-color: var(--brand-blue);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+blockquote:has(strong:contains("WARNING")),
+blockquote:has(p:first-child:contains("[!WARNING]")) {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+}
+
+blockquote:has(strong:contains("IMPORTANT")),
+blockquote:has(p:first-child:contains("[!IMPORTANT]")) {
+  border-left-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.08);
+}
+
+/* ==========================================================================
+   Lists & Task Items
+   ========================================================================== */
+
+ul, ol {
+  padding-left: 26px;
+  margin-bottom: 1.5em;
+  color: #cbd5e1;
+}
+
+li {
+  margin-bottom: 0.5em;
+  line-height: 1.65;
+}
+
+li::marker {
+  color: var(--brand-emerald);
+}
+
+/* Checkbox Tasks */
+li input[type="checkbox"] {
+  accent-color: var(--brand-emerald);
+  margin-right: 8px;
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   High-Fidelity PDF & Print Stylesheet (@media print)
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 15mm 18mm 15mm;
+  }
+
+  html, body, .markdown-body, .vscode-body {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    font-size: 11pt;
+    line-height: 1.55;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  h1 {
+    font-size: 20pt;
+    color: #0f172a !important;
+    background: none !important;
+    -webkit-text-fill-color: #0f172a !important;
+    border-bottom: 2pt solid #10b981;
+    margin-bottom: 16pt;
+    page-break-after: avoid;
+  }
+
+  h1::after {
+    display: none;
+  }
+
+  h2 {
+    font-size: 14pt;
+    color: #0f172a !important;
+    border-bottom: 1pt solid #cbd5e1;
+    margin-top: 18pt;
+    page-break-after: avoid;
+  }
+
+  h2::before {
+    background: #059669;
+    box-shadow: none;
+  }
+
+  h3 {
+    font-size: 12pt;
+    color: #1e293b !important;
+    page-break-after: avoid;
+  }
+
+  p, li {
+    color: #334155 !important;
+  }
+
+  strong {
+    color: #0f172a !important;
+  }
+
+  table {
+    width: 100%;
+    border: 1pt solid #cbd5e1;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin: 14pt 0;
+  }
+
+  th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-bottom: 1.5pt solid #cbd5e1;
+    font-size: 9.5pt;
+    padding: 8pt 10pt;
+  }
+
+  td {
+    border-bottom: 0.5pt solid #e2e8f0;
+    color: #1e293b !important;
+    font-size: 9pt;
+    padding: 7pt 10pt;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f8fafc !important;
+  }
+
+  /* Print Status Pills */
+  td strong:contains("PASS"),
+  strong:contains("PASS") {
+    background: #ecfdf5 !important;
+    color: #065f46 !important;
+    border: 1pt solid #a7f3d0 !important;
+  }
+
+  td strong:contains("FAIL") {
+    background: #fef2f2 !important;
+    color: #991b1b !important;
+    border: 1pt solid #fecaca !important;
+  }
+
+  pre {
+    background-color: #f8fafc !important;
+    border: 1pt solid #e2e8f0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    padding: 10pt;
+  }
+
+  pre::before {
+    display: none;
+  }
+
+  pre code {
+    color: #0f172a !important;
+    font-size: 8.5pt;
+  }
+
+  code {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 0.5pt solid #e2e8f0;
+  }
+
+  a {
+    color: #059669 !important;
+    text-decoration: none;
+    border-bottom: none;
+  }
+}

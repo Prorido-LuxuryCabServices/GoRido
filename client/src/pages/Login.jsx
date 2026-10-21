@@ -26,7 +26,7 @@ import { useLocation } from 'react-router-dom';
 import ooty4 from '../services-media/tour-bus-charter-family-sight-seeing-e1778080295948-1024x611.webp';
 
 const Login = () => {
-  const { setShowLogin, axios, setToken, setUser, user, token, navigate } = useAppContext();
+  const { setShowLogin, axios, setToken, setUser, user, navigate } = useAppContext();
   const location = useLocation();
 
   // Smart post-login navigation: preserves current booking / form page without losing state
@@ -97,6 +97,9 @@ const Login = () => {
 
   const handleClose = () => {
     setShowLogin(false);
+    if (location.pathname === '/login') {
+      navigate('/');
+    }
   };
 
   const handleMobileContinue = (e) => {
@@ -115,19 +118,24 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      const pseudoEmail = email ? email.toLowerCase().trim() : `user${mobileNumber.replace(/\D/g, '')}@gorido.in`;
+      const cleanPhone = mobileNumber.replace(/\D/g, '').slice(-10);
       const pass = password || "GoRido@2025";
-      const userName = name || `User ${mobileNumber.slice(-4)}`;
+      const userName = name?.trim() || `User ${cleanPhone.slice(-4)}`;
 
-      // Attempt login or fallback register
-      let res = await axios.post('/api/user/login', { email: pseudoEmail, password: pass });
-      if (!res.data.success) {
-        // Register new user
+      // 1. Attempt login with phone/email identifier
+      let res = await axios.post('/api/user/login', {
+        phone: cleanPhone,
+        email: `user${cleanPhone}@gorido.in`,
+        password: pass
+      });
+
+      // 2. If no account found, seamlessly register new account
+      if (!res.data.success && (res.data.message?.toLowerCase().includes("no account found") || res.data.message?.toLowerCase().includes("invalid email or password"))) {
         res = await axios.post('/api/user/register', {
           name: userName,
-          email: pseudoEmail,
+          email: `user${cleanPhone}@gorido.in`,
           password: pass,
-          phone: mobileNumber
+          phone: cleanPhone
         });
       }
 
@@ -154,7 +162,7 @@ const Login = () => {
       icon: "ℹ️",
       duration: 3500
     });
-    setActiveTab("email");
+    setAuthMode("email_login");
   };
 
   // Standard Email Login / Register
@@ -165,7 +173,7 @@ const Login = () => {
       const endpoint = authMode === "email_register" ? "/api/user/register" : "/api/user/login";
       const payload = authMode === "email_register"
         ? { name, email, password, phone: mobileNumber || undefined, referralCode: referralCode.trim() || undefined }
-        : { email, password };
+        : { email, phone: email, password };
       
       const { data } = await axios.post(endpoint, payload);
 
@@ -209,7 +217,7 @@ const Login = () => {
           navigate('/owner');
         } else {
           toast.success("Signed in! Submit a vehicle attachment request to activate the partner panel.");
-          navigate('/owner-request');
+          navigate('/owner-access-request');
         }
       } else {
         toast.error(data.message || "Invalid email or password");
@@ -1028,7 +1036,7 @@ const Login = () => {
                     type="button"
                     onClick={() => {
                       handleClose();
-                      navigate('/owner-request');
+                      navigate('/owner-access-request');
                     }}
                     className="mt-3 w-full py-2 bg-white hover:bg-blue-50/50 text-[#1D61F2] border border-blue-200/90 text-xs font-bold rounded-xl transition shadow-2xs cursor-pointer flex items-center justify-center gap-1.5"
                   >

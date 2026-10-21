@@ -56,25 +56,60 @@ export const registerUser = async (req, res)=>{
     }
 }
 
-// Login User 
-export const loginUser = async (req, res)=>{
+// Login User (Supports Email, Mobile Phone, or GoRido Account ID)
+export const loginUser = async (req, res) => {
     try {
-        const {email, password} = req.body
-        const user = await User.findOne({email: email.toLowerCase().trim()})
-        if(!user){
-            return res.json({success: false, message: "Invalid email or password" })
+        const { email, phone, password } = req.body;
+        const rawIdentifier = (email || phone || "").toString().trim();
+
+        if (!rawIdentifier || !password) {
+            return res.json({ success: false, message: "Please enter your email or mobile number and password" });
         }
-        const isMatch = await bcrypt.compare(password, user.password)
-        if(!isMatch){
-            return res.json({success: false, message: "Invalid email or password" })
+
+        const cleanDigits = rawIdentifier.replace(/\D/g, "");
+        const queryConditions = [
+            { email: rawIdentifier.toLowerCase() }
+        ];
+
+        if (cleanDigits.length >= 10) {
+            const last10 = cleanDigits.slice(-10);
+            queryConditions.push({ phone: last10 });
+            queryConditions.push({ phone: `+91${last10}` });
+            queryConditions.push({ phone: cleanDigits });
+            queryConditions.push({ email: `user${last10}@gorido.in` });
+        } else if (cleanDigits.length > 0) {
+            queryConditions.push({ phone: cleanDigits });
         }
-        const token = generateToken(user._id.toString())
-        res.json({success: true, token, user: { _id: user._id, name: user.name, email: user.email, role: user.role }})
+
+        const user = await User.findOne({ $or: queryConditions });
+        if (!user) {
+            return res.json({ success: false, message: "No account found with this email or mobile number" });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return res.json({ success: false, message: "Incorrect password. Please try again or reset your password." });
+        }
+
+        const token = generateToken(user._id.toString());
+        res.json({
+            success: true,
+            token,
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone || "",
+                role: user.role,
+                loyaltyPoints: user.loyaltyPoints ?? 100,
+                loyaltyTier: user.loyaltyTier || "Bronze"
+            }
+        });
     } catch (error) {
-        console.log(error.message);
-        res.json({success: false, message: error.message})
+        console.error("loginUser error:", error.message);
+        res.json({ success: false, message: error.message });
     }
-}
+};
 
 // Send Password Reset OTP
 export const sendPasswordResetOtp = async (req, res) => {
@@ -332,9 +367,11 @@ export const getCars = async (req, res) =>{
 // Google / Quick Social Login
 export const googleAuth = async (req, res) => {
     try {
-        const { email, name, picture } = req.body;
+        const { email, name, picture, idToken, credential } = req.body;
+        const googleToken = idToken || credential;
+
         if (!email) {
-            return res.json({ success: false, message: "Email is required for Google Sign-In" });
+            return res.status(400).json({ success: false, message: "Email is required for Google Sign-In" });
         }
 
         const cleanEmail = email.toLowerCase().trim();
@@ -345,6 +382,15 @@ export const googleAuth = async (req, res) => {
             return res.status(403).json({
                 success: false,
                 message: "Administrator accounts must sign in using password authentication."
+            });
+        }
+
+        // Security: To prevent unauthenticated account takeover of existing accounts,
+        // a valid OAuth token or Google verification credential is required.
+        if (user && !googleToken) {
+            return res.status(401).json({
+                success: false,
+                message: "An account already exists with this email. Please sign in with your password or use Google Sign-In with a verified token."
             });
         }
 

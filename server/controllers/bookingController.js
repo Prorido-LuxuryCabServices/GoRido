@@ -10,11 +10,17 @@ import { linkBookingToLead } from "./crmController.js";
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (carId, pickupDate, returnDate) => {
+    const PENDING_HOLD_MS = 30 * 60 * 1000; // 30 minutes reservation hold window for pending bookings
+    const cutoff = new Date(Date.now() - PENDING_HOLD_MS);
+
     const bookings = await Booking.find({
         car: carId,
-        status: { $in: ["pending", "confirmed"] },
         pickupDate: { $lte: new Date(returnDate) },
         returnDate: { $gte: new Date(pickupDate) },
+        $or: [
+            { status: "confirmed" },
+            { status: "pending", createdAt: { $gte: cutoff } }
+        ]
     });
     return bookings.length === 0;
 };
@@ -260,10 +266,38 @@ export const getBookingById = async (req, res) => {
         const booking = await Booking.findById(req.params.bookingId).populate("car user");
 
         if (!booking) {
-            return res.json({ success: false, message: "Booking not found" });
+            return res.status(404).json({ success: false, message: "Booking not found" });
         }
 
-        // Allow direct receipt view with valid booking ID or authenticated matching user
+        // Authorization check to protect customer PII against IDOR
+        if (req.user) {
+            const isAuthorized =
+                req.user.role === "admin" ||
+                req.user.role === "owner" ||
+                (booking.user && booking.user._id.toString() === req.user._id.toString()) ||
+                (booking.customerEmail && booking.customerEmail.toLowerCase().trim() === req.user.email.toLowerCase().trim());
+
+            if (!isAuthorized) {
+                return res.status(403).json({ success: false, message: "Unauthorized access to this booking" });
+            }
+        } else if (booking.user) {
+            // Guest attempting to access a booking linked to an existing registered user
+            const verifyPhone = req.query.phone ? req.query.phone.replace(/\D/g, "") : "";
+            const verifyEmail = req.query.email ? req.query.email.toLowerCase().trim() : "";
+            const bPhone = (booking.customerPhone || "").replace(/\D/g, "");
+            const bEmail = (booking.customerEmail || "").toLowerCase().trim();
+
+            const phoneMatches = verifyPhone.length >= 10 && bPhone.endsWith(verifyPhone.slice(-10));
+            const emailMatches = verifyEmail && bEmail === verifyEmail;
+
+            if (!phoneMatches && !emailMatches) {
+                return res.status(401).json({
+                    success: false,
+                    message: "This booking is linked to a registered account. Please log in or provide registered phone/email to view."
+                });
+            }
+        }
+
         res.json({ success: true, booking });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
@@ -585,6 +619,34 @@ export const downloadInvoice = async (req, res) => {
 
         if (!booking) {
             return res.status(404).json({ success: false, message: "Booking not found" });
+        }
+
+        // Authorization check
+        if (req.user) {
+            const isAuthorized =
+                req.user.role === "admin" ||
+                req.user.role === "owner" ||
+                (booking.user && booking.user._id.toString() === req.user._id.toString()) ||
+                (booking.customerEmail && booking.customerEmail.toLowerCase().trim() === req.user.email.toLowerCase().trim());
+
+            if (!isAuthorized) {
+                return res.status(403).json({ success: false, message: "Unauthorized access to this invoice" });
+            }
+        } else if (booking.user) {
+            const verifyPhone = req.query.phone ? req.query.phone.replace(/\D/g, "") : "";
+            const verifyEmail = req.query.email ? req.query.email.toLowerCase().trim() : "";
+            const bPhone = (booking.customerPhone || "").replace(/\D/g, "");
+            const bEmail = (booking.customerEmail || "").toLowerCase().trim();
+
+            const phoneMatches = verifyPhone.length >= 10 && bPhone.endsWith(verifyPhone.slice(-10));
+            const emailMatches = verifyEmail && bEmail === verifyEmail;
+
+            if (!phoneMatches && !emailMatches) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Please log in or verify registered phone/email to download this invoice."
+                });
+            }
         }
 
         res.setHeader("Content-Type", "application/pdf");

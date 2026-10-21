@@ -6,7 +6,7 @@ export const protect = async (req, res, next) => {
 
     // Expect header: "Bearer <token>"
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.json({ success: false, message: "not authorized" });
+        return res.status(401).json({ success: false, message: "not authorized" });
     }
 
     const token = authHeader.split(' ')[1]; // extract the raw JWT
@@ -15,20 +15,20 @@ export const protect = async (req, res, next) => {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
         if (!decoded) {
-            return res.json({ success: false, message: "not authorized" });
+            return res.status(401).json({ success: false, message: "not authorized" });
         }
 
         const userId = (typeof decoded === 'object' && decoded !== null) ? (decoded.id || decoded._id || decoded) : decoded;
         const user = await User.findById(userId).select("-password");
 
         if (!user) {
-            return res.json({ success: false, message: "not authorized - user not found" });
+            return res.status(401).json({ success: false, message: "not authorized - user not found" });
         }
 
         req.user = user;
         next();
     } catch (error) {
-        return res.json({ success: false, message: "not authorized" });
+        return res.status(401).json({ success: false, message: "not authorized" });
     }
 };
 

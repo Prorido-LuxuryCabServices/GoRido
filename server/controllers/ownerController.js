@@ -34,7 +34,8 @@ export const requestOwnerAccess = async (req, res) => {
         const reqPhone = phone || req.user.phone || "";
 
         // If user is already the primary admin or owner
-        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'cs@gorido.in' || reqEmail.toLowerCase() === 'rshekhar418@gmail.com') {
+        const adminEmail = (process.env.ADMIN_EMAIL || 'admin@gorido.in').toLowerCase();
+        if (req.user.role === 'owner' || req.user.role === 'admin' || reqEmail.toLowerCase() === 'cs@gorido.in' || reqEmail.toLowerCase() === adminEmail) {
             return res.json({
                 success: true,
                 isAlreadyOwner: true,
@@ -54,7 +55,7 @@ export const requestOwnerAccess = async (req, res) => {
             status: "pending"
         });
 
-        // Dispatch email notification to rshekhar418@gmail.com
+        // Dispatch email notification to admin
         const emailResult = await sendOwnerAccessRequestEmail({
             name: reqName,
             email: reqEmail,
@@ -70,7 +71,7 @@ export const requestOwnerAccess = async (req, res) => {
 
         res.json({
             success: true,
-            message: "Access request submitted! An email has been sent to rshekhar418@gmail.com for review."
+            message: "Access request submitted! An email has been sent to the administrator for review."
         });
     } catch (error) {
         console.error("Owner access request error:", error);

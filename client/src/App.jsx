@@ -74,7 +74,7 @@ const PageLoadingFallback = () => (
 );
 
 const App = () => {
-  const { showLogin, setShowLogin, token, user } = useAppContext();
+  const { showLogin } = useAppContext();
   const location = useLocation();
   const isOwnerPath = location.pathname.startsWith('/owner');
 
@@ -86,7 +86,7 @@ const App = () => {
   // Show preloader only once per browsing session to prevent repetitive loading freezes
   const [isLoading, setIsLoading] = useState(() => {
     try {
-      const isRoot = window.location.pathname === '/' || window.location.pathname === '';
+      const isRoot = (window.location.pathname === '/' || window.location.pathname === '') && !window.location.hash;
       const hasSeen = sessionStorage.getItem('gorido_preloader_seen');
       return isRoot && !hasSeen;
     } catch {
@@ -97,7 +97,9 @@ const App = () => {
   const handlePreloaderFinish = useCallback(() => {
     try {
       sessionStorage.setItem('gorido_preloader_seen', 'true');
-    } catch (_) {}
+    } catch {
+      // Storage access may be restricted
+    }
     setIsLoading(false);
   }, []);
 
@@ -110,8 +112,6 @@ const App = () => {
       return () => clearTimeout(timer);
     }
   }, [isLoading]);
-
-  const isLoggedIn = Boolean(token || user || localStorage.getItem('token'));
 
   useEffect(() => {
     if (isLoading) {
@@ -144,6 +144,7 @@ const App = () => {
             <Routes>
               {/* Core Public Pages */}
               <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
               <Route path="/services/:serviceSlug/:cityKey" element={<CityServicePage />} />
@@ -173,6 +174,7 @@ const App = () => {
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<Blog />} />
               <Route path="/owner-access-request" element={<OwnerAccessRequest />} />
+              <Route path="/owner-request" element={<OwnerAccessRequest />} />
               <Route path="/thank-you" element={<ThankYou />} />
               <Route path="/route/:slug" element={<RouteLandingPage />} />
               <Route path="/cabs-from/:cityKey" element={<CityLandingPage />} />
