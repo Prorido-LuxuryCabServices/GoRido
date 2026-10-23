@@ -1,20 +1,26 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
-import StoryScroller from '../components/StoryScroller';
-import HomeTrustFeatures from '../components/HomeTrustFeatures';
-import FeaturedSection from '../components/FeaturedSection';
-import FleetSegmentsShowcase from '../components/FleetSegmentsShowcase';
-import ServiceCards from '../components/ServiceCards';
-import PopularRoutesAirports from '../components/PopularRoutesAirports';
-import Testimonial from '../components/Testimonial';
-import HomeFaqSection from '../components/HomeFaqSection';
 import LiveOfferStrip from '../components/LiveOfferStrip';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
+
+// Below-the-fold and heavy interactive sections lazy-loaded to optimize LCP and bundle size
+const StoryScroller = lazy(() => import('../components/StoryScroller'));
+const HomeTrustFeatures = lazy(() => import('../components/HomeTrustFeatures'));
+const FeaturedSection = lazy(() => import('../components/FeaturedSection'));
+const FleetSegmentsShowcase = lazy(() => import('../components/FleetSegmentsShowcase'));
+const ServiceCards = lazy(() => import('../components/ServiceCards'));
+const PopularRoutesAirports = lazy(() => import('../components/PopularRoutesAirports'));
+const Testimonial = lazy(() => import('../components/Testimonial'));
+const HomeFaqSection = lazy(() => import('../components/HomeFaqSection'));
+
+const SectionSkeleton = ({ height = "min-h-[240px]" }) => (
+  <div className={`w-full ${height} flex items-center justify-center opacity-0 pointer-events-none`} aria-hidden="true" />
+);
 
 const Home = () => {
  const { currency } = useAppContext();
@@ -70,7 +76,9 @@ const Home = () => {
  />
 
       {/* Front banner: customer journey story (4 chapters + CTA; its "Book a cab" button jumps to the booking form below) */}
-      <StoryScroller />
+      <Suspense fallback={<SectionSkeleton height="min-h-[140px]" />}>
+        <StoryScroller />
+      </Suspense>
 
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
@@ -80,22 +88,30 @@ const Home = () => {
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <div className="content-auto">
-   <FeaturedSection />
+   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
+    <FeaturedSection />
+  </Suspense>
  </div>
 
  {/* Popular Ways to Ride with GoRido: the services, each linking to its own page */}
  <div className="content-auto">
-   <ServiceCards />
+   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
+    <ServiceCards />
+  </Suspense>
  </div>
 
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
  <div className="content-auto">
-   <HomeTrustFeatures />
+   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
+    <HomeTrustFeatures />
+  </Suspense>
  </div>
 
  {/* The 8 fleet segments, economy first and luxury last */}
  <div className="content-auto">
-   <FleetSegmentsShowcase />
+   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
+    <FleetSegmentsShowcase />
+  </Suspense>
  </div>
 
  {/* Transparent Pricing Engine Section */}
@@ -382,17 +398,23 @@ const Home = () => {
 
  {/* Popular routes and airports: the section the client liked (no rates here) */}
  <div className="content-auto">
-   <PopularRoutesAirports />
+   <Suspense fallback={<SectionSkeleton height="min-h-[240px]" />}>
+    <PopularRoutesAirports />
+  </Suspense>
  </div>
 
  {/* Customer stories: the human angle the client liked */}
  <div id="testimonials" className="scroll-mt-24 content-auto">
- <Testimonial />
+ <Suspense fallback={<SectionSkeleton height="min-h-[240px]" />}>
+    <Testimonial />
+  </Suspense>
  </div>
 
  {/* Frequently Asked Questions */}
  <div id="faq" className="scroll-mt-24 content-auto">
- <HomeFaqSection />
+ <Suspense fallback={<SectionSkeleton height="min-h-[240px]" />}>
+    <HomeFaqSection />
+  </Suspense>
  </div>
  </main>
  );

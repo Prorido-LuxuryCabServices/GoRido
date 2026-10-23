@@ -37,6 +37,11 @@ export default defineConfig({
               return 'vendor-utils';
             }
           }
+          if (id.includes('/data/airportsData') || id.includes('\\data\\airportsData') || 
+              id.includes('/data/citiesData') || id.includes('\\data\\citiesData') || 
+              id.includes('/data/cloudinaryAssets') || id.includes('\\data\\cloudinaryAssets')) {
+            return 'data-locations';
+          }
         }
       }
     },
