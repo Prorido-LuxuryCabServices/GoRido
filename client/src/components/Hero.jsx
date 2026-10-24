@@ -316,7 +316,7 @@ const Hero = () => {
 
  return (
  <div id="hero" className="relative z-10 overflow-x-clip pt-6 pb-12 sm:pt-10 sm:pb-16 border-b border-borderColor/50 bg-white">
- {/* Hero Background Video */}
+ {/* Hero Background Media: Lightweight image on mobile, ambient video on desktop */}
  <div className="absolute top-0 right-0 w-full lg:w-[60%] xl:w-[56%] h-[360px] sm:h-[440px] lg:h-[500px] pointer-events-none select-none z-0 overflow-hidden">
   <video
     ref={heroVideoRef}
@@ -324,12 +324,19 @@ const Hero = () => {
     loop
     muted
     playsInline
-    preload="metadata"
+    preload="none"
     poster={assets.hero_car_banner}
-    className="w-full h-full object-cover object-center lg:object-right-center opacity-40 sm:opacity-80 lg:opacity-95 will-change-transform"
+    className="hidden lg:block w-full h-full object-cover object-center lg:object-right-center opacity-80 lg:opacity-95 will-change-transform"
   >
     <source src={getCloudinaryUrl('/videos/hero_background.mp4')} type="video/mp4" />
   </video>
+  <img
+    src={assets.hero_car_banner}
+    alt="GoRido Premium Cabs"
+    className="w-full h-full object-cover object-center opacity-40 sm:opacity-75 lg:hidden will-change-transform"
+    fetchPriority="high"
+    loading="eager"
+  />
  <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 via-25% to-transparent hidden lg:block" />
  <div className="absolute inset-0 bg-gradient-to-b from-white via-white/90 to-white lg:hidden" />
  <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent" />

@@ -75,16 +75,18 @@ const Home = () => {
  schema={schema}
  />
 
-      {/* Front banner: customer journey story (4 chapters + CTA; its "Book a cab" button jumps to the booking form below) */}
-      <Suspense fallback={<SectionSkeleton height="min-h-[140px]" />}>
-        <StoryScroller />
-      </Suspense>
-
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
 
  {/* Real numbers only: bookings in the last 24 hours and a live offer countdown (hidden when there is nothing real to show) */}
  <LiveOfferStrip />
+
+ {/* Customer journey story (4 chapters) */}
+ <div className="content-auto">
+   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
+     <StoryScroller />
+   </Suspense>
+ </div>
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <div className="content-auto">
