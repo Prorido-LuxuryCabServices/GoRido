@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BarChart3, MapPin, FileText, Lock, Star, Users } from 'lucide-react';
 import Hero from '../components/Hero';
+import StoryScroller from '../components/StoryScroller';
 import LiveOfferStrip from '../components/LiveOfferStrip';
 import SEO from '../components/SEO';
 import { useAppContext } from '../context/AppContext';
@@ -9,7 +10,6 @@ import { assets } from '../assets/assets';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 
 // Below-the-fold and heavy interactive sections lazy-loaded to optimize LCP and bundle size
-const StoryScroller = lazy(() => import('../components/StoryScroller'));
 const HomeTrustFeatures = lazy(() => import('../components/HomeTrustFeatures'));
 const FeaturedSection = lazy(() => import('../components/FeaturedSection'));
 const FleetSegmentsShowcase = lazy(() => import('../components/FleetSegmentsShowcase'));
@@ -75,18 +75,14 @@ const Home = () => {
  schema={schema}
  />
 
+ {/* Front banner: customer journey story (4 chapters + CTA; its "Book a cab" button jumps to the booking form below) */}
+ <StoryScroller />
+
  {/* Hero Section with Multi-Tab Search & Google Places Autocomplete */}
  <Hero />
 
  {/* Real numbers only: bookings in the last 24 hours and a live offer countdown (hidden when there is nothing real to show) */}
  <LiveOfferStrip />
-
- {/* Customer journey story (4 chapters) */}
- <div className="content-auto">
-   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
-     <StoryScroller />
-   </Suspense>
- </div>
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
  <div className="content-auto">
