@@ -19,8 +19,11 @@ export const inr = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
 export function scrollToTarget(event, ids) {
   const id = ids.find((candidate) => candidate && document.getElementById(candidate));
   if (!id) return;
-  event.preventDefault();
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (event?.preventDefault) event.preventDefault();
+  const el = document.getElementById(id);
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 80;
+  const targetTop = el.getBoundingClientRect().top + window.scrollY - margin;
+  window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
   if (window.location.hash !== `#${id}`) window.history.replaceState(null, '', `#${id}`);
 }
 

@@ -123,7 +123,7 @@ const AUTOPLAY_STOPS = [
   [4.1, 2000, 1800], [4.36, 1000, 0], [5.02, 2300, 0],
   [5.62, 2300, 2000], [5.86, 1000, 0], [6.45, 1800, 2800],
 ];
-const AUTOPLAY_TARGETS = ['booking-widget', 'booking-engine'];
+const AUTOPLAY_TARGETS = ['hero', 'booking-widget', 'booking-engine'];
 
 // How far along the sample round trip we are: the meter starts once the bags are loaded (end of
 // chapter 1) and the family is back at their door (490 km, 13 hrs) at the end of chapter 3
@@ -725,8 +725,8 @@ function IntroCard({ p, onBegin }) {
       <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
         {/* The story opens the homepage, so booking stays one tap away */}
         <a
-          href="#booking-widget"
-          onClick={(e) => scrollToTarget(e, ['booking-widget', 'booking-engine'])}
+          href="#hero"
+          onClick={(e) => scrollToTarget(e, ['hero', 'booking-widget', 'booking-engine'])}
           className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#1D61F2] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_30px_-8px_rgba(29,97,242,0.7)] transition hover:-translate-y-0.5 hover:bg-[#2C6EFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <Zap className="h-4 w-4" />
@@ -780,7 +780,7 @@ function Outro({ active, reduce, onFocus }) {
 
         <div className={`${shown} mt-8 md:mt-12`} style={{ transitionDelay: active ? '450ms' : '0ms' }}>
           <h3 className="text-xl font-extrabold tracking-tight text-white md:text-3xl">Convinced? Your Driver Is Waiting</h3>
-          <StoryCtas bookingTargetId="booking-widget" className="mt-6" />
+          <StoryCtas bookingTargetId="hero" className="mt-6" />
           <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
             Verified drivers · Per-km fares · Round trips
           </p>

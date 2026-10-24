@@ -315,7 +315,8 @@ const Hero = () => {
  };
 
  return (
- <div id="hero" className="relative z-10 overflow-x-clip pt-6 pb-12 sm:pt-10 sm:pb-16 border-b border-borderColor/50 bg-white">
+ <div id="hero" className="relative z-10 overflow-x-clip pt-4 pb-12 sm:pt-6 sm:pb-16 border-b border-borderColor/50 bg-white scroll-mt-16 sm:scroll-mt-20">
+ <span id="booking-widget" className="block scroll-mt-16 sm:scroll-mt-20 pointer-events-none opacity-0" aria-hidden="true" />
  {/* Hero Background Media: Lightweight image on mobile, ambient video on desktop */}
  <div className="absolute top-0 right-0 w-full lg:w-[60%] xl:w-[56%] h-[360px] sm:h-[440px] lg:h-[500px] pointer-events-none select-none z-0 overflow-hidden">
   <video
@@ -406,13 +407,12 @@ const Hero = () => {
  </div>
 
  {/* ================= BOOKING CARD WIDGET ================= */}
- <span id="booking-widget" className="block scroll-mt-24" aria-hidden="true" />
  <MotionDiv
  id="booking-engine"
  initial={{ opacity: 0, y: 20 }}
  animate={{ opacity: 1, y: 0 }}
  transition={{ duration: 0.5, delay: 0.25 }}
- className="scroll-mt-24 mt-8 sm:mt-10 bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 transition-colors"
+ className="scroll-mt-16 sm:scroll-mt-20 mt-6 sm:mt-8 bg-white rounded-2xl sm:rounded-3xl shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12),0_4px_16px_rgba(15,23,42,0.04)] border border-slate-200 transition-colors"
  >
  <div className="grid grid-cols-1 lg:grid-cols-12">
  {/* Left Tabs (Desktop: vertical, Mobile: horizontal scrollable pills) */}
