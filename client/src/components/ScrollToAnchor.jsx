@@ -11,6 +11,18 @@ const ScrollToAnchor = () => {
   const lastScrolledHash = useRef('');
 
   useEffect(() => {
+    // If the hash is '#hero' or '#booking-widget' on the homepage, clean it up and start from top
+    if (hash === '#hero' || hash === '#booking-widget') {
+      try {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (_) {}
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (window.lenis) {
+        window.lenis.scrollTo(0, { immediate: true });
+      }
+      return;
+    }
+
     if (hash) {
       let targetId = hash.replace(/^#/, '');
       try {

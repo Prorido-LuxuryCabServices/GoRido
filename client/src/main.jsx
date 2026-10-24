@@ -9,6 +9,12 @@ import SmoothScroll from './components/SmoothScroll.jsx'
 
 // Initialize tracking (GTM / GA4 / Clarity) non-blockingly
 initAnalytics();
+
+// Prevent browser from restoring scroll position halfway down the page on reload
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+
 // Ensure dark mode classes and local storage tokens are removed
 try {
   localStorage.removeItem('gorido-theme');

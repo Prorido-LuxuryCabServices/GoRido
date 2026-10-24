@@ -25,6 +25,15 @@ const SectionSkeleton = ({ height = "min-h-[240px]" }) => (
 const Home = () => {
  const { currency } = useAppContext();
 
+  React.useEffect(() => {
+    if (!window.location.hash || window.location.hash === '#hero' || window.location.hash === '#booking-widget') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (window.lenis) {
+        window.lenis.scrollTo(0, { immediate: true });
+      }
+    }
+  }, []);
+
   const tariffData = [
     {
       name: "Sedan",

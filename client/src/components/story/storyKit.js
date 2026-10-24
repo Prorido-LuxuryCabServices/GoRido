@@ -24,7 +24,6 @@ export function scrollToTarget(event, ids) {
   const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 80;
   const targetTop = el.getBoundingClientRect().top + window.scrollY - margin;
   window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-  if (window.location.hash !== `#${id}`) window.history.replaceState(null, '', `#${id}`);
 }
 
 export function useHeaderHeight(fallback = 72) {
