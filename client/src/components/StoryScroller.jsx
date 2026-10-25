@@ -168,6 +168,8 @@ const KEYFRAMES = `
 @keyframes gr-story-sweep{0%{transform:translateX(-80%) skewX(-16deg)}100%{transform:translateX(320%) skewX(-16deg)}}
 @keyframes gr-story-flare{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}
 @keyframes gr-story-scroll{0%{transform:translateY(0);opacity:1}75%{transform:translateY(9px);opacity:0}100%{opacity:0}}
+@keyframes gr-story-ping{0%{transform:scale(1);opacity:.8}75%,100%{transform:scale(2.2);opacity:0}}
+.gr-story-ping{animation:gr-story-ping 1.5s cubic-bezier(0,0,.2,1) infinite;will-change:transform,opacity;border-width:0!important;border-style:none!important}
 @media (prefers-reduced-motion: reduce){.gr-story-anim{animation:none!important}}
 `;
 
@@ -283,12 +285,14 @@ function DriveCar({ p, stageW, carW, carRef, speed, load }) {
       <div className="absolute left-0 top-[28%] h-[18%] w-[9%] rounded-full bg-[#FF3B3B]/60 blur-[10px]" />
       {/* ground shadow */}
       <div className="absolute -bottom-[4%] left-[3%] right-[3%] h-[16%] rounded-[50%] bg-black/70 blur-[8px]" />
-      <img src={load ? CAR.body : undefined} alt="" decoding="async" draggable={false} className="absolute inset-0 h-full w-full select-none" />
+      <img src={load ? CAR.body : undefined} alt="" width="799" height="288" decoding="async" draggable={false} className="absolute inset-0 h-full w-full select-none" />
       {CAR.rims.map((rim) => (
         <MotionImg
           key={rim.src}
           src={load ? rim.src : undefined}
           alt=""
+          width="96"
+          height="96"
           decoding="async"
           draggable={false}
           className="absolute aspect-square select-none"
@@ -306,7 +310,7 @@ function DriveCar({ p, stageW, carW, carRef, speed, load }) {
 function LiveDot({ className = '' }) {
   return (
     <span className={`relative flex h-2 w-2 ${className}`}>
-      <span className="gr-story-anim absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-70" />
+      <span className="gr-story-anim gr-story-ping absolute inline-flex h-full w-full rounded-full bg-[#34D399] opacity-70" />
       <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
     </span>
   );

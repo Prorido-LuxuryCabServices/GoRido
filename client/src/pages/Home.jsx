@@ -376,13 +376,17 @@ const Home = () => {
  >
  {/* Vehicle Category with Thumbnail */}
  <div className="col-span-5 flex items-center gap-2.5 sm:gap-3">
- <div className="w-14 sm:w-20 h-10 sm:h-11 flex items-center justify-center shrink-0">
- <img
- src={item.image}
- alt={item.name}
- className="w-full h-full object-contain hover:scale-105 transition-transform"
- />
- </div>
+                    <div className="w-14 sm:w-20 h-10 sm:h-11 flex items-center justify-center shrink-0">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        width="80"
+                        height="44"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain hover:scale-105 transition-transform"
+                      />
+                    </div>
  <div>
  <h4 className="font-bold text-slate-900 text-xs sm:text-sm leading-snug">{item.name}</h4>
  <p className="text-[10px] sm:text-xs text-slate-400 font-medium">{item.models}</p>

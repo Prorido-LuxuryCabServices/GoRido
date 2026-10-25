@@ -176,7 +176,7 @@ const CSS = `
 function LiveDot() {
   return (
     <span className="relative flex h-2 w-2">
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-70" />
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-70" style={{ willChange: 'transform, opacity' }} />
       <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
     </span>
   );

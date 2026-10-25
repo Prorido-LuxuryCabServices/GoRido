@@ -126,6 +126,8 @@ const Footer = () => {
               <img
                 src={assets.logoWhite || assets.logo}
                 alt="GoRido Premium Cabs"
+                width="130"
+                height="36"
                 className="h-8 sm:h-9 w-auto object-contain"
               />
             </Link>
