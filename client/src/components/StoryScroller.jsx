@@ -929,7 +929,7 @@ export default function StoryScroller() {
     <section
       id="customer-story"
       aria-labelledby="customer-story-title"
-      className="relative bg-[#F8FAFC] font-['Plus_Jakarta_Sans',sans-serif]"
+      className="relative bg-[#0B132B] font-['Plus_Jakarta_Sans',sans-serif]"
       style={{ '--story-top': `${headerH}px`, '--story-scroll': `${Math.round(TL.units * unitVh)}vh` }}
     >
       <style>{KEYFRAMES}</style>
