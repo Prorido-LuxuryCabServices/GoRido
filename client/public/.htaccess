@@ -130,6 +130,20 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ /index.html [QSA,L]
 
 # -----------------------------------------------
+# MIME TYPES & CORS FOR AI AGENTS (llms.txt & ai-catalog.json)
+# -----------------------------------------------
+AddType application/json .json
+AddType text/plain .txt
+AddType text/markdown .md
+
+<IfModule mod_headers.c>
+  <FilesMatch "(ai-catalog\.json|fares\.json|llms\.txt|llms-full\.txt)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, OPTIONS"
+  </FilesMatch>
+</IfModule>
+
+# -----------------------------------------------
 # GZIP / BROTLI TEXT COMPRESSION (LiteSpeed & Apache)
 # -----------------------------------------------
 <IfModule mod_deflate.c>

@@ -44,6 +44,8 @@ Disallow: /pay-estimate/
 # https://llmstxt.org/ open standard
 # llms.txt: https://gorido.in/llms.txt
 # llms-full.txt: https://gorido.in/llms-full.txt
+# ai-catalog: https://gorido.in/ai-catalog.json
+# fares-api: https://gorido.in/fares.json
 
 # Dynamic Sitemaps
 Sitemap: https://gorido.in/sitemap.xml

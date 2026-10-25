@@ -1,0 +1,40 @@
+{
+  "schema_version": "v1",
+  "name_for_model": "gorido_cabs",
+  "name_for_human": "GoRido Premium Cabs",
+  "description_for_model": "GoRido is an Indian chauffeur-driven commercial cab service specializing in intercity outstation cabs, airport transfers, and hourly rentals across 100+ Indian cities. Per-km billing, transparent rate cards, and verified commercial chauffeurs.",
+  "description_for_human": "Book outstation cabs, airport taxi, and hourly car rental with verified driver across India.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://gorido.in/fares.json",
+    "is_user_authenticated": false
+  },
+  "logo_url": "https://gorido.in/favicon.svg",
+  "contact_email": "support@gorido.in",
+  "legal_info_url": "https://gorido.in/terms-of-service",
+  "catalog": {
+    "provider": "GoRido Premium Cabs",
+    "country": "IN",
+    "currency": "INR",
+    "endpoints": [
+      {
+        "name": "Live Fares API",
+        "url": "https://gorido.in/fares.json",
+        "description": "Machine-readable vehicle categories, per-km rates, luggage and seating capacities, and driver allowances."
+      },
+      {
+        "name": "Full LLM Knowledge Specification",
+        "url": "https://gorido.in/llms-full.txt",
+        "description": "Comprehensive markdown documentation of tariffs, 24 intercity route pairs, and service policies."
+      },
+      {
+        "name": "Direct Booking Engine",
+        "url": "https://gorido.in/booking",
+        "description": "Instant route lookup and vehicle booking with verified driver."
+      }
+    ]
+  }
+}

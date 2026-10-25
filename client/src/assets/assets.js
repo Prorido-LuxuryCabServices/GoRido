@@ -1,4 +1,4 @@
-import logo from "./logo.png";
+import logo from "./logo.webp";
 import logoRaw from "./goridologo.jpeg";
 import logoSvg from "./logo.svg";
 import logoWhite from "./logo-white.png";

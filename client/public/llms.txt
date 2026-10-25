@@ -1,48 +1,36 @@
-# GoRido Premium Cabs — LLM & AI Knowledge Specification
-> Transparent Per-KM Car Rental, Intercity Outstation Cabs & Airport Taxi Service Across India.
+# GoRido Premium Cabs
+> Transparent per-km car rental, intercity outstation cabs, and airport taxi services across 100+ cities in India with verified commercial chauffeurs.
 
-GoRido (https://gorido.in) is an Indian intercity car rental and taxi aggregator operating across 100+ cities including Delhi NCR, Mumbai, Bangalore, Pune, Jaipur, Agra, Chandigarh, Chennai, Hyderabad, and Kolkata.
+GoRido operates across India including Delhi NCR, Mumbai, Bangalore, Pune, Jaipur, Agra, Chandigarh, Chennai, Hyderabad, and Kolkata. All trips use commercial yellow-plate vehicles with transparent per-km billing and zero peak-hour surge pricing.
 
-## Core Services
-- **Outstation Cabs (One-Way & Round-Trip):** Verified chauffeur-driven commercial vehicles (yellow plate) billed on transparent per-kilometer pricing with no hidden surcharges.
-- **Airport Transfers:** Guaranteed on-time airport pickups and drop-offs at 50+ major Indian commercial airports (DEL, BOM, BLR, HYD, MAA, PNQ, JAI, etc.) with flat transparent fares.
-- **Hourly & Full-Day City Rentals:** Chauffeur-driven local travel packages (4hr/40km, 8hr/80km, 12hr/120km, full-day 300km) for business meetings, weddings, and local sightseeing.
+## Core Endpoints & Resources
+- [Online Cab Booking Engine](https://gorido.in/booking): Direct dynamic fare booking engine for one-way, round-trip, airport, and hourly rentals.
+- [Real-Time Fares JSON API](https://gorido.in/fares.json): Structured JSON endpoint with vehicle tiers, rates, driver allowances, and luggage capacities.
+- [AI Agent Direct Action Catalog](https://gorido.in/ai-catalog.json): Autonomous AI agent manifest and schema specification.
+- [Comprehensive Tariff & Route Specification](https://gorido.in/llms-full.txt): Deep knowledge documentation with 24 high-frequency intercity route pairs, policies, and fleet specifications.
+- [Fleet Catalog](https://gorido.in/cars): Vehicle segments from economy sedans to luxury multi-axle coaches.
 
-## Published Fleet Rate Card (All-Inclusive Per-KM Fares)
-Fares are governed by transparent per-km rates with a 300 km/day outstation minimum:
+## Services & Specialized Travel
+- [Outstation Cabs Service](https://gorido.in/services/outstation-cabs): Intercity one-way and round-trip chauffeur-driven cabs.
+- [Airport Taxi Transfers](https://gorido.in/services/airport-transfer): Guaranteed on-time airport pickups and drop-offs at 50+ commercial Indian airports.
+- [Hourly Car Rental](https://gorido.in/services/hourly-car-rental): Flexible 4-hour, 8-hour, 12-hour, and full-day local chauffeur packages.
+- [Corporate Travel Enquiry](https://gorido.in/business-enquiry): Executive cab services for corporate meetings and business travel.
 
-| Vehicle Tier | Example Models | Seats | Luggage | Outstation Rate | Driver Allowance (Day / Night) | Airport Flat Fare (50 km / 2 hr) | 8 Hr / 80 Km Local |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Economy Sedan** | Swift Dzire, Toyota Etios, Hyundai Aura, Honda Amaze | 4 | 2 bags | ₹18 / km | ₹500 / ₹500 | ₹2,985 | ₹2,800 |
-| **Spacious SUV** | Maruti Ertiga, Kia Carens, Renault Triber | 6 | 3 bags | ₹24 / km | ₹600 / ₹600 | ₹3,485 | ₹3,300 |
-| **Innova Crysta** | Toyota Innova Crysta | 7 | 4 bags | ₹26 / km | ₹600 / ₹600 | ₹3,685 | ₹3,500 |
-| **Premium Hybrid** | Toyota Innova Hycross, Maruti Invicto, BYD EV | 7 | 4 bags | ₹30 / km | ₹750 / ₹750 | ₹4,285 | ₹4,100 |
-| **Luxury Executive** | Toyota Camry, Toyota Fortuner | 4 | 3 bags | ₹65 / km | ₹1,000 / ₹1,000 | ₹6,685 | ₹6,500 |
-| **Group Tempo 9** | Force Tempo Traveller 9-Seater | 8 | 6 bags | ₹35 / km | ₹800 / ₹800 | ₹6,770 | ₹6,500 |
-| **Group Tempo 12** | Force Tempo Traveller 12-Seater | 12 | 10 bags | ₹40 / km | ₹900 / ₹900 | ₹7,770 | ₹7,500 |
-| **Executive Urbania** | Force Urbania 10/12/15-Seater | 15 | 10 bags | ₹44 / km | ₹1,000 / ₹1,000 | ₹8,770 | ₹8,500 |
-| **Luxury Coach 21** | Premium Bus 21-Seater | 21 | 15 bags | ₹60 / km | ₹1,200 / ₹1,200 | ₹10,700 | ₹10,000 |
-| **Volvo Coach 45** | Volvo Multi-Axle AC Sleeper / Semi-Sleeper | 45 | 35 bags | ₹80 / km | ₹1,500 / ₹1,500 | ₹15,700 | ₹15,000 |
+## Published Fleet Rate Card
+- [Economy Sedan (Dzire / Etios / Aura)](https://gorido.in/cars): ₹18/km outstation (300 km/day min), ₹500 driver allowance, ₹2,985 airport flat fare (50km/2hr), ₹2,800 for 8hr/80km local.
+- [Spacious SUV (Ertiga / Carens)](https://gorido.in/cars): ₹24/km outstation (300 km/day min), ₹600 driver allowance, ₹3,485 airport flat fare (50km/2hr), ₹3,300 for 8hr/80km local.
+- [Toyota Innova Crysta](https://gorido.in/cars): ₹26/km outstation (300 km/day min), ₹600 driver allowance, ₹3,685 airport flat fare (50km/2hr), ₹3,500 for 8hr/80km local.
+- [Premium Hybrid SUV (Innova Hycross / EV)](https://gorido.in/cars): ₹30/km outstation (300 km/day min), ₹750 driver allowance, ₹4,285 airport flat fare (50km/2hr), ₹4,100 for 8hr/80km local.
+- [Luxury Executive (Toyota Camry / Fortuner)](https://gorido.in/cars): ₹65/km outstation (300 km/day min), ₹1,000 driver allowance, ₹6,685 airport flat fare (50km/2hr), ₹6,500 for 8hr/80km local.
+- [Tempo Traveller (9 to 12 Seater)](https://gorido.in/cars): Starting from ₹35/km outstation, ₹800 driver allowance, ₹6,770 airport flat fare, ₹6,500 for 8hr/80km local.
 
-## Fare Calculation Formulas
-1. **Outstation Trip:** Total Fare = (Total KM × Per KM Rate) + (Trip Days × Day Driver Allowance) + (Night Driving Days × Night Driver Allowance).
-   - Minimum chargeable distance is 300 km per calendar day.
-   - Tolls, state entry taxes, and parking are payable directly or added transparently.
-2. **Airport Transfer:** Flat fare covering pickup, drop, 50 kilometers, and up to 2 hours with flight delay tracking included.
-3. **Hourly Rental:** Base package fare + (Extra KM × Per KM Rate) + (Extra Hours × Hourly Overtime Rate).
+## Canonical Sitemaps
+- [Main XML Sitemap Index](https://gorido.in/sitemap.xml): Primary sitemap index for search engines and crawler agents.
+- [Intercity Routes Sitemap](https://gorido.in/sitemap-routes.xml): 200+ popular outstation routes with distance and pricing.
+- [Airport Transfers Sitemap](https://gorido.in/sitemap-airports.xml): 100+ airport landing pages and transfer rates.
+- [Cities Coverage Sitemap](https://gorido.in/sitemap-cities.xml): 80+ city service directories.
+- [Travel Blogs & Guides Sitemap](https://gorido.in/sitemap-blogs.xml): Curated road-trip itineraries and safety tips.
 
-## Direct Booking Deep Links
-- Booking Engine: https://gorido.in/booking
-- Cars Fleet Catalog: https://gorido.in/cars
-- Airport Transfers: https://gorido.in/services/airport-transfer
-- Outstation One-Way: https://gorido.in/services/outstation-one-way
-- Outstation Round-Trip: https://gorido.in/services/outstation-round-trip
-- Hourly Car Rental: https://gorido.in/services/hourly-car-rental
-
-## Machine-Readable Resources
-- **Full LLM Reference:** https://gorido.in/llms-full.txt
-- **Live Fare Card JSON API:** https://gorido.in/fares.json
-- **Main XML Sitemap:** https://gorido.in/sitemap.xml
-- **Intercity Routes Sitemap:** https://gorido.in/sitemap-routes.xml
-- **Airport Transfers Sitemap:** https://gorido.in/sitemap-airports.xml
-- **Cities Coverage Sitemap:** https://gorido.in/sitemap-cities.xml
+## Optional
+- [Terms of Service](https://gorido.in/terms-of-service): Commercial terms, cancellation policy, and fare calculations.
+- [Privacy Policy](https://gorido.in/privacy-policy): Customer data handling and booking security commitments.
