@@ -20,9 +20,7 @@ import {
  ArrowLeftRight,
  X
 } from 'lucide-react';
-import { allAirportsData } from '../data/airportsData';
 import { useAppContext } from '../context/AppContext';
-import { getCloudinaryUrl } from '../utils/cloudinary';
 import { assets } from '../assets/assets';
 import PaymentLogosStrip from './PaymentLogos';
 import { toast } from 'react-hot-toast';
@@ -32,7 +30,6 @@ import { loadGoogleMaps } from '../utils/googleMapsLoader';
 
 const MotionDiv = motion.div;
 
-const airportList = allAirportsData.map((a) => `${a.city} (${a.code}) — ${a.name}`);
 
 const tabOptions = [
   { id: 'outstation_roundtrip', label: 'Outstation (Round Trip)', Icon: RotateCw },
@@ -54,6 +51,15 @@ const Hero = () => {
  const { setBookingDraft } = useAppContext();
 
  const [activeTab, setActiveTab] = useState('outstation_roundtrip');
+  const [airportList, setAirportList] = useState([]);
+
+  useEffect(() => {
+    if (activeTab === 'airport_transfer' && airportList.length === 0) {
+      import('../data/airportsData').then((m) => {
+        setAirportList(m.allAirportsData.map((a) => `${a.city} (${a.code}) — ${a.name}`));
+      });
+    }
+  }, [activeTab]);
  const [airportTripType, setAirportTripType] = useState('airport_drop');
  const [airportAddress, setAirportAddress] = useState('');
  const [selectedAirport, setSelectedAirport] = useState(airportList[0] || 'Delhi IGI Airport (DEL) T3');
