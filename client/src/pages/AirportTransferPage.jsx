@@ -43,6 +43,7 @@ import { airportPath } from '../data/airportPages';
 import { GROUP_TIERS, SEDAN } from '../data/fares';
 import { fallbackOnce } from '../utils/imageFallback';
 import { lookupFlightTimes } from '../utils/flightLookup';
+import { loadGoogleMaps } from '../utils/googleMapsLoader';
 
 const FALLBACK_AIRPORT_IMG = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800';
 
@@ -195,6 +196,7 @@ const AirportTransferPage = () => {
     if (window.google?.maps?.places) {
       initAutocomplete();
     } else {
+      loadGoogleMaps().then(() => initAutocomplete()).catch(() => {});
       let attempts = 0;
       const interval = setInterval(() => {
         attempts++;

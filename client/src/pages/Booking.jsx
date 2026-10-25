@@ -16,6 +16,7 @@ import { getEstimatedDistance } from '../data/cityDistances';
 import { FLEET_SEGMENTS } from '../data/fleetSegmentsData';
 import { getCarDisplayImage } from '../data/carViewImages';
 import { payBookingWithRazorpay } from '../utils/razorpayCheckout';
+import { loadGoogleMaps } from '../utils/googleMapsLoader';
 
 // Totals include 5% GST exactly like the server (tax rounded, then added)
 const withGst = (subtotal) => Math.round(subtotal) + Math.round(Math.round(subtotal) * 0.05);
@@ -387,7 +388,8 @@ const Booking = () => {
   if (window.google?.maps?.places) {
     initAllAutocomplete();
   } else {
- let count = 0;
+    loadGoogleMaps().then(() => initAllAutocomplete()).catch(() => {});
+    let count = 0;
  const interval = setInterval(() => {
  count++;
  if (window.google?.maps?.places) {

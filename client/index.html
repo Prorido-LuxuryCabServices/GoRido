@@ -49,25 +49,106 @@
       window.dataLayer = window.dataLayer || [];
     </script>
 
-    <!-- Schema.org JSON-LD Structured Data for Rich Search Snippets -->
+    <!-- Schema.org JSON-LD Structured Data for Rich Search Snippets & Agentic AI (GEO) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "AutoRental",
-      "name": "GoRido",
+      "name": "GoRido Premium Cabs",
       "url": "https://gorido.in/",
       "logo": "https://gorido.in/favicon.svg",
-      "description": "Premium car rental, verified outstation cabs, and airport transfers with dynamic price calculation and transparent billing.",
+      "image": "https://gorido.in/story-journey/step1-arrival.webp",
+      "description": "Premium car rental, verified outstation cabs from ₹18/km, and airport transfers with dynamic price calculation and transparent billing across India.",
       "priceRange": "₹₹",
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, UPI, Net Banking",
       "areaServed": {
         "@type": "Country",
         "name": "India"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "GoRido Cabs Fleet Tariffs",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Economy Sedan Outstation Cab (Dzire / Etios / Aura)"
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "18.00",
+              "priceCurrency": "INR",
+              "unitText": "km",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KMT"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Spacious SUV Outstation Cab (Ertiga / Carens)"
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "24.00",
+              "priceCurrency": "INR",
+              "unitText": "km",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KMT"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Innova Crysta Premium Outstation Cab"
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "26.00",
+              "priceCurrency": "INR",
+              "unitText": "km",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KMT"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Innova Hycross Hybrid SUV Outstation Cab"
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "30.00",
+              "priceCurrency": "INR",
+              "unitText": "km",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": "1",
+                "unitCode": "KMT"
+              }
+            }
+          }
+        ]
       },
       "potentialAction": {
         "@type": "ReserveAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://gorido.in/cars",
+          "urlTemplate": "https://gorido.in/booking",
           "inLanguage": "en",
           "actionPlatform": [
             "http://schema.org/DesktopWebPlatform",
@@ -81,9 +162,6 @@
       }
     }
     </script>
-
-    <!-- Google Maps Places API -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=%VITE_GOOGLE_MAPS_API_KEY%&libraries=places" async defer></script>
   </head>
   <body>
     <div id="root"></div>

@@ -6,6 +6,7 @@ import {AppProvider} from './context/AppContext.jsx'
 import {MotionConfig} from 'motion/react'
 import { initAnalytics } from './utils/analytics.js'
 import SmoothScroll from './components/SmoothScroll.jsx'
+import './utils/googleMapsLoader.js'
 
 // Initialize tracking (GTM / GA4 / Clarity) non-blockingly
 initAnalytics();

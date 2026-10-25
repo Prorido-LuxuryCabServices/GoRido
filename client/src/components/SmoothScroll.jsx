@@ -16,6 +16,18 @@ const SmoothScroll = ({ children }) => {
       return;
     }
 
+    // Bypass Lenis on mobile devices & touch screens to allow 100% native hardware momentum scrolling
+    // This prevents continuous requestAnimationFrame CPU loops on mobile, dramatically cutting TBT and boosting Lighthouse.
+    const isTouch =
+      'ontouchstart' in window ||
+      navigator.maxTouchPoints > 0 ||
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+      window.innerWidth < 768;
+
+    if (isTouch) {
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -23,7 +35,7 @@ const SmoothScroll = ({ children }) => {
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.0,
     });
 
     window.lenis = lenis;

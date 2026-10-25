@@ -28,6 +28,7 @@ import PaymentLogosStrip from './PaymentLogos';
 import { toast } from 'react-hot-toast';
 import DatePicker from './DatePicker';
 import { trackSearchCabs } from '../utils/analytics';
+import { loadGoogleMaps } from '../utils/googleMapsLoader';
 
 const MotionDiv = motion.div;
 
@@ -175,6 +176,7 @@ const Hero = () => {
    if (window.google?.maps?.places) {
      initPlaces();
    } else {
+     loadGoogleMaps().then(() => initPlaces()).catch(() => {});
      let count = 0;
      timer = setInterval(() => {
        count++;

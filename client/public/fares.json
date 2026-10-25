@@ -1,0 +1,217 @@
+{
+  "provider": "GoRido Premium Cabs",
+  "website": "https://gorido.in",
+  "currency": "INR",
+  "currencySymbol": "₹",
+  "country": "IN",
+  "updatedAt": "2026-10-25T00:00:00.000Z",
+  "bookingUrl": "https://gorido.in/booking",
+  "support": {
+    "email": "support@gorido.in",
+    "whatsapp": true
+  },
+  "billingRules": {
+    "outstationMinKmPerDay": 300,
+    "nightAllowanceWindow": "22:00 to 06:00",
+    "airportIncludedDistanceKm": 50,
+    "airportIncludedHours": 2,
+    "tollsAndTaxes": "Charged at actuals via Fastag / state border checkpoints",
+    "gstRate": "5% without ITC on passenger transport"
+  },
+  "tiers": [
+    {
+      "id": "economy",
+      "category": "Sedan",
+      "displayName": "Economy Sedan",
+      "popularModels": ["Maruti Suzuki Dzire", "Toyota Etios", "Hyundai Aura", "Honda Amaze"],
+      "seats": 4,
+      "luggage": { "largeBags": 2, "smallBags": 1 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 18,
+        "driverAllowanceDay": 500,
+        "driverAllowanceNight": 500,
+        "airportFlatFare": 2985,
+        "hourly8hr80km": 2800,
+        "hourly12hr120km": 4480,
+        "fullDay300km": 5400,
+        "extraHourCharge": 240
+      }
+    },
+    {
+      "id": "spacious",
+      "category": "SUV",
+      "displayName": "Spacious SUV (6-Seater)",
+      "popularModels": ["Maruti Suzuki Ertiga", "Kia Carens", "Renault Triber"],
+      "seats": 6,
+      "luggage": { "largeBags": 3, "smallBags": 2 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 24,
+        "driverAllowanceDay": 600,
+        "driverAllowanceNight": 600,
+        "airportFlatFare": 3485,
+        "hourly8hr80km": 3300,
+        "hourly12hr120km": 5460,
+        "fullDay300km": 7200,
+        "extraHourCharge": 300
+      }
+    },
+    {
+      "id": "crysta",
+      "category": "SUV",
+      "displayName": "Toyota Innova Crysta",
+      "popularModels": ["Toyota Innova Crysta"],
+      "seats": 7,
+      "luggage": { "largeBags": 4, "smallBags": 2 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 26,
+        "driverAllowanceDay": 600,
+        "driverAllowanceNight": 600,
+        "airportFlatFare": 3685,
+        "hourly8hr80km": 3500,
+        "hourly12hr120km": 5820,
+        "fullDay300km": 7800,
+        "extraHourCharge": 320
+      }
+    },
+    {
+      "id": "premium",
+      "category": "Hybrid/EV",
+      "displayName": "Premium Hybrid / Electric SUV",
+      "popularModels": ["Toyota Innova Hycross", "Maruti Invicto", "BYD Atto 3"],
+      "seats": 7,
+      "luggage": { "largeBags": 4, "smallBags": 2 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 30,
+        "driverAllowanceDay": 750,
+        "driverAllowanceNight": 750,
+        "airportFlatFare": 4285,
+        "hourly8hr80km": 4100,
+        "hourly12hr120km": 6600,
+        "fullDay300km": 9000,
+        "extraHourCharge": 360
+      }
+    },
+    {
+      "id": "luxury",
+      "category": "Luxury",
+      "displayName": "Luxury Executive Sedan & SUV",
+      "popularModels": ["Toyota Camry Hybrid", "Toyota Fortuner", "Audi A4", "BMW 3 Series"],
+      "seats": 4,
+      "luggage": { "largeBags": 3, "smallBags": 2 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 65,
+        "driverAllowanceDay": 1000,
+        "driverAllowanceNight": 1000,
+        "airportFlatFare": 6685,
+        "hourly8hr80km": 6500,
+        "hourly12hr120km": 11000,
+        "fullDay300km": 15000,
+        "extraHourCharge": 600
+      }
+    },
+    {
+      "id": "tempo9",
+      "category": "Tempo Traveller",
+      "displayName": "Force Tempo Traveller (9-Seater)",
+      "popularModels": ["Force Tempo Traveller 9 Seater"],
+      "seats": 8,
+      "luggage": { "largeBags": 6, "smallBags": 4 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 35,
+        "driverAllowanceDay": 800,
+        "driverAllowanceNight": 800,
+        "airportFlatFare": 6770,
+        "hourly8hr80km": 6500,
+        "extraHourCharge": 500
+      }
+    },
+    {
+      "id": "tempo12",
+      "category": "Tempo Traveller",
+      "displayName": "Force Tempo Traveller (12-Seater)",
+      "popularModels": ["Force Tempo Traveller 12 Seater"],
+      "seats": 12,
+      "luggage": { "largeBags": 10, "smallBags": 5 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 40,
+        "driverAllowanceDay": 900,
+        "driverAllowanceNight": 900,
+        "airportFlatFare": 7770,
+        "hourly8hr80km": 7500,
+        "extraHourCharge": 600
+      }
+    },
+    {
+      "id": "urbania",
+      "category": "Luxury Van",
+      "displayName": "Force Urbania (10–15 Seater)",
+      "popularModels": ["Force Urbania 10/12/15 Seater"],
+      "seats": 15,
+      "luggage": { "largeBags": 10, "smallBags": 6 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 44,
+        "driverAllowanceDay": 1000,
+        "driverAllowanceNight": 1000,
+        "airportFlatFare": 8770,
+        "hourly8hr80km": 8500,
+        "extraHourCharge": 700
+      }
+    },
+    {
+      "id": "bus21",
+      "category": "Mini Bus",
+      "displayName": "Premium Mini Bus (21-Seater)",
+      "popularModels": ["Premium Coach 21 Seater"],
+      "seats": 21,
+      "luggage": { "largeBags": 15, "smallBags": 10 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 60,
+        "driverAllowanceDay": 1200,
+        "driverAllowanceNight": 1200,
+        "airportFlatFare": 10700,
+        "hourly8hr80km": 10000,
+        "extraHourCharge": 800
+      }
+    },
+    {
+      "id": "bus45",
+      "category": "Volvo Coach",
+      "displayName": "Volvo Multi-Axle Bus (45-Seater)",
+      "popularModels": ["Volvo B9R / B11R Multi-Axle"],
+      "seats": 45,
+      "luggage": { "largeBags": 35, "smallBags": 20 },
+      "ac": true,
+      "pricing": {
+        "outstationPerKm": 80,
+        "driverAllowanceDay": 1500,
+        "driverAllowanceNight": 1500,
+        "airportFlatFare": 15700,
+        "hourly8hr80km": 15000,
+        "extraHourCharge": 1000
+      }
+    }
+  ],
+  "topIntercityRoutes": [
+    { "from": "Delhi", "to": "Agra", "distanceKm": 230, "sedanFare": 4140, "suvFare": 5520 },
+    { "from": "Delhi", "to": "Jaipur", "distanceKm": 280, "sedanFare": 5040, "suvFare": 6720 },
+    { "from": "Delhi", "to": "Chandigarh", "distanceKm": 250, "sedanFare": 4500, "suvFare": 6000 },
+    { "from": "Delhi", "to": "Dehradun", "distanceKm": 255, "sedanFare": 4590, "suvFare": 6120 },
+    { "from": "Delhi", "to": "Haridwar", "distanceKm": 225, "sedanFare": 4050, "suvFare": 5400 },
+    { "from": "Mumbai", "to": "Pune", "distanceKm": 150, "sedanFare": 2700, "suvFare": 3600 },
+    { "from": "Mumbai", "to": "Nashik", "distanceKm": 170, "sedanFare": 3060, "suvFare": 4080 },
+    { "from": "Mumbai", "to": "Shirdi", "distanceKm": 240, "sedanFare": 4320, "suvFare": 5760 },
+    { "from": "Bangalore", "to": "Mysore", "distanceKm": 145, "sedanFare": 2610, "suvFare": 3480 },
+    { "from": "Bangalore", "to": "Coorg", "distanceKm": 260, "sedanFare": 4680, "suvFare": 6240 },
+    { "from": "Bangalore", "to": "Chennai", "distanceKm": 345, "sedanFare": 6210, "suvFare": 8280 },
+    { "from": "Jaipur", "to": "Udaipur", "distanceKm": 390, "sedanFare": 7020, "suvFare": 9360 }
+  ]
+}

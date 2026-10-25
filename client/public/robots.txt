@@ -1,7 +1,36 @@
+# AI Search & Agentic Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# General Search Engines
 User-agent: *
 Allow: /
 
-# Block admin and private routes from being indexed
+# Block private and admin endpoints from public indexing
 Disallow: /owner
 Disallow: /owner/
 Disallow: /my-bookings
@@ -11,7 +40,12 @@ Disallow: /booking-confirmation/
 Disallow: /estimate/
 Disallow: /pay-estimate/
 
-# Sitemaps
+# LLM & Agent Knowledge Specification
+# https://llmstxt.org/ open standard
+# llms.txt: https://gorido.in/llms.txt
+# llms-full.txt: https://gorido.in/llms-full.txt
+
+# Dynamic Sitemaps
 Sitemap: https://gorido.in/sitemap.xml
 Sitemap: https://gorido.in/sitemap-pages.xml
 Sitemap: https://gorido.in/sitemap-services.xml
