@@ -568,7 +568,7 @@ const Hero = () => {
  onChange={(e) => setAirportAddress(e.target.value)}
  onInput={(e) => setAirportAddress(e.target.value)}
  placeholder="Search address, hotel, or locality..."
- autoComplete="nope"
+ autoComplete="off"
  autoCorrect="off"
  spellCheck="false"
  className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
@@ -645,7 +645,7 @@ const Hero = () => {
  onChange={(e) => setPickupLocation(e.target.value)}
  onInput={(e) => setPickupLocation(e.target.value)}
  placeholder="Type pickup city or area (e.g. Delhi, Gurgaon)..."
- autoComplete="nope"
+ autoComplete="off"
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400"
  required
  />
@@ -701,7 +701,7 @@ const Hero = () => {
  onChange={(e) => setDropLocation(e.target.value)}
  onInput={(e) => setDropLocation(e.target.value)}
  placeholder="Type destination city (e.g. Jaipur, Agra)..."
- autoComplete="nope"
+ autoComplete="off"
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400"
  required
  />

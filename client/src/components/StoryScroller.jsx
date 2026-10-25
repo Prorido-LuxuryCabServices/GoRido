@@ -963,7 +963,7 @@ export default function StoryScroller() {
                   carW={carW}
                   reduce={reduce}
                   isDesktop={isDesktop}
-                  load={k === 0 ? near : (near && scrolledOrIdle)}
+                  load={k === 0 ? true : (near && scrolledOrIdle)}
                 />
               ))}
             </div>
