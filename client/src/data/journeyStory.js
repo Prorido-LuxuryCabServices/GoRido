@@ -14,6 +14,7 @@ export const JOURNEY_CHAPTERS = [
     description:
       "You get the driver's name, mobile number and car number before the trip. He arrives in uniform, greets the family and loads the bags.",
     image: '/story-journey/step1-arrival.webp',
+    mobileImage: '/story-journey/step1-arrival-mobile.webp',
     alt: 'Uniformed GoRido driver loading a family’s luggage into the boot of a white sedan outside their home',
   },
   {
@@ -26,6 +27,7 @@ export const JOURNEY_CHAPTERS = [
     description:
       'AC on, seatbelts on, steady driving at safe highway speeds, and stops whenever the family needs one.',
     image: '/story-journey/step2-comfort.webp',
+    mobileImage: '/story-journey/step2-comfort-mobile.webp',
     alt: 'Happy Indian family relaxing in the back seat of an air-conditioned cab while the driver drives',
   },
   {
@@ -38,6 +40,7 @@ export const JOURNEY_CHAPTERS = [
     description:
       'Every outstation trip is a round trip. The car and driver stay with you at your destination and drive you back, so there is no second cab to find.',
     image: '/story-journey/step3-roundtrip.webp',
+    mobileImage: '/story-journey/step3-roundtrip-mobile.webp',
     alt: 'White sedan driving along a winding hill highway on an outstation round trip',
   },
   {
@@ -50,6 +53,7 @@ export const JOURNEY_CHAPTERS = [
     description:
       'Distance × per-km rate, driver allowance, tolls at actuals and GST. Every line is shown before you book, and your invoice matches it.',
     image: '/story-journey/step4-farewell.webp',
+    mobileImage: '/story-journey/step4-farewell-mobile.webp',
     alt: 'Passenger shaking hands with the GoRido driver after the trip while holding a phone that shows the payment receipt',
   },
 ];

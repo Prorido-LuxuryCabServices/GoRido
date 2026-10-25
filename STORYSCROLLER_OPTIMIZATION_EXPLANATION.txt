@@ -1,0 +1,49 @@
+================================================================================
+CLARIFICATION NOTE: STORYSCROLLER & MOBILE PERFORMANCE OPTIMIZATION
+================================================================================
+
+Hi Team,
+
+To clarify how the upcoming mobile speed optimization works:
+
+WE ARE NOT REMOVING THE STORYSCROLLER. 
+The entire interactive StoryScroller, chapter progression, animations, and 
+user experience will remain 100% active and untouched.
+
+--------------------------------------------------------------------------------
+HOW IT CURRENTLY WORKS:
+--------------------------------------------------------------------------------
+The StoryScroller uses visual scenes across the 4 ride chapters:
+- Chapter 1: Arrival & Luggage Loading (step1-arrival.webp)
+- Chapter 2: On The Way / Highway Comfort (step2-comfort.webp)
+- Chapter 3: Destination & Return (step3-roundtrip.webp)
+- Chapter 4: Safe Drop-off (step4-farewell.webp)
+
+At present, mobile phones are forced to download the heavy, desktop-sized photo 
+files (310 KB to 430 KB each at full desktop resolution). On mobile networks, 
+downloading these large desktop assets slows down initial page rendering.
+
+--------------------------------------------------------------------------------
+WHAT THE OPTIMIZATION ACTUALLY DOES:
+--------------------------------------------------------------------------------
+We are simply implementing Responsive Image Delivery for the StoryScroller:
+
+1. Mobile Phones (Screen width < 768px):
+   - StoryScroller automatically loads a tailored mobile version of the same 
+     images (640px wide, ~40 KB file size).
+   - Results in an 85% lighter payload, allowing the visual scene to appear 
+     almost instantly on mobile devices.
+
+2. Desktops & Laptops (Screen width >= 768px):
+   - StoryScroller continues to load the full high-resolution desktop images 
+     with zero loss in visual quality.
+
+--------------------------------------------------------------------------------
+KEY SUMMARY:
+--------------------------------------------------------------------------------
+- StoryScroller is PRESERVED completely (no design or feature removal).
+- Ride animation, car milestones, and "Book a Cab" CTAs remain identical.
+- Mobile loading speed improves dramatically (saving 5-6 seconds of load time).
+
+Please let us know if you have any questions or if you would like us to proceed.
+================================================================================

@@ -37,6 +37,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://maps.googleapis.com" />
+    <!-- Preload StoryScroller LCP Image (Mobile: 46KB vs Desktop: 310KB) -->
+    <link rel="preload" as="image" type="image/webp" href="/story-journey/step1-arrival-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/story-journey/step1-arrival.webp" media="(min-width: 768px)" fetchpriority="high" />
+
     <!-- Non-blocking Google Fonts with print/all swap pattern & display=swap -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -148,13 +152,20 @@
         "@type": "ReserveAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://gorido.in/booking",
+          "urlTemplate": "https://gorido.in/booking{?serviceType,pickupLocation,dropLocation,pickupDate,pickupTime}",
           "inLanguage": "en",
           "actionPlatform": [
             "http://schema.org/DesktopWebPlatform",
             "http://schema.org/MobileWebPlatform"
           ]
         },
+        "query-input": [
+          "name=serviceType",
+          "name=pickupLocation",
+          "name=dropLocation",
+          "name=pickupDate",
+          "name=pickupTime"
+        ],
         "result": {
           "@type": "Reservation",
           "name": "Car Rental Booking"

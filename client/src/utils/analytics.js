@@ -28,48 +28,72 @@ if (typeof window !== 'undefined') {
 export function initAnalytics() {
   if (typeof window === 'undefined') return;
 
-  // 1. Google Tag Manager
-  if (GTM_ID && !document.getElementById('gorido-gtm-script')) {
-    const gtmScript = document.createElement('script');
-    gtmScript.id = 'gorido-gtm-script';
-    gtmScript.async = true;
-    gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-    document.head.appendChild(gtmScript);
-  }
+  const isMobile =
+    'ontouchstart' in window ||
+    navigator.maxTouchPoints > 0 ||
+    window.innerWidth < 768;
 
-  // 2. Google Analytics 4 Direct (if GTM is not used)
-  if (GA4_ID && !GTM_ID && !document.getElementById('gorido-ga4-script')) {
-    const gaScript = document.createElement('script');
-    gaScript.id = 'gorido-ga4-script';
-    gaScript.async = true;
-    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
-    document.head.appendChild(gaScript);
+  const loadScripts = () => {
+    // 1. Google Tag Manager
+    if (GTM_ID && !document.getElementById('gorido-gtm-script')) {
+      const gtmScript = document.createElement('script');
+      gtmScript.id = 'gorido-gtm-script';
+      gtmScript.async = true;
+      gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      document.head.appendChild(gtmScript);
+    }
 
-    window.gtag = function () {
-      window.dataLayer.push(arguments);
+    // 2. Google Analytics 4 Direct (if GTM is not used)
+    if (GA4_ID && !GTM_ID && !document.getElementById('gorido-ga4-script')) {
+      const gaScript = document.createElement('script');
+      gaScript.id = 'gorido-ga4-script';
+      gaScript.async = true;
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+      document.head.appendChild(gaScript);
+
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', GA4_ID, {
+        send_page_view: false, // Managed manually via React Router
+      });
+    }
+
+    // 3. Microsoft Clarity
+    if (CLARITY_ID && !document.getElementById('gorido-clarity-script')) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.id = 'gorido-clarity-script';
+        t.async = 1;
+        t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', CLARITY_ID);
+    }
+  };
+
+  if (isMobile) {
+    const triggerAnalytics = () => {
+      loadScripts();
+      window.removeEventListener('scroll', triggerAnalytics);
+      window.removeEventListener('touchstart', triggerAnalytics);
     };
-    window.gtag('js', new Date());
-    window.gtag('config', GA4_ID, {
-      send_page_view: false, // Managed manually via React Router
-    });
-  }
-
-  // 3. Microsoft Clarity
-  if (CLARITY_ID && !document.getElementById('gorido-clarity-script')) {
-    (function (c, l, a, r, i, t, y) {
-      c[a] =
-        c[a] ||
-        function () {
-          (c[a].q = c[a].q || []).push(arguments);
-        };
-      t = l.createElement(r);
-      t.id = 'gorido-clarity-script';
-      t.async = 1;
-      t.src = 'https://www.clarity.ms/tag/' + i;
-      y = l.getElementsByTagName(r)[0];
-      y.parentNode.insertBefore(t, y);
-    })(window, document, 'clarity', 'script', CLARITY_ID);
+    window.addEventListener('scroll', triggerAnalytics, { passive: true, once: true });
+    window.addEventListener('touchstart', triggerAnalytics, { passive: true, once: true });
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => loadScripts(), { timeout: 3000 });
+    } else {
+      setTimeout(() => loadScripts(), 3000);
+    }
+  } else {
+    loadScripts();
   }
 }
 

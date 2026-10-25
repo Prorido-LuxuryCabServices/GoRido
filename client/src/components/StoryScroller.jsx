@@ -217,12 +217,20 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
   const seam = useTransform(p, [a, a + 0.004, b - 0.004, b], wipe ? [0, 1, 1, 0] : [0, 0, 0, 0]);
 
   const focus = isDesktop ? chapter.focus.desktop : chapter.focus.mobile;
+  const currentSrc = load
+    ? (isDesktop ? chapter.image : (chapter.mobileImage || chapter.image))
+    : undefined;
+  const currentSrcSet = load && chapter.mobileImage
+    ? `${chapter.mobileImage} 640w, ${chapter.image} 1920w`
+    : undefined;
 
   return (
     <MotionDiv className="absolute inset-0 overflow-hidden will-change-transform" style={{ x: wrapX, opacity, zIndex: k }}>
       <MotionDiv className="absolute inset-0 will-change-transform" style={{ x: innerX }}>
         <MotionImg
-          src={load ? chapter.image : undefined}
+          src={currentSrc}
+          srcSet={currentSrcSet}
+          sizes="(max-width: 768px) 100vw, 100vw"
           fetchPriority={k === 0 ? 'high' : undefined}
           alt=""
           decoding="async"

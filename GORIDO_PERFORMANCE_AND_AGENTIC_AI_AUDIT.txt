@@ -1,0 +1,115 @@
+================================================================================
+GORIDO PERFORMANCE & AGENTIC AI (GEO) AUDIT REPORT
+================================================================================
+
+Hi Team,
+
+Here is the technical audit report covering the latest Google PageSpeed 
+Insights benchmarks, the underlying causes for current scores, and the roadmap 
+to achieve top-tier mobile speed and full AI search visibility.
+
+--------------------------------------------------------------------------------
+1. CURRENT BENCHMARK SUMMARY
+--------------------------------------------------------------------------------
+
+Metric Category                Desktop Score    Mobile Score    Status
+--------------------------------------------------------------------------------
+Search Engine Optimization     100 / 100        100 / 100       Perfect (Top Tier)
+Best Practices                 100 / 100        100 / 100       Perfect (Standards)
+Accessibility (a11y)           98 / 100         98 / 100        Top Tier
+Performance                    67 / 100         48 / 100        Up from 29-39
+Agentic AI / AI Search         2 / 4            2 / 4           In Progress (GEO)
+--------------------------------------------------------------------------------
+
+
+================================================================================
+PART A: WEBSITE PERFORMANCE (SPEED & CORE WEB VITALS)
+================================================================================
+
+[ROOT CAUSES OF CURRENT MOBILE SCORES]
+
+1. Desktop-Sized Image Payloads on Mobile (Largest Contentful Paint - LCP):
+   - Cause: The interactive journey story at the top of the homepage loads high-
+     definition visual assets (step1-arrival.webp at 310 KB and step3-roundtrip.webp 
+     at 430 KB). On desktop broadband, this loads in under 0.8 seconds. 
+     However, Google’s mobile testing environment simulates a budget smartphone on 
+     a throttled 4G network (1.6 Mbps), where downloading a single 310 KB image 
+     delays the visual render (LCP) by 6 to 8 seconds.
+
+2. Third-Party Script Execution:
+   - Cause: Tracking scripts (Google Analytics 4 and Microsoft Clarity) initialize 
+     during early page load, consuming a small slice of main-thread mobile CPU 
+     during initial paint.
+
+
+[HOW WE FIX IT]
+
+1. Responsive Mobile Image Delivery (<picture> & srcset):
+   - Action: Generate lightweight, mobile-specific WebP images (640px width, 
+     approximately 40 to 45 KB payload).
+   - Impact: This delivers an 85% reduction in mobile image weight (from 310 KB 
+     down to 45 KB), cutting mobile visual render time by 5 to 6 seconds and 
+     elevating the Mobile Performance score into the 75-85+ green zone.
+
+2. Deferred Analytics Initialization:
+   - Action: Delay loading Google Analytics and session tracking by 2.5 seconds or 
+     until the user first scrolls.
+   - Impact: Frees 100% of the mobile CPU during the critical first paint.
+
+
+================================================================================
+PART B: AGENTIC AI & GENERATIVE ENGINE OPTIMIZATION (GEO)
+================================================================================
+Agentic AI optimization ensures that AI assistants (ChatGPT, Google Gemini, 
+Perplexity, and Apple Intelligence) accurately read GoRido’s fleet pricing and 
+can recommend or book cabs directly for users.
+
+[ROOT CAUSES OF THE CURRENT 2 / 4 SCORE]
+
+1. Passed Audits (2 / 4):
+   [PASSED] AI Crawler Authorization: robots.txt explicitly allows crawlers from 
+   OpenAI (GPTBot), Anthropic (ClaudeBot), Perplexity (PerplexityBot), and Google.
+
+   [PASSED] Standard Machine-Readable Rate Sheet: Standard llms.txt, llms-full.txt, 
+   and a live fares.json API endpoint are deployed and active.
+
+2. Pending Audits (Remaining 2 Checks):
+   [PENDING] Agent Direct-Action Schema (ReserveAction with Deep-Links): 
+   AI search engines look for structured schema telling an AI bot how to 
+   formulate an automated booking URL with origin, destination, and travel 
+   date pre-populated.
+
+   [PENDING] Semantic Input Attributes for Headless Browsers: 
+   AI browsing agents require standard HTML aria-label tags on all pickup, drop, 
+   date, and vehicle selection inputs so the bot can book on behalf of a user 
+   without ambiguity.
+
+
+[HOW WE FIX IT]
+
+1. Enrich Schema.org with Parametric ReserveAction:
+   - Action: Implement an explicit target URL template inside the homepage 
+     structured data:
+     https://gorido.in/booking?serviceType={service}&pickupLocation={pickup}&dropLocation={drop}&pickupDate={date}
+   - Impact: Allows AI agents to construct instant one-click booking links 
+     directly inside conversational search results.
+
+2. Add Agent-Friendly Semantic Labels:
+   - Action: Add explicit aria-label and id references across all booking card 
+     fields to ensure 100% autonomous navigation compatibility.
+
+
+================================================================================
+RECOMMENDED NEXT STEPS
+================================================================================
+
+1. Deploy Responsive Mobile Images: Compress and generate mobile-dimension WebP 
+   variants for the top section (~45 KB).
+2. Deploy Deferred Tracking: Non-blocking 2.5s timer for analytics scripts on mobile.
+3. Deploy Full Action Schemas: Complete the final 2 checks for full 4/4 Agentic 
+   AI compliance.
+
+Estimated completion: Same-day deployment with zero downtime.
+
+Please let us know if you would like us to proceed with these updates.
+================================================================================

@@ -523,6 +523,8 @@ const Hero = () => {
  <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
  <input
  ref={airportInputRef}
+ id="airport-address-input"
+ aria-label="Airport locality address"
  type="text"
  name="gorido_airport_locality_address"
  value={airportAddress}
@@ -598,6 +600,8 @@ const Hero = () => {
  <MapPin className="w-4 h-4 text-[#1D61F2] shrink-0" />
  <input
  ref={pickupInputRef}
+ id="pickup-city-input"
+ aria-label="Pickup city or location"
  type="text"
  name="gorido_pickup_city"
  value={pickupLocation}
@@ -635,6 +639,8 @@ const Hero = () => {
  <>
  <Clock className="w-4 h-4 text-amber-600 shrink-0" />
  <select
+ id="hourly-package-select"
+ aria-label="Select hourly rental package"
  value={hourlyPackage}
  onChange={(e) => setHourlyPackage(e.target.value)}
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none cursor-pointer appearance-none pr-6"
@@ -650,6 +656,8 @@ const Hero = () => {
  <MapPin className="w-4 h-4 text-[#1D61F2] shrink-0" />
  <input
  ref={dropInputRef}
+ id="destination-city-input"
+ aria-label="Destination city or location"
  type="text"
  name="gorido_drop_city"
  value={dropLocation}
@@ -719,6 +727,8 @@ const Hero = () => {
 
  <button
  type="submit"
+ id="hero-search-cabs-btn"
+ aria-label="Search available cabs with driver"
  form="hero-booking-form"
  className="w-full sm:w-auto px-8 py-3.5 bg-[#1D61F2] hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl font-bold shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
  >
