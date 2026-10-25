@@ -75,8 +75,20 @@ const Hero = () => {
  const autoDropRef = useRef(null);
  const autoAirportRef = useRef(null);
  const heroVideoRef = useRef(null);
+ const [loadDesktopVideo, setLoadDesktopVideo] = useState(false);
 
  const todayStr = new Date().toISOString().split('T')[0];
+
+ // Defer desktop ambient video mount to idle/scroll, zero cost on mobile
+ useEffect(() => {
+   if (typeof window === 'undefined' || window.innerWidth < 1024) return;
+   const enableVideo = () => setLoadDesktopVideo(true);
+   if ('requestIdleCallback' in window) {
+     window.requestIdleCallback(enableVideo, { timeout: 3500 });
+   } else {
+     setTimeout(enableVideo, 2500);
+   }
+ }, []);
 
  // Pause background video when scrolled offscreen to conserve GPU and eliminate scroll lag
  useEffect(() => {
@@ -96,7 +108,7 @@ const Hero = () => {
 
    observer.observe(video);
    return () => observer.disconnect();
- }, []);
+ }, [loadDesktopVideo]);
 
  // Google Maps Places Autocomplete Integration with Safe Cleanup
  useEffect(() => {
@@ -176,21 +188,38 @@ const Hero = () => {
    if (window.google?.maps?.places) {
      initPlaces();
    } else {
-     loadGoogleMaps().then(() => initPlaces()).catch(() => {});
-     let count = 0;
-     timer = setInterval(() => {
-       count++;
-       if (window.google?.maps?.places) {
-         clearInterval(timer);
-         initPlaces();
-       } else if (count >= 10) {
-         clearInterval(timer);
-       }
-     }, 500);
+     let observer = null;
+     const triggerLoad = () => {
+       loadGoogleMaps().then(() => initPlaces()).catch(() => {});
+       if (observer) observer.disconnect();
+     };
+
+     const heroEl = document.getElementById("hero");
+     if (heroEl && "IntersectionObserver" in window) {
+       observer = new IntersectionObserver(
+         ([entry]) => {
+           if (entry.isIntersecting) {
+             triggerLoad();
+           }
+         },
+         { rootMargin: "300px 0px" }
+       );
+       observer.observe(heroEl);
+     } else {
+       const fallbackTimer = setTimeout(triggerLoad, 4000);
+       return () => {
+         clearTimeout(fallbackTimer);
+         cleanupAutocomplete();
+       };
+     }
+
+     return () => {
+       if (observer) observer.disconnect();
+       cleanupAutocomplete();
+     };
    }
 
    return () => {
-     if (timer) clearInterval(timer);
      cleanupAutocomplete();
    };
  }, [activeTab]);
@@ -321,25 +350,27 @@ const Hero = () => {
  <span id="booking-widget" className="block scroll-mt-16 sm:scroll-mt-20 pointer-events-none opacity-0" aria-hidden="true" />
  {/* Hero Background Media: Lightweight image on mobile, ambient video on desktop */}
  <div className="absolute top-0 right-0 w-full lg:w-[60%] xl:w-[56%] h-[360px] sm:h-[440px] lg:h-[500px] pointer-events-none select-none z-0 overflow-hidden">
-  <video
-    ref={heroVideoRef}
-    autoPlay
-    loop
-    muted
-    playsInline
-    preload="none"
-    poster={assets.hero_car_banner}
-    className="hidden lg:block w-full h-full object-cover object-center lg:object-right-center opacity-80 lg:opacity-95 will-change-transform"
-  >
-    <source src={getCloudinaryUrl('/videos/hero_background.mp4')} type="video/mp4" />
-  </video>
-  <img
-    src={assets.hero_car_banner}
-    alt="GoRido Premium Cabs"
-    className="w-full h-full object-cover object-center opacity-40 sm:opacity-75 lg:hidden will-change-transform"
-    fetchPriority="high"
-    loading="eager"
-  />
+   {loadDesktopVideo && (
+     <video
+       ref={heroVideoRef}
+       autoPlay
+       loop
+       muted
+       playsInline
+       preload="none"
+       poster={assets.hero_car_banner}
+       className="hidden lg:block w-full h-full object-cover object-center lg:object-right-center opacity-80 lg:opacity-95 will-change-transform"
+     >
+       <source src="https://res.cloudinary.com/cke76pe7/video/upload/q_auto:low,w_720,vc_auto/v1789305191/gorido/videos/hero_background.mp4" type="video/mp4" />
+     </video>
+   )}
+   <img
+     src={assets.hero_car_banner}
+     alt="GoRido Premium Cabs"
+     className="w-full h-full object-cover object-center opacity-40 sm:opacity-75 lg:hidden will-change-transform"
+     fetchPriority="low"
+     loading="lazy"
+   />
  <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 via-25% to-transparent hidden lg:block" />
  <div className="absolute inset-0 bg-gradient-to-b from-white via-white/90 to-white lg:hidden" />
  <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent" />

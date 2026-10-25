@@ -79,21 +79,25 @@ export function initAnalytics() {
     }
   };
 
-  if (isMobile) {
-    const triggerAnalytics = () => {
-      loadScripts();
-      window.removeEventListener('scroll', triggerAnalytics);
-      window.removeEventListener('touchstart', triggerAnalytics);
-    };
-    window.addEventListener('scroll', triggerAnalytics, { passive: true, once: true });
-    window.addEventListener('touchstart', triggerAnalytics, { passive: true, once: true });
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => loadScripts(), { timeout: 3000 });
-    } else {
-      setTimeout(() => loadScripts(), 3000);
-    }
-  } else {
+  const triggerAnalytics = () => {
     loadScripts();
+    window.removeEventListener('scroll', triggerAnalytics);
+    window.removeEventListener('touchstart', triggerAnalytics);
+    window.removeEventListener('mousemove', triggerAnalytics);
+    window.removeEventListener('keydown', triggerAnalytics);
+    window.removeEventListener('click', triggerAnalytics);
+  };
+
+  window.addEventListener('scroll', triggerAnalytics, { passive: true, once: true });
+  window.addEventListener('touchstart', triggerAnalytics, { passive: true, once: true });
+  window.addEventListener('mousemove', triggerAnalytics, { passive: true, once: true });
+  window.addEventListener('keydown', triggerAnalytics, { passive: true, once: true });
+  window.addEventListener('click', triggerAnalytics, { passive: true, once: true });
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => triggerAnalytics(), { timeout: 7000 });
+  } else {
+    setTimeout(() => triggerAnalytics(), 7000);
   }
 }
 

@@ -137,9 +137,10 @@ AddType text/plain .txt
 AddType text/markdown .md
 
 <IfModule mod_headers.c>
-  <FilesMatch "(ai-catalog\.json|fares\.json|llms\.txt|llms-full\.txt)$">
+  <FilesMatch "(ai-catalog\.json|ai-plugin\.json|fares\.json|llms\.txt|llms-full\.txt)$">
     Header set Access-Control-Allow-Origin "*"
     Header set Access-Control-Allow-Methods "GET, OPTIONS"
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
 </IfModule>
 

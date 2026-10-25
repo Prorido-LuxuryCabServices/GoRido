@@ -220,7 +220,7 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
   const currentSrc = load
     ? (isDesktop ? chapter.image : (chapter.mobileImage || chapter.image))
     : undefined;
-  const currentSrcSet = load && chapter.mobileImage
+  const currentSrcSet = load && isDesktop && chapter.mobileImage
     ? `${chapter.mobileImage} 640w, ${chapter.image} 1920w`
     : undefined;
 
@@ -827,6 +827,18 @@ export default function StoryScroller() {
   // Start loading every scene and the car well before the story reaches the screen: the layers
   // are clipped or parked off-screen until their moment, so native lazy-loading would start too late
   const near = useInViewport(trackRef, { rootMargin: '1500px 0px', once: true });
+  const [scrolledOrIdle, setScrolledOrIdle] = useState(false);
+  useEffect(() => {
+    const handleScrollOrIdle = () => setScrolledOrIdle(true);
+    window.addEventListener('scroll', handleScrollOrIdle, { passive: true, once: true });
+    window.addEventListener('touchstart', handleScrollOrIdle, { passive: true, once: true });
+    const timer = setTimeout(handleScrollOrIdle, 4000);
+    return () => {
+      window.removeEventListener('scroll', handleScrollOrIdle);
+      window.removeEventListener('touchstart', handleScrollOrIdle);
+      clearTimeout(timer);
+    };
+  }, []);
   const smooth = useSpring(progress, { stiffness: 140, damping: 30, mass: 0.6, restDelta: 0.00005 });
   const p = reduce ? progress : smooth;
 
@@ -958,7 +970,7 @@ export default function StoryScroller() {
                   carW={carW}
                   reduce={reduce}
                   isDesktop={isDesktop}
-                  load={near}
+                  load={k === 0 ? near : (near && scrolledOrIdle)}
                 />
               ))}
             </div>

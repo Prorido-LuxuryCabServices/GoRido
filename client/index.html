@@ -33,10 +33,16 @@
     <!-- Google Search Console Verification (Replace with your token from GSC or VITE_GOOGLE_SITE_VERIFICATION) -->
     <meta name="google-site-verification" content="%VITE_GOOGLE_SITE_VERIFICATION%" />
 
+    <!-- Agentic AI Discovery & ARD Specification -->
+    <link rel="alternate" type="text/plain" href="https://gorido.in/llms.txt" title="LLM Context Summary" />
+    <link rel="alternate" type="text/plain" href="https://gorido.in/llms-full.txt" title="Full LLM Grounding Knowledge" />
+    <link rel="ai-catalog" type="application/json" href="https://gorido.in/.well-known/ai-catalog.json" />
+    <link rel="service-catalog" type="application/json" href="https://gorido.in/ai-catalog.json" />
+
     <!-- Preconnect & DNS-Prefetch for Speed -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://maps.googleapis.com" />
+    <link rel="dns-prefetch" href="https://maps.googleapis.com" />
     <!-- Preload StoryScroller LCP Image (Mobile: 46KB vs Desktop: 310KB) -->
     <link rel="preload" as="image" type="image/webp" href="/story-journey/step1-arrival-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
     <link rel="preload" as="image" type="image/webp" href="/story-journey/step1-arrival.webp" media="(min-width: 768px)" fetchpriority="high" />

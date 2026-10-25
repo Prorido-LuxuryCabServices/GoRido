@@ -1,40 +1,61 @@
 {
-  "schema_version": "v1",
-  "name_for_model": "gorido_cabs",
-  "name_for_human": "GoRido Premium Cabs",
-  "description_for_model": "GoRido is an Indian chauffeur-driven commercial cab service specializing in intercity outstation cabs, airport transfers, and hourly rentals across 100+ Indian cities. Per-km billing, transparent rate cards, and verified commercial chauffeurs.",
-  "description_for_human": "Book outstation cabs, airport taxi, and hourly car rental with verified driver across India.",
-  "auth": {
-    "type": "none"
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "GoRido Premium Cabs",
+    "identifier": "did:web:gorido.in",
+    "documentationUrl": "https://gorido.in/llms-full.txt",
+    "logoUrl": "https://gorido.in/favicon.svg"
   },
-  "api": {
-    "type": "openapi",
-    "url": "https://gorido.in/fares.json",
-    "is_user_authenticated": false
-  },
-  "logo_url": "https://gorido.in/favicon.svg",
-  "contact_email": "support@gorido.in",
-  "legal_info_url": "https://gorido.in/terms-of-service",
-  "catalog": {
-    "provider": "GoRido Premium Cabs",
-    "country": "IN",
-    "currency": "INR",
-    "endpoints": [
-      {
-        "name": "Live Fares API",
-        "url": "https://gorido.in/fares.json",
-        "description": "Machine-readable vehicle categories, per-km rates, luggage and seating capacities, and driver allowances."
-      },
-      {
-        "name": "Full LLM Knowledge Specification",
-        "url": "https://gorido.in/llms-full.txt",
-        "description": "Comprehensive markdown documentation of tariffs, 24 intercity route pairs, and service policies."
-      },
-      {
-        "name": "Direct Booking Engine",
-        "url": "https://gorido.in/booking",
-        "description": "Instant route lookup and vehicle booking with verified driver."
-      }
-    ]
-  }
+  "entries": [
+    {
+      "identifier": "urn:air:gorido.in:fleet:live-tariffs",
+      "displayName": "GoRido Fleet Tariffs & Per-Km Rate Card",
+      "type": "application/json",
+      "url": "https://gorido.in/fares.json",
+      "description": "Machine-readable live vehicle tariffs, per-kilometer rates, passenger and luggage capacities, and driver allowances for 100+ Indian cities.",
+      "tags": [
+        "car-rental",
+        "outstation-cabs",
+        "airport-transfers",
+        "driver-cabs",
+        "india"
+      ],
+      "capabilities": [
+        "CabFareCalculation",
+        "FleetLookup",
+        "DriverRental"
+      ],
+      "representativeQueries": [
+        "Delhi to Agra cab fare sedan and ertiga",
+        "Bangalore airport taxi flat rates",
+        "Outstation car rental with driver per km rate"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-10-25T12:00:00Z"
+    },
+    {
+      "identifier": "urn:air:gorido.in:knowledge:llms-txt",
+      "displayName": "GoRido Autonomous LLM Context Specification",
+      "type": "text/markdown",
+      "url": "https://gorido.in/llms-full.txt",
+      "description": "Comprehensive llms.txt markdown knowledge base with 24 intercity route pairs, toll rules, nighttime driver allowance guidelines, and booking terms.",
+      "tags": [
+        "llms-txt",
+        "knowledge-base",
+        "grounding",
+        "routes"
+      ],
+      "capabilities": [
+        "RouteKnowledge",
+        "ServicePolicies",
+        "BookingTerms"
+      ],
+      "representativeQueries": [
+        "GoRido outstation cab policies and night allowance",
+        "Mumbai to Pune round trip one way cab distance pricing"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-10-25T12:00:00Z"
+    }
+  ]
 }

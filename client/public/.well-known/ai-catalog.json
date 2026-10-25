@@ -1,0 +1,61 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "GoRido Premium Cabs",
+    "identifier": "did:web:gorido.in",
+    "documentationUrl": "https://gorido.in/llms-full.txt",
+    "logoUrl": "https://gorido.in/favicon.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:gorido.in:fleet:live-tariffs",
+      "displayName": "GoRido Fleet Tariffs & Per-Km Rate Card",
+      "type": "application/json",
+      "url": "https://gorido.in/fares.json",
+      "description": "Machine-readable live vehicle tariffs, per-kilometer rates, passenger and luggage capacities, and driver allowances for 100+ Indian cities.",
+      "tags": [
+        "car-rental",
+        "outstation-cabs",
+        "airport-transfers",
+        "driver-cabs",
+        "india"
+      ],
+      "capabilities": [
+        "CabFareCalculation",
+        "FleetLookup",
+        "DriverRental"
+      ],
+      "representativeQueries": [
+        "Delhi to Agra cab fare sedan and ertiga",
+        "Bangalore airport taxi flat rates",
+        "Outstation car rental with driver per km rate"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-10-25T12:00:00Z"
+    },
+    {
+      "identifier": "urn:air:gorido.in:knowledge:llms-txt",
+      "displayName": "GoRido Autonomous LLM Context Specification",
+      "type": "text/markdown",
+      "url": "https://gorido.in/llms-full.txt",
+      "description": "Comprehensive llms.txt markdown knowledge base with 24 intercity route pairs, toll rules, nighttime driver allowance guidelines, and booking terms.",
+      "tags": [
+        "llms-txt",
+        "knowledge-base",
+        "grounding",
+        "routes"
+      ],
+      "capabilities": [
+        "RouteKnowledge",
+        "ServicePolicies",
+        "BookingTerms"
+      ],
+      "representativeQueries": [
+        "GoRido outstation cab policies and night allowance",
+        "Mumbai to Pune round trip one way cab distance pricing"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-10-25T12:00:00Z"
+    }
+  ]
+}

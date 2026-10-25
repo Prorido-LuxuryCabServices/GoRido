@@ -80,10 +80,5 @@ if (typeof window !== 'undefined') {
   window.addEventListener('keydown', triggerPassiveLoad, { passive: true, once: true });
   window.addEventListener('focusin', triggerPassiveLoad, { passive: true, once: true });
 
-  // Fallback to idle callback after 3.5 seconds to guarantee availability
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(() => loadGoogleMaps().catch(() => {}), { timeout: 3500 });
-  } else {
-    setTimeout(() => loadGoogleMaps().catch(() => {}), 3500);
-  }
+  // Listeners above will prewarm Google Maps as soon as user interacts or focuses
 }
