@@ -39,10 +39,14 @@ export default defineConfig({
               return 'vendor-utils';
             }
           }
-          if (id.includes('/data/airportsData') || id.includes('\\data\\airportsData') || 
-              id.includes('/data/citiesData') || id.includes('\\data\\citiesData') || 
-              id.includes('/data/cloudinaryAssets') || id.includes('\\data\\cloudinaryAssets')) {
-            return 'data-locations';
+          if (id.includes('/data/airportsData') || id.includes('\\data\\airportsData')) {
+            return 'data-airports';
+          }
+          if (id.includes('/data/citiesData') || id.includes('\\data\\citiesData')) {
+            return 'data-cities';
+          }
+          if (id.includes('/data/cloudinaryAssets') || id.includes('\\data\\cloudinaryAssets')) {
+            return 'data-cloudinary';
           }
         }
       }

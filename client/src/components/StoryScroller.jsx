@@ -224,8 +224,6 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
       <MotionDiv className="absolute inset-0 will-change-transform" style={{ x: innerX }}>
         <MotionImg
           src={currentSrc}
-          srcSet={currentSrcSet}
-          sizes="(max-width: 768px) 100vw, 100vw"
           fetchPriority={k === 0 ? 'high' : undefined}
           alt=""
           decoding="async"
