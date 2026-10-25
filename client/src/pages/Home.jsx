@@ -22,6 +22,38 @@ const SectionSkeleton = ({ height = "min-h-[240px]" }) => (
   <div className={`w-full ${height} flex items-center justify-center opacity-0 pointer-events-none`} aria-hidden="true" />
 );
 
+const LazySection = ({ children, height = "min-h-[260px]", id = undefined, className = "" }) => {
+  const [shouldRender, setShouldRender] = React.useState(false);
+  const containerRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (!containerRef.current || shouldRender) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldRender(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [shouldRender]);
+
+  return (
+    <div id={id} ref={containerRef} className={`content-auto ${className}`}>
+      {shouldRender ? (
+        <Suspense fallback={<SectionSkeleton height={height} />}>
+          {children}
+        </Suspense>
+      ) : (
+        <SectionSkeleton height={height} />
+      )}
+    </div>
+  );
+};
+
 const Home = () => {
  const { currency } = useAppContext();
 
@@ -94,32 +126,24 @@ const Home = () => {
  <LiveOfferStrip />
 
  {/* Featured Fleet Catalog - Moved UP for instant vehicle discovery */}
- <div className="content-auto">
-   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
-    <FeaturedSection />
-  </Suspense>
- </div>
+ <LazySection height="min-h-[260px]">
+   <FeaturedSection />
+ </LazySection>
 
  {/* Popular Ways to Ride with GoRido: the services, each linking to its own page */}
- <div className="content-auto">
-   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
-    <ServiceCards />
-  </Suspense>
- </div>
+ <LazySection height="min-h-[260px]">
+   <ServiceCards />
+ </LazySection>
 
  {/* Trust & Security, Moving Brands Marquee, and Why GoRido */}
- <div className="content-auto">
-   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
-    <HomeTrustFeatures />
-  </Suspense>
- </div>
+ <LazySection height="min-h-[260px]">
+   <HomeTrustFeatures />
+ </LazySection>
 
  {/* The 8 fleet segments, economy first and luxury last */}
- <div className="content-auto">
-   <Suspense fallback={<SectionSkeleton height="min-h-[260px]" />}>
-    <FleetSegmentsShowcase />
-  </Suspense>
- </div>
+ <LazySection height="min-h-[260px]">
+   <FleetSegmentsShowcase />
+ </LazySection>
 
  {/* Transparent Pricing Engine Section */}
  <section id="pricing" className="relative scroll-mt-28 py-12 lg:py-16 overflow-hidden bg-gradient-to-b from-slate-50/70 via-blue-50/20 to-white border-y border-slate-100 ">
@@ -404,25 +428,19 @@ const Home = () => {
 
 
  {/* Popular routes and airports: the section the client liked (no rates here) */}
- <div className="content-auto">
-   <Suspense fallback={<SectionSkeleton height="min-h-[240px]" />}>
-    <PopularRoutesAirports />
-  </Suspense>
- </div>
+ <LazySection height="min-h-[240px]">
+   <PopularRoutesAirports />
+ </LazySection>
 
  {/* Customer stories: the human angle the client liked */}
- <div id="testimonials" className="scroll-mt-24 content-auto">
- <Suspense fallback={<SectionSkeleton height="min-h-[240px]" />}>
-    <Testimonial />
-  </Suspense>
- </div>
+ <LazySection id="testimonials" className="scroll-mt-24" height="min-h-[240px]">
+   <Testimonial />
+ </LazySection>
 
  {/* Frequently Asked Questions */}
- <div id="faq" className="scroll-mt-24 content-auto">
- <Suspense fallback={<SectionSkeleton height="min-h-[240px]" />}>
-    <HomeFaqSection />
-  </Suspense>
- </div>
+ <LazySection id="faq" className="scroll-mt-24" height="min-h-[240px]">
+   <HomeFaqSection />
+ </LazySection>
  </main>
  );
 };

@@ -817,21 +817,23 @@ export default function StoryScroller() {
     enabled: !reduce,
   });
 
-  // Start loading every scene and the car well before the story reaches the screen: the layers
-  // are clipped or parked off-screen until their moment, so native lazy-loading would start too late
-  const near = useInViewport(trackRef, { rootMargin: '1500px 0px', once: true });
-  const [scrolledOrIdle, setScrolledOrIdle] = useState(false);
+  // Progressive scene loading: Chapter 0 (arrival, LCP) loads instantly.
+  // Chapters 1, 2, 3 and the car cutout load progressively on user scroll or chapter selection.
+  const [userInteracted, setUserInteracted] = useState(false);
+  const [maxProgress, setMaxProgress] = useState(0);
+
   useEffect(() => {
-    const handleScrollOrIdle = () => setScrolledOrIdle(true);
-    window.addEventListener('scroll', handleScrollOrIdle, { passive: true, once: true });
-    window.addEventListener('touchstart', handleScrollOrIdle, { passive: true, once: true });
-    const timer = setTimeout(handleScrollOrIdle, 4000);
+    const handleInteraction = () => setUserInteracted(true);
+    window.addEventListener('scroll', handleInteraction, { passive: true, once: true });
+    window.addEventListener('touchstart', handleInteraction, { passive: true, once: true });
+    window.addEventListener('wheel', handleInteraction, { passive: true, once: true });
     return () => {
-      window.removeEventListener('scroll', handleScrollOrIdle);
-      window.removeEventListener('touchstart', handleScrollOrIdle);
-      clearTimeout(timer);
+      window.removeEventListener('scroll', handleInteraction);
+      window.removeEventListener('touchstart', handleInteraction);
+      window.removeEventListener('wheel', handleInteraction);
     };
   }, []);
+
   const smooth = useSpring(progress, { stiffness: 140, damping: 30, mass: 0.6, restDelta: 0.00005 });
   const p = reduce ? progress : smooth;
 
@@ -839,6 +841,10 @@ export default function StoryScroller() {
   const [panelBeat, setPanelBeat] = useState(-1);
   const [tab, setTab] = useState(-1); // which chapter the nav highlights
   useMotionValueEvent(p, 'change', (v) => {
+    if (v > 0.005) {
+      setUserInteracted(true);
+      setMaxProgress((prev) => (v > prev ? v : prev));
+    }
     const nextBeat = beatAt(v);
     const nextPanel = beatAt(v, PANEL_WINDOWS);
     const nextTab = v < TL.intro[1] ? -1 : v >= OUTRO_AT ? CHAPTERS.length : chapterAt(v);
@@ -901,6 +907,8 @@ export default function StoryScroller() {
 
   const jumpToChapter = useCallback(
     (i) => {
+      setUserInteracted(true);
+      setMaxProgress(Math.max(0.6, i * 0.3));
       const [a, b] = TL.chapters[i];
       scrollToProgress(a + (b - a) * 0.3);
     },
@@ -953,19 +961,28 @@ export default function StoryScroller() {
           <MotionDiv className="absolute inset-0 overflow-hidden bg-[#0B132B]" style={{ clipPath }}>
             {/* Scenes */}
             <div aria-hidden="true" className="absolute inset-0">
-              {CHAPTERS.map((chapter, k) => (
-                <Scene
-                  key={chapter.step}
-                  chapter={chapter}
-                  k={k}
-                  p={p}
-                  stageW={stageW}
-                  carW={carW}
-                  reduce={reduce}
-                  isDesktop={isDesktop}
-                  load={k === 0 ? true : (near && scrolledOrIdle)}
-                />
-              ))}
+              {CHAPTERS.map((chapter, k) => {
+                const shouldLoad =
+                  k === 0 ||
+                  (userInteracted && (
+                    (k === 1 && (maxProgress > 0.02 || tab >= 0)) ||
+                    (k === 2 && (maxProgress > 0.18 || tab >= 1)) ||
+                    (k === 3 && (maxProgress > 0.40 || tab >= 2))
+                  ));
+                return (
+                  <Scene
+                    key={chapter.step}
+                    chapter={chapter}
+                    k={k}
+                    p={p}
+                    stageW={stageW}
+                    carW={carW}
+                    reduce={reduce}
+                    isDesktop={isDesktop}
+                    load={shouldLoad}
+                  />
+                );
+              })}
             </div>
 
             {/* Grade: readability gradients, vignette, dim, grain */}
@@ -981,7 +998,7 @@ export default function StoryScroller() {
               />
             </div>
 
-            {!reduce && <DriveCar p={p} stageW={stageW} carW={carW} carRef={carRef} speed={speed} load={near} />}
+            {!reduce && <DriveCar p={p} stageW={stageW} carW={carW} carRef={carRef} speed={speed} load={userInteracted && maxProgress > 0.02} />}
 
             <Ruler p={p} />
 
