@@ -224,6 +224,8 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
       <MotionDiv className="absolute inset-0 will-change-transform" style={{ x: innerX }}>
         <MotionImg
           src={currentSrc}
+          width={isDesktop ? 1920 : 800}
+          height={isDesktop ? 1080 : 1200}
           fetchPriority={k === 0 ? 'high' : undefined}
           alt=""
           decoding="async"
@@ -283,11 +285,13 @@ function DriveCar({ p, stageW, carW, carRef, speed, load }) {
       <div className="absolute left-0 top-[28%] h-[18%] w-[9%] rounded-full bg-[#FF3B3B]/60 blur-[10px]" />
       {/* ground shadow */}
       <div className="absolute -bottom-[4%] left-[3%] right-[3%] h-[16%] rounded-[50%] bg-black/70 blur-[8px]" />
-      <img src={load ? CAR.body : undefined} alt="" decoding="async" draggable={false} className="absolute inset-0 h-full w-full select-none" />
+      <img src={load ? CAR.body : undefined} width="799" height="288" alt="" decoding="async" draggable={false} className="absolute inset-0 h-full w-full select-none" />
       {CAR.rims.map((rim) => (
         <MotionImg
           key={rim.src}
           src={load ? rim.src : undefined}
+          width="100"
+          height="100"
           alt=""
           decoding="async"
           draggable={false}
