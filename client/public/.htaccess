@@ -184,7 +184,7 @@ AddType text/markdown .md
 
 <IfModule mod_headers.c>
   # Hashed assets in /assets/ are immutable
-  <FilesMatch "\.(js|css|webp|png|jpe?g|svg|woff2?)$">
+  <FilesMatch "\.(js|css|webp|png|jpe?g|svg|woff2?|json)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
