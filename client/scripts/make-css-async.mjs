@@ -24,8 +24,12 @@ if (match) {
 const scopedShellCss = `
   <style id="ssr-shell-css">
     body{margin:0;background-color:#0B132B;color:#fff;font-family:system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-    #ssr-shell-header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid rgba(191,219,254,0.6);background:linear-gradient(to right,rgba(238,244,255,0.95),rgba(248,250,252,0.95),rgba(238,244,255,0.95))}
-    #ssr-shell-hero{position:relative;background-color:#0B132B;min-height:90vh}
+    #ssr-shell-header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid rgba(191,219,254,0.6);background:linear-gradient(to right,rgba(238,244,255,0.95),rgba(248,250,252,0.95),rgba(238,244,255,0.95));padding:10px 16px;height:56px;box-sizing:border-box}
+    #ssr-shell-header img{height:36px;width:auto}
+    #ssr-shell-hero{position:relative;background-color:#0B132B;min-height:90vh;display:flex;align-items:center;overflow:hidden;box-sizing:border-box}
+    #ssr-shell-hero img.ssr-hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.85;z-index:0}
+    #ssr-shell-hero .ssr-hero-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to top,#0B132B,rgba(11,19,43,0.5),transparent);z-index:1}
+    #ssr-shell-hero .ssr-hero-content{position:relative;z-index:2;max-width:64rem;margin:0 auto;padding:4rem 1.5rem}
   </style>`;
 
 if (!html.includes('id="ssr-shell-css"')) {
