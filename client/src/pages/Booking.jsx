@@ -422,8 +422,12 @@ const Booking = () => {
   const [selectedPackage, setSelectedPackage] = useState(matchedPkg);
 
   const todayStr = new Date().toISOString().split('T')[0];
+  const tomorrowStr = new Date(Date.now() + 86400000).toISOString().split('T')[0];
   const [pickupDate, setPickupDate] = useState(searchParams.get('pickupDate') || searchParams.get('date') || todayStr);
-  const [returnDate, setReturnDate] = useState(searchParams.get('returnDate') || todayStr);
+  const [returnDate, setReturnDate] = useState(
+    searchParams.get('returnDate') ||
+    (serviceType === 'outstation_roundtrip' ? tomorrowStr : todayStr)
+  );
   const [pickupTime, setPickupTime] = useState(searchParams.get('pickupTime') || searchParams.get('time') || '10:00 AM');
   const [dropTime, setDropTime] = useState(searchParams.get('dropTime') || '08:00 PM');
   const hasConsumedInitialTierRef = useRef(false);
@@ -585,10 +589,7 @@ const Booking = () => {
       const rawOneWayKm = estimatedDistance || 0;
       const roadTripKm = rawOneWayKm * 2;
       const totalKmWithGarage = roadTripKm + 30; // Standard 30 km operational garage-to-garage travel
-      const pDate = new Date(pickupDate || todayStr);
-      const rDate = new Date(returnDate || pickupDate || todayStr);
-      const diffMs = rDate.getTime() - pDate.getTime();
-      const days = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      const days = totalTripDays;
       const dailyIncludedKm = car.outstation_included_km || 300;
       const minChargedKm = days * dailyIncludedKm;
       const billableKm = Math.max(totalKmWithGarage, minChargedKm);
@@ -626,7 +627,7 @@ const Booking = () => {
       return withGst(car.city_full_day_price || 5400);
     }
     return car.pricePerDay || car.city_full_day_price || 4999;
-  }, [serviceType, estimatedDistance, pickupDate, returnDate, todayStr, pickupTime, dropTime, selectedPackage?.hours]);
+  }, [serviceType, estimatedDistance, totalTripDays, pickupDate, returnDate, todayStr, pickupTime, dropTime, selectedPackage?.hours]);
 
   // Canonical 8 GoRido Segments Definition with Dynamic Lowest-Price Resolution
   const vehicleTiers = useMemo(() => {
@@ -1185,8 +1186,12 @@ const Booking = () => {
 
     if ((serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (!pickupAddress || !pickupAddress.trim())) {
       toast.error('Please enter your exact pickup address / landmark for driver pickup');
-      setIsEditingRoute(true);
-      setTimeout(() => pickupAddressInputRef.current?.focus(), 150);
+      if (step === 2) {
+        setTimeout(() => step2ContactPickupRef.current?.focus(), 150);
+      } else {
+        setIsEditingRoute(true);
+        setTimeout(() => pickupAddressInputRef.current?.focus(), 150);
+      }
       return;
     }
 
@@ -1373,9 +1378,9 @@ const Booking = () => {
                 {/* Service Type Tabs */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {[
-                    { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', Icon: Icons.Refresh, badge: 'Fixed Per-KM' },
-                    { id: 'airport_transfer', label: 'Airport Transfer', Icon: Icons.Plane, badge: 'Flight Monitored' },
-                    { id: 'local_hourly', label: 'Hourly City Cab', Icon: Icons.Clock, badge: 'Flexible Stops' }
+                    { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', subtitle: 'Chauffeur stays with you', Icon: Icons.Refresh, badge: 'Fixed Per-KM' },
+                    { id: 'airport_transfer', label: 'Airport Transfer', subtitle: '50 km & 2 hrs included', Icon: Icons.Plane, badge: 'Flight Monitored' },
+                    { id: 'local_hourly', label: 'Hourly City Cab', subtitle: 'Flexible multiple stops', Icon: Icons.Clock, badge: 'Flexible Stops' }
                   ].map((tab) => {
                     const isSelected = serviceType === tab.id;
  const IconComp = tab.Icon;
@@ -1412,7 +1417,10 @@ const Booking = () => {
  </span>
  </div>
  </div>
+ <div>
  <div className="font-semibold text-xs sm:text-sm text-slate-800 leading-tight">{tab.label}</div>
+ {tab.subtitle && <div className="text-[10px] text-slate-500 font-normal mt-0.5">{tab.subtitle}</div>}
+ </div>
  </button>
  {activeTooltip === tab.id && (
  <div className="absolute top-full mt-1.5 left-0 right-0 z-20 bg-slate-800 text-white text-[11px] leading-relaxed rounded-xl p-3 shadow-lg">
@@ -1573,7 +1581,7 @@ const Booking = () => {
  {/* OUTSTATION / INTERCITY FORM */}
  {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
  <div className="space-y-3">
- <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
  {/* 1. FROM (PICKUP CITY / ADDRESS) */}
  <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
  <div className="flex items-center justify-between mb-1">
@@ -1607,7 +1615,7 @@ const Booking = () => {
 
  
                   {/* Swap Button (Desktop Centered) */}
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden sm:flex">
+                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex">
                     <button
                       type="button"
                       onClick={handleSwapCities}
@@ -1653,6 +1661,7 @@ const Booking = () => {
                     <div className="flex items-center gap-2">
                       <Icons.Location className="w-4 h-4 text-[#008ba3] shrink-0" />
                       <input
+                        ref={pickupAddressInputRef}
                         type="text"
                         value={pickupAddress}
                         onChange={(e) => setPickupAddress(e.target.value)}
@@ -1663,7 +1672,7 @@ const Booking = () => {
                       />
                       <button
                         type="button"
-                        onClick={() => handleDetectGps(setPickupAddress, null, 'exact-pickup-gps')}
+                        onClick={() => handleDetectGps(setPickupAddress, pickupAddressInputRef, 'exact-pickup-gps')}
                         title="Use current GPS location as pickup address"
                         className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition"
                       >
@@ -1773,8 +1782,36 @@ const Booking = () => {
                     </div>
                   </div>
 
+                  {/* Quick Duration Presets */}
+                  <div className="flex items-center gap-1.5 flex-wrap pt-1 text-xs">
+                    <span className="text-[11px] font-semibold text-slate-500 mr-1">Quick Duration:</span>
+                    {[
+                      { label: "Same Day", days: 1 },
+                      { label: "2 Days (Weekend)", days: 2 },
+                      { label: "3 Days", days: 3 },
+                      { label: "4 Days", days: 4 },
+                      { label: "5 Days", days: 5 },
+                    ].map((preset) => {
+                      const isActive = totalTripDays === preset.days;
+                      return (
+                        <button
+                          key={preset.days}
+                          type="button"
+                          onClick={() => {
+                            const p = new Date(pickupDate || todayStr);
+                            p.setDate(p.getDate() + preset.days - 1);
+                            setReturnDate(p.toISOString().split("T")[0]);
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition border cursor-pointer ${isActive ? "bg-[#008ba3] text-white border-[#008ba3] shadow-xs" : "bg-white text-slate-700 border-slate-200 hover:border-[#008ba3]/60 hover:bg-teal-50/30"}`}
+                        >
+                          {preset.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   {/* Smart Multi-day Route Notice */}
-                  {estimatedDistance > 300 && (!returnDate || returnDate === pickupDate) && (
+                  {((estimatedDistance * 2) > 300 || estimatedDistance > 150) && (!returnDate || returnDate === pickupDate) && (
                     <div className="p-2.5 bg-amber-50 border border-amber-200/80 rounded-xl text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="text-sm">🗓️</span>
@@ -1833,8 +1870,25 @@ const Booking = () => {
  </div>
 
  <div className="pt-2 flex justify-end">
- <button type="button" onClick={() => setIsEditingRoute(false)} className="px-5 py-2 bg-primary hover:bg-primary-dull text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer">
- Apply & See Updated Cabs ➔
+ <button
+ type="button"
+ onClick={() => {
+ if (!fromCity?.trim()) {
+ toast.error('Please enter pickup city');
+ fromCityInputRef.current?.focus();
+ return;
+ }
+ if (serviceType.startsWith('outstation') && !toCity?.trim()) {
+ toast.error('Please enter destination city');
+ toCityInputRef.current?.focus();
+ return;
+ }
+ setIsEditingRoute(false);
+ }}
+ className="px-5 py-2.5 bg-[#008ba3] hover:bg-[#007489] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5"
+ >
+ <span>Apply & See Updated Cabs</span>
+ <Icons.ArrowRight className="w-3.5 h-3.5 text-white" />
  </button>
  </div>
  </div>
@@ -3006,8 +3060,24 @@ const Booking = () => {
                   </div>
                 </div>
 
+                                {/* Trust & Guarantee Badges */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 pb-1">
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 text-[11px] font-medium">
+                    <Icons.Shield className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span><strong>No Surge Guarantee:</strong> Rate locked upfront</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 text-[11px] font-medium">
+                    <Icons.Clock className="w-4 h-4 text-blue-600 shrink-0" />
+                    <span><strong>Free Reschedule:</strong> Up to 12h before pickup</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 text-[11px] font-medium">
+                    <Icons.WhatsApp className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span><strong>Chauffeur Dispatch:</strong> Sent 6h prior on WhatsApp</span>
+                  </div>
+                </div>
+
                 {/* Confirm CTA */}
-                <div className="pt-3 space-y-2.5">
+                <div className="pt-2 space-y-2.5">
                   {/* ⚠️ Razorpay ₹5L limit warning for full payment on high-value trips */}
                   {paymentPlan === 'full' && getFinalPrice() > 500000 && (
                     <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-start gap-2.5">
