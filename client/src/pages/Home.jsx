@@ -109,7 +109,7 @@ const Home = () => {
  };
 
  return (
- <main className="overflow-x-clip">
+ <main className="overflow-x-clip bg-white">
  <SEO
  title="GoRido Premium Cabs | Book Outstation Cabs, Airport Taxi & Car Rental with Driver"
  description="Book outstation cabs from ₹18/km, airport taxi and hourly car rental with a verified driver. Serving across India in 100+ cities with a transparent fare before you pay."

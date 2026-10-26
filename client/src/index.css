@@ -10,13 +10,14 @@
 }
 
 html {
+  background-color: #ffffff !important;
   overflow-x: hidden;
   max-width: 100vw;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--bg-page);
+  background-color: #ffffff !important;
   color: var(--text-main);
   overflow-x: hidden;
   /* clip (not hidden) avoids creating a scroll container, so position: sticky keeps working */

@@ -102,7 +102,7 @@ const ServiceCards = () => {
   return (
     <section
       id="services"
-      className="relative scroll-mt-24 py-14 sm:py-24 overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-[#F0F6FF]/30 border-y border-slate-200/70 transition-colors"
+      className="relative scroll-mt-24 py-14 sm:py-24 overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-[#F0F6FF] border-y border-slate-200/70 transition-colors"
     >
       <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
 
