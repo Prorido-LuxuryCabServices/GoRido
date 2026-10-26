@@ -15,9 +15,9 @@ const match = html.match(cssLinkRegex);
 
 if (match) {
   const cssHref = match[1];
-  const asyncCssTag = `<link rel="preload" as="style" href="${cssHref}">\n    <link rel="stylesheet" href="${cssHref}" media="print" onload="this.media='all'">\n    <noscript><link rel="stylesheet" href="${cssHref}"></noscript>`;
-  html = html.replace(cssLinkRegex, asyncCssTag);
-  console.log(`✅ Converted ${cssHref} to non-blocking async stylesheet!`);
+  const preloadedCssTag = `<link rel="preload" as="style" href="${cssHref}">\n    <link rel="stylesheet" href="${cssHref}">`;
+  html = html.replace(cssLinkRegex, preloadedCssTag);
+  console.log(`✅ Added preload for ${cssHref} with synchronous application!`);
 }
 
 // 2. Add strictly scoped SSR shell styles (NO global utility class overrides)
