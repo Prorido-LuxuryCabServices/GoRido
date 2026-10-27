@@ -95,8 +95,8 @@ export default function QuickLeadCaptureModal() {
 
   return (
     <>
-      {/* Floating Action Trigger Button on Bottom-Right */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2">
+      {/* Floating Action Trigger Button on Bottom-Left (Ask GoRido is on Bottom-Right) */}
+      <div className="fixed bottom-[76px] md:bottom-6 left-3 md:left-6 z-40 flex items-center gap-2">
         <button
           type="button"
           onClick={() => setIsOpen(true)}
