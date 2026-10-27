@@ -1,6 +1,7 @@
 import express from "express";
 import {
     createEnquiry,
+    createQuickLead,
     getEnquiries,
     updateEnquiryStatus,
     generateEstimate,
@@ -20,6 +21,7 @@ const enquiryRouter = express.Router();
 
 // Public: Submit enquiry & customer estimate checkout
 enquiryRouter.post("/create", createEnquiry);
+enquiryRouter.post("/quick-lead", createQuickLead);
 enquiryRouter.get("/estimate/:token", getEstimateByToken);
 enquiryRouter.post("/convert-estimate", convertEstimateToBooking);
 

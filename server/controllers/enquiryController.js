@@ -62,6 +62,59 @@ export const createEnquiry = async (req, res) => {
     }
 };
 
+// Public: Quick Lead Capture (Name & Mobile No.)
+export const createQuickLead = async (req, res) => {
+    try {
+        const { name, phone, tripType, pickupCity, sourcePage } = req.body;
+
+        if (!name || !phone) {
+            return res.json({ success: false, message: "Please provide your name and mobile number" });
+        }
+
+        const nameParts = String(name).trim().split(/\s+/);
+        const firstName = nameParts[0] || "Guest";
+        const lastName = nameParts.slice(1).join(" ") || "";
+
+        const enquiry = await Enquiry.create({
+            firstName,
+            lastName,
+            email: "",
+            phone: String(phone).trim(),
+            subject: `Quick Lead Capture (${tripType || "Trip"})`,
+            message: `Quick Lead from ${pickupCity || "Website"}. Requested callback for ${tripType || "Outstation Round Trip"}.`,
+            serviceType: tripType || "outstation_roundtrip",
+            sourcePage: String(sourcePage || "/").slice(0, 200),
+            source: "website",
+            trip: {
+                pickupLocation: pickupCity || "",
+                serviceType: tripType || "outstation_roundtrip",
+            },
+            activities: [{ type: "created", text: `Quick lead captured: ${name} (${phone}) for ${tripType || "travel"} from ${pickupCity || "Website"}`, by: "Lead Popup" }]
+        });
+
+        syncLead(enquiry);
+
+        sendCustomerEnquiryNotificationEmail({
+            firstName,
+            lastName,
+            email: "leads@gorido.in",
+            phone,
+            subject: `New Quick Lead: ${name} (${phone})`,
+            message: `Lead Name: ${name}\nPhone: ${phone}\nPickup City: ${pickupCity || "Not specified"}\nTrip Type: ${tripType || "Outstation Round Trip"}\nSource: ${sourcePage || "Homepage Popup"}`,
+            serviceType: tripType || "general"
+        }).catch(err => console.error("Async quick lead email notification error:", err.message));
+
+        res.json({
+            success: true,
+            message: "Thank you! Our travel specialist will call or WhatsApp you within 15 minutes.",
+            enquiryId: enquiry._id
+        });
+    } catch (error) {
+        console.error("createQuickLead error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 // Admin: Get all enquiries
 export const getEnquiries = async (req, res) => {
     try {

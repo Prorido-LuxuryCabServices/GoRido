@@ -524,7 +524,7 @@ const MyBookings = () => {
                       ) : booking.status !== 'cancelled' ? (
                         <p className="text-[11px] text-gray-400 italic flex items-center gap-1">
                           <Car size={13} className="text-slate-400 shrink-0" />
-                          <span>Driver details are sent via WhatsApp 6 hours before the trip.</span>
+                          <span>Driver details are sent via WhatsApp 1 hour before the trip.</span>
                         </p>
                       ) : null}
                     </div>

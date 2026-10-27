@@ -327,7 +327,7 @@ const AirportTransferPage = () => {
               </div>
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xs">
                 <BadgeCheck className="w-4 h-4 text-[#1D61F2]" />
-                <span className="text-xs font-medium text-slate-600">Driver details 6 hours prior to the trip</span>
+                <span className="text-xs font-medium text-slate-600">Driver details 1 hr prior to the trip</span>
               </div>
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-2xs">
                 <Receipt className="w-4 h-4 text-[#1D61F2]" />
@@ -634,10 +634,10 @@ const AirportTransferPage = () => {
                   <BadgeCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-2">
-                  Driver details 6 hours prior to the trip
+                  Driver details 1 hr prior to the trip
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  You get the driver's name, mobile number and car number 6 hours before the trip, and the driver helps with your bags.
+                  You get the driver's name, mobile number and car number 1 hour before the trip, and the driver helps with your bags.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#1D61F2] uppercase tracking-wider">
@@ -1078,7 +1078,7 @@ const AirportTransferPage = () => {
             },
             {
               q: "How do I find my driver at the airport?",
-              a: "You get the driver's name, mobile number and car number 6 hours before the trip. Call or message the driver when you reach the pickup point."
+              a: "You get the driver's name, mobile number and car number 1 hour before the trip. Call or message the driver when you reach the pickup point."
             },
             {
               q: "What payment methods and corporate billing channels do you support?",

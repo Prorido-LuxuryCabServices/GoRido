@@ -27,7 +27,7 @@ import { MAP_H, WAYPOINTS, drawMapFrame, pointAt, renderBaseMap } from './story/
 
 const PLACES = ['Pickup · Home, Delhi', 'Yamuna Expressway', 'Agra · Driver waits', 'Back home · Delhi'];
 const NOTES = [
-  '✓ Driver name, mobile & car number sent 6 hours before pickup',
+  '✓ Driver name, mobile & car number sent 1 hour before pickup',
   '✓ AC cabin · steady highway driving · stops when you need',
   '✓ Same car, same driver for the drive back',
   `✓ ₹${SAMPLE_TRIP.perKm}/km × ${SAMPLE_TRIP.km} km + driver + GST · tolls at actuals`,
@@ -579,7 +579,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
             <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 md:px-8 md:pt-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B132B]/60 px-3 py-1.5">
                 <LiveDot />
-                {outro ? 'Trip complete' : 'Live trip'} · {SAMPLE_TRIP.id}
+                {outro ? 'Trip complete' : 'Journey Preview'} · {SAMPLE_TRIP.id}
               </span>
               <span>
                 Trip time{' '}

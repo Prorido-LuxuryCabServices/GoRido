@@ -344,9 +344,9 @@ function TopHud({ p, tab, onJump }) {
       <div className="mt-2.5 flex items-center justify-between gap-4 md:mt-0">
         <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#0B132B]/50 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/85 md:backdrop-blur-md">
           <LiveDot />
-          <span className="hidden sm:inline">{done ? 'Trip complete' : 'Live trip'} · {SAMPLE_TRIP.id}</span>
+          <span className="hidden sm:inline">{done ? 'Trip complete' : 'Journey Preview'} · {SAMPLE_TRIP.id}</span>
           <span className="sm:hidden">
-            {current ? `${current.step}/0${CHAPTERS.length} · ${current.label}` : done ? 'Trip complete' : 'Live trip'}
+            {current ? `${current.step}/0${CHAPTERS.length} · ${current.label}` : done ? 'Trip complete' : 'Journey Preview'}
           </span>
         </span>
 

@@ -59,6 +59,7 @@ const ManageVendors = lazy(() => import('./pages/owner/ManageVendors'));
 // Login modal and chat widget are not needed for the first paint
 const Login = lazy(() => import('./pages/Login'));
 const AIChatBooking = lazy(() => import('./components/AIChatBooking'));
+const QuickLeadCaptureModal = lazy(() => import('./components/QuickLeadCaptureModal'));
 import ScrollToAnchor from './components/ScrollToAnchor';
 import Preloader from './components/Preloader';
 import { Toaster } from 'react-hot-toast';
@@ -232,6 +233,7 @@ const App = () => {
 
           {!isOwnerPath && (
             <Suspense fallback={null}>
+              <QuickLeadCaptureModal />
               <AIChatBooking />
             </Suspense>
           )}

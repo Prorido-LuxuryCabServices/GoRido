@@ -44,7 +44,7 @@ const airportCard = (t, tag) => ({
   luggage: `${t.bags} bags`,
   tag,
   image: FLEET_IMAGE[t.id],
-  features: ['AC car', 'Verified driver', 'Driver details 6 hours prior to the trip'],
+  features: ['AC car', 'Verified driver', 'Driver details 1 hr prior to the trip'],
   priceLabel: 'Airport fare',
   price: inr(t.rate.airport),
   lines: [
@@ -138,7 +138,7 @@ export const servicePageList = [
     ],
     whyChooseUs: [
       { title: "Per-km fare, shown upfront", desc: "Kilometres × rate, driver allowance and GST appear as separate lines before you pay.", icon: "badgePercent" },
-      { title: "Driver details 6 hours prior to the trip", desc: "You get the driver's name, mobile number and car number 6 hours before pickup.", icon: "shieldCheck" },
+      { title: "Driver details 1 hr prior to the trip", desc: "You get the driver's name, mobile number and car number 1 hour before pickup.", icon: "shieldCheck" },
       { title: "Stops when you need them", desc: "Tell the driver where to stop for food or rest. It is your car for the trip.", icon: "coffee" },
       { title: "Help on WhatsApp, 24x7", desc: "Change a pickup time or ask about the bill on WhatsApp, day or night.", icon: "wrench" },
     ],
@@ -205,7 +205,7 @@ export const servicePageList = [
     ],
     faqs: [
       { q: "What if my flight is late?", a: "Share your flight number when you book. The driver plans the pickup around the actual landing time. Waiting beyond the free time is charged per hour at the rate shown in your booking." },
-      { q: "Where do I meet the driver?", a: "You get the driver's name, mobile number and car number 6 hours before pickup. Call or message the driver when you reach the pickup point." },
+      { q: "Where do I meet the driver?", a: "You get the driver's name, mobile number and car number 1 hour before pickup. Call or message the driver when you reach the pickup point." },
       { q: "Are parking and tolls included?", a: "No. Airport parking and tolls are added at actuals and shown as separate lines on your bill." },
       { q: "How many bags fit?", a: "A sedan takes 2 large suitcases and 2 small bags. For 3 or more large suitcases, choose an SUV or Innova Crysta." },
     ],
@@ -259,7 +259,7 @@ export const servicePageList = [
     whyChooseUs: [
       { title: "Stops anywhere in the city", desc: "Office, bank, hospital, market: the car waits at each stop.", icon: "mapPin" },
       { title: "Clear package limits", desc: "Hours and kilometres are stated on the booking, with the rate for anything extra.", icon: "badgeCheck" },
-      { title: "Verified driver", desc: "Driver name, mobile and car number reach you 6 hours before pickup.", icon: "steering" },
+      { title: "Verified driver", desc: "Driver name, mobile and car number reach you 1 hour before pickup.", icon: "steering" },
     ],
     faqs: [
       { q: "Which hourly packages are there?", a: `Up to 8 hrs / 80 km (${inr(SEDAN.h8)}), up to 12 hrs / 120 km (${inr(SEDAN.h12)}) and full day / 300 km (${inr(SEDAN.fullDay)}) for a sedan. Bigger cars cost more; see the fleet cards above.` },
@@ -273,12 +273,12 @@ export const servicePageList = [
     aliases: ["van-rental", "tempo-traveller", "group-travel", "group-van-rental"],
     serviceType: "van_rental",
     bookingType: "outstation_roundtrip",
-    name: "Tempo Traveller & Group Van",
+    name: "Group Travel Van",
     categoryBadge: "Groups of 8 to 18",
     tagline: "One vehicle for the whole family or group",
-    heroTitle: "Tempo Traveller Hire with Driver",
+    heroTitle: "Group Travel Van Hire with Driver",
     heroDescription:
-      `Tempo Travellers and Force Urbania vans for 8 to 18 people. Outstation from ${inr(TEMPO9.rate.perKm)}/km for an 8-seater, or ${inr(TEMPO9.rate.h8)} for up to 8 hrs / 80 km in the city.`,
+      `Tempo Travellers and Force Urbania vans for 8 to 18 Passengers. Outstation from ${inr(TEMPO9.rate.perKm)}/km for an 8-seater, or ${inr(TEMPO9.rate.h8)} for up to 8 hrs / 80 km in the city.`,
     startingPrice: `${inr(TEMPO9.rate.perKm)}/km`,
     pricingUnit: "8-seater · outstation",
     bgPatternType: "van",
@@ -447,7 +447,7 @@ export const servicePageList = [
     bookingType: "outstation_roundtrip",
     name: "Bus & Coach Hire",
     categoryBadge: "Groups of 20 to 54",
-    tagline: "Buses for 20 to 54 people",
+    tagline: "Buses for 20 to 54 Passengers",
     heroTitle: "Bus Hire with Driver",
     heroDescription:
       `For weddings, school and college trips, pilgrimages and office offsites. A 20 to 24 seater costs ${inr(BUS_SMALL.rate.h8)} for up to 8 hrs / 80 km in the city, or ${inr(BUS_SMALL.rate.perKm)}/km on outstation trips.`,
@@ -480,8 +480,8 @@ export const servicePageList = [
       "Drivers experienced on long highway runs",
     ],
     fleet: [
-      groupCard(BUS_SMALL, "20–24 people", charterCoachImg),
-      groupCard(BUS_BIG, "32–54 people", charterCoachImg),
+      groupCard(BUS_SMALL, "20–24 Passengers", charterCoachImg),
+      groupCard(BUS_BIG, "32–54 Passengers", charterCoachImg),
     ],
     whyChooseUs: [
       { title: "One booking for the group", desc: "Move everyone together, with one driver and one bill.", icon: "shieldCheck" },
@@ -500,7 +500,7 @@ export const servicePageList = [
     aliases: ["luxury-fleet", "luxury", "luxury-rental", "luxury-car-rental"],
     serviceType: "luxury",
     bookingType: "local_hourly",
-    name: "Luxury Car with Driver",
+    name: "Luxury Car",
     categoryBadge: "For special occasions",
     tagline: "For the occasional special day",
     heroTitle: "Luxury Car Rental with Driver",
@@ -542,7 +542,7 @@ export const servicePageList = [
     whyChooseUs: [
       { title: "Clear packages", desc: "Same up to 8 hrs, up to 12 hrs and full day packages as the rest of the fleet.", icon: "shieldCheck" },
       { title: "Experienced drivers", desc: "Drivers who handle these cars regularly.", icon: "sparkles" },
-      { title: "Driver details 6 hours prior", desc: "Name, mobile and car number 6 hours before pickup.", icon: "userCheck" },
+      { title: "Driver details 1 hr prior", desc: "Name, mobile and car number 1 hour before pickup.", icon: "userCheck" },
     ],
     faqs: [
       { q: "How are luxury cars priced?", a: `On hourly packages, the same as other cars. A Camry or Fortuner costs ${inr(LUX_CAMRY.rate.h8)} and a Mercedes E-Class or BMW 5 Series ${inr(LUX_ECLASS.rate.h8)} for up to 8 hrs / 80 km.` },

@@ -1,12 +1,36 @@
 // Car-specific selling points shared by the fleet page and the car cards
 
-/** "Toyota VIP Commuter (HYD)" → "Toyota Commuter": no city tags or sales words in car names */
-export const cleanCarName = (car) =>
-  `${car?.brand || ''} ${car?.model || ''}`
-    .replace(/\s*\([A-Z]{3}\)/g, '')
-    .replace(/\bVIP\s+/i, '')
-    .replace(/\s+/g, ' ')
+/** "Toyota VIP Commuter (HYD)" → "Toyota Commuter": no duplicate brand names, city tags or sales words */
+export const cleanCarName = (car) => {
+  if (!car) return '';
+  const brand = (car?.brand || '').trim();
+  let rawModel = (car?.model || car?.name || '').trim();
+
+  // Strip city tags e.g. (HYD), (DEL) and marketing words
+  rawModel = rawModel
+    .replace(/\s*\([A-Z0-9]{3,4}\)/gi, '')
+    .replace(/\bVIP\s+/gi, '')
     .trim();
+
+  // If the model already begins with the brand name (case-insensitive), strip it
+  if (brand && rawModel.toLowerCase().startsWith(brand.toLowerCase())) {
+    rawModel = rawModel.slice(brand.length).trim();
+  }
+
+  // Combine brand and model
+  const rawCombined = `${brand} ${rawModel}`.trim() || car?.name || '';
+
+  // Deduplicate consecutive identical words (e.g. "Swift Swift Dzire" -> "Swift Dzire")
+  const tokens = rawCombined.split(/\s+/).filter(Boolean);
+  const deduped = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (i === 0 || tokens[i].toLowerCase() !== tokens[i - 1].toLowerCase()) {
+      deduped.push(tokens[i]);
+    }
+  }
+
+  return deduped.join(' ');
+};
 
 export const getCarComfortUsp = (car) => {
   if (car.comfortUsp) return car.comfortUsp;
@@ -23,7 +47,7 @@ export const getCarComfortUsp = (car) => {
   if (name.includes('camry')) return 'Quiet hybrid with a roomy back seat';
   if (name.includes('ertiga') || name.includes('carens') || name.includes('rumion')) return 'Seats 6+1 with room for 3 bags';
   if (name.includes('city') || name.includes('ciaz') || name.includes('verna')) return 'Roomy back seat and big boot';
-  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura')) return 'Budget option · fits 4 people and 2 bags';
+  if (name.includes('dzire') || name.includes('amaze') || name.includes('aura')) return 'Budget option · upto 4 Passengers and 2 bags';
   if (cat.includes('sedan')) return 'Comfortable back seat for 3';
   if (cat.includes('suv')) return 'High seating and a big boot';
   return 'Everyday value for city and highway';

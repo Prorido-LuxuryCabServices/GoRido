@@ -35,8 +35,8 @@ const servicesList = [
   { name: 'Airport Cab Transfer', desc: 'Flat fare up to 50 km or 2 hours', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
   { name: 'Hourly City Rental', desc: 'Up to 8 hrs, up to 12 hrs or full day', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
   { name: 'Wedding Cars', desc: 'Cars for guests, family and the couple', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
-  { name: 'Tempo Traveller', desc: 'Vans for 8 to 18 people', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
-  { name: 'Bus Hire', desc: 'Buses for 20 to 54 people', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
+  { name: 'Tempo Traveller', desc: 'Vans for 8 to 18 Passengers', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
+  { name: 'Bus Hire', desc: 'Buses for 20 to 54 Passengers', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
 ];
 
 const Navbar = () => {

@@ -160,7 +160,7 @@ const PopularRoutesAirports = () => {
                       <div className="hidden sm:block text-[11px] text-slate-400">AC Sedan / SUV</div>
                     </div>
                     <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between">
-                      <span className="text-[10.5px] text-slate-400 font-medium truncate pr-1"><span className="sm:hidden">{route.state}</span><span className="hidden sm:inline">{route.state} · 2-Way Round-Trip</span></span>
+                      <span className="text-[10.5px] text-slate-400 font-medium truncate pr-1"><span className="sm:hidden">{route.state}</span><span className="hidden sm:inline">{route.state} · Round Trip</span></span>
                       <span className="w-6 h-6 rounded-full bg-blue-50 text-[#1D61F2] group-hover:bg-[#1D61F2] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
                         <ArrowRight size={11} />
                       </span>

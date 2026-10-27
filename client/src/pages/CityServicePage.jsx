@@ -31,7 +31,7 @@ const CITY_SERVICES = {
     bookingType: 'outstation_roundtrip',
     title: (c) => `Tempo Traveller in ${c} with Driver: ${inr(GROUP_TIERS[0].rate.perKm)}/km | GoRido`,
     description: (c) =>
-      `Hire a Tempo Traveller or Force Urbania in ${c} for 8 to 18 people. Outstation from ${inr(GROUP_TIERS[0].rate.perKm)}/km, city use from ${inr(GROUP_TIERS[0].rate.h8)} for up to 8 hrs / 80 km.`,
+      `Hire a Tempo Traveller or Force Urbania in ${c} for 8 to 18 Passengers. Outstation from ${inr(GROUP_TIERS[0].rate.perKm)}/km, city use from ${inr(GROUP_TIERS[0].rate.h8)} for up to 8 hrs / 80 km.`,
     h1: (c) => `Tempo Traveller in ${c}`,
     intro: (c) =>
       `One vehicle for the whole family or group from ${c}, for pilgrimages, hill trips, weddings and office outings. Pushback seats, AC and room for everyone's bags.`,

@@ -233,7 +233,7 @@ const Cars = () => {
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
             Not Sure Which Cab <span className="text-[#1D61F2]">Fits Your Trip?</span>
           </h2>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1.5">Pick by the number of people and bags.</p>
+          <p className="text-slate-500 text-xs sm:text-sm mt-1.5">Pick by the number of passengers and bags.</p>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {FIT_GUIDE.map((g) => {
@@ -664,7 +664,7 @@ const Cars = () => {
  <span className="text-xs font-bold text-gray-800 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md inline-block">
  {currency}{car.extra_km_rate || car.pricePerKm || 18}/km
  </span>
- <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
+ <span className="block text-[10px] font-semibold text-slate-700 mt-1">Round Trip</span>
   </div>
  </div>
 
@@ -767,7 +767,7 @@ const Cars = () => {
  faqs={[
  {
  q: "How do I choose between a Sedan, SUV, and Innova Crysta for my luggage?",
- a: "A Sedan (Dzire/Etios) comfortably fits 4 passengers with 2 medium suitcases. A Family SUV (Ertiga/Carens) accommodates 6 passengers with 3 to 4 bags. For maximum highway comfort and large luggage capacity (up to 5 large bags), we recommend the Toyota Innova Crysta or Hycross with reclining captain seats."
+ a: "A Sedan (Dzire/Etios) accommodates upto 4 Passengers with 2 medium suitcases. A Family SUV (Ertiga/Carens) accommodates 6 passengers with 3 to 4 bags. For maximum highway comfort and large luggage capacity (up to 5 large bags), we recommend the Toyota Innova Crysta or Hycross with reclining captain seats."
  },
  {
  q: "Is air conditioning (AC) kept on during steep hill climbs (Ooty, Manali, Shimla)?",

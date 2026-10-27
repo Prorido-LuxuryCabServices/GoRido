@@ -233,7 +233,7 @@ const Testimonial = () => {
  <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-sm ring-1 ring-slate-200 group-hover:ring-blue-400 group-hover:scale-105 transition-all">
  {item.image ? (
  <img
- src={getCloudinaryUrl(item.image)}
+ src={item.image}
  alt={item.name}
  loading="lazy"
  decoding="async"

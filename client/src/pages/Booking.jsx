@@ -679,7 +679,7 @@ const Booking = () => {
         badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 ',
         car: std.car,
         getPrice: () => std.minPrice,
-        inclusions: 'Most booked: fits a small family and their bags',
+        inclusions: 'Most booked: upto 4 Passengers and luggage',
         availableFleetCount: std.availableFleetCount
       },
       {
@@ -1151,7 +1151,7 @@ const Booking = () => {
   const getWhatsAppBookingLink = () => {
     let tripDetails = '';
     if (serviceType === 'airport_transfer') tripDetails = `Airport Transfer (${airportTripType === 'airport_pickup' ? 'Pickup from ' + selectedAirport : 'Drop to ' + selectedAirport}) on ${pickupDate} at ${pickupTime}`;
-    else if (serviceType === 'outstation_roundtrip' || serviceType === 'outstation_oneway') tripDetails = `Outstation 2-Way Round-Trip ${fromCity} to ${toCity} (${pickupDate} ${pickupTime} to ${returnDate} ${dropTime})`;
+    else if (serviceType === 'outstation_roundtrip' || serviceType === 'outstation_oneway') tripDetails = `Outstation Round Trip ${fromCity} to ${toCity} (${pickupDate} ${pickupTime} to ${returnDate} ${dropTime})`;
     else tripDetails = `Hourly City Cab in ${hourlyCity} (${selectedPackage.label}) on ${pickupDate}`;
     const text = encodeURIComponent(`Hello GoRido!\nI want to book a cab:\n\nTrip: ${tripDetails}\n\nPlease share available drivers and confirm my booking.`);
     return `https://wa.me/919873041678?text=${text}`;
@@ -1969,7 +1969,7 @@ const Booking = () => {
  </p>
  </div>
  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0 self-start sm:self-auto">
- <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>Driver details 6 hours prior to the trip</span>
+ <Icons.Check className="w-3.5 h-3.5 text-emerald-600 " /><span>Driver details 1 hr prior to the trip</span>
  </span>
  </div>
 
@@ -3072,7 +3072,7 @@ const Booking = () => {
                   </div>
                   <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 text-[11px] font-medium">
                     <Icons.WhatsApp className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span><strong>Chauffeur Dispatch:</strong> Sent 6h prior on WhatsApp</span>
+                    <span><strong>Chauffeur Dispatch:</strong> Sent 1h prior on WhatsApp</span>
                   </div>
                 </div>
 
@@ -3129,7 +3129,7 @@ const Booking = () => {
  faqs={[
  {
  q: "How soon will I receive my driver and cab details after booking?",
- a: "Once a driver is assigned, you get their name, mobile number and the car number on WhatsApp 6 hours before the trip."
+ a: "Once a driver is assigned, you get their name, mobile number and the car number on WhatsApp 1 hour before the trip."
  },
  {
  q: "How do I pay?",

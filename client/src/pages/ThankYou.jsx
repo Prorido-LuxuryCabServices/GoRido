@@ -35,7 +35,7 @@ const ThankYou = () => {
           badge: 'Reservation Desk',
           steps: [
             { title: 'Fare & Route Locking', desc: 'Your fare is locked once you confirm your reservation.' },
-            { title: 'Driver Dispatch', desc: 'Driver & car number shared 6 hours before the trip.' },
+            { title: 'Driver Dispatch', desc: 'Driver & car number shared 1 hour before the trip.' },
             { title: 'Doorstep Pickup', desc: 'Driver arrives promptly at your scheduled time.' },
           ],
         };

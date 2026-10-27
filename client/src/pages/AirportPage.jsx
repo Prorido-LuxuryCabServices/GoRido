@@ -42,7 +42,7 @@ const AirportPage = () => {
     },
     {
       q: 'When do I get the driver details?',
-      a: "You get the driver's name, mobile number and car number 6 hours before the trip.",
+      a: "You get the driver's name, mobile number and car number 1 hour before the trip.",
     },
   ];
   const schema = {
@@ -85,7 +85,7 @@ const AirportPage = () => {
         </h1>
         <p className="mt-2 text-sm sm:text-base text-gray-600">{name}</p>
         <p className="mt-3 max-w-2xl text-sm sm:text-base text-gray-600">
-          Pickup from or drop to the airport at one flat fare covering {AIRPORT_INCLUDED.label}. You get the driver's details 6 hours before pickup.
+          Pickup from or drop to the airport at one flat fare covering {AIRPORT_INCLUDED.label}. You get the driver's details 1 hour before pickup.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -157,7 +157,7 @@ const AirportPage = () => {
                 </li>
               )}
               <li>Share your flight number so the pickup is planned around your landing.</li>
-              <li>Driver name, mobile and car number reach you 6 hours before pickup.</li>
+              <li>Driver name, mobile and car number reach you 1 hour before pickup.</li>
             </ul>
           </div>
         </div>

@@ -68,7 +68,7 @@ const CarCard = ({ car, index = 0 }) => {
     // Track Car Selection for GA4 / GTM
     trackSelectCar({
       carId: car._id,
-      carName: `${car.brand || ''} ${car.model || ''}`.trim() || carName,
+      carName: carName,
       carType: tierInfo.tier,
       pricePerKm: tierInfo.perKm,
       estimatedTotal: tierInfo.startingAirport,
@@ -153,7 +153,7 @@ const CarCard = ({ car, index = 0 }) => {
                 <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-lg">
                   {currency}{tierInfo.perKm}/km
                 </span>
-                <span className="block text-[10px] font-semibold text-slate-700 mt-1">2-Way Round-Trip</span>
+                <span className="block text-[10px] font-semibold text-slate-700 mt-1">Round Trip</span>
               </div>
             </div>
 
@@ -279,7 +279,7 @@ const CarCard = ({ car, index = 0 }) => {
 
               <AvailabilityCalendar14Days
                 carId={car._id}
-                carName={`${car.brand} ${car.model}`}
+                carName={carName}
                 selectedDate={selectedCardDate}
                 onSelectDate={(date) => {
                   setSelectedCardDate(date);

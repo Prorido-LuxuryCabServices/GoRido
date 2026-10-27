@@ -25,14 +25,14 @@ const STATS = [
  { end: Math.floor(FLEET_RATES.length / 10) * 10, suffix: '+', label: 'Vehicle models' },
  { end: 8, label: 'Fleet segments' },
  { end: 18, prefix: '₹', suffix: '/km', label: 'Sedan outstation rate' },
- { end: 6, suffix: ' hrs', label: 'Driver details before the trip' },
+ { end: 1, suffix: ' hr', label: 'Driver details before the trip' },
  { end: 24, suffix: '/7', label: 'WhatsApp support' },
 ];
 
 // Practical, measurable promises only: each one is something the booking flow actually does
 const USPS = [
  {
- title: 'Per-km rate shown before you book',
+ title: 'Transparent Pricing',
  desc: 'Sedan ₹18/km, SUV ₹24/km. You see the rate, the distance and the driver allowance as separate lines.',
  icon: Scale,
  },
@@ -42,8 +42,8 @@ const USPS = [
  icon: ShieldCheck,
  },
  {
- title: 'Driver details 6 hours prior to the trip',
- desc: "You get the driver's name, mobile number and car number on WhatsApp 6 hours before the trip.",
+ title: 'Driver details 1 hr prior to the trip',
+ desc: "You get the driver's name, mobile number and car number on WhatsApp 1 hour before the trip.",
  icon: Clock,
  },
  {

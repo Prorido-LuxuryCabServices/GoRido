@@ -37,7 +37,7 @@ const faqGroups = [
     accent: 'border-blue-500 text-blue-600 bg-blue-50',
     tag: 'Reservations',
     questions: [
-      ['How do I book an outstation cab or rental with GoRido?', 'Pick the service (outstation round trip, hourly city rental or airport transfer), enter your pickup, destination and dates, choose a car and check the fare breakup. You pay online while confirming. Your driver\'s details reach you on WhatsApp 6 hours before the trip.'],
+      ['How do I book an outstation cab or rental with GoRido?', 'Pick the service (outstation round trip, hourly city rental or airport transfer), enter your pickup, destination and dates, choose a car and check the fare breakup. You pay online while confirming. Your driver\'s details reach you on WhatsApp 1 hour before the trip.'],
       ['How does GoRido calculate outstation road trip pricing?', 'Outstation trips are calculated on a transparent round-trip basis with a 300 km daily minimum, charged per km. Driver allowance is transparently itemized upfront with zero hidden surcharges.'],
       ['Are the cabs clean and air-conditioned?', 'All GoRido vehicles undergo a comprehensive 40-point safety check, regular mechanical servicing, and cleaning before every trip. Working air conditioning is guaranteed.'],
       ['Can I choose a specific car model like Innova Crysta or Honda City?', 'Yes, during Step 3 of our booking wizard, you can select the exact car model and view its seating capacity, baggage allowance, fuel type, and photos.'],
@@ -62,7 +62,7 @@ const faqGroups = [
     tag: 'Airport Flights',
     questions: [
       ['What happens if my flight is delayed?', 'Our operations system automatically tracks your flight number in real time. Your driver will adjust their arrival time accordingly, and we include 15 minutes of complimentary waiting time from the actual flight touch-down.'],
-      ['Where will I meet my driver at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details are sent on WhatsApp 6 hours before pickup.'],
+      ['Where will I meet my driver at the airport terminal?', 'Your driver will meet you at the designated arrival terminal pickup zone with a digital or physical nameboard. Driver contact details are sent on WhatsApp 1 hour before pickup.'],
       ['Is there sufficient luggage space in airport cabs?', 'Yes. Our Sedan models accommodate 2-3 standard suitcases, while our SUV and Innova models easily hold 4-6 large suitcases.'],
     ],
   },

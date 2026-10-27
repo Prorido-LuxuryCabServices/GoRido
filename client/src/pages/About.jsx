@@ -18,7 +18,7 @@ const SERVICES = [
 
 const PROMISES = [
   { icon: FileText, title: 'Fare breakup before you pay', text: 'Kilometres × rate, driver allowance and GST as separate lines. Tolls, parking and permits at actuals, with receipts.' },
-  { icon: ShieldCheck, title: 'Driver details 6 hours prior to the trip', text: "Name, mobile number and car number reach you 6 hours before the trip starts." },
+  { icon: ShieldCheck, title: 'Driver details 1 hr prior to the trip', text: "Name, mobile number and car number reach you 1 hour before the trip starts." },
   { icon: Wallet, title: 'Pay online, securely', text: 'Pay by credit or debit card, UPI or NetBanking when you confirm your booking.' },
   { icon: MessageCircle, title: 'Real people on WhatsApp, 24x7', text: 'Book, change a pickup time or ask about a bill, day or night.' },
 ];

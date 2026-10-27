@@ -41,7 +41,7 @@ const corporatePillars = [
   {
     icon: Building2,
     title: 'Offsites and events',
-    desc: 'Tempo Travellers and buses for 8 to 54 people, on one booking and one bill.',
+    desc: 'Tempo Travellers and buses for 8 to 54 Passengers, on one booking and one bill.',
     accent: 'text-sky-600 bg-sky-50 border-sky-100'
   },
   {

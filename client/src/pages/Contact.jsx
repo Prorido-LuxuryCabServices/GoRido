@@ -294,7 +294,7 @@ const Contact = () => {
                         <ShieldCheck size={16} />
                       </div>
                       <div>
-                        <p className="font-bold text-slate-900">Driver details 6 hours prior to the trip</p>
+                        <p className="font-bold text-slate-900">Driver details 1 hr prior to the trip</p>
                         <p className="text-slate-500 text-xs">Name, mobile and car number on WhatsApp</p>
                       </div>
                     </div>
@@ -417,7 +417,7 @@ const Contact = () => {
                   onChange={updateField}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white transition"
                 >
-                  <option value="outstation_roundtrip">Outstation Round-Trip (2-Way)</option>
+                  <option value="outstation_roundtrip">Outstation Round Trip</option>
                   <option value="local_hourly">Hourly City Rental</option>
                   <option value="airport_transfer">Airport Transfer (Pick / Drop)</option>
                   <option value="corporate">Corporate / Business Travel</option>
