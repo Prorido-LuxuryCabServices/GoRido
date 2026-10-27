@@ -95,23 +95,6 @@ export default function QuickLeadCaptureModal() {
 
   return (
     <>
-      {/* Floating Action Trigger Button on Bottom-Left (Ask GoRido is on Bottom-Right) */}
-      <div className="fixed bottom-[76px] md:bottom-6 left-3 md:left-6 z-40 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-slate-900/95 hover:bg-[#1D61F2] text-white text-xs sm:text-sm font-bold shadow-xl border border-white/20 hover:scale-105 transition-all duration-300 backdrop-blur-md cursor-pointer"
-          aria-label="Request Quick Callback"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-          </span>
-          <Sparkles size={14} className="text-amber-400 group-hover:rotate-12 transition-transform" />
-          <span>Quick Fare Quote</span>
-        </button>
-      </div>
-
       {/* Modal Backdrop & Dialog */}
       <AnimatePresence>
         {isOpen && (
