@@ -9,7 +9,7 @@ import {
   useTransform,
   useVelocity,
 } from 'motion/react';
-import { ArrowDown, Check, Zap } from 'lucide-react';
+import { ArrowDown, Check, Sparkles, Zap } from 'lucide-react';
 import { JOURNEY_CHAPTERS, SAMPLE_INVOICE, SAMPLE_TRIP } from '../data/journeyStory';
 import {
   clamp01,
@@ -373,10 +373,25 @@ function TopHud({ p, tab, onJump }) {
           ))}
         </nav>
 
-        <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
-          <span className="hidden lg:inline">Trip time </span>
-          <MotionSpan className="tabular-nums text-white">{tripText}</MotionSpan>
-        </span>
+        <div className="flex flex-col items-end gap-1.5 shrink-0">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+            <span className="hidden lg:inline">Trip time </span>
+            <MotionSpan className="tabular-nums text-white">{tripText}</MotionSpan>
+          </span>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-quick-lead', { detail: { tripType: 'outstation_roundtrip', pickupCity: 'Delhi NCR' } }))}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 bg-[#0B132B]/85 hover:bg-[#1D61F2] text-white text-[10px] font-semibold tracking-wider uppercase transition shadow-md cursor-pointer backdrop-blur-md hover:scale-105 active:scale-95"
+            aria-label="Quick Lead Quote"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <Sparkles size={11} className="text-amber-400" />
+            <span>Quick Quote</span>
+          </button>
+        </div>
       </div>
     </div>
   );

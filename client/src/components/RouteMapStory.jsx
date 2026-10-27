@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Sparkles } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { JOURNEY_CHAPTERS, SAMPLE_INVOICE_TOTAL, SAMPLE_TRIP } from '../data/journeyStory';
 import {
@@ -581,12 +582,27 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
                 <LiveDot />
                 {outro ? 'Trip complete' : 'Journey Preview'} · {SAMPLE_TRIP.id}
               </span>
-              <span>
-                Trip time{' '}
-                <b ref={clockRef} className="font-bold tabular-nums text-white">
-                  00:00:00
-                </b>
-              </span>
+              <div className="flex flex-col items-end gap-1.5 shrink-0">
+                <span>
+                  Trip time{' '}
+                  <b ref={clockRef} className="font-bold tabular-nums text-white">
+                    00:00:00
+                  </b>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-quick-lead', { detail: { tripType: 'outstation_roundtrip', pickupCity: 'Delhi NCR' } }))}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 bg-[#0B132B]/85 hover:bg-[#1D61F2] text-white text-[10px] font-semibold tracking-wider uppercase transition shadow-md cursor-pointer backdrop-blur-md hover:scale-105 active:scale-95"
+                  aria-label="Quick Lead Quote"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <Sparkles size={11} className="text-amber-400" />
+                  <span>Quick Quote</span>
+                </button>
+              </div>
             </div>
 
             {/* Intro */}
