@@ -257,7 +257,7 @@ const Navbar = () => {
           </Link>
 
           <a
-            href="https://rzp.io/rzp/gorido"
+            href="https://pages.razorpay.com/gorido"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setPaymentDropdown(false)}
@@ -715,7 +715,7 @@ const Navbar = () => {
               </div>
             </Link>
             <a
-              href="https://rzp.io/rzp/gorido"
+              href="https://pages.razorpay.com/gorido"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMoreOpen(false)}

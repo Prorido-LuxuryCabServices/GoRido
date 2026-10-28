@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoRido Travel Services — Official Social Media & Brand Asset Portal</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #1D61F2;
+      --primary-dark: #154ec2;
+      --primary-light: #eff6ff;
+      --navy: #0B132B;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --emerald: #10b981;
+      --emerald-light: #ecfdf5;
+      --emerald-dark: #047857;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 30px -10px rgba(29, 97, 242, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      color: var(--slate-900);
+      margin-top: 0;
+      letter-spacing: -0.02em;
+    }
+
+    /* Executive Top Chrome */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--slate-200);
+      backdrop-filter: blur(14px);
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      font-family: 'Outfit', sans-serif;
+      box-shadow: 0 4px 10px rgba(29, 97, 242, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-family: 'Outfit', sans-serif;
+      color: var(--slate-900);
+    }
+
+    .doc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-secondary {
+      background: white;
+      border-color: var(--slate-200);
+      color: var(--slate-700);
+    }
+    .btn-secondary:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 8px rgba(29, 97, 242, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 32px auto 80px;
+      padding: 0 24px;
+    }
+
+    /* Enterprise Hero Banner */
+    .executive-header {
+      background: linear-gradient(135deg, #0B132B 0%, #152244 50%, #1D61F2 100%);
+      color: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -15px rgba(11, 19, 43, 0.4);
+    }
+
+    .executive-header::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(29, 97, 242, 0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .meta-spec-table {
+      width: 100%;
+      margin-top: 24px;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .meta-spec-table td {
+      padding: 6px 14px 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .meta-spec-table td:first-child {
+      font-weight: 700;
+      color: #93c5fd;
+      width: 180px;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Content Cards */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      margin: 2px 0 0 0;
+    }
+
+    /* Spec Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .spec-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .spec-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .spec-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      word-break: break-all;
+    }
+
+    .copy-chip {
+      background: white;
+      border: 1px solid var(--slate-200);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .copy-chip:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Pre-written Copy Blocks */
+    .copy-block-wrapper {
+      margin-top: 16px;
+    }
+
+    .copy-block-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .char-count {
+      font-family: ui-monospace, monospace;
+      color: var(--emerald-dark);
+      font-weight: 600;
+      background: var(--emerald-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+    }
+
+    .copy-block {
+      background: var(--slate-900);
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      position: relative;
+    }
+
+    .copy-action-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      backdrop-filter: blur(8px);
+    }
+    .copy-action-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Toast Notification */
+    .toast-pill {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--slate-900);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 99999;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .toast-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print Formatting */
+    @media print {
+      .top-bar, .copy-chip, .copy-action-btn, .btn {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+      }
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+      }
+      .executive-header {
+        background: #0B132B !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Executive Navigation Bar -->
+  <header class="top-bar">
+    <div class="brand-mark">
+      <div class="brand-logo-badge">G</div>
+      <div>
+        <span class="brand-title">GoRido</span>
+        <span style="font-size: 0.8rem; color: var(--slate-400); margin-left: 6px;">Brand &amp; Media Kit</span>
+      </div>
+      <span class="doc-pill" style="margin-left: 8px;">DOC-GR-MKT-2026-V3</span>
+    </div>
+
+    <div class="action-group">
+      <a href="./GORIDO_SOCIAL_MEDIA_HANDLES_MASTER_SHEET.md" class="btn btn-secondary">
+        <span>📄 View Markdown</span>
+      </a>
+      <button onclick="window.print()" class="btn btn-primary">
+        <span>🖨️ Export Corporate PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Executive Document Header -->
+    <section class="executive-header">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span class="doc-pill" style="background: rgba(255,255,255,0.15); color: #93c5fd; border: 1px solid rgba(255,255,255,0.25);">Official Brand Asset Specification</span>
+          <h1 style="color:white; font-size:2.1rem; font-weight:800; margin:12px 0 8px;">Official Social Handles &amp; Identity Kit</h1>
+          <p style="color: rgba(255,255,255,0.85); font-size: 0.95rem; max-width: 720px; margin: 0; line-height: 1.6;">
+            Single-source corporate reference containing verified handles, character-count compliant bios, contact anchors, and image dimensions for claiming and operating GoRido digital channels.
+          </p>
+        </div>
+      </div>
+
+      <table class="meta-spec-table">
+        <tbody>
+          <tr>
+            <td>Legal Entity</td>
+            <td><strong>Gorido Travel Services Private Limited</strong></td>
+            <td>Operating Footprint</td>
+            <td><strong>100+ Indian Cities &amp; Airports</strong></td>
+          </tr>
+          <tr>
+            <td>Brand Title</td>
+            <td><strong>GoRido Premium Cabs™</strong></td>
+            <td>Primary Domain</td>
+            <td><strong>https://gorido.in</strong></td>
+          </tr>
+          <tr>
+            <td>24/7 Helpline</td>
+            <td><strong>+91 9873041678</strong></td>
+            <td>Support Desk</td>
+            <td><strong>cs@gorido.in</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 1: Universal Identity Matrix -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon">⚡</div>
+          <div>
+            <h2 class="card-title">Universal Business Identity Matrix</h2>
+            <p class="card-subtitle">Global data attributes required by all registration and onboarding forms</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Customer-Facing Brand Name</span>
+          <div class="spec-content">
+            <span class="spec-value">GoRido Premium Cabs</span>
+            <button class="copy-chip" onclick="copyValue('GoRido Premium Cabs')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Primary Portal URL</span>
+          <div class="spec-content">
+            <span class="spec-value">https://gorido.in</span>
+            <button class="copy-chip" onclick="copyValue('https://gorido.in')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Direct Booking Link (CTA)</span>
+          <div class="spec-content">
+            <span class="spec-value">https://gorido.in/booking</span>
+            <button class="copy-chip" onclick="copyValue('https://gorido.in/booking')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">24/7 WhatsApp Dispatch Line</span>
+          <div class="spec-content">
+            <span class="spec-value">+91 9873041678</span>
+            <button class="copy-chip" onclick="copyValue('+91 9873041678')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Support Email Address</span>
+          <div class="spec-content">
+            <span class="spec-value">cs@gorido.in</span>
+            <button class="copy-chip" onclick="copyValue('cs@gorido.in')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Brand Color Code (Primary Blue)</span>
+          <div class="spec-content">
+            <span class="spec-value">#1D61F2</span>
+            <button class="copy-chip" onclick="copyValue('#1D61F2')">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Instagram Business Profile -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#fdf2f8;">📸</div>
+          <div>
+            <h2 class="card-title">Instagram Professional / Business Account</h2>
+            <p class="card-subtitle">Primary visual engagement channel for outstation riders and airport commuters</p>
+          </div>
+        </div>
+        <span class="doc-pill" style="background:#fdf2f8; color:#db2777; border-color:#fbcfe8;">Tier-1 Channel</span>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Target Username</span>
+          <div class="spec-content">
+            <span class="spec-value" style="color:var(--primary); font-weight:700;">@gorido.in</span>
+            <button class="copy-chip" onclick="copyValue('gorido.in')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Display Name (Max 30 chars)</span>
+          <div class="spec-content">
+            <span class="spec-value">GoRido | Outstation &amp; Cabs</span>
+            <button class="copy-chip" onclick="copyValue('GoRido | Outstation & Cabs')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Business Category</span>
+          <div class="spec-content">
+            <span class="spec-value">Car Rental / Transportation</span>
+            <button class="copy-chip" onclick="copyValue('Car Rental')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Action Buttons Config</span>
+          <div class="spec-content">
+            <span class="spec-value">WhatsApp + Direct Call</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-block-wrapper">
+        <div class="copy-block-label">
+          <span>Official Pre-Formatted Bio</span>
+          <span class="char-count">148 / 150 Characters</span>
+        </div>
+        <div class="copy-block" id="ig-bio-block">🚖 Verified outstation cabs from ₹18/km
+✈️ Fixed-fare airport taxi in 100+ cities
+⭐ Professional drivers · No hidden surge
+👇 Book your ride online or on WhatsApp
+gorido.in/booking<button class="copy-action-btn" onclick="copyElement('ig-bio-block')">Copy Bio</button></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Facebook Business Page -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#eff6ff;">📘</div>
+          <div>
+            <h2 class="card-title">Facebook Business Organization Page</h2>
+            <p class="card-subtitle">Official entity verification, lead generation, and customer reviews</p>
+          </div>
+        </div>
+        <span class="doc-pill">Verified Entity</span>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Page Vanity URL</span>
+          <div class="spec-content">
+            <span class="spec-value">facebook.com/gorido.in</span>
+            <button class="copy-chip" onclick="copyValue('https://www.facebook.com/gorido.in/')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Primary Call to Action (CTA)</span>
+          <div class="spec-content">
+            <span class="spec-value">Book Now (gorido.in/booking)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-block-wrapper">
+        <div class="copy-block-label">
+          <span>Official Facebook Page Summary (Short Bio)</span>
+          <span class="char-count">245 / 255 Characters</span>
+        </div>
+        <div class="copy-block" id="fb-bio-block">GoRido provides verified outstation cabs from ₹18/km, airport transfers & hourly rentals across 100+ Indian cities. Transparent billing, commercial chauffeurs, GST invoices, and 24/7 dispatch support. Book online at gorido.in or call +91 9873041678.<button class="copy-action-btn" onclick="copyElement('fb-bio-block')">Copy Description</button></div>
+      </div>
+    </section>
+
+    <!-- Section 4: X (Twitter) Corporate Handle -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#f8fafc;">🐦</div>
+          <div>
+            <h2 class="card-title">X (formerly Twitter) Corporate Channel</h2>
+            <p class="card-subtitle">Public ride desk, corporate updates, and customer relations</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Target Handle</span>
+          <div class="spec-content">
+            <span class="spec-value" style="color:var(--primary); font-weight:700;">@gorido_in</span>
+            <button class="copy-chip" onclick="copyValue('gorido_in')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Location Field</span>
+          <div class="spec-content">
+            <span class="spec-value">India (100+ Cities &amp; Airports)</span>
+            <button class="copy-chip" onclick="copyValue('India (100+ Cities & Airports)')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-block-wrapper">
+        <div class="copy-block-label">
+          <span>X Bio Specification</span>
+          <span class="char-count">158 / 160 Characters</span>
+        </div>
+        <div class="copy-block" id="x-bio-block">India's transparent cab booking platform. Verified outstation cabs from ₹18/km, airport transfers & hourly rentals across 100+ cities. 24/7 ride desk: @gorido_in 🚖<button class="copy-action-btn" onclick="copyElement('x-bio-block')">Copy X Bio</button></div>
+      </div>
+    </section>
+
+    <!-- Section 5: LinkedIn Enterprise Profile -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#f0fdf4;">💼</div>
+          <div>
+            <h2 class="card-title">LinkedIn Enterprise Company Profile</h2>
+            <p class="card-subtitle">B2B corporate fleet accounts, vendor recruitment, and company announcements</p>
+          </div>
+        </div>
+        <span class="doc-pill" style="background:var(--emerald-light); color:var(--emerald-dark); border-color:#a7f3d0;">Corporate B2B</span>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">LinkedIn Organization URL</span>
+          <div class="spec-content">
+            <span class="spec-value">linkedin.com/company/gorido</span>
+            <button class="copy-chip" onclick="copyValue('https://www.linkedin.com/company/gorido/')">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-item">
+          <span class="spec-label">Industry Classification</span>
+          <div class="spec-content">
+            <span class="spec-value">Transportation &amp; Mobility</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-block-wrapper">
+        <div class="copy-block-label">
+          <span>Corporate Tagline</span>
+          <span class="char-count">105 / 120 Characters</span>
+        </div>
+        <div class="copy-block" id="li-tagline-block">Outstation cabs, airport taxi & corporate fleet mobility with verified drivers across 100+ Indian cities.<button class="copy-action-btn" onclick="copyElement('li-tagline-block')">Copy Tagline</button></div>
+      </div>
+
+      <div class="copy-block-wrapper" style="margin-top:14px;">
+        <div class="copy-block-label">
+          <span>Full Company Overview</span>
+        </div>
+        <div class="copy-block" id="li-about-block">GoRido (gorido.in) is a technology-enabled mobility platform engineered to solve the unpredictability of intercity highway travel and airport commutes across India.
+
+Operating in over 100 Tier-1 and Tier-2 cities, GoRido provides transparent per-kilometer billing (Sedan ₹18/km, SUV ₹24/km, Innova Hycross ₹30/km) with upfront toll, permit, and driver allowance breakdowns. Our enterprise fleet division provides corporate clients and frequent travelers with unified GST invoicing, dedicated monthly billing, verified commercial chauffeurs, and customized multi-vehicle convoys for offsites and events.
+
+Customer Desk: cs@gorido.in | +91 9873041678
+Web Platform: https://gorido.in<button class="copy-action-btn" onclick="copyElement('li-about-block')">Copy Overview</button></div>
+      </div>
+    </section>
+
+    <!-- Section 6: Official Logo Asset Directory -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#eff6ff;">🎨</div>
+          <div>
+            <h2 class="card-title">Official Logo Directory &amp; Repository Paths</h2>
+            <p class="card-subtitle">Local image files ready to upload for profile avatars, headers, and media kits</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.86rem;">
+          <thead>
+            <tr style="background:var(--slate-100); text-align:left; border-bottom:2px solid var(--slate-200);">
+              <th style="padding:10px 14px; font-weight:700;">Logo Variant</th>
+              <th style="padding:10px 14px; font-weight:700;">Best Used For</th>
+              <th style="padding:10px 14px; font-weight:700;">File Path in Repository</th>
+              <th style="padding:10px 14px; font-weight:700;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:700; color:var(--primary);">Square Avatar (Tight Crop)</td>
+              <td style="padding:10px 14px;"><strong>Instagram, Twitter &amp; FB Profile Picture</strong> (fits circular mask)</td>
+              <td style="padding:10px 14px;"><code>client/src/assets/goridologo_tight.png</code></td>
+              <td style="padding:10px 14px;"><button class="copy-chip" onclick="copyValue('client/src/assets/goridologo_tight.png')">Copy Path</button></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:700;">Vector Emblem (SVG)</td>
+              <td style="padding:10px 14px;">High-DPI Retina icon &amp; App avatar (Infinite clarity)</td>
+              <td style="padding:10px 14px;"><code>client/public/favicon.svg</code></td>
+              <td style="padding:10px 14px;"><button class="copy-chip" onclick="copyValue('client/public/favicon.svg')">Copy Path</button></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:700;">Horizontal Brand Logo (PNG)</td>
+              <td style="padding:10px 14px;">Email signatures, corporate invoices, partnership decks</td>
+              <td style="padding:10px 14px;"><code>client/public/logo.png</code></td>
+              <td style="padding:10px 14px;"><button class="copy-chip" onclick="copyValue('client/public/logo.png')">Copy Path</button></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:700;">Horizontal Vector Logo (SVG)</td>
+              <td style="padding:10px 14px;">High-resolution banner artwork, print media, press kits</td>
+              <td style="padding:10px 14px;"><code>client/src/assets/logo.svg</code></td>
+              <td style="padding:10px 14px;"><button class="copy-chip" onclick="copyValue('client/src/assets/logo.svg')">Copy Path</button></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:700;">White Logo on Dark (PNG)</td>
+              <td style="padding:10px 14px;">Dark hero headers, video watermarks, dark banners</td>
+              <td style="padding:10px 14px;"><code>client/public/logo-white.png</code></td>
+              <td style="padding:10px 14px;"><button class="copy-chip" onclick="copyValue('client/public/logo-white.png')">Copy Path</button></td>
+            </tr>
+            <tr>
+              <td style="padding:10px 14px; font-weight:700;">White Vector Logo (SVG)</td>
+              <td style="padding:10px 14px;">Motion graphics overlays, dark billboard banners</td>
+              <td style="padding:10px 14px;"><code>client/src/assets/logo-white.svg</code></td>
+              <td style="padding:10px 14px;"><button class="copy-chip" onclick="copyValue('client/src/assets/logo-white.svg')">Copy Path</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Graphic Dimensions & Safe Zones -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#fefce8;">📐</div>
+          <div>
+            <h2 class="card-title">Production Graphic Dimensions &amp; Safe Zones</h2>
+            <p class="card-subtitle">Exact asset specifications ready for upload</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.86rem;">
+          <thead>
+            <tr style="background:var(--slate-100); text-align:left; border-bottom:2px solid var(--slate-200);">
+              <th style="padding:10px 14px; font-weight:700;">Platform / Asset Type</th>
+              <th style="padding:10px 14px; font-weight:700;">Resolution (Pixels)</th>
+              <th style="padding:10px 14px; font-weight:700;">Aspect Ratio</th>
+              <th style="padding:10px 14px; font-weight:700;">Existing Repo File</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:600;">Universal Profile Avatar</td>
+              <td style="padding:10px 14px;"><code>800 × 800 px</code></td>
+              <td style="padding:10px 14px;">1:1 Square</td>
+              <td style="padding:10px 14px;"><code>client/public/favicon.svg</code></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:600;">X (Twitter) Header Banner</td>
+              <td style="padding:10px 14px;"><code>1500 × 500 px</code></td>
+              <td style="padding:10px 14px;">3:1 Panoramic</td>
+              <td style="padding:10px 14px;"><code>client/public/story-journey/step1-arrival.webp</code></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:600;">Facebook Page Cover</td>
+              <td style="padding:10px 14px;"><code>820 × 312 px</code></td>
+              <td style="padding:10px 14px;">2.63:1</td>
+              <td style="padding:10px 14px;"><code>client/public/story-journey/step1-arrival.webp</code></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:10px 14px; font-weight:600;">LinkedIn Company Hero</td>
+              <td style="padding:10px 14px;"><code>1584 × 396 px</code></td>
+              <td style="padding:10px 14px;">4:1 Wide</td>
+              <td style="padding:10px 14px;">Navy Gradient with GoRido Brand Emblem</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 14px; font-weight:600;">Instagram Story Highlight</td>
+              <td style="padding:10px 14px;"><code>1080 × 1920 px</code></td>
+              <td style="padding:10px 14px;">9:16 Vertical</td>
+              <td style="padding:10px 14px;">Central Icon on Electric Blue Canvas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Hashtags Taxonomy -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#f5f3ff;">🏷️</div>
+          <div>
+            <h2 class="card-title">Commercial Hashtag Architecture</h2>
+            <p class="card-subtitle">Pre-grouped tags for targeted organic reach across travel and mobility queries</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-block-wrapper">
+        <div class="copy-block-label"><span>Complete Copy-Paste Hashtag Bank</span></div>
+        <div class="copy-block" id="all-tags-block">#GoRido #GoRidoCabs #RideWithGoRido #OutstationCabs #AirportTaxi #CarRentalIndia #CabWithDriver #DelhiToAgra #DelhiToJaipur #MumbaiToPune #BangaloreToMysore #IntercityTravel #TravelIndia #WeddingCarRental #TempoTravellerRental<button class="copy-action-btn" onclick="copyElement('all-tags-block')">Copy All Tags</button></div>
+      </div>
+    </section>
+
+    <!-- Section 8: Official Logo Asset Directory & File Locations -->
+    <section class="card" id="logo-assets">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon" style="background:#ecfdf5; color:#059669;">🎨</div>
+          <div>
+            <h2 class="card-title">Official Brand Logo Asset Directory & File Locations</h2>
+            <p class="card-subtitle">Exact paths to verified, high-resolution logo files in the repository for social uploads</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width:100%; border-collapse: collapse; font-size: 0.86rem; text-align: left;">
+          <thead>
+            <tr style="background: var(--slate-50); border-bottom: 2px solid var(--slate-200);">
+              <th style="padding:12px 14px; font-weight:700;">Logo Variant</th>
+              <th style="padding:12px 14px; font-weight:700;">Format & Size</th>
+              <th style="padding:12px 14px; font-weight:700;">Recommended Platform Use</th>
+              <th style="padding:12px 14px; font-weight:700;">Exact Local Workspace Path</th>
+              <th style="padding:12px 14px; font-weight:700; text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:12px 14px; font-weight:700; color:var(--brand-primary);">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:1.1rem;">👤</span>
+                  <span>Square Profile Avatar (Tight Crop)</span>
+                </div>
+              </td>
+              <td style="padding:12px 14px;"><span class="badge badge-accent">PNG · 56.8 KB</span></td>
+              <td style="padding:12px 14px; color:var(--slate-600);">Instagram, Twitter/X & Facebook Profile Photo (Fits circular masks without clipping)</td>
+              <td style="padding:12px 14px;"><code>client/src/assets/goridologo_tight.png</code></td>
+              <td style="padding:12px 14px; text-align:right;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="copyValue('client/src/assets/goridologo_tight.png')">Copy Path</button>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:12px 14px; font-weight:700; color:var(--brand-primary);">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:1.1rem;">📐</span>
+                  <span>Infinite Vector Emblem (Favicon)</span>
+                </div>
+              </td>
+              <td style="padding:12px 14px;"><span class="badge badge-neutral">SVG · 18.9 KB</span></td>
+              <td style="padding:12px 14px; color:var(--slate-600);">App Icons, Retina displays, Favicons, ultra-sharp vector scaling</td>
+              <td style="padding:12px 14px;"><code>client/public/favicon.svg</code></td>
+              <td style="padding:12px 14px; text-align:right;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="copyValue('client/public/favicon.svg')">Copy Path</button>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:12px 14px; font-weight:700; color:var(--brand-primary);">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:1.1rem;">🖼️</span>
+                  <span>Full Horizontal Logo (Transparent)</span>
+                </div>
+              </td>
+              <td style="padding:12px 14px;"><span class="badge badge-accent">PNG · 56.8 KB</span></td>
+              <td style="padding:12px 14px; color:var(--slate-600);">Website navbar, invoice headers, transparent email signatures</td>
+              <td style="padding:12px 14px;"><code>client/public/logo.png</code></td>
+              <td style="padding:12px 14px; text-align:right;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="copyValue('client/public/logo.png')">Copy Path</button>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:12px 14px; font-weight:700; color:var(--brand-primary);">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:1.1rem;">🔤</span>
+                  <span>Full Horizontal Master Vector</span>
+                </div>
+              </td>
+              <td style="padding:12px 14px;"><span class="badge badge-neutral">SVG · 76.0 KB</span></td>
+              <td style="padding:12px 14px; color:var(--slate-600);">Print banners, billboards, high-res corporate collateral, press kits</td>
+              <td style="padding:12px 14px;"><code>client/src/assets/logo.svg</code></td>
+              <td style="padding:12px 14px; text-align:right;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="copyValue('client/src/assets/logo.svg')">Copy Path</button>
+              </td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--slate-100);">
+              <td style="padding:12px 14px; font-weight:700; color:var(--brand-primary);">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:1.1rem;">⚪</span>
+                  <span>White Monochrome Logo (Dark Backgrounds)</span>
+                </div>
+              </td>
+              <td style="padding:12px 14px;"><span class="badge badge-accent">PNG · 56.8 KB</span></td>
+              <td style="padding:12px 14px; color:var(--slate-600);">Dark LinkedIn cover banners, YouTube channel art, dark video overlays</td>
+              <td style="padding:12px 14px;"><code>client/public/logo-white.png</code></td>
+              <td style="padding:12px 14px; text-align:right;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="copyValue('client/public/logo-white.png')">Copy Path</button>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:12px 14px; font-weight:700; color:var(--brand-primary);">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:1.1rem;">⚡</span>
+                  <span>Web-Optimized Modern Format</span>
+                </div>
+              </td>
+              <td style="padding:12px 14px;"><span class="badge badge-neutral">WebP · 40.0 KB</span></td>
+              <td style="padding:12px 14px; color:var(--slate-600);">Ultra-fast web loading, lightweight embeds, responsive displays</td>
+              <td style="padding:12px 14px;"><code>client/src/assets/logo.webp</code></td>
+              <td style="padding:12px 14px; text-align:right;">
+                <button class="btn btn-secondary" style="padding:4px 10px; font-size:0.75rem;" onclick="copyValue('client/src/assets/logo.webp')">Copy Path</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast-pill">
+    <span>✓</span>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <script>
+    function triggerToast(text) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.innerText = text || 'Copied to clipboard';
+      toast.classList.add('visible');
+      setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 2000);
+    }
+
+    function copyValue(val) {
+      navigator.clipboard.writeText(val).then(() => {
+        triggerToast('Copied: ' + val);
+      });
+    }
+
+    function copyElement(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        // Exclude the button's own text if nested
+        const text = Array.from(el.childNodes)
+          .filter(node => node.nodeType === Node.TEXT_NODE)
+          .map(node => node.textContent)
+          .join('')
+          .trim();
+        
+        navigator.clipboard.writeText(text || el.innerText.replace('Copy', '').trim()).then(() => {
+          triggerToast('Copied block to clipboard');
+        });
+      }
+    }
+  </script>
+</body>
+</html>

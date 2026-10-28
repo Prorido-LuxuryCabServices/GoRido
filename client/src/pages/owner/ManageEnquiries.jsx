@@ -710,7 +710,7 @@ const ManageEnquiries = () => {
                       Copy
                     </button>
                     <a
-                      href={`https://wa.me/${(selectedEnquiry.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(`Hi ${selectedEnquiry.firstName}, here's your GoRido estimate: ${estimateLink}`)}`}
+                      href={`https://wa.me/${(selectedEnquiry.phone || '').replace(/\D/g, '').length === 10 ? '91' + (selectedEnquiry.phone || '').replace(/\D/g, '') : (selectedEnquiry.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(`Hi ${selectedEnquiry.firstName}, here's your GoRido estimate: ${estimateLink}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="shrink-0 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg"

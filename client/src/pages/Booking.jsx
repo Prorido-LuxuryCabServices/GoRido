@@ -792,6 +792,57 @@ const Booking = () => {
     return tiers;
   }, [cars, calculateCarPrice]);
 
+  // Sort and prioritize vehicle tiers dynamically based on passenger count so fitting cars appear first
+  const sortedVehicleTiers = useMemo(() => {
+    return [...vehicleTiers].sort((a, b) => {
+      const aSeats = a.maxSeats || 4;
+      const bSeats = b.maxSeats || 4;
+      const aFits = passengerCount <= aSeats;
+      const bFits = passengerCount <= bSeats;
+
+      // Prioritize tiers that fit the requested passenger count
+      if (aFits && !bFits) return -1;
+      if (!aFits && bFits) return 1;
+
+      // When passengerCount >= 5, prioritize tiers matching group size
+      if (aFits && bFits && passengerCount >= 5) {
+        if (passengerCount >= 16) {
+          if (a.tierId === 'luxury-coach') return -1;
+          if (b.tierId === 'luxury-coach') return 1;
+        } else if (passengerCount >= 8) {
+          if (a.tierId === 'luxury-van') return -1;
+          if (b.tierId === 'luxury-van') return 1;
+        } else {
+          if (a.tierId === 'premium') return -1;
+          if (b.tierId === 'premium') return 1;
+        }
+      }
+
+      return 0;
+    });
+  }, [vehicleTiers, passengerCount]);
+
+  // Auto-switch selectedTier if customer increases passenger count beyond current tier capacity
+  useEffect(() => {
+    if (bookingMode === 'category' && selectedTier) {
+      if (passengerCount > (selectedTier.maxSeats || 4)) {
+        const fittingTier = sortedVehicleTiers.find((t) => passengerCount <= (t.maxSeats || 4));
+        if (fittingTier) {
+          setSelectedTier(fittingTier);
+          setSelectedCar(fittingTier.car || cars[0]);
+          const live = liveFares[fittingTier.tierId];
+          if (serviceType === 'airport_transfer' && live?.fareBreakdown) {
+            setCalculatedFare(live.fareBreakdown.totalPayable);
+            setSelectedFareBreakdown(live.fareBreakdown);
+          } else {
+            setCalculatedFare(fittingTier.getPrice());
+          }
+          toast.info(`Updated to "${fittingTier.name}" to comfortably seat ${passengerCount} passengers.`, { id: 'passenger-auto-switch' });
+        }
+      }
+    }
+  }, [passengerCount, sortedVehicleTiers, bookingMode, selectedTier, cars, liveFares, serviceType]);
+
  // Fetch real airport transfer fare breakdown from backend for all vehicle tiers
  const fetchLiveAirportFares = useCallback(async () => {
  if (serviceType !== 'airport_transfer' || !selectedAirport || cars.length === 0) {
@@ -879,11 +930,11 @@ const Booking = () => {
 
   // 3. Fallback default
   if (!selectedCar) {
-    const defaultEconomy = cars.find((c) => c.segment === 'standard') || cars.find((c) => c.model?.toLowerCase().includes('dzire')) || cars[0];
+    const defaultEconomy = (passengerCount >= 8 ? cars.find((c) => (c.seating_capacity || 4) >= 8) : passengerCount >= 5 ? cars.find((c) => (c.seating_capacity || 4) >= 6) : null) || cars.find((c) => c.segment === 'standard') || cars.find((c) => c.model?.toLowerCase().includes('dzire')) || cars[0];
     setSelectedCar(defaultEconomy);
   }
 }
-}, [cars, incomingTierParam, incomingCarId, vehicleTiers, calculateCarPrice, liveFares, serviceType]);
+}, [cars, incomingTierParam, incomingCarId, vehicleTiers, calculateCarPrice, liveFares, serviceType, passengerCount]);
 
   // Keep category tier fare breakdown synchronized when live fares changes
   useEffect(() => {
@@ -1019,7 +1070,7 @@ const Booking = () => {
     if (!validateAddressesFilled()) return;
 
     if (passengerCount > (tier.maxSeats || 4)) {
-      toast.error(`"${tier.name}" accommodates up to ${tier.maxSeats || 4} passengers. Please select a tier suitable for ${passengerCount} passengers like Premium SUV or Van.`);
+      toast.error(`"${tier.name}" accommodates up to ${tier.maxSeats || 4} passengers. Please select a tier suitable for ${passengerCount} passengers like ${passengerCount <= 7 ? 'SUV / MUV' : 'Luxury Van or Coach'}.`);
       return;
     }
     setSelectedTier(tier);
@@ -1089,6 +1140,12 @@ const Booking = () => {
   const handleSelectIndividualCar = (car) => {
     if (!validateAddressesFilled()) return;
 
+    const seats = car.seating_capacity || 4;
+    if (passengerCount > seats) {
+      toast.error(`"${car.name || `${car.brand} ${car.model}`}" seats up to ${seats} passengers. Please choose an SUV, Van or Coach for ${passengerCount} passengers.`);
+      return;
+    }
+
     setSelectedCar(car);
     setSelectedTier(null);
     setBookingMode('individual');
@@ -1116,7 +1173,12 @@ const Booking = () => {
         setCalculatedFare(selectedTier.getPrice());
         setSelectedFareBreakdown(null);
       }
-    } else {
+    } else if (selectedCar) {
+      const seats = selectedCar.seating_capacity || 4;
+      if (passengerCount > seats) {
+        toast.error(`"${selectedCar.name || selectedCar.model}" accommodates up to ${seats} passengers. Please select a larger vehicle for ${passengerCount} passengers.`);
+        return;
+      }
       setCalculatedFare(calculateCarPrice(selectedCar));
       setSelectedFareBreakdown(null);
     }
@@ -1124,14 +1186,28 @@ const Booking = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
- const filteredFleetCars = useMemo(() => {
- return cars.filter((c) => {
- const matchSegment = selectedSegmentFilter === 'all' || c.segment === selectedSegmentFilter;
- const q = carSearchQuery.toLowerCase().trim();
- const matchSearch = !q || (c.name || '').toLowerCase().includes(q) || (c.brand || '').toLowerCase().includes(q) || (c.model || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q);
- return matchSegment && matchSearch;
- });
- }, [cars, selectedSegmentFilter, carSearchQuery]);
+  const filteredFleetCars = useMemo(() => {
+    const list = cars.filter((c) => {
+      const matchSegment = selectedSegmentFilter === 'all' || c.segment === selectedSegmentFilter;
+      const q = carSearchQuery.toLowerCase().trim();
+      const matchSearch = !q || (c.name || '').toLowerCase().includes(q) || (c.brand || '').toLowerCase().includes(q) || (c.model || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q);
+      return matchSegment && matchSearch;
+    });
+
+    if (passengerCount > 4) {
+      return [...list].sort((a, b) => {
+        const aSeats = a.seating_capacity || 4;
+        const bSeats = b.seating_capacity || 4;
+        const aFits = passengerCount <= aSeats;
+        const bFits = passengerCount <= bSeats;
+        if (aFits && !bFits) return -1;
+        if (!aFits && bFits) return 1;
+        return 0;
+      });
+    }
+
+    return list;
+  }, [cars, selectedSegmentFilter, carSearchQuery, passengerCount]);
 
  const handleApplyCoupon = async () => {
  if (!couponCode.trim()) return;
@@ -1153,7 +1229,7 @@ const Booking = () => {
     if (serviceType === 'airport_transfer') tripDetails = `Airport Transfer (${airportTripType === 'airport_pickup' ? 'Pickup from ' + selectedAirport : 'Drop to ' + selectedAirport}) on ${pickupDate} at ${pickupTime}`;
     else if (serviceType === 'outstation_roundtrip' || serviceType === 'outstation_oneway') tripDetails = `Outstation Round Trip ${fromCity} to ${toCity} (${pickupDate} ${pickupTime} to ${returnDate} ${dropTime})`;
     else tripDetails = `Hourly City Cab in ${hourlyCity} (${selectedPackage.label}) on ${pickupDate}`;
-    const text = encodeURIComponent(`Hello GoRido!\nI want to book a cab:\n\nTrip: ${tripDetails}\n\nPlease share available drivers and confirm my booking.`);
+    const text = encodeURIComponent(`Hello GoRido!\nI want to book a cab:\n\nTrip: ${tripDetails}\nPassengers: ${passengerCount} guest(s)\n\nPlease share available drivers and confirm my booking.`);
     return `https://wa.me/919873041678?text=${text}`;
   };
 
@@ -1851,23 +1927,116 @@ const Booking = () => {
                 </div>
               )}
 {/* Passenger Count */}
- <div className="pt-1">
- <label className="block text-xs font-medium text-slate-700 mb-2 flex items-center gap-1.5">
- <Icons.Users className="w-3.5 h-3.5 text-slate-400" /> How many passengers?
- </label>
- <div className="flex items-center gap-2 flex-wrap">
- {[1, 2, 3, 4, 5, 6, 7].map((n) => (
- <button key={n} type="button" onClick={() => setPassengerCount(n)} className={`w-9 h-9 rounded-xl text-sm font-semibold transition cursor-pointer border ${passengerCount === n ? 'bg-primary text-white border-primary shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:border-primary/50'}`}>
- {n}
- </button>
- ))}
- {passengerCount >= 5 && (
- <span className="text-[11px] text-amber-700 font-medium bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
- 💡 For {passengerCount}+ passengers: choose SUV or Innova Crysta below
- </span>
- )}
- </div>
- </div>
+                  <div className="pt-2 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                        <Icons.Users className="w-3.5 h-3.5 text-primary" />
+                        <span>How many passengers are traveling?</span>
+                      </label>
+                      <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full">
+                        {passengerCount} {passengerCount === 1 ? 'Passenger' : 'Passengers'}
+                      </span>
+                    </div>
+
+                    {/* Standard passenger counts (1 to 7) */}
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Standard:</span>
+                      {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => setPassengerCount(n)}
+                          className={`w-9 h-9 rounded-xl text-xs font-bold transition cursor-pointer border flex items-center justify-center ${
+                            passengerCount === n
+                              ? 'bg-primary text-white border-primary shadow-xs ring-2 ring-primary/20'
+                              : 'bg-white text-slate-700 border-slate-200 hover:border-primary/50 hover:bg-slate-50'
+                          }`}
+                        >
+                          {n}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Group Travel Chips for larger parties (8+) */}
+                    <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Group / Bus:</span>
+                      {[
+                        { label: '8–12 (Tempo / Van)', count: 10, min: 8, max: 12 },
+                        { label: '13–17 (Urbania)', count: 15, min: 13, max: 17 },
+                        { label: '18–26 (Mini Coach)', count: 22, min: 18, max: 26 },
+                        { label: '27+ (Luxury Bus)', count: 35, min: 27, max: 55 }
+                      ].map((grp) => {
+                        const isSelected = passengerCount >= grp.min && passengerCount <= grp.max;
+                        return (
+                          <button
+                            key={grp.label}
+                            type="button"
+                            onClick={() => setPassengerCount(grp.count)}
+                            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${
+                              isSelected
+                                ? 'bg-[#008ba3] text-white border-[#008ba3] shadow-xs ring-2 ring-teal-200'
+                                : 'bg-white text-slate-700 border-slate-200 hover:border-teal-400 hover:bg-teal-50/30'
+                            }`}
+                          >
+                            {grp.label}
+                          </button>
+                        );
+                      })}
+
+                      {/* Precise Stepper for custom counts */}
+                      <div className="inline-flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200 ml-auto">
+                        <button
+                          type="button"
+                          onClick={() => setPassengerCount((p) => Math.max(1, p - 1))}
+                          disabled={passengerCount <= 1}
+                          className="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold text-xs flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shadow-2xs cursor-pointer"
+                          title="Decrease passenger count"
+                        >
+                          -
+                        </button>
+                        <span className="px-2 text-xs font-bold text-slate-800 min-w-8 text-center">
+                          {passengerCount}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setPassengerCount((p) => Math.min(55, p + 1))}
+                          disabled={passengerCount >= 55}
+                          className="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold text-xs flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shadow-2xs cursor-pointer"
+                          title="Increase passenger count"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Dynamic vehicle match and luggage guidance */}
+                    <div className="rounded-xl p-2.5 bg-slate-50 border border-slate-200/80 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-base shrink-0">
+                          {passengerCount <= 4 ? '🚗' : passengerCount <= 7 ? '🚙' : passengerCount <= 15 ? '🚐' : '🚌'}
+                        </span>
+                        <span className="text-slate-700">
+                          {passengerCount <= 4 && (
+                            <><strong>Best Match: Sedan / EV</strong> (4 guests + 2-3 bags). Compact & comfortable.</>
+                          )}
+                          {passengerCount >= 5 && passengerCount <= 7 && (
+                            <><strong className="text-blue-900">Best Match: SUV / MUV</strong> (Innova Crysta, Ertiga, Hycross, Fortuner · 6-7 guests + 4-5 bags).</>
+                          )}
+                          {passengerCount >= 8 && passengerCount <= 15 && (
+                            <><strong className="text-teal-900">Best Match: Luxury Van / Tempo Traveller</strong> (Force Urbania, Vellfire · 8-15 guests + 8-10 bags).</>
+                          )}
+                          {passengerCount >= 16 && (
+                            <><strong className="text-indigo-900">Best Match: Luxury Coach / Volvo Bus</strong> (20-55 guests + massive luggage bay).</>
+                          )}
+                        </span>
+                      </div>
+                      {passengerCount <= 4 && (
+                        <span className="text-[10px] text-slate-500 italic shrink-0">
+                          💡 4 adults with heavy luggage? Choose SUV for extra boot space.
+                        </span>
+                      )}
+                    </div>
+                  </div>
 
  <div className="pt-2 flex justify-end">
  <button
@@ -2009,10 +2178,15 @@ const Booking = () => {
  {/* MODE 1: CATEGORY WISE BOOKING (8 SEGMENTS) */}
  {bookingMode === 'category' && (
  <div className="grid grid-cols-1 gap-3">
- {vehicleTiers.map((tier, idx) => {
+ {sortedVehicleTiers.map((tier, idx) => {
  const price = tier.getPrice();
- const isRecommended = passengerCount >= 5 && (tier.tierId === 'premium' || tier.tierId === 'luxury-van');
  const isCapacityExceeded = passengerCount > (tier.maxSeats || 4);
+ const isRecommended = !isCapacityExceeded && (
+   (passengerCount <= 4 && tier.tierId === 'standard') ||
+   (passengerCount >= 5 && passengerCount <= 7 && tier.tierId === 'premium') ||
+   (passengerCount >= 8 && passengerCount <= 15 && tier.tierId === 'luxury-van') ||
+   (passengerCount >= 16 && tier.tierId === 'luxury-coach')
+ );
  const tierFare = liveFares[tier.tierId]?.fareBreakdown;
  const isTierSelected = selectedTier?.tierId === tier.tierId;
  return (
@@ -2024,7 +2198,7 @@ const Booking = () => {
  : isCapacityExceeded
  ? 'border-slate-200 bg-slate-50/40 opacity-80'
  : isRecommended
- ? 'border-amber-300 ring-1 ring-amber-200 '
+ ? 'border-teal-400 ring-2 ring-teal-200 bg-teal-50/10'
  : 'border-slate-200/80 hover:border-primary/60 '
  }`}
  >
@@ -2050,12 +2224,12 @@ const Booking = () => {
    </span>
  )}
  {isCapacityExceeded ? (
- <span className="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
- ⚠️ Exceeds capacity (Max {tier.maxSeats} passengers)
+ <span className="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+ ⚠️ Exceeds capacity (Max {tier.maxSeats || 4} guests)
  </span>
  ) : isRecommended ? (
- <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
- ★ Recommended for {passengerCount}+ passengers
+ <span className="text-[10px] font-bold text-teal-800 bg-teal-50 border border-teal-300 px-2.5 py-0.5 rounded-full shadow-2xs">
+ ★ Best Match for {passengerCount} {passengerCount === 1 ? 'Guest' : 'Guests'}
  </span>
  ) : null}
  </div>
@@ -2114,7 +2288,7 @@ const Booking = () => {
  : 'bg-primary hover:bg-primary-dull text-white'
  }`}
  >
- <span>{isCapacityExceeded ? 'Exceeds Capacity' : isTierSelected ? '✓ Selected (Continue ➔)' : 'Book Now'}</span>
+ <span>{isCapacityExceeded ? `Exceeds Capacity (Max ${tier.maxSeats || 4})` : isTierSelected ? '✓ Selected (Continue ➔)' : 'Book Now'}</span>
  <Icons.ArrowRight className={`w-3.5 h-3.5 ${isCapacityExceeded ? 'text-slate-500' : 'text-white'}`} />
  </button>
  </div>
@@ -2181,12 +2355,19 @@ const Booking = () => {
  {filteredFleetCars.map((car) => {
  const carPrice = calculateCarPrice(car);
  const isCarSelected = bookingMode === 'individual' && selectedCar?._id === car._id;
+ const seats = car.seating_capacity || 4;
+ const isCapacityExceeded = passengerCount > seats;
+ const isRecommended = !isCapacityExceeded && passengerCount >= 5 && seats >= passengerCount;
  return (
  <div
  key={car._id}
  className={`rounded-2xl p-4 transition flex flex-col justify-between gap-3 ${
    isCarSelected
      ? 'bg-teal-50/20 border-2 border-[#008ba3] shadow-md ring-2 ring-teal-200'
+     : isCapacityExceeded
+     ? 'bg-slate-50/50 border-slate-200 opacity-75'
+     : isRecommended
+     ? 'bg-white border-amber-300 ring-1 ring-amber-200 hover:border-amber-400 shadow-xs hover:shadow-md'
      : 'bg-white border border-slate-200/80 hover:border-primary/60 shadow-xs hover:shadow-md'
  }`}
  >
@@ -2209,6 +2390,15 @@ const Booking = () => {
        Selected
      </span>
    )}
+   {isCapacityExceeded ? (
+     <span className="text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">
+       ⚠️ Max {seats} seats
+     </span>
+   ) : isRecommended ? (
+     <span className="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+       ★ Fits {passengerCount} guests
+     </span>
+   ) : null}
  </div>
  <span className="text-[10px] text-slate-400 font-mono">
  {car.brand}
@@ -2244,11 +2434,13 @@ const Booking = () => {
  className={`px-3 sm:px-3.5 py-1.5 text-xs font-semibold rounded-xl shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1 shrink-0 ${
    isCarSelected
      ? 'bg-[#008ba3] hover:bg-[#00738a] text-white ring-2 ring-teal-200'
+     : isCapacityExceeded
+     ? 'bg-slate-200 hover:bg-slate-300 text-slate-600'
      : 'bg-primary hover:bg-primary-dull text-white'
  }`}
  >
- <span>{isCarSelected ? '✓ Selected (Continue)' : 'Book Car'}</span>
- <Icons.ArrowRight className="w-3 h-3 text-white" />
+ <span>{isCarSelected ? '✓ Selected (Continue)' : isCapacityExceeded ? `Exceeds Capacity (Max ${seats})` : 'Book Car'}</span>
+ <Icons.ArrowRight className={`w-3 h-3 ${isCapacityExceeded ? 'text-slate-500' : 'text-white'}`} />
  </button>
  </div>
  </div>
@@ -2540,7 +2732,7 @@ const Booking = () => {
             )}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
  <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100 ">
  <span className="text-slate-400 block text-[10px]">Trip Type</span>
  <span className="text-slate-700 capitalize font-medium">{serviceType.replace(/_/g, ' ')}</span>
@@ -2554,8 +2746,12 @@ const Booking = () => {
  <span className="text-slate-700 font-medium">{pickupTime}</span>
  </div>
  <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100 ">
+ <span className="text-slate-400 block text-[10px]">Passengers</span>
+ <span className="text-slate-700 font-semibold">{passengerCount} {passengerCount === 1 ? 'Guest' : 'Guests'}</span>
+ </div>
+ <div className="bg-slate-50/80 p-2 rounded-xl border border-slate-100 col-span-2 sm:col-span-1">
  <span className="text-slate-400 block text-[10px]">Driver Service</span>
- <span className="text-slate-700 font-medium">Verified Driver</span>
+ <span className="text-slate-700 font-medium">Verified Chauffeur</span>
  </div>
  </div>
 

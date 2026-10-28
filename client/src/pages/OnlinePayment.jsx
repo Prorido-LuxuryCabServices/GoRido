@@ -43,7 +43,7 @@ export default function OnlinePayment() {
       accountType: 'Current Account',
       branch: 'Bengaluru'
     },
-    razorpayUrl: 'https://rzp.io/rzp/gorido',
+    razorpayUrl: 'https://pages.razorpay.com/gorido',
     qrUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi%3A%2F%2Fpay%3Fpa%3Dgoridopremiumcabs%40idfcbank%26pn%3DGoRido%20Premium%20Cabs%26cu%3DINR'
   };
 
