@@ -27,6 +27,9 @@ import {
   Phone,
   MapPin,
   Briefcase,
+  QrCode,
+  CreditCard,
+  ExternalLink,
 } from 'lucide-react';
 
 
@@ -44,6 +47,7 @@ const Navbar = () => {
  const location = useLocation();
  const [moreOpen, setMoreOpen] = useState(false);
  const [servicesDropdown, setServicesDropdown] = useState(false);
+ const [paymentDropdown, setPaymentDropdown] = useState(false);
  const [contactDropdown, setContactDropdown] = useState(false);
  const [userMenuOpen, setUserMenuOpen] = useState(false);
  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -65,6 +69,7 @@ const Navbar = () => {
  useEffect(() => {
  setMoreOpen(false);
  setServicesDropdown(false);
+ setPaymentDropdown(false);
  setContactDropdown(false);
  setUserMenuOpen(false);
  setMobileServicesOpen(false);
@@ -85,6 +90,7 @@ const Navbar = () => {
  const handleNavClick = (path) => {
  setMoreOpen(false);
  setServicesDropdown(false);
+ setPaymentDropdown(false);
  setContactDropdown(false);
  if (location.pathname === path || (path === '/' && location.pathname === '')) {
  window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -212,6 +218,66 @@ const Navbar = () => {
   >
     <span>Corporate</span>
   </Link>
+
+  {/* Online Payment Dropdown */}
+  <div 
+    className="relative group"
+    onMouseEnter={() => setPaymentDropdown(true)}
+    onMouseLeave={() => setPaymentDropdown(false)}
+  >
+    <button
+      type="button"
+      onClick={() => setPaymentDropdown(!paymentDropdown)}
+      className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
+        location.pathname === '/pay' || location.pathname === '/online-payment'
+          ? 'text-primary font-bold'
+          : ''
+      }`}
+    >
+      <span>Online Payment</span>
+      <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
+    </button>
+
+    {/* Dropdown Menu */}
+    {paymentDropdown && (
+      <div className="absolute top-full left-0 w-64 pt-1 z-50">
+        <div className="bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-2 px-2 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1">
+          <Link
+            to="/pay"
+            onClick={() => setPaymentDropdown(false)}
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+          >
+            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <QrCode size={15} />
+            </div>
+            <div>
+              <span className="block leading-snug">UPI/QR/Bank Transfer</span>
+              <span className="block text-[10px] text-gray-400 font-normal">Scan QR, NEFT/IMPS</span>
+            </div>
+          </Link>
+
+          <a
+            href="https://rzp.io/rzp/proridocabs"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setPaymentDropdown(false)}
+            className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <CreditCard size={15} />
+              </div>
+              <div>
+                <span className="block leading-snug">Razorpay PG</span>
+                <span className="block text-[10px] text-gray-400 font-normal">Cards &amp; NetBanking</span>
+              </div>
+            </div>
+            <ExternalLink size={12} className="text-gray-400 group-hover/item:text-primary transition shrink-0" />
+          </a>
+        </div>
+      </div>
+    )}
+  </div>
 
   {/* Contact & More Dropdown */}
   <div 
@@ -615,6 +681,57 @@ const Navbar = () => {
                 </Link>
               );
             })}
+          </div>
+        </div>
+
+        {/* Online Payment Section */}
+        <div className="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 rounded-2xl p-3 border border-blue-100">
+          <div className="flex items-center justify-between mb-2 px-1">
+            <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <CreditCard size={14} className="text-primary" />
+              <span>Online Payment</span>
+            </span>
+            <Link
+              to="/pay"
+              onClick={() => setMoreOpen(false)}
+              className="text-[11px] font-bold text-primary hover:underline inline-flex items-center gap-0.5"
+            >
+              <span>Pay Page</span>
+              <ArrowRight size={11} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              to="/pay"
+              onClick={() => setMoreOpen(false)}
+              className="p-2.5 bg-white rounded-xl border border-blue-200/60 hover:border-primary transition flex items-start gap-2.5 shadow-2xs"
+            >
+              <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <QrCode size={14} strokeWidth={2} />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-slate-900 leading-snug block truncate">UPI/QR/Bank</span>
+                <span className="text-[10px] text-slate-400 mt-0.5 block truncate">Zero extra fee</span>
+              </div>
+            </Link>
+            <a
+              href="https://rzp.io/rzp/proridocabs"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMoreOpen(false)}
+              className="p-2.5 bg-white rounded-xl border border-blue-200/60 hover:border-primary transition flex items-start gap-2.5 shadow-2xs"
+            >
+              <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <CreditCard size={14} strokeWidth={2} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <span className="text-xs font-bold text-slate-900 leading-snug flex items-center gap-1">
+                  <span className="truncate">Razorpay PG</span>
+                  <ExternalLink size={10} className="text-slate-400 shrink-0" />
+                </span>
+                <span className="text-[10px] text-slate-400 mt-0.5 block truncate">Cards &amp; Netbank</span>
+              </div>
+            </a>
           </div>
         </div>
 

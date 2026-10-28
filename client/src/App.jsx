@@ -35,6 +35,7 @@ const PartnerWithUs = lazy(() => import('./pages/PartnerWithUs'));
 const Influencers = lazy(() => import('./pages/Influencers'));
 const Profile = lazy(() => import('./pages/Profile'));
 const EstimatePayment = lazy(() => import('./pages/EstimatePayment'));
+const OnlinePayment = lazy(() => import('./pages/OnlinePayment'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin / Owner Pages (Lazy Loaded to drastically reduce visitor bundle size)
@@ -188,6 +189,8 @@ const App = () => {
               <Route path="/route/:slug" element={<RouteLandingPage />} />
               <Route path="/cabs-from/:cityKey" element={<CityLandingPage />} />
               <Route path="/pay-estimate/:token" element={<EstimatePayment />} />
+              <Route path="/pay" element={<OnlinePayment />} />
+              <Route path="/online-payment" element={<OnlinePayment />} />
 
               {/* Legal Pages */}
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />

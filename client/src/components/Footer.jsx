@@ -332,6 +332,12 @@ const Footer = () => {
                   <span>Help Center & FAQ</span>
                 </Link>
               </li>
+              <li>
+                <Link to="/pay" className="hover:text-white transition flex items-center gap-1">
+                  <ChevronRight size={13} className="text-slate-600" />
+                  <span>Online Payment</span>
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -451,9 +457,12 @@ const Footer = () => {
               <Lock size={12} className="text-emerald-400" />
               <span>256-Bit SSL Encrypted</span>
             </div>
-            <div className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 font-semibold tracking-wider text-slate-300 text-center">
+            <Link
+              to="/pay"
+              className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 font-semibold tracking-wider text-slate-300 hover:text-white hover:border-blue-500/50 transition text-center"
+            >
               UPI • CARDS • NETBANKING
-            </div>
+            </Link>
           </div>
         </div>
       </div>
