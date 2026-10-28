@@ -7,10 +7,34 @@ import { motion } from 'motion/react';
 import TiltCard from './animations/TiltCard';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
 import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
+import { FLEET_RATES } from '../data/fleetRates';
 import AvailabilityCalendar14Days from './AvailabilityCalendar14Days';
 import { trackSelectCar, trackContactClick } from '../utils/analytics';
 
 const MotionDiv = motion.div;
+
+const SORTED_FLEET_RATES = [...FLEET_RATES].sort((a, b) => (b.name?.length || 0) - (a.name?.length || 0));
+
+const getCarRates = (car, tierInfo) => {
+  const nameToSearch = `${car?.brand || ''} ${car?.model || ''} ${car?.name || ''}`.toLowerCase();
+  let matched = SORTED_FLEET_RATES.find((r) => nameToSearch.includes((r.name || '').toLowerCase()));
+  if (!matched) {
+    const keywords = ['urbania', 'hycross', 'crysta', 'camry', 'ertiga', 'dzire'];
+    for (const kw of keywords) {
+      if (nameToSearch.includes(kw)) {
+        matched = SORTED_FLEET_RATES.find((r) => (r.name || '').toLowerCase().includes(kw));
+        if (matched) break;
+      }
+    }
+  }
+
+  const perKm = car?.pricePerKm || car?.extra_km_rate || matched?.perKm || tierInfo.perKm || 18;
+  const outstationDay = car?.outstation_base_price || car?.pricePerDay || (perKm * 300);
+  const airport = car?.airport_base_price || matched?.airport || (perKm * 40) || 2985;
+  const h8 = car?.hourly_base_price || matched?.h8 || (perKm * 80) || 2800;
+
+  return { perKm, outstationDay, airport, h8 };
+};
 
 const SEGMENT_ICONS = {
   all: Layers,
@@ -24,7 +48,7 @@ const SEGMENT_ICONS = {
   'electric-ev': Zap,
 };
 
-const CarCard = ({ car, index = 0 }) => {
+const CarCard = ({ car, index = 0, activeService = 'outstation' }) => {
   const { currency = '₹', setBookingDraft } = useAppContext() || {};
   const navigate = useNavigate();
   const cardImage = getCarDisplayImage(car);
@@ -53,6 +77,33 @@ const CarCard = ({ car, index = 0 }) => {
   };
 
   const tierInfo = getTierDetails();
+  const carRates = getCarRates(car, tierInfo);
+
+  const serviceBookingType = 
+    activeService === 'airport_transfer' ? 'airport_transfer' :
+    activeService === 'city_package' ? 'local_hourly' : 
+    'outstation_roundtrip';
+
+  // Dynamic Pricing based on activeService tab
+  let bannerPrice = carRates.outstationDay.toLocaleString('en-IN');
+  let bannerUnit = '/day';
+  let bannerSubtext = 'Round trip · min 300 km';
+  let badgeRate = `${currency}${carRates.perKm}/km`;
+  let badgeSubtext = 'Round Trip';
+
+  if (activeService === 'airport_transfer') {
+    bannerPrice = carRates.airport.toLocaleString('en-IN');
+    bannerUnit = 'fixed';
+    bannerSubtext = 'Airport pickup / drop · 50 km';
+    badgeRate = `${currency}${carRates.airport.toLocaleString('en-IN')}`;
+    badgeSubtext = 'Airport Transfer';
+  } else if (activeService === 'city_package') {
+    bannerPrice = carRates.h8.toLocaleString('en-IN');
+    bannerUnit = '/8 hrs';
+    bannerSubtext = 'City package · 80 km included';
+    badgeRate = `${currency}${carRates.h8.toLocaleString('en-IN')}`;
+    badgeSubtext = '8 Hrs / 80 Km';
+  }
 
   const handleBookNow = (e) => {
     e.stopPropagation();
@@ -70,11 +121,11 @@ const CarCard = ({ car, index = 0 }) => {
       carId: car._id,
       carName: carName,
       carType: tierInfo.tier,
-      pricePerKm: tierInfo.perKm,
-      estimatedTotal: tierInfo.startingAirport,
+      pricePerKm: carRates.perKm,
+      estimatedTotal: activeService === 'airport_transfer' ? carRates.airport : activeService === 'city_package' ? carRates.h8 : carRates.outstationDay,
     });
 
-    navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&serviceType=outstation_roundtrip&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
+    navigate(`/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&serviceType=${serviceBookingType}&pickupLocation=${encodeURIComponent(car.location || 'Delhi')}`);
     window.scrollTo(0, 0);
   };
 
@@ -131,10 +182,10 @@ const CarCard = ({ car, index = 0 }) => {
             {/* Pricing Banner */}
             <div className="absolute bottom-3 right-3 bg-slate-950/85 backdrop-blur-md text-white px-3 py-1.5 rounded-xl text-right border border-white/10 shadow-md">
               <div className="flex items-baseline justify-end gap-1">
-                <span className="font-extrabold text-sm sm:text-base text-white">{currency}{(car.outstation_base_price || car.pricePerDay || (tierInfo.perKm * 300)).toLocaleString('en-IN')}</span>
-                <span className="text-[10px] text-slate-300">/day</span>
+                <span className="font-extrabold text-sm sm:text-base text-white">{currency}{bannerPrice}</span>
+                <span className="text-[10px] text-slate-300">{bannerUnit}</span>
               </div>
-              <span className="text-[9px] text-emerald-300 font-semibold block leading-tight">Round trip · min 300 km</span>
+              <span className="text-[9px] text-emerald-300 font-semibold block leading-tight">{bannerSubtext}</span>
             </div>
           </div>
 
@@ -151,9 +202,9 @@ const CarCard = ({ car, index = 0 }) => {
               </div>
               <div className="text-right">
                 <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-lg">
-                  {currency}{tierInfo.perKm}/km
+                  {badgeRate}
                 </span>
-                <span className="block text-[10px] font-semibold text-slate-700 mt-1">Round Trip</span>
+                <span className="block text-[10px] font-semibold text-slate-700 mt-1">{badgeSubtext}</span>
               </div>
             </div>
 
@@ -200,7 +251,7 @@ const CarCard = ({ car, index = 0 }) => {
               >
                 <span className="flex items-center gap-1.5">
                   <CalendarIcon size={12} className="text-primary" />
-                  <span>Available</span>
+                  <span>14-Day Calendar</span>
                 </span>
                 <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/80 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -294,7 +345,7 @@ const CarCard = ({ car, index = 0 }) => {
                     }));
                   }
                   navigate(
-                    `/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&serviceType=outstation_roundtrip${
+                    `/booking?carId=${car._id}&tier=${tierInfo.tier}&mode=individual&serviceType=${serviceBookingType}${
                       formatted ? `&pickupDate=${formatted}` : ''
                     }`
                   );

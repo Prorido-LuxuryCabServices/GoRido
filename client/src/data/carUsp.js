@@ -6,10 +6,12 @@ export const cleanCarName = (car) => {
   const brand = (car?.brand || '').trim();
   let rawModel = (car?.model || car?.name || '').trim();
 
-  // Strip city tags e.g. (HYD), (DEL) and marketing words
+  // Strip city tags e.g. (HYD), (DEL), marketing words, and seating counts (e.g. 10 Seater, 19 Seater)
   rawModel = rawModel
     .replace(/\s*\([A-Z0-9]{3,4}\)/gi, '')
     .replace(/\bVIP\s+/gi, '')
+    .replace(/\b\d+\s*seaters?\b/gi, '')
+    .replace(/\b\d+\s*str\b/gi, '')
     .trim();
 
   // If the model already begins with the brand name (case-insensitive), strip it
@@ -18,7 +20,16 @@ export const cleanCarName = (car) => {
   }
 
   // Combine brand and model
-  const rawCombined = `${brand} ${rawModel}`.trim() || car?.name || '';
+  let rawCombined = `${brand} ${rawModel}`.trim() || car?.name || '';
+  rawCombined = rawCombined.replace(/\b\d+\s*seaters?\b/gi, '').trim();
+
+  // Enforce clean names for group vehicles
+  if (rawCombined.toLowerCase().includes('urbania')) {
+    return 'Force Urbania';
+  }
+  if (rawCombined.toLowerCase().includes('traveller') && rawCombined.toLowerCase().includes('tempo')) {
+    rawCombined = rawCombined.replace(/traveller\s+tempo\s+traveller/gi, 'Tempo Traveller');
+  }
 
   // Deduplicate consecutive identical words (e.g. "Swift Swift Dzire" -> "Swift Dzire")
   const tokens = rawCombined.split(/\s+/).filter(Boolean);

@@ -624,14 +624,6 @@ const Hero = () => {
  </select>
  <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none shrink-0" />
  </div>
- <button
- type="button"
- onClick={() => window.dispatchEvent(new CustomEvent('open-quick-lead', { detail: { tripType: activeTab, pickupCity: selectedAirport || pickupLocation } }))}
- className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1D61F2] text-xs font-bold transition border border-blue-200/60 shadow-2xs cursor-pointer"
- >
- <Sparkles className="w-3.5 h-3.5 text-amber-500" />
- <span>Quick Lead Quote</span>
- </button>
  </div>
  </div>
  ) : (
@@ -753,16 +745,6 @@ const Hero = () => {
  </>
  )}
  </div>
- <div className="mt-2 flex items-center justify-start sm:justify-end">
- <button
- type="button"
- onClick={() => window.dispatchEvent(new CustomEvent('open-quick-lead', { detail: { tripType: activeTab, pickupCity: pickupLocation } }))}
- className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1D61F2] text-xs font-bold transition border border-blue-200/60 shadow-2xs cursor-pointer"
- >
- <Sparkles className="w-3.5 h-3.5 text-amber-500" />
- <span>Quick Lead Quote</span>
- </button>
- </div>
  </div>
  </div>
  )}
@@ -781,16 +763,7 @@ const Hero = () => {
               </div>
  </div>
 
- <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto">
- <button
- type="button"
- onClick={() => window.dispatchEvent(new CustomEvent('open-quick-lead', { detail: { tripType: activeTab, pickupCity: pickupLocation } }))}
- className="w-full sm:w-auto px-4 py-3.5 bg-blue-50 hover:bg-blue-100 text-[#1D61F2] rounded-xl font-bold border border-blue-200/80 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs sm:text-sm shadow-2xs"
- >
- <Sparkles className="w-4 h-4 text-amber-500" />
- <span>Quick Lead Quote</span>
- </button>
-
+ <div className="w-full sm:w-auto">
  <button
  type="submit"
  id="hero-search-cabs-btn"

@@ -34,17 +34,7 @@ export default function QuickLeadCaptureModal() {
     return () => window.removeEventListener('open-quick-lead', handleOpen);
   }, []);
 
-  // Timed trigger: pop up once after 18s if user hasn't seen or dismissed
-  useEffect(() => {
-    const hasDismissed = sessionStorage.getItem('gorido_lead_dismissed');
-    if (hasDismissed) return;
-
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, 18000);
-
-    return () => clearTimeout(timer);
-  }, []);
+  // Only open when explicitly triggered by the user via StoryScroller
 
   const handleClose = () => {
     setIsOpen(false);
