@@ -32,19 +32,19 @@ export default function OnlinePayment() {
   };
 
   const paymentData = {
-    upiId: 'proridoultimate@idfcbank',
-    mobile: '9108670001',
+    upiId: 'goridopremiumcabs@idfcbank',
+    mobile: '9873041678',
     whatsappPhone: '919873041678',
     bank: {
-      accountName: 'ProRido Ultimate Mobility',
+      accountName: 'GoRido Premium Cabs',
       bankName: 'IDFC FIRST Bank',
-      accountNumber: '10298978371',
+      accountNumber: '10298981475',
       ifsc: 'IDFB0021231',
       accountType: 'Current Account',
       branch: 'Bengaluru'
     },
-    razorpayUrl: 'https://pages.razorpay.com/gorido',
-    qrUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi%3A%2F%2Fpay%3Fpa%3Dproridoultimate%40idfcbank%26pn%3DPRORIDO%20ULTIMATE%20MOBILITY%26cu%3DINR'
+    razorpayUrl: 'https://rzp.io/rzp/gorido',
+    qrUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi%3A%2F%2Fpay%3Fpa%3Dgoridopremiumcabs%40idfcbank%26pn%3DGoRido%20Premium%20Cabs%26cu%3DINR'
   };
 
   return (
