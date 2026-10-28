@@ -763,16 +763,16 @@ const Hero = () => {
               </div>
  </div>
 
- <div className="w-full sm:w-auto">
+ <div className="w-full sm:w-auto shrink-0 flex items-center justify-center">
  <button
  type="submit"
  id="hero-search-cabs-btn"
  aria-label="Search available cabs with driver"
  form="hero-booking-form"
- className="w-full sm:w-auto px-8 py-3.5 bg-[#1D61F2] hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl font-bold shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+ className="w-full sm:w-auto px-6 py-2.5 sm:py-3 bg-[#1D61F2] hover:bg-blue-700 active:scale-[0.99] text-white rounded-xl font-bold shadow-md shadow-blue-600/25 transition-all inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 whitespace-nowrap"
  >
- <span className="text-sm sm:text-base font-extrabold">Search Available Cabs</span>
- <ArrowRight className="w-4 h-4" />
+ <span className="text-sm font-bold tracking-tight whitespace-nowrap">Search Available Cabs</span>
+ <ArrowRight className="w-4 h-4 shrink-0" />
  </button>
  </div>
  </div>

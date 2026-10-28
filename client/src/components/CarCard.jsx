@@ -28,10 +28,10 @@ const getCarRates = (car, tierInfo) => {
     }
   }
 
-  const perKm = car?.pricePerKm || car?.extra_km_rate || matched?.perKm || tierInfo.perKm || 18;
-  const outstationDay = car?.outstation_base_price || car?.pricePerDay || (perKm * 300);
+  const perKm = car?.extra_km_rate || car?.pricePerKm || matched?.perKm || tierInfo.perKm || 18;
+  const outstationDay = car?.outstation_base_price || (perKm * 300);
   const airport = car?.airport_base_price || matched?.airport || (perKm * 40) || 2985;
-  const h8 = car?.hourly_base_price || matched?.h8 || (perKm * 80) || 2800;
+  const h8 = car?.pricePerDay || car?.hourly_base_price || matched?.h8 || (perKm * 80) || 2800;
 
   return { perKm, outstationDay, airport, h8 };
 };
