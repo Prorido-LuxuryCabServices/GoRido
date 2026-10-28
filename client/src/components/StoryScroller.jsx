@@ -164,15 +164,11 @@ function revealEdgeAt(p, W, CW, k) {
 }
 
 const KEYFRAMES = `
-@keyframes gr-story-grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,-6%)}40%{transform:translate(3%,-10%)}60%{transform:translate(8%,5%)}80%{transform:translate(-2%,7%)}}
 @keyframes gr-story-sweep{0%{transform:translateX(-80%) skewX(-16deg)}100%{transform:translateX(320%) skewX(-16deg)}}
 @keyframes gr-story-flare{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}
 @keyframes gr-story-scroll{0%{transform:translateY(0);opacity:1}75%{transform:translateY(9px);opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.gr-story-anim{animation:none!important}}
 `;
-
-const GRAIN =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 /* ------------------------------------------------------------------ */
 /* Stage layers                                                        */
@@ -182,9 +178,9 @@ function SceneFx({ kind }) {
   if (kind === 'passing-light') {
     // Soft light bands sliding across the cabin: the cab is moving
     return (
-      <div className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-soft-light">
-        <div className="gr-story-anim absolute inset-y-0 left-0 w-[35%] bg-gradient-to-r from-transparent via-white/70 to-transparent animate-[gr-story-sweep_4.2s_linear_infinite]" />
-        <div className="gr-story-anim absolute inset-y-0 left-0 w-[18%] bg-gradient-to-r from-transparent via-white/50 to-transparent animate-[gr-story-sweep_2.9s_linear_1.3s_infinite]" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-60">
+        <div className="gr-story-anim absolute inset-y-0 left-0 w-[35%] bg-gradient-to-r from-transparent via-white/50 to-transparent animate-[gr-story-sweep_4.2s_linear_infinite] will-change-transform" />
+        <div className="gr-story-anim absolute inset-y-0 left-0 w-[18%] bg-gradient-to-r from-transparent via-white/30 to-transparent animate-[gr-story-sweep_2.9s_linear_1.3s_infinite] will-change-transform" />
       </div>
     );
   }
@@ -192,7 +188,7 @@ function SceneFx({ kind }) {
     const side = kind === 'sun-right' ? 'right-[4%] top-[2%]' : 'left-[0%] top-[18%]';
     return (
       <div
-        className={`gr-story-anim pointer-events-none absolute ${side} h-[45%] w-[32%] rounded-full bg-[radial-gradient(closest-side,rgba(255,190,110,0.45),rgba(255,160,80,0.12),transparent)] mix-blend-screen animate-[gr-story-flare_6s_ease-in-out_infinite]`}
+        className={`gr-story-anim pointer-events-none absolute ${side} h-[45%] w-[32%] rounded-full bg-[radial-gradient(closest-side,rgba(255,190,110,0.35),rgba(255,160,80,0.1),transparent)] animate-[gr-story-flare_6s_ease-in-out_infinite] will-change-transform`}
       />
     );
   }
@@ -825,7 +821,7 @@ export default function StoryScroller() {
 
   const { progress, entrance } = useTrackProgress(trackRef, stageRef, headerH);
 
-  // The first scroll plays the story by itself, then glides on to the booking form
+  // Autoplay scroll-jacking disabled to give visitors 100% direct, responsive scroll control
   const autoplay = useScrollAutoplay({
     trackRef,
     stageRef,
@@ -833,7 +829,7 @@ export default function StoryScroller() {
     stops: AUTOPLAY_STOPS,
     totalUnits: TL.units,
     targetIds: AUTOPLAY_TARGETS,
-    enabled: !reduce,
+    enabled: false,
   });
 
   // Start loading every scene and the car well before the story reaches the screen: the layers
@@ -851,8 +847,8 @@ export default function StoryScroller() {
       clearTimeout(timer);
     };
   }, []);
-  const smooth = useSpring(progress, { stiffness: 140, damping: 30, mass: 0.6, restDelta: 0.00005 });
-  const p = reduce ? progress : smooth;
+  // Direct progress binding eliminates double-spring latency and rubber-banding with Lenis
+  const p = progress;
 
   const [beat, setBeat] = useState(-1); // what the copy shows: -1 intro, chapter index, DRIVING, or outro
   const [panelBeat, setPanelBeat] = useState(-1);
@@ -969,7 +965,7 @@ export default function StoryScroller() {
           ref={stageRef}
           className="sticky top-[var(--story-top)] h-[calc(100vh-var(--story-top))] overflow-hidden supports-[height:100svh]:h-[calc(100svh-var(--story-top))]"
         >
-          <MotionDiv className="absolute inset-0 overflow-hidden bg-[#0B132B]" style={{ clipPath }}>
+          <div className="absolute inset-0 overflow-hidden bg-[#0B132B] will-change-transform transform-gpu">
             {/* Scenes */}
             <div aria-hidden="true" className="absolute inset-0">
               {CHAPTERS.map((chapter, k) => (
@@ -987,17 +983,13 @@ export default function StoryScroller() {
               ))}
             </div>
 
-            {/* Grade: readability gradients, vignette, dim, grain */}
+            {/* Grade: readability gradients, vignette, dim */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
               <div className="absolute inset-x-0 top-0 h-[28%] bg-gradient-to-b from-[#0B132B]/75 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-[#0B132B] via-[#0B132B]/60 to-transparent" />
               <div className="absolute inset-y-0 left-0 hidden w-[60%] bg-gradient-to-r from-[#0B132B]/70 to-transparent md:block" />
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(7,13,31,0.55))]" />
               <MotionDiv className="absolute inset-0 bg-[#0B132B]" style={{ opacity: dim }} />
-              <div
-                className="gr-story-anim absolute -inset-1/2 opacity-[0.06] animate-[gr-story-grain_1.2s_steps(5)_infinite]"
-                style={{ backgroundImage: GRAIN }}
-              />
             </div>
 
             {!reduce && <DriveCar p={p} stageW={stageW} carW={carW} carRef={carRef} speed={speed} load={near} />}
@@ -1038,7 +1030,7 @@ export default function StoryScroller() {
             <TopHud p={p} tab={tab} onJump={jumpToChapter} />
 
             <AutoplaySkip visible={autoplay.playing} onSkip={autoplay.skip} className="bottom-[72px] left-4 md:left-8 lg:left-12" />
-          </MotionDiv>
+          </div>
         </div>
       </div>
     </section>

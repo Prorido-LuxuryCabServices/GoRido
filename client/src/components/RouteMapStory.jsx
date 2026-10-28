@@ -308,7 +308,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
 
   const { progress, entrance } = useTrackProgress(trackRef, stageRef, headerH);
 
-  // The first scroll plays the story by itself, then glides on to this page's booking form
+  // Autoplay scroll-jacking disabled to give visitors 100% direct, responsive scroll control
   const autoplayTargets = useMemo(() => [bookingTargetId, 'booking-widget'], [bookingTargetId]);
   const autoplay = useScrollAutoplay({
     trackRef,
@@ -317,7 +317,7 @@ export default function RouteMapStory({ bookingTargetId = 'booking-widget' }) {
     stops: AUTOPLAY_STOPS,
     totalUnits: TL.units,
     targetIds: autoplayTargets,
-    enabled: !reduce,
+    enabled: false,
   });
   // load photos + draw the base map well before the story arrives; animate only while it is on screen
   const near = useInViewport(trackRef, { rootMargin: '1500px 0px', once: true });
