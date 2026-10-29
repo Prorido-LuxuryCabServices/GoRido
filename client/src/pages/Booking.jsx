@@ -1493,50 +1493,37 @@ const Booking = () => {
                 </div>
 
                 {/* Service Type Selection Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-5">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 mb-4">
                   {[
-                    { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', subtitle: 'Chauffeur stays with you', Icon: Navigation, badge: 'Most Popular' },
-                    { id: 'airport_transfer', label: 'Airport Transfer', subtitle: '50 km & 2 hrs included', Icon: LucidePlane, badge: 'Convenient' },
-                    { id: 'local_hourly', label: 'Hourly City Cab', subtitle: 'Flexible multiple stops', Icon: Building2, badge: 'Flexible' }
+                    { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', subtitle: 'Chauffeur stays with you', badge: 'Most Popular' },
+                    { id: 'airport_transfer', label: 'Airport Transfer', subtitle: '50 km & 2 hrs included', badge: 'Convenient' },
+                    { id: 'local_hourly', label: 'Hourly City Cab', subtitle: 'Flexible multiple stops', badge: 'Flexible' }
                   ].map((tab) => {
                     const isSelected = serviceType === tab.id;
-                    const IconComp = tab.Icon;
                     return (
                       <button
                         key={tab.id}
                         type="button"
                         onClick={() => setServiceType(tab.id)}
-                        className={`relative w-full p-4 rounded-2xl text-left border-2 transition-all flex flex-col justify-between cursor-pointer min-h-[96px] ${
+                        className={`relative w-full px-3.5 py-2.5 rounded-xl text-left border transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-blue-600 bg-blue-50/30 shadow-xs ring-4 ring-blue-600/10'
-                            : 'border-slate-200/90 hover:border-slate-300 bg-white hover:bg-slate-50/50'
+                            ? 'border-blue-600 bg-blue-50/40 shadow-xs ring-1 ring-blue-600/30'
+                            : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2 mb-2 w-full">
-                          <div className="flex items-center gap-3">
-                            <div className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
-                              isSelected ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30' : 'bg-blue-50 text-blue-600'
-                            }`}>
-                              <IconComp className="w-5 h-5" />
-                            </div>
-                            <div>
-                              <div className="font-bold text-sm sm:text-[15px] text-slate-900 leading-tight">{tab.label}</div>
-                              <div className="text-[11px] text-slate-500 font-normal mt-0.5">{tab.subtitle}</div>
-                            </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="font-bold text-xs sm:text-sm text-slate-900 leading-tight">
+                            {tab.label}
                           </div>
-                          <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 ${
-                            isSelected ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'
+                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                            isSelected ? 'bg-blue-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-600'
                           }`}>
                             {tab.badge}
                           </span>
                         </div>
-                        {isSelected && (
-                          <div className="self-end mt-1">
-                            <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xs">
-                              <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            </div>
-                          </div>
-                        )}
+                        <div className="text-[11px] text-slate-500 font-normal mt-0.5">
+                          {tab.subtitle}
+                        </div>
                       </button>
                     );
                   })}
