@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { toast } from 'react-hot-toast';
-import { Search, LocateFixed, Plane as LucidePlane, ChevronDown, ArrowLeftRight, X, CreditCard, ShieldCheck, CheckCircle } from 'lucide-react';
+import { Search, LocateFixed, Plane as LucidePlane, ChevronDown, ArrowLeftRight, X, CreditCard, ShieldCheck, CheckCircle, Car, MapPin, Calendar, Clock, Users, Headphones, Navigation, ArrowRight, Check, Building2 } from 'lucide-react';
 import PaymentLogosStrip from '../components/PaymentLogos';
 import { lookupFlightTimes } from '../utils/flightLookup';
 import LiveOfferStrip from '../components/LiveOfferStrip';
@@ -1440,528 +1440,744 @@ const Booking = () => {
                 </button>
               </div>
             ) : (
-              <div className="relative bg-gradient-to-b from-white/95 via-white/90 to-white/80 backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-[0_16px_36px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/90 ring-1 ring-slate-200/60 overflow-hidden">
-                <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none" />
-                <div className="flex items-center justify-between mb-3.5">
-                  <h1 className="text-base sm:text-lg font-bold text-slate-800 tracking-tight">Configure Trip Details</h1>
-                  {hasIncomingSearchParams && (
-                    <button type="button" onClick={() => setIsEditingRoute(false)} className="text-xs font-semibold text-primary hover:underline cursor-pointer">
-                      Hide & Keep Current Fares ➔
-                    </button>
-                  )}
-                </div>
+              <div className="relative bg-white rounded-3xl p-5 sm:p-7 shadow-[0_12px_40px_rgba(30,58,138,0.06)] border border-slate-200/90 overflow-hidden">
+                {/* Background decorative silhouette gradient */}
+                <div className="absolute right-0 top-0 w-80 h-32 bg-gradient-to-l from-blue-100/40 via-sky-50/20 to-transparent pointer-events-none rounded-tr-3xl overflow-hidden" />
 
-                {/* Service Type Tabs */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {[
-                    { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', subtitle: 'Chauffeur stays with you', Icon: Icons.Refresh, badge: 'Fixed Per-KM' },
-                    { id: 'airport_transfer', label: 'Airport Transfer', subtitle: '50 km & 2 hrs included', Icon: Icons.Plane, badge: 'Flight Monitored' },
-                    { id: 'local_hourly', label: 'Hourly City Cab', subtitle: 'Flexible multiple stops', Icon: Icons.Clock, badge: 'Flexible Stops' }
-                  ].map((tab) => {
-                    const isSelected = serviceType === tab.id;
- const IconComp = tab.Icon;
- return (
- <div key={tab.id} className="relative">
- <button
- type="button"
- onClick={() => setServiceType(tab.id)}
- className={`relative w-full p-3.5 rounded-xl text-left border transition flex flex-col justify-between cursor-pointer ${isSelected ? 'border-[#008ba3] bg-teal-50/50 shadow-xs ring-1 ring-[#008ba3]/40' : 'border-slate-200 hover:border-slate-300 bg-white/80 hover:bg-white'}`}
- >
- <div className="flex items-center justify-between mb-2">
- <div className={`p-2 rounded-lg ${isSelected ? 'bg-[#008ba3]/10 text-[#008ba3]' : 'bg-slate-100 text-slate-600'}`}>
- <IconComp className="w-4 h-4" />
- </div>
- <div className="flex items-center gap-1">
- <span className="text-[10px] font-medium text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded-full">{tab.badge}</span>
- <span
- role="button"
- tabIndex={0}
- onClick={(e) => {
- e.stopPropagation();
- setActiveTooltip(activeTooltip === tab.id ? null : tab.id);
- }}
- onKeyDown={(e) => {
- if (e.key === 'Enter' || e.key === ' ') {
- e.stopPropagation();
- setActiveTooltip(activeTooltip === tab.id ? null : tab.id);
- }
- }}
- className="w-4 h-4 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[9px] font-bold flex items-center justify-center cursor-pointer shrink-0"
- title="Click for info"
- >
- ?
- </span>
- </div>
- </div>
- <div>
- <div className="font-semibold text-xs sm:text-sm text-slate-800 leading-tight">{tab.label}</div>
- {tab.subtitle && <div className="text-[10px] text-slate-500 font-normal mt-0.5">{tab.subtitle}</div>}
- </div>
- </button>
- {activeTooltip === tab.id && (
- <div className="absolute top-full mt-1.5 left-0 right-0 z-20 bg-slate-800 text-white text-[11px] leading-relaxed rounded-xl p-3 shadow-lg">
- {SERVICE_TOOLTIPS[tab.id]}
- </div>
- )}
- </div>
- );
- })}
- </div>
-
- {/* Dynamic Trip Input Form */}
- <div className="mt-5 pt-4 border-t border-slate-100 space-y-3.5">
-
- {/* AIRPORT FORM */}
- {serviceType === 'airport_transfer' && (
- <div className="space-y-3">
- <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
- {/* 1. TRIP */}
- <div className="sm:col-span-3 bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
- <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
- TRIP
- </label>
- <div className="relative flex items-center">
- <select
- value={airportTripType}
- onChange={(e) => setAirportTripType(e.target.value)}
- className="w-full bg-transparent text-xs sm:text-sm font-bold text-slate-800 outline-none cursor-pointer pr-4 appearance-none"
- >
- <option value="airport_drop">Airport Drop</option>
- <option value="airport_pickup">Airport Pickup</option>
- </select>
- <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-0 pointer-events-none" />
- </div>
- </div>
-
- {/* 2. PICKUP / DROP ADDRESS */}
- <div className="sm:col-span-5 bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
- <div className="flex items-center justify-between mb-1">
- <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
- {airportTripType === 'airport_drop' ? 'PICKUP ADDRESS' : 'DROP ADDRESS'}
- </label>
- <span className="text-[10px] font-semibold text-[#008ba3]">Google Places</span>
- </div>
- <div className="flex items-center gap-2">
- <Search className="w-4 h-4 text-[#008ba3] shrink-0" />
- <input
- ref={cityAddressInputRef}
- type="text"
- value={cityAddress}
- onChange={(e) => setCityAddress(e.target.value)}
- onKeyDown={(e) => {
- if (e.key === 'Enter') e.preventDefault();
- }}
- placeholder="Search hotel, area, city or landmark..."
- autoComplete="off"
- className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
- />
- <button
- type="button"
- onClick={() => {
- if (navigator.geolocation) {
- toast.loading('Detecting GPS location...', { id: 'booking-gps' });
- navigator.geolocation.getCurrentPosition(
- (pos) => {
- const { latitude, longitude } = pos.coords;
- if (window.google?.maps?.Geocoder) {
- const geocoder = new window.google.maps.Geocoder();
- geocoder.geocode({ location: { lat: latitude, lng: longitude } }, (results, status) => {
- if (status === 'OK' && results?.[0]) {
- setCityAddress(results[0].formatted_address);
- toast.success('Location detected!', { id: 'booking-gps' });
- } else {
- setCityAddress('Current GPS Location');
- toast.success('Location coordinates saved!', { id: 'booking-gps' });
- }
- });
- } else {
- setCityAddress('Current GPS Location');
- toast.success('Location coordinates saved!', { id: 'booking-gps' });
- }
- },
- (err) => {
- console.warn('GPS error:', err.message);
- toast.error('Location permission denied or unavailable', { id: 'booking-gps' });
- },
- { timeout: 10000, enableHighAccuracy: true }
- );
- } else {
- toast.error('Geolocation not supported by browser', { id: 'booking-gps' });
- }
- }}
- title="Detect current location"
- className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition"
- >
- <LocateFixed className="w-4 h-4 shrink-0" />
- </button>
- </div>
- </div>
-
- {/* 3. AIRPORT / TERMINAL – custom searchable dropdown */}
- <div className="sm:col-span-4 relative" ref={bookingAirportRef}>
- <label className="block text-[10px] font-extrabold tracking-wider uppercase text-slate-500 mb-1">
- AIRPORT / TERMINAL
- </label>
- {/* Trigger */}
- <div
- className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs flex items-center gap-2 cursor-pointer select-none"
- style={airportOpen ? { borderColor: '#008ba3', boxShadow: '0 0 0 2px rgba(0,139,163,0.18)' } : {}}
- onClick={() => { setAirportOpen((o) => !o); setAirportSearch(''); }}
- >
- <LucidePlane className="w-4 h-4 text-[#008ba3] shrink-0" />
- <span className="flex-1 text-xs sm:text-sm font-medium text-slate-800 truncate">
- {selectedAirport || 'Select airport / terminal'}
- </span>
- <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${airportOpen ? 'rotate-180' : ''}`} />
- </div>
-
- {/* Dropdown panel */}
- {airportOpen && (
- <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 overflow-hidden">
- {/* Search */}
- <div className="flex items-center gap-2 px-3 py-2.5 border-b border-slate-100">
- <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
- <input
- type="text"
- autoFocus
- value={airportSearch}
- onChange={(e) => setAirportSearch(e.target.value)}
- placeholder="Search airport or city..."
- className="flex-1 text-xs text-slate-700 outline-none bg-transparent placeholder:text-slate-400"
- onClick={(e) => e.stopPropagation()}
- />
- </div>
- {/* List */}
- <ul className="max-h-52 overflow-y-auto py-1">
- {filteredBookingAirports.length > 0 ? filteredBookingAirports.map((apt) => (
- <li
- key={apt}
- className={`px-4 py-2.5 text-xs sm:text-sm cursor-pointer hover:bg-blue-50 hover:text-[#008ba3] transition-colors ${
- apt === selectedAirport ? 'bg-blue-50 text-[#008ba3] font-bold' : 'text-slate-700'
- }`}
- onClick={() => { setSelectedAirport(apt); setAirportOpen(false); setAirportSearch(''); }}
- >
- {apt}
- </li>
- )) : (
- <li className="px-4 py-3 text-xs text-slate-500 text-center">No airports found</li>
- )}
- </ul>
- </div>
- )}
- </div>
- </div>
- </div>
- )}
-
- {/* OUTSTATION / INTERCITY FORM */}
- {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
- <div className="space-y-3">
- <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
- {/* 1. FROM (PICKUP CITY / ADDRESS) */}
- <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
- <div className="flex items-center justify-between mb-1">
- <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
- PICKUP CITY / LOCATION <span className="text-red-500">*</span>
- </label>
- <span className="text-[10px] font-semibold text-[#008ba3]">Google Places</span>
- </div>
- <div className="flex items-center gap-2">
- <Search className="w-4 h-4 text-[#008ba3] shrink-0" />
- <input
- ref={fromCityInputRef}
- type="text"
- value={fromCity}
- onChange={(e) => setFromCity(e.target.value)}
- placeholder="Enter pickup city, airport, or locality..."
- autoComplete="off"
- className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
- required
- />
- <button
- type="button"
- onClick={() => handleDetectGps(setFromCity, fromCityInputRef, 'from-gps')}
- title="Detect current location"
- className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition"
- >
- <LocateFixed className="w-4 h-4 shrink-0" />
- </button>
- </div>
- </div>
-
- 
-                  {/* Swap Button (Desktop Centered) */}
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex">
+                {/* Top Header Row */}
+                <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                  <div className="flex items-center gap-3">
                     <button
                       type="button"
-                      onClick={handleSwapCities}
-                      title="Swap Pickup & Destination Cities"
-                      className="w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-[#008ba3] text-slate-500 hover:text-[#008ba3] flex items-center justify-center transition active:scale-95 cursor-pointer"
+                      onClick={() => navigate(-1)}
+                      className="w-10 h-10 rounded-full bg-slate-100/90 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition border border-slate-200/80 shadow-2xs cursor-pointer shrink-0"
+                      title="Go back"
                     >
-                      <ArrowLeftRight className="w-3.5 h-3.5" />
+                      <svg className="w-5 h-5 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.25}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                      </svg>
                     </button>
-                  </div>
-                  {/* 2. TO (DROP CITY / ADDRESS) */}
- <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
- <div className="flex items-center justify-between mb-1">
- <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
- DROP DESTINATION CITY <span className="text-red-500">*</span>
- </label>
- <span className="text-[10px] font-semibold text-[#008ba3]">Google Places</span>
- </div>
- <div className="flex items-center gap-2">
- <Search className="w-4 h-4 text-[#008ba3] shrink-0" />
- <input
- ref={toCityInputRef}
- type="text"
- value={toCity}
- onChange={(e) => setToCity(e.target.value)}
- placeholder="Enter destination city, hill station, hotel..."
- autoComplete="off"
- className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
- required
- />
- </div>
+                    <div className="w-10 h-10 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center shrink-0">
+                      <Car className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-none">
+                        Configure Trip Details
+                      </h1>
+                      <p className="text-xs sm:text-sm text-slate-500 font-normal mt-1">
+                        Set your journey details and choose your preferences
+                      </p>
                     </div>
                   </div>
 
-                  {/* 3. EXACT PICKUP ADDRESS / DOORSTEP LANDMARK */}
-                  <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                        <Icons.Location className="w-3 h-3 text-[#008ba3]" />
-                        EXACT PICKUP ADDRESS / DOORSTEP LANDMARK <span className="text-red-500">*</span>
-                      </label>
-                      <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Doorstep / Flat No.</span>
+                  <div className="flex items-center gap-2.5 self-start sm:self-auto">
+                    <div className="bg-emerald-50/90 border border-emerald-200/90 px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-2xs">
+                      <div className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      </div>
+                      <div>
+                        <div className="text-[11px] font-bold text-slate-900 leading-none">Trusted & Secure</div>
+                        <div className="text-[9px] text-slate-500 font-medium">Your ride, our priority</div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Icons.Location className="w-4 h-4 text-[#008ba3] shrink-0" />
-                      <input
-                        ref={pickupAddressInputRef}
-                        type="text"
-                        value={pickupAddress}
-                        onChange={(e) => setPickupAddress(e.target.value)}
-                        placeholder="e.g. Flat 402 Tower B, Near Metro Pillar 54, House No. 12"
-                        autoComplete="off"
-                        className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
-                        required
-                      />
+                    {hasIncomingSearchParams && (
                       <button
                         type="button"
-                        onClick={() => handleDetectGps(setPickupAddress, pickupAddressInputRef, 'exact-pickup-gps')}
-                        title="Use current GPS location as pickup address"
-                        className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition"
+                        onClick={() => setIsEditingRoute(false)}
+                        className="px-3 py-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition cursor-pointer"
                       >
-                        <LocateFixed className="w-4 h-4 shrink-0" />
+                        Hide & Keep Current Fares ➔
                       </button>
-                    </div>
+                    )}
                   </div>
+                </div>
 
-                  {estimatedDistance > 0 && (
- <div className="flex items-center justify-between text-xs text-slate-600 bg-teal-50/60 border border-teal-200/60 rounded-xl px-3 py-2 font-medium">
- <span className="flex items-center gap-1.5">
- <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
- <span>Estimated Road Route: <strong>{fromCity}</strong> ➔ <strong>{toCity}</strong></span>
- </span>
- <span className="font-bold text-[#008ba3] font-mono">
- {estimatedDistance} KM {googleDistanceKm ? '(Google Maps Verified)' : '(Highway Matrix)'}
- </span>
- </div>
- )}
- </div>
- )}
-
- {/* HOURLY FORM */}
- {serviceType === 'local_hourly' && (
- <div className="space-y-3">
- <div>
- <label className="block text-xs font-medium text-slate-700 mb-1">City for Rental</label>
- <select value={hourlyCity} onChange={(e) => setHourlyCity(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary cursor-pointer font-normal">
- {popularCities.map((c) => <option key={c} value={c}>{c}</option>)}
- </select>
- </div>
- {/* Hourly pickup address with Google Places */}
- <div className="bg-white/90 backdrop-blur-md rounded-xl p-2.5 border border-white ring-1 ring-slate-200 shadow-2xs focus-within:border-[#008ba3] focus-within:ring-2 focus-within:ring-[#008ba3]/20">
- <div className="flex items-center justify-between mb-1">
- <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
- <Icons.Location className="w-3 h-3 text-[#008ba3]" />
- PICKUP ADDRESS / LANDMARK <span className="text-red-500">*</span>
- </label>
- <span className="text-[10px] font-semibold text-[#008ba3]">Google Places</span>
- </div>
- <div className="flex items-center gap-2">
- <Search className="w-4 h-4 text-[#008ba3] shrink-0" />
- <input
- ref={hourlyAddressInputRef}
- type="text"
- value={hourlyAddress}
- onChange={(e) => setHourlyAddress(e.target.value)}
- placeholder="Search hotel, office, home address or landmark..."
- autoComplete="off"
- className="w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
- required
- />
- <button
- type="button"
- onClick={() => handleDetectGps(setHourlyAddress, hourlyAddressInputRef, 'hourly-gps')}
- title="Detect current location"
- className="p-0.5 text-[#008ba3] hover:text-teal-800 cursor-pointer rounded transition"
- >
- <LocateFixed className="w-4 h-4 shrink-0" />
- </button>
- </div>
- </div>
- <div>
- <label className="block text-xs font-medium text-slate-700 mb-1.5">Select Duration Package</label>
- <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
- {hourlyPackages.map((pkg) => {
- const isPkg = selectedPackage.id === pkg.id;
- return (
- <button key={pkg.id} type="button" onClick={() => setSelectedPackage(pkg)} className={`p-3 rounded-xl border text-left transition cursor-pointer ${isPkg ? 'border-primary bg-primary/5 ring-1 ring-primary/40' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
- <div className="font-semibold text-xs sm:text-sm text-slate-800">{pkg.label}</div>
- <div className="text-[11px] text-slate-500 mt-0.5 font-normal">{pkg.desc}</div>
- </button>
- );
- })}
- </div>
- </div>
- </div>
- )}
-
- {/* DATE, TIME, PASSENGERS ROW */}
-              {serviceType === 'outstation_roundtrip' ? (
-                <div className="space-y-2 pt-1">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div>
-                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Pickup Date</label>
-                      <div className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 focus-within:border-primary">
-                        <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Return Date</label>
-                      <div className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 focus-within:border-primary">
-                        <DatePicker value={returnDate} onChange={setReturnDate} min={pickupDate || todayStr} />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Pickup Time</label>
-                      <select value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal">
-                        {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-semibold text-slate-700 mb-1">Return / Drop Time</label>
-                      <select value={dropTime} onChange={(e) => setDropTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:border-primary font-normal">
-                        {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Quick Duration Presets */}
-                  <div className="flex items-center gap-1.5 flex-wrap pt-1 text-xs">
-                    <span className="text-[11px] font-semibold text-slate-500 mr-1">Quick Duration:</span>
-                    {[
-                      { label: "Same Day", days: 1 },
-                      { label: "2 Days (Weekend)", days: 2 },
-                      { label: "3 Days", days: 3 },
-                      { label: "4 Days", days: 4 },
-                      { label: "5 Days", days: 5 },
-                    ].map((preset) => {
-                      const isActive = totalTripDays === preset.days;
-                      return (
-                        <button
-                          key={preset.days}
-                          type="button"
-                          onClick={() => {
-                            const p = new Date(pickupDate || todayStr);
-                            p.setDate(p.getDate() + preset.days - 1);
-                            setReturnDate(p.toISOString().split("T")[0]);
-                          }}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition border cursor-pointer ${isActive ? "bg-[#008ba3] text-white border-[#008ba3] shadow-xs" : "bg-white text-slate-700 border-slate-200 hover:border-[#008ba3]/60 hover:bg-teal-50/30"}`}
-                        >
-                          {preset.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Smart Multi-day Route Notice */}
-                  {((estimatedDistance * 2) > 300 || estimatedDistance > 150) && (!returnDate || returnDate === pickupDate) && (
-                    <div className="p-2.5 bg-amber-50 border border-amber-200/80 rounded-xl text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm">🗓️</span>
-                        <span>
-                          <strong>Multi-Day Route Notice:</strong> For a ~{estimatedDistance * 2} KM round-trip, typical commercial regulations suggest at least <strong>{Math.ceil((estimatedDistance * 2) / 300)} days</strong>. Please update your Return Date.
-                        </span>
-                      </div>
+                {/* Service Type Selection Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-5">
+                  {[
+                    { id: 'outstation_roundtrip', label: 'Outstation (Round-Trip)', subtitle: 'Chauffeur stays with you', Icon: Navigation, badge: 'Most Popular' },
+                    { id: 'airport_transfer', label: 'Airport Transfer', subtitle: '50 km & 2 hrs included', Icon: LucidePlane, badge: 'Convenient' },
+                    { id: 'local_hourly', label: 'Hourly City Cab', subtitle: 'Flexible multiple stops', Icon: Building2, badge: 'Flexible' }
+                  ].map((tab) => {
+                    const isSelected = serviceType === tab.id;
+                    const IconComp = tab.Icon;
+                    return (
                       <button
+                        key={tab.id}
                         type="button"
-                        onClick={() => {
-                          const p = new Date(pickupDate || todayStr);
-                          const daysNeeded = Math.ceil((estimatedDistance * 2) / 300);
-                          p.setDate(p.getDate() + daysNeeded - 1);
-                          setReturnDate(p.toISOString().split('T')[0]);
-                        }}
-                        className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-lg shrink-0 cursor-pointer self-start sm:self-center"
+                        onClick={() => setServiceType(tab.id)}
+                        className={`relative w-full p-4 rounded-2xl text-left border-2 transition-all flex flex-col justify-between cursor-pointer min-h-[96px] ${
+                          isSelected
+                            ? 'border-blue-600 bg-blue-50/30 shadow-xs ring-4 ring-blue-600/10'
+                            : 'border-slate-200/90 hover:border-slate-300 bg-white hover:bg-slate-50/50'
+                        }`}
                       >
-                        Set {Math.ceil((estimatedDistance * 2) / 300)} Days
+                        <div className="flex items-start justify-between gap-2 mb-2 w-full">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
+                              isSelected ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30' : 'bg-blue-50 text-blue-600'
+                            }`}>
+                              <IconComp className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <div className="font-bold text-sm sm:text-[15px] text-slate-900 leading-tight">{tab.label}</div>
+                              <div className="text-[11px] text-slate-500 font-normal mt-0.5">{tab.subtitle}</div>
+                            </div>
+                          </div>
+                          <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 ${
+                            isSelected ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'
+                          }`}>
+                            {tab.badge}
+                          </span>
+                        </div>
+                        {isSelected && (
+                          <div className="self-end mt-1">
+                            <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xs">
+                              <Check className="w-3.5 h-3.5 stroke-[3]" />
+                            </div>
+                          </div>
+                        )}
                       </button>
+                    );
+                  })}
+                </div>
+
+                {/* Dynamic Trip Input Forms */}
+                <div className="space-y-4 pt-1">
+
+                  {/* AIRPORT FORM */}
+                  {serviceType === 'airport_transfer' && (
+                    <div className="space-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4">
+                        {/* 1. TRIP TYPE */}
+                        <div className="sm:col-span-3 bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+                            TRIP TYPE
+                          </label>
+                          <div className="relative flex items-center">
+                            <select
+                              value={airportTripType}
+                              onChange={(e) => setAirportTripType(e.target.value)}
+                              className="w-full bg-transparent text-xs sm:text-sm font-bold text-slate-800 outline-none cursor-pointer pr-4 appearance-none"
+                            >
+                              <option value="airport_drop">Airport Drop</option>
+                              <option value="airport_pickup">Airport Pickup</option>
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-0 pointer-events-none" />
+                          </div>
+                        </div>
+
+                        {/* 2. PICKUP / DROP ADDRESS */}
+                        <div className="sm:col-span-5 bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition">
+                          <div className="flex items-center justify-between mb-1.5">
+                            <div className="flex items-center gap-1.5">
+                              <MapPin className="w-3.5 h-3.5 text-blue-600" />
+                              <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
+                                {airportTripType === 'airport_drop' ? 'PICKUP ADDRESS' : 'DROP ADDRESS'} <span className="text-red-500">*</span>
+                              </label>
+                            </div>
+                            <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">Google Places</span>
+                          </div>
+                          <div className="relative flex items-center">
+                            <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+                            <input
+                              ref={cityAddressInputRef}
+                              type="text"
+                              value={cityAddress}
+                              onChange={(e) => setCityAddress(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') e.preventDefault();
+                              }}
+                              placeholder="Search hotel, area, city or landmark..."
+                              autoComplete="off"
+                              className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-9 pr-14 py-2 text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 transition placeholder:text-slate-400 placeholder:font-normal"
+                            />
+                            <div className="absolute right-2 flex items-center gap-1">
+                              {cityAddress && (
+                                <button
+                                  type="button"
+                                  onClick={() => setCityAddress('')}
+                                  className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                                  title="Clear address"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (navigator.geolocation) {
+                                    toast.loading('Detecting GPS location...', { id: 'booking-gps' });
+                                    navigator.geolocation.getCurrentPosition(
+                                      (pos) => {
+                                        const { latitude, longitude } = pos.coords;
+                                        if (window.google?.maps?.Geocoder) {
+                                          const geocoder = new window.google.maps.Geocoder();
+                                          geocoder.geocode({ location: { lat: latitude, lng: longitude } }, (results, status) => {
+                                            if (status === 'OK' && results?.[0]) {
+                                              setCityAddress(results[0].formatted_address);
+                                              toast.success('Location detected!', { id: 'booking-gps' });
+                                            } else {
+                                              setCityAddress('Current GPS Location');
+                                              toast.success('Location coordinates saved!', { id: 'booking-gps' });
+                                            }
+                                          });
+                                        } else {
+                                          setCityAddress('Current GPS Location');
+                                          toast.success('Location coordinates saved!', { id: 'booking-gps' });
+                                        }
+                                      },
+                                      (err) => {
+                                        console.warn('GPS error:', err.message);
+                                        toast.error('Location permission denied or unavailable', { id: 'booking-gps' });
+                                      },
+                                      { timeout: 10000, enableHighAccuracy: true }
+                                    );
+                                  } else {
+                                    toast.error('Geolocation not supported by browser', { id: 'booking-gps' });
+                                  }
+                                }}
+                                title="Detect current location"
+                                className="p-1 text-blue-600 hover:text-blue-700 cursor-pointer"
+                              >
+                                <LocateFixed className="w-4 h-4 shrink-0" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* 3. AIRPORT / TERMINAL */}
+                        <div className="sm:col-span-4 bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition relative" ref={bookingAirportRef}>
+                          <label className="block text-[10px] font-extrabold tracking-wider uppercase text-slate-600 mb-1.5 flex items-center gap-1.5">
+                            <LucidePlane className="w-3.5 h-3.5 text-blue-600" />
+                            <span>AIRPORT / TERMINAL <span className="text-red-500">*</span></span>
+                          </label>
+                          <div
+                            className="bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between cursor-pointer select-none"
+                            style={airportOpen ? { borderColor: '#2563eb', backgroundColor: '#ffffff', boxShadow: '0 0 0 2px rgba(37,99,235,0.15)' } : {}}
+                            onClick={() => { setAirportOpen((o) => !o); setAirportSearch(''); }}
+                          >
+                            <span className="text-xs sm:text-sm font-semibold text-slate-800 truncate mr-2">
+                              {selectedAirport || 'Select airport / terminal'}
+                            </span>
+                            <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${airportOpen ? 'rotate-180' : ''}`} />
+                          </div>
+
+                          {airportOpen && (
+                            <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 overflow-hidden">
+                              <div className="flex items-center gap-2 px-3.5 py-2.5 border-b border-slate-100">
+                                <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                <input
+                                  type="text"
+                                  autoFocus
+                                  value={airportSearch}
+                                  onChange={(e) => setAirportSearch(e.target.value)}
+                                  placeholder="Search airport or city..."
+                                  className="flex-1 text-xs text-slate-700 outline-none bg-transparent placeholder:text-slate-400"
+                                  onClick={(e) => e.stopPropagation()}
+                                />
+                              </div>
+                              <ul className="max-h-52 overflow-y-auto py-1">
+                                {filteredBookingAirports.length > 0 ? filteredBookingAirports.map((apt) => (
+                                  <li
+                                    key={apt}
+                                    className={`px-4 py-2.5 text-xs sm:text-sm cursor-pointer hover:bg-blue-50 hover:text-blue-600 transition-colors ${
+                                      apt === selectedAirport ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-700'
+                                    }`}
+                                    onClick={() => { setSelectedAirport(apt); setAirportOpen(false); setAirportSearch(''); }}
+                                  >
+                                    {apt}
+                                  </li>
+                                )) : (
+                                  <li className="px-4 py-3 text-xs text-slate-500 text-center">No airports found</li>
+                                )}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   )}
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Date</label>
-                    <div className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 focus-within:border-primary">
-                      <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} />
+
+                  {/* OUTSTATION / INTERCITY FORM */}
+                  {(serviceType === 'outstation_oneway' || serviceType === 'outstation_roundtrip') && (
+                    <div className="space-y-4">
+                      {/* Dual Pickup & Drop Destination Cards with Central Swap */}
+                      <div className="relative grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                        {/* 1. PICKUP CITY / LOCATION */}
+                        <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs hover:border-blue-400 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition">
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                              <div className="w-7 h-7 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <MapPin className="w-4 h-4 text-blue-600" />
+                              </div>
+                              <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                                PICKUP CITY / LOCATION <span className="text-red-500">*</span>
+                              </label>
+                            </div>
+                            <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">Google Places</span>
+                          </div>
+                          
+                          <div className="relative flex items-center">
+                            <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+                            <input
+                              ref={fromCityInputRef}
+                              type="text"
+                              value={fromCity}
+                              onChange={(e) => setFromCity(e.target.value)}
+                              placeholder="Enter pickup city, airport, or locality..."
+                              autoComplete="off"
+                              className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-9 pr-14 py-2 text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 transition placeholder:text-slate-400 placeholder:font-normal"
+                              required
+                            />
+                            <div className="absolute right-2 flex items-center gap-1">
+                              {fromCity && (
+                                <button
+                                  type="button"
+                                  onClick={() => setFromCity('')}
+                                  className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                                  title="Clear pickup"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleDetectGps(setFromCity, fromCityInputRef, 'from-gps')}
+                                title="Detect current location"
+                                className="p-1 text-blue-600 hover:text-blue-700 cursor-pointer"
+                              >
+                                <LocateFixed className="w-4 h-4 shrink-0" />
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="mt-2 flex items-center gap-1.5 text-[11px] text-blue-600 font-medium">
+                            <MapPin className="w-3 h-3 text-blue-500 shrink-0" />
+                            <span>Selected: <strong className="text-slate-800">{fromCity || 'None'}</strong></span>
+                          </div>
+                        </div>
+
+                        {/* Swap Button (Desktop Centered) */}
+                        <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+                          <button
+                            type="button"
+                            onClick={handleSwapCities}
+                            title="Swap Pickup & Destination Cities"
+                            className="w-10 h-10 rounded-full bg-white border border-slate-200/90 shadow-md hover:shadow-lg hover:border-blue-500 text-slate-600 hover:text-blue-600 flex items-center justify-center transition-all duration-200 active:rotate-180 cursor-pointer"
+                          >
+                            <ArrowLeftRight className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        {/* Mobile Swap Button */}
+                        <div className="flex md:hidden justify-center -my-1 z-10">
+                          <button
+                            type="button"
+                            onClick={handleSwapCities}
+                            title="Swap Pickup & Destination Cities"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-slate-200 rounded-full shadow-xs text-xs font-semibold text-slate-600 active:scale-95 cursor-pointer"
+                          >
+                            <ArrowLeftRight className="w-3.5 h-3.5 text-blue-600" />
+                            <span>Swap Cities</span>
+                          </button>
+                        </div>
+
+                        {/* 2. DROP DESTINATION CITY */}
+                        <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs hover:border-blue-400 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition">
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                              <div className="w-7 h-7 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                <MapPin className="w-4 h-4 text-blue-600" />
+                              </div>
+                              <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                                DROP DESTINATION CITY <span className="text-red-500">*</span>
+                              </label>
+                            </div>
+                            <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">Google Places</span>
+                          </div>
+                          
+                          <div className="relative flex items-center">
+                            <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+                            <input
+                              ref={toCityInputRef}
+                              type="text"
+                              value={toCity}
+                              onChange={(e) => setToCity(e.target.value)}
+                              placeholder="Enter destination city, hill station, hotel..."
+                              autoComplete="off"
+                              className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-9 pr-10 py-2 text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 transition placeholder:text-slate-400 placeholder:font-normal"
+                              required
+                            />
+                            {toCity && (
+                              <button
+                                type="button"
+                                onClick={() => setToCity('')}
+                                className="absolute right-3 p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                                title="Clear destination"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="mt-2 flex items-center gap-1.5 text-[11px] text-blue-600 font-medium">
+                            <MapPin className="w-3 h-3 text-blue-500 shrink-0" />
+                            <span>Selected: <strong className="text-slate-800">{toCity || 'None'}</strong></span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 3. EXACT PICKUP ADDRESS / DOORSTEP LANDMARK */}
+                      <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs hover:border-blue-400 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                          <div className="flex items-center gap-2">
+                            <div className="w-7 h-7 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                              <MapPin className="w-4 h-4 text-blue-600" />
+                            </div>
+                            <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                              EXACT PICKUP ADDRESS / DOORSTEP LANDMARK <span className="text-red-500">*</span>
+                            </label>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleDetectGps(setPickupAddress, pickupAddressInputRef, 'exact-pickup-gps')}
+                              className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer transition hover:underline"
+                            >
+                              <LocateFixed className="w-3.5 h-3.5" />
+                              <span>Use Current Location</span>
+                            </button>
+                            <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-md">
+                              Doorstep / Flat No.
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="relative flex items-center">
+                          <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+                          <input
+                            ref={pickupAddressInputRef}
+                            type="text"
+                            value={pickupAddress}
+                            onChange={(e) => setPickupAddress(e.target.value)}
+                            placeholder="e.g. Flat 402 Tower B, Near Metro Pillar 54, House No. 12"
+                            autoComplete="off"
+                            className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-9 pr-10 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 transition placeholder:text-slate-400 placeholder:font-normal"
+                            required
+                          />
+                          {pickupAddress && (
+                            <button
+                              type="button"
+                              onClick={() => setPickupAddress('')}
+                              className="absolute right-3 p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                              title="Clear address"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* 4. ESTIMATED ROAD ROUTE STRIP */}
+                      {estimatedDistance > 0 && (
+                        <div className="bg-sky-50/90 border border-sky-100 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+                          <div className="flex items-center gap-2.5 text-xs text-slate-700 font-medium">
+                            <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
+                              <Navigation className="w-3.5 h-3.5 text-white" />
+                            </div>
+                            <span>
+                              Estimated Road Route: <strong className="text-slate-900 font-bold">{fromCity}</strong> ➔ <strong className="text-slate-900 font-bold">{toCity}</strong>
+                            </span>
+                          </div>
+                          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-white/90 border border-blue-200/70 px-3 py-1 rounded-lg self-start sm:self-auto shadow-2xs">
+                            <svg className="w-3.5 h-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <span>{estimatedDistance} KM {googleDistanceKm ? '(Google Maps Verified)' : '(Highway Matrix)'}</span>
+                            <ArrowRight className="w-3 h-3 text-blue-600" />
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Pickup Time</label>
-                    <select value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 outline-none focus:border-primary font-normal">
-                      {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                  </div>
-                </div>
-              )}
-{/* Passenger Count */}
+                  )}
+
+                  {/* HOURLY FORM */}
+                  {serviceType === 'local_hourly' && (
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                        <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center gap-1.5">
+                            <Building2 className="w-3.5 h-3.5 text-blue-600" />
+                            <span>CITY FOR RENTAL <span className="text-red-500">*</span></span>
+                          </label>
+                          <div className="relative">
+                            <select
+                              value={hourlyCity}
+                              onChange={(e) => setHourlyCity(e.target.value)}
+                              className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 cursor-pointer appearance-none pr-7"
+                            >
+                              {popularCities.map((c) => <option key={c} value={c}>{c}</option>)}
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          </div>
+                        </div>
+
+                        <div className="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15 transition">
+                          <div className="flex items-center justify-between mb-1.5">
+                            <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                              <MapPin className="w-3.5 h-3.5 text-blue-600" />
+                              <span>PICKUP ADDRESS / LANDMARK <span className="text-red-500">*</span></span>
+                            </label>
+                            <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">Google Places</span>
+                          </div>
+                          <div className="relative flex items-center">
+                            <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+                            <input
+                              ref={hourlyAddressInputRef}
+                              type="text"
+                              value={hourlyAddress}
+                              onChange={(e) => setHourlyAddress(e.target.value)}
+                              placeholder="Search hotel, office, home address or landmark..."
+                              autoComplete="off"
+                              className="w-full bg-slate-50/70 border border-slate-200 rounded-xl pl-9 pr-14 py-2 text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 transition placeholder:text-slate-400 placeholder:font-normal"
+                              required
+                            />
+                            <div className="absolute right-2 flex items-center gap-1">
+                              {hourlyAddress && (
+                                <button
+                                  type="button"
+                                  onClick={() => setHourlyAddress('')}
+                                  className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                                  title="Clear address"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleDetectGps(setHourlyAddress, hourlyAddressInputRef, 'hourly-gps')}
+                                title="Detect current location"
+                                className="p-1 text-blue-600 hover:text-blue-700 cursor-pointer"
+                              >
+                                <LocateFixed className="w-4 h-4 shrink-0" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Duration Packages */}
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Select Duration Package</label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          {hourlyPackages.map((pkg) => {
+                            const isPkg = selectedPackage.id === pkg.id;
+                            return (
+                              <button
+                                key={pkg.id}
+                                type="button"
+                                onClick={() => setSelectedPackage(pkg)}
+                                className={`p-3.5 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between ${
+                                  isPkg
+                                    ? 'border-blue-600 bg-blue-50/30 ring-4 ring-blue-600/10 shadow-xs'
+                                    : 'border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/50'
+                                }`}
+                              >
+                                <div className="font-bold text-xs sm:text-sm text-slate-900">{pkg.label}</div>
+                                <div className="text-[11px] text-slate-500 mt-1 font-normal">{pkg.desc}</div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 5. DATES & TIMES (4-COLUMN RESPONSIVE GRID) */}
+                  {serviceType === 'outstation_roundtrip' ? (
+                    <div className="space-y-3 pt-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        {/* 1. PICKUP DATE */}
+                        <div className="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
+                            <Calendar className="w-3.5 h-3.5 text-blue-600" />
+                            <span>PICKUP DATE <span className="text-red-500">*</span></span>
+                          </label>
+                          <div className="bg-slate-50/70 border border-slate-200 rounded-xl px-2.5 py-1.5 focus-within:bg-white focus-within:border-blue-500 transition">
+                            <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} />
+                          </div>
+                        </div>
+
+                        {/* 2. RETURN DATE */}
+                        <div className="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
+                            <Calendar className="w-3.5 h-3.5 text-blue-600" />
+                            <span>RETURN DATE <span className="text-red-500">*</span></span>
+                          </label>
+                          <div className="bg-slate-50/70 border border-slate-200 rounded-xl px-2.5 py-1.5 focus-within:bg-white focus-within:border-blue-500 transition">
+                            <DatePicker value={returnDate} onChange={setReturnDate} min={pickupDate || todayStr} />
+                          </div>
+                        </div>
+
+                        {/* 3. PICKUP TIME */}
+                        <div className="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5 text-blue-600" />
+                            <span>PICKUP TIME</span>
+                          </label>
+                          <div className="relative">
+                            <select
+                              value={pickupTime}
+                              onChange={(e) => setPickupTime(e.target.value)}
+                              className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 outline-none focus:bg-white focus:border-blue-500 cursor-pointer appearance-none pr-7"
+                            >
+                              {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          </div>
+                        </div>
+
+                        {/* 4. RETURN / DROP TIME */}
+                        <div className="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5 text-blue-600" />
+                            <span>RETURN / DROP TIME</span>
+                          </label>
+                          <div className="relative">
+                            <select
+                              value={dropTime}
+                              onChange={(e) => setDropTime(e.target.value)}
+                              className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 outline-none focus:bg-white focus:border-blue-500 cursor-pointer appearance-none pr-7"
+                            >
+                              {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
+                            </select>
+                            <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Quick Duration Presets */}
+                      <div className="flex items-center gap-2 flex-wrap pt-1 text-xs">
+                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mr-1">
+                          <Clock className="w-3.5 h-3.5 text-blue-600" />
+                          <span>QUICK DURATION:</span>
+                        </div>
+                        {[
+                          { label: "Same Day", days: 1 },
+                          { label: "2 Days (Weekend)", days: 2 },
+                          { label: "3 Days", days: 3 },
+                          { label: "4 Days", days: 4 },
+                          { label: "5 Days", days: 5 },
+                        ].map((preset) => {
+                          const isActive = totalTripDays === preset.days;
+                          return (
+                            <button
+                              key={preset.days}
+                              type="button"
+                              onClick={() => {
+                                const p = new Date(pickupDate || todayStr);
+                                p.setDate(p.getDate() + preset.days - 1);
+                                setReturnDate(p.toISOString().split("T")[0]);
+                              }}
+                              className={`px-3 py-1.5 rounded-full text-xs font-bold transition border cursor-pointer ${
+                                isActive
+                                  ? "bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/20"
+                                  : "bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40"
+                              }`}
+                            >
+                              {preset.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Smart Multi-day Route Notice */}
+                      {((estimatedDistance * 2) > 300 || estimatedDistance > 150) && (!returnDate || returnDate === pickupDate) && (
+                        <div className="p-3 bg-amber-50 border border-amber-200/90 rounded-2xl text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm">🗓️</span>
+                            <span>
+                              <strong>Multi-Day Route Notice:</strong> For a ~{estimatedDistance * 2} KM round-trip, typical commercial regulations suggest at least <strong>{Math.ceil((estimatedDistance * 2) / 300)} days</strong>. Please update your Return Date.
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const p = new Date(pickupDate || todayStr);
+                              const daysNeeded = Math.ceil((estimatedDistance * 2) / 300);
+                              p.setDate(p.getDate() + daysNeeded - 1);
+                              setReturnDate(p.toISOString().split('T')[0]);
+                            }}
+                            className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-xl shrink-0 cursor-pointer self-start sm:self-center shadow-xs"
+                          >
+                            Set {Math.ceil((estimatedDistance * 2) / 300)} Days
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                      <div className="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15">
+                        <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-blue-600" />
+                          <span>PICKUP DATE <span className="text-red-500">*</span></span>
+                        </label>
+                        <div className="bg-slate-50/70 border border-slate-200 rounded-xl px-2.5 py-1.5 focus-within:bg-white focus-within:border-blue-500 transition">
+                          <DatePicker value={pickupDate} onChange={setPickupDate} min={todayStr} />
+                        </div>
+                      </div>
+                      <div className="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-2xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15">
+                        <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5 text-blue-600" />
+                          <span>PICKUP TIME <span className="text-red-500">*</span></span>
+                        </label>
+                        <div className="relative">
+                          <select
+                            value={pickupTime}
+                            onChange={(e) => setPickupTime(e.target.value)}
+                            className="w-full bg-slate-50/70 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 outline-none focus:bg-white focus:border-blue-500 cursor-pointer appearance-none pr-7"
+                          >
+                            {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
+                          </select>
+                          <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 6. PASSENGER COUNT SELECTOR */}
                   <div className="pt-2 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                        <Icons.Users className="w-3.5 h-3.5 text-primary" />
-                        <span>How many passengers are traveling?</span>
-                      </label>
-                      <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full">
+                      <div className="flex items-center gap-2">
+                        <Users className="w-4 h-4 text-blue-600" />
+                        <span className="text-xs font-bold text-slate-800">How many passengers?</span>
+                      </div>
+                      <span className="text-[11px] font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">
                         {passengerCount} {passengerCount === 1 ? 'Passenger' : 'Passengers'}
                       </span>
                     </div>
 
                     {/* Standard passenger counts (1 to 7) */}
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Standard:</span>
+                    <div className="flex items-center gap-2 flex-wrap">
                       {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                         <button
                           key={n}
                           type="button"
                           onClick={() => setPassengerCount(n)}
-                          className={`w-9 h-9 rounded-xl text-xs font-bold transition cursor-pointer border flex items-center justify-center ${
+                          className={`w-9 h-9 rounded-full text-xs font-bold transition cursor-pointer border flex items-center justify-center ${
                             passengerCount === n
-                              ? 'bg-primary text-white border-primary shadow-xs ring-2 ring-primary/20'
-                              : 'bg-white text-slate-700 border-slate-200 hover:border-primary/50 hover:bg-slate-50'
+                              ? 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/25 ring-2 ring-blue-600/20'
+                              : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-slate-50'
                           }`}
                         >
                           {n}
                         </button>
                       ))}
-                    </div>
 
-                    {/* Group Travel Chips for larger parties (8+) */}
-                    <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Group / Bus:</span>
+                      {/* Group Travel Chips for larger parties (8+) */}
                       {[
-                        { label: '8–12 (Tempo / Van)', count: 10, min: 8, max: 12 },
+                        { label: '8–12 (Tempo)', count: 10, min: 8, max: 12 },
                         { label: '13–17 (Urbania)', count: 15, min: 13, max: 17 },
                         { label: '18–26 (Mini Coach)', count: 22, min: 18, max: 26 },
                         { label: '27+ (Luxury Bus)', count: 35, min: 27, max: 55 }
@@ -1972,10 +2188,10 @@ const Booking = () => {
                             key={grp.label}
                             type="button"
                             onClick={() => setPassengerCount(grp.count)}
-                            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border ${
                               isSelected
-                                ? 'bg-[#008ba3] text-white border-[#008ba3] shadow-xs ring-2 ring-teal-200'
-                                : 'bg-white text-slate-700 border-slate-200 hover:border-teal-400 hover:bg-teal-50/30'
+                                ? 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/25'
+                                : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50/40'
                             }`}
                           >
                             {grp.label}
@@ -1984,13 +2200,13 @@ const Booking = () => {
                       })}
 
                       {/* Precise Stepper for custom counts */}
-                      <div className="inline-flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200 ml-auto">
+                      <div className="inline-flex items-center bg-slate-100 rounded-full p-0.5 border border-slate-200 ml-auto">
                         <button
                           type="button"
                           onClick={() => setPassengerCount((p) => Math.max(1, p - 1))}
                           disabled={passengerCount <= 1}
-                          className="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold text-xs flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shadow-2xs cursor-pointer"
-                          title="Decrease passenger count"
+                          className="w-7 h-7 rounded-full bg-white text-slate-700 font-bold text-xs flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shadow-2xs cursor-pointer"
+                          title="Decrease passengers"
                         >
                           -
                         </button>
@@ -2001,8 +2217,8 @@ const Booking = () => {
                           type="button"
                           onClick={() => setPassengerCount((p) => Math.min(55, p + 1))}
                           disabled={passengerCount >= 55}
-                          className="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold text-xs flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shadow-2xs cursor-pointer"
-                          title="Increase passenger count"
+                          className="w-7 h-7 rounded-full bg-white text-slate-700 font-bold text-xs flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shadow-2xs cursor-pointer"
+                          title="Increase passengers"
                         >
                           +
                         </button>
@@ -2010,7 +2226,7 @@ const Booking = () => {
                     </div>
 
                     {/* Dynamic vehicle match and luggage guidance */}
-                    <div className="rounded-xl p-2.5 bg-slate-50 border border-slate-200/80 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="rounded-2xl p-3 bg-blue-50/50 border border-blue-100/80 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
                       <div className="flex items-center gap-2">
                         <span className="text-base shrink-0">
                           {passengerCount <= 4 ? '🚗' : passengerCount <= 7 ? '🚙' : passengerCount <= 15 ? '🚐' : '🚌'}
@@ -2038,33 +2254,51 @@ const Booking = () => {
                     </div>
                   </div>
 
- <div className="pt-2 flex justify-end">
- <button
- type="button"
- onClick={() => {
- if (!fromCity?.trim()) {
- toast.error('Please enter pickup city');
- fromCityInputRef.current?.focus();
- return;
- }
- if (serviceType.startsWith('outstation') && !toCity?.trim()) {
- toast.error('Please enter destination city');
- toCityInputRef.current?.focus();
- return;
- }
- setIsEditingRoute(false);
- }}
- className="px-5 py-2.5 bg-[#008ba3] hover:bg-[#007489] text-white text-xs font-semibold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-1.5"
- >
- <span>Apply & See Updated Cabs</span>
- <Icons.ArrowRight className="w-3.5 h-3.5 text-white" />
- </button>
- </div>
- </div>
- </div>
- )}
+                  {/* 7. BOTTOM ROW: TRUST BADGES & PRIMARY ACTION BUTTON */}
+                  <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    {/* Left Trust Badges */}
+                    <div className="flex items-center gap-4 sm:gap-6 text-xs text-slate-700 font-medium">
+                      <div className="flex items-center gap-1.5">
+                        <ShieldCheck className="w-4 h-4 text-blue-600" />
+                        <span>Safe Rides</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <ShieldCheck className="w-4 h-4 text-blue-600" />
+                        <span>Verified Drivers</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <Headphones className="w-4 h-4 text-blue-600" />
+                        <span>24/7 Support</span>
+                      </div>
+                    </div>
 
- {/* Airport Fallback Notice if airport couldn't be matched to custom municipal list */}
+                    {/* Right Primary Action Button */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!fromCity?.trim()) {
+                          toast.error('Please enter pickup city');
+                          fromCityInputRef.current?.focus();
+                          return;
+                        }
+                        if (serviceType.startsWith('outstation') && !toCity?.trim()) {
+                          toast.error('Please enter destination city');
+                          toCityInputRef.current?.focus();
+                          return;
+                        }
+                        setIsEditingRoute(false);
+                      }}
+                      className="px-7 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 transition cursor-pointer flex items-center justify-center gap-2 self-stretch sm:self-auto active:scale-98"
+                    >
+                      <span>Apply & See Updated Cabs</span>
+                      <ArrowRight className="w-4 h-4 text-white" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+              {/* Airport Fallback Notice if airport couldn't be matched to custom municipal list */}
  {serviceType === 'airport_transfer' && !liveFaresLoading && liveFares['sedan'] && !liveFares['sedan'].airport && (
  <div className="bg-amber-50 border border-amber-200/90 rounded-2xl p-3.5 flex items-center gap-2.5 text-xs text-amber-900 shadow-2xs">
  <span className="text-base shrink-0">ℹ️</span>
