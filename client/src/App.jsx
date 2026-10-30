@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, lazy, Suspense } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import { Route, Routes, useLocation, Navigate } from 'react-router-dom';
 import Footer from './components/Footer';
@@ -62,16 +62,20 @@ const Login = lazy(() => import('./pages/Login'));
 const AIChatBooking = lazy(() => import('./components/AIChatBooking'));
 const QuickLeadCaptureModal = lazy(() => import('./components/QuickLeadCaptureModal'));
 import ScrollToAnchor from './components/ScrollToAnchor';
-import Preloader from './components/Preloader';
 import { Toaster } from 'react-hot-toast';
 import { useAppContext } from './context/AppContext';
 import { trackPageView } from './utils/analytics';
 
-// Smooth loading spinner fallback for lazy loaded routes
+// Sleek GoRido logo loader fallback for lazy loaded routes & page redirects
 const PageLoadingFallback = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 py-16">
-    <div className="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
-    <span className="text-xs text-neutral-400 font-medium tracking-wide">Loading page...</span>
+  <div className="min-h-[60vh] flex flex-col items-center justify-center py-20 select-none">
+    <img src="/logo.png" alt="GoRido Premium Cabs" className="h-10 w-auto mb-6 object-contain" />
+    <div className="w-36 h-[3px] bg-slate-100 rounded-full overflow-hidden relative">
+      <div
+        className="w-2/5 h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"
+        style={{ animation: 'grPulse 1.2s infinite ease-in-out' }}
+      />
+    </div>
   </div>
 );
 
@@ -85,59 +89,8 @@ const App = () => {
     trackPageView(location.pathname + location.search);
   }, [location.pathname, location.search]);
 
-  // Show preloader only once per browsing session, and never for performance crawlers / bots
-  const [isLoading, setIsLoading] = useState(() => {
-    try {
-      if (typeof window === 'undefined') return false;
-      const ua = (navigator.userAgent || '').toLowerCase();
-      const isAuditBot =
-        Boolean(navigator.webdriver) ||
-        ['lighthouse', 'pagespeed', 'googlebot', 'chrome-lighthouse', 'headlesschrome', 'ptst', 'speedcurve'].some((b) => ua.includes(b)) ||
-        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      if (isAuditBot) return false;
-
-      const isRoot = (window.location.pathname === '/' || window.location.pathname === '') && !window.location.hash;
-      const hasSeen = sessionStorage.getItem('gorido_preloader_seen');
-      return isRoot && !hasSeen;
-    } catch {
-      return false;
-    }
-  });
-
-  const handlePreloaderFinish = useCallback(() => {
-    try {
-      sessionStorage.setItem('gorido_preloader_seen', 'true');
-    } catch {
-      // Storage access may be restricted
-    }
-    setIsLoading(false);
-  }, []);
-
-  // Hard safety: Preloader can never block the screen for more than 1 second
-  useEffect(() => {
-    if (isLoading) {
-      const timer = setTimeout(() => {
-        setIsLoading(false);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [isLoading]);
-
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isLoading]);
-
   return (
     <>
-      {isLoading && <Preloader onFinish={handlePreloaderFinish} />}
-
       <div className="relative w-full max-w-full overflow-x-clip min-h-screen bg-white">
         <ScrollToAnchor />
         <Toaster position="top-right" />

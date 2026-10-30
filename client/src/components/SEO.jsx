@@ -99,6 +99,7 @@ const SEO = ({
         'https://www.facebook.com/rajshekharsocial/',
         'https://www.instagram.com/gorido_car_rental/',
         'https://x.com/GoRidoCarRental',
+        'https://www.linkedin.com/company/gorido/',
       ],
     };
     schemasToInject.push(orgSchema);

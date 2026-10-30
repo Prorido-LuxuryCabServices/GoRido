@@ -273,3 +273,9 @@ html.lenis, html.lenis body {
   .testimonial-marquee { overflow-x: auto; }
   .testimonial-track { animation: none; }
 }
+
+/* Sleek GoRido pulse loading bar keyframe */
+@keyframes grPulse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}

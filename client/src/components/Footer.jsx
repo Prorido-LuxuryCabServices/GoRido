@@ -158,6 +158,7 @@ const Footer = () => {
                   { name: "Facebook", logo: assets.facebook_logo, url: "https://www.facebook.com/rajshekharsocial/" },
                   { name: "Instagram", logo: assets.instagram_logo, url: "https://www.instagram.com/gorido_car_rental/" },
                   { name: "X (Twitter)", logo: assets.twitter_logo, url: "https://x.com/GoRidoCarRental" },
+                  { name: "LinkedIn", logo: assets.linkedin_logo, url: "https://www.linkedin.com/company/gorido/" },
                   { name: "Email Support", logo: assets.gmail_logo, url: "mailto:cs@gorido.in" },
                 ].map((item, i) => (
                   <a

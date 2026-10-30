@@ -6,6 +6,7 @@ import gmail_logo from "./gmail_logo.svg";
 import facebook_logo from "./facebook_logo.svg";
 import instagram_logo from "./instagram_logo.svg";
 import twitter_logo from "./twitter_logo.svg";
+import linkedin_logo from "./linkedin_logo.svg";
 import menu_icon from "./menu_icon.svg";
 import search_icon from "./search_icon.svg"
 import close_icon from "./close_icon.svg"
@@ -144,6 +145,7 @@ export const assets = {
     facebook_logo,
     instagram_logo,
     twitter_logo,
+    linkedin_logo,
     menu_icon,
     search_icon,
     close_icon,
