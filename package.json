@@ -7,6 +7,11 @@
     "test:e2e": "npm --prefix server run test:e2e",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "deploy:ftp": "node scripts/deploy_ftp.mjs",
     "report": "node scripts/serveAuditReport.js"
+  },
+  "devDependencies": {
+    "basic-ftp": "^5.3.1"
   }
 }
