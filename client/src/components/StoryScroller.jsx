@@ -213,17 +213,20 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
   const seam = useTransform(p, [a, a + 0.004, b - 0.004, b], wipe ? [0, 1, 1, 0] : [0, 0, 0, 0]);
 
   const focus = isDesktop ? chapter.focus.desktop : chapter.focus.mobile;
-  const currentSrc = load ? chapter.image : undefined;
+  const imageSrc = isDesktop ? chapter.image : (chapter.mobileImage || chapter.image);
+  const currentSrc = load ? imageSrc : undefined;
 
   return (
     <MotionDiv className="absolute inset-0 overflow-hidden will-change-transform" style={{ x: wrapX, opacity, zIndex: k }}>
       <MotionDiv className="absolute inset-0 will-change-transform" style={{ x: innerX }}>
         <MotionImg
           src={currentSrc}
+          srcSet={load ? `${chapter.mobileImage || chapter.image} 800w, ${chapter.image} 2560w` : undefined}
+          sizes="(max-width: 767px) 100vw, 100vw"
           width={isDesktop ? 1920 : 800}
           height={isDesktop ? 1080 : 1200}
           fetchPriority={k === 0 ? 'high' : undefined}
-          alt=""
+          alt={chapter.alt || ''}
           decoding="async"
           draggable={false}
           className="absolute inset-0 h-full w-full select-none object-cover"
@@ -868,15 +871,23 @@ export default function StoryScroller() {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return undefined;
+    let rafId = 0;
     const measure = () => {
-      stageW.set(stage.clientWidth);
-      if (carRef.current) carW.set(carRef.current.offsetWidth);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!stageRef.current) return;
+        stageW.set(stageRef.current.clientWidth);
+        if (carRef.current) carW.set(carRef.current.offsetWidth);
+      });
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
     if (carRef.current) ro.observe(carRef.current);
-    return () => ro.disconnect();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, [stageW, carW, reduce]);
 
   // Streaks behind the car only show while the page is actually moving
