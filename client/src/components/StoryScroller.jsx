@@ -221,8 +221,6 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
       <MotionDiv className="absolute inset-0 will-change-transform" style={{ x: innerX }}>
         <MotionImg
           src={currentSrc}
-          srcSet={load ? `${chapter.mobileImage || chapter.image} 800w, ${chapter.image} 2560w` : undefined}
-          sizes="(max-width: 767px) 100vw, 100vw"
           width={isDesktop ? 1920 : 800}
           height={isDesktop ? 1080 : 1200}
           fetchPriority={k === 0 ? 'high' : undefined}
@@ -871,23 +869,15 @@ export default function StoryScroller() {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return undefined;
-    let rafId = 0;
     const measure = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        if (!stageRef.current) return;
-        stageW.set(stageRef.current.clientWidth);
-        if (carRef.current) carW.set(carRef.current.offsetWidth);
-      });
+      stageW.set(stage.clientWidth);
+      if (carRef.current) carW.set(carRef.current.offsetWidth);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
     if (carRef.current) ro.observe(carRef.current);
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      ro.disconnect();
-    };
+    return () => ro.disconnect();
   }, [stageW, carW, reduce]);
 
   // Streaks behind the car only show while the page is actually moving

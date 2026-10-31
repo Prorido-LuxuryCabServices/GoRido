@@ -74,7 +74,7 @@ export function useTrackProgress(trackRef, stageRef, stickyTop) {
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    schedule();
+    update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
