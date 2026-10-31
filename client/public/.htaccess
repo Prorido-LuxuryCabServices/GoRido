@@ -194,5 +194,6 @@ AddType text/markdown .md
     Header set Pragma "no-cache"
     Header add Link "</story-journey/step1-arrival.webp>; rel=preload; as=image; fetchpriority=high"
     Header add Link '</.well-known/ai-catalog.json>; rel="service-desc"; type="application/json"'
+    Header add Link '</llms.txt>; rel="alternate"; type="text/plain"'
   </FilesMatch>
 </IfModule>

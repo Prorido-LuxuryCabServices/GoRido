@@ -213,7 +213,7 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
   const seam = useTransform(p, [a, a + 0.004, b - 0.004, b], wipe ? [0, 1, 1, 0] : [0, 0, 0, 0]);
 
   const focus = isDesktop ? chapter.focus.desktop : chapter.focus.mobile;
-  const imageSrc = isDesktop ? chapter.image : (chapter.mobileImage || chapter.image);
+  const imageSrc = chapter.image;
   const currentSrc = load ? imageSrc : undefined;
 
   return (
