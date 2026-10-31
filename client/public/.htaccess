@@ -192,8 +192,7 @@ AddType text/markdown .md
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
-    Header set Expires 0
     Header add Link "</story-journey/step1-arrival.webp>; rel=preload; as=image; fetchpriority=high"
-    Header add Link "</.well-known/ai-catalog.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header add Link '</.well-known/ai-catalog.json>; rel="service-desc"; type="application/json"'
   </FilesMatch>
 </IfModule>
