@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/spec/schemas/ard-entry.schema.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "GoRido Premium Cabs",
+    "identifier": "did:web:gorido.in",
+    "documentationUrl": "https://gorido.in/llms-full.txt",
+    "logoUrl": "https://gorido.in/favicon.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:gorido.in:services:fares",
+      "displayName": "GoRido Cab Fare Calculator & Fleet Tariffs",
+      "type": "application/mcp-server-card+json",
+      "url": "https://gorido.in/fares.json",
+      "capabilities": [
+        "CabFareCalculation",
+        "FleetLookup",
+        "DriverRental"
+      ],
+      "description": "Live vehicle tariffs, per-kilometer rates, passenger and luggage capacities, and driver allowances for 100+ Indian cities.",
+      "representativeQueries": [
+        "book a cab from Delhi to Agra round trip fare",
+        "Bangalore airport taxi flat rate sedan",
+        "calculate per km taxi charges in Mumbai"
+      ],
+      "tags": [
+        "car-rental",
+        "outstation-cabs",
+        "airport-transfers",
+        "driver-cabs",
+        "india"
+      ]
+    },
+    {
+      "identifier": "urn:air:gorido.in:knowledge:llms",
+      "displayName": "GoRido Autonomous LLM Context Specification",
+      "type": "application/agent-skills+md",
+      "url": "https://gorido.in/llms-full.txt",
+      "capabilities": [
+        "RouteKnowledge",
+        "ServicePolicies",
+        "BookingTerms"
+      ],
+      "description": "Comprehensive llms.txt markdown knowledge base with 24 intercity route pairs, toll rules, nighttime driver allowance guidelines, and booking terms.",
+      "representativeQueries": [
+        "what are GoRido night driver allowance charges",
+        "Mumbai to Pune one way cab distance pricing and toll policies",
+        "GoRido car rental cancellation and refund terms"
+      ],
+      "tags": [
+        "llms-txt",
+        "knowledge-base",
+        "grounding",
+        "routes"
+      ]
+    }
+  ]
+}

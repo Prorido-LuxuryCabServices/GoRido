@@ -70,6 +70,11 @@ async function deploy() {
         // Explicitly upload .well-known directory and AI manifests
         console.log("Ensuring .well-known and AI manifests are uploaded...");
         await client.ensureDir("/.well-known");
+        const wellKnownArd = path.resolve(distPath, '.well-known/ard.json');
+        if (fs.existsSync(wellKnownArd)) {
+            await client.uploadFrom(wellKnownArd, "/.well-known/ard.json");
+            console.log("✅ /.well-known/ard.json uploaded!");
+        }
         const wellKnownCatalog = path.resolve(distPath, '.well-known/ai-catalog.json');
         if (fs.existsSync(wellKnownCatalog)) {
             await client.uploadFrom(wellKnownCatalog, "/.well-known/ai-catalog.json");
@@ -82,6 +87,11 @@ async function deploy() {
         }
 
         await client.cd("/");
+        const rootArd = path.resolve(distPath, 'ard.json');
+        if (fs.existsSync(rootArd)) {
+            await client.uploadFrom(rootArd, "/ard.json");
+            console.log("✅ /ard.json uploaded!");
+        }
         const rootCatalog = path.resolve(distPath, 'ai-catalog.json');
         if (fs.existsSync(rootCatalog)) {
             await client.uploadFrom(rootCatalog, "/ai-catalog.json");

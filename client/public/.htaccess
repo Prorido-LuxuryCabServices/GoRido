@@ -137,7 +137,7 @@ AddType text/plain .txt
 AddType text/markdown .md
 
 <IfModule mod_headers.c>
-  <FilesMatch "(ai-catalog\.json|ai-plugin\.json|fares\.json|llms\.txt|llms-full\.txt)$">
+  <FilesMatch "(ard\.json|ai-catalog\.json|ai-plugin\.json|fares\.json|llms\.txt|llms-full\.txt)$">
     Header set Access-Control-Allow-Origin "*"
     Header set Access-Control-Allow-Methods "GET, OPTIONS"
     Header set Cache-Control "public, max-age=3600"
@@ -193,7 +193,9 @@ AddType text/markdown .md
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header add Link "</story-journey/step1-arrival.webp>; rel=preload; as=image; fetchpriority=high"
-    Header add Link '</.well-known/ai-catalog.json>; rel="service-desc"; type="application/json"'
+    Header add Link '</.well-known/ard.json>; rel="ard"; type="application/json"'
+    Header add Link '</.well-known/ard.json>; rel="service-desc"; type="application/json"'
+    Header add Link '</.well-known/ai-catalog.json>; rel="alternate"; type="application/json"'
     Header add Link '</llms.txt>; rel="alternate"; type="text/plain"'
   </FilesMatch>
 </IfModule>

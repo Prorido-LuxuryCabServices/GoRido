@@ -40,10 +40,12 @@ Disallow: /booking-confirmation/
 Disallow: /estimate/
 Disallow: /pay-estimate/
 
-# LLM & Agent Knowledge Specification
-# https://llmstxt.org/ open standard
+# Agentic Resource Discovery (ARD) Specification & LLM Knowledge
+Agentmap: https://gorido.in/.well-known/ard.json
+Agentmap: https://gorido.in/ard.json
 # llms.txt: https://gorido.in/llms.txt
 # llms-full.txt: https://gorido.in/llms-full.txt
+# ard-manifest: https://gorido.in/.well-known/ard.json
 # ai-catalog: https://gorido.in/.well-known/ai-catalog.json
 # ai-plugin: https://gorido.in/.well-known/ai-plugin.json
 # fares-api: https://gorido.in/fares.json
