@@ -130,5 +130,35 @@
 
 ---
 
+## 🚀 Production Deployment & HostArmada FTP
+
+> The production frontend at **https://gorido.in** is deployed directly to HostArmada LiteSpeed web hosting via secure FTPS (explicit TLS).
+
+### 🔑 HostArmada FTP Credentials
+
+| Parameter | Value |
+| :--- | :--- |
+| **Host / Server** | `mumult3.hostarmada.net` |
+| **Port** | `21` |
+| **Protocol** | `FTPS (Explicit TLS)` |
+| **Username** | `ftpaccount@gorido.in` |
+| **Password** | `Z+Cuwb9=~r.PRj8wJPf` |
+| **Remote Target Directory** | `/` (root public_html) |
+| **Local Source Directory** | `client/dist` |
+
+### ⚡ One-Command Deployment
+
+To compile and deploy to the live server automatically:
+
+```bash
+# 1. Build the production bundle
+cd client && npm run build
+
+# 2. Deploy to HostArmada FTP (from project root)
+npm run deploy:ftp
+```
+
+---
+
 > **Note:** There is **no separate login page** for CRM, Vendor, or Analytics.  
 > All admin modules are accessed through a **single admin login** at `admin@gorido.in`.
