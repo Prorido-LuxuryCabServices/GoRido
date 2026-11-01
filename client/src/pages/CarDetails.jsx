@@ -29,7 +29,6 @@ import { useAppContext } from '../context/AppContext';
 import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import { ScrollBlurReveal } from '../components/animations/ScrollBlurReveal';
 import { getSegmentForCar } from '../data/fleetSegmentsData';
-import { CarDetailsPattern, SimilarCarsPattern } from '../components/ContextualBgPatterns';
 import AvailabilityCalendar14Days from '../components/AvailabilityCalendar14Days';
 import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
 
@@ -69,13 +68,14 @@ const CarDetails = () => {
   ];
 
   const viewImages = getCarViewImages(car);
+  const primaryImage = viewImages?.f3qv || viewImages?.front || getCarDisplayImage(car);
   const carViews = [
     { key: 'front', label: 'Front' },
     { key: 'inside', label: 'Inside' },
     { key: 'side', label: 'Side' },
     { key: 'rear', label: 'Rear' },
   ];
-  const mainImage = (activeView === 'front' ? getCarDisplayImage(car) : (viewImages[activeView] || getCarDisplayImage(car))) || getCarDisplayImage(car);
+  const mainImage = (activeView === 'front' ? primaryImage : (viewImages[activeView] || primaryImage)) || primaryImage;
 
   const name = cleanCarName(car);
   // Written here rather than taken from the database, whose seeded descriptions were luxury copy
@@ -115,7 +115,6 @@ const CarDetails = () => {
 
   return (
     <main className="relative overflow-hidden px-4 py-8 sm:px-8 sm:py-10 md:px-16 md:py-14 lg:px-24 xl:px-32 bg-light/30 min-h-screen">
-      <CarDetailsPattern />
       <SEO
         title={`${name} with Driver: ₹${car.extra_km_rate || car.pricePerKm || 18}/km | GoRido`}
         description={description}
@@ -134,13 +133,21 @@ const CarDetails = () => {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-12">
           {/* Left Column: Photos & Details */}
           <ScrollBlurReveal as="section">
-            <div className="overflow-hidden rounded-3xl border border-borderColor bg-gradient-to-b from-slate-50 to-slate-100/60 shadow-sm flex items-center justify-center p-4">
-              <div className="aspect-[16/9] w-full flex items-center justify-center">
-                <img
-                  src={mainImage}
-                  alt={`${car.brand} ${car.model} ${activeView} view`}
-                  className="h-full w-full object-contain"
-                />
+            <div className="group relative overflow-hidden rounded-3xl border border-borderColor bg-gradient-to-b from-slate-50 to-slate-100/60 shadow-sm flex items-center justify-center p-4 sm:p-6 cursor-pointer">
+              <div className="aspect-[16/9] w-full flex items-center justify-center overflow-hidden">
+                <div className="w-full h-full flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-105">
+                  <img
+                    src={mainImage}
+                    alt={`${car.brand} ${car.model} ${activeView} view`}
+                    className={`h-full w-full ${
+                      activeView === 'inside'
+                        ? 'object-cover rounded-2xl'
+                        : activeView === 'side'
+                        ? 'object-contain scale-[1.12]'
+                        : 'object-contain'
+                    } select-none`}
+                  />
+                </div>
               </div>
             </div>
 
@@ -148,7 +155,7 @@ const CarDetails = () => {
             <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
               {carViews.map(({ key, label }) => {
                 const isActive = activeView === key;
-                const image = key === 'front' ? getCarDisplayImage(car) : viewImages[key];
+                const image = key === 'front' ? primaryImage : viewImages[key];
 
                 return (
                   <button
@@ -167,11 +174,13 @@ const CarDetails = () => {
                   >
                     {image ? (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-b from-slate-50 to-slate-100/60 p-1 flex items-center justify-center">
+                        <div className="absolute inset-0 bg-gradient-to-b from-slate-50 to-slate-100/60 p-1 flex items-center justify-center overflow-hidden">
                           <img
                             src={image}
                             alt={`${car.brand} ${car.model} ${label} view`}
-                            className={`h-full w-full ${key === 'front' ? 'object-contain' : 'object-cover'} transition group-hover:scale-105`}
+                            className={`h-full w-full ${
+                              key === 'inside' ? 'object-cover' : 'object-contain p-0.5'
+                            } transition-transform duration-500 ease-out group-hover:scale-110`}
                           />
                         </div>
                         <span
@@ -356,7 +365,6 @@ const CarDetails = () => {
         {/* Similar Vehicles Cross-Sell Section */}
         {cars.filter((c) => c._id !== car._id && c.category === car.category).length > 0 && (
           <ScrollBlurReveal className="relative overflow-hidden rounded-3xl p-6 sm:p-8 mt-16 pt-12 border-t border-borderColor/70">
-            <SimilarCarsPattern />
             <div className="flex items-center justify-between mb-8">
               <div>
                 <span className="text-primary text-xs font-bold uppercase tracking-wider">

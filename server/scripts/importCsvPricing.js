@@ -79,12 +79,12 @@ function getCarDefaultImage(name, category) {
   if (n.includes('tempo')) return 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=80';
   if (n.includes('volvo') && category.toLowerCase().includes('bus')) return 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80';
   if (n.includes('bus') || n.includes('coach')) return 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80';
-  if (n.includes('fortuner')) return 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80';
+  if (n.includes('fortuner')) return 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/views/ToyotaFortuner_F3QV.png';
   if (n.includes('camry')) return 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80';
   if (n.includes('carnival')) return 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=80';
   if (n.includes('innova') || n.includes('crysta') || n.includes('hycross')) return 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80';
   if (n.includes('ertiga') || n.includes('carens')) return 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80';
-  if (n.includes('byd')) return 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=80';
+  if (n.includes('byd')) return 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/views/BYD_EV_SUV_F3QV.png';
   if (n.includes('city') || n.includes('ciaz')) return 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80';
   return 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80';
 }

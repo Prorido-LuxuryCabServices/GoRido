@@ -48,7 +48,7 @@ const contactCards = [
   {
     icon: Mail,
     title: 'Email Support',
-    lines: ['cs@gorido.in', 'support@gorido.in'],
+    lines: ['cs@gorido.in'],
     accent: 'from-emerald-500/10 to-teal-500/10 text-emerald-600 border-emerald-200',
     glow: 'from-emerald-500/20 to-teal-500/10'
   },
@@ -228,7 +228,11 @@ const Contact = () => {
                     <h2 className="text-base font-extrabold text-gray-900 mt-4 relative z-10">{card.title}</h2>
                     <div className="text-gray-500 text-xs sm:text-sm leading-relaxed mt-2 relative z-10">
                       {card.lines.map((line) => (
-                        <p key={line}>{line}</p>
+                        line.includes('@') ? (
+                          <a key={line} href={`mailto:${line}`} className="text-primary font-bold hover:underline block">{line}</a>
+                        ) : (
+                          <p key={line}>{line}</p>
+                        )
                       ))}
                     </div>
                   </MotionArticle>

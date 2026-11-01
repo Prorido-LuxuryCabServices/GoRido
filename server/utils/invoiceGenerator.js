@@ -243,7 +243,7 @@ export const generateInvoicePDF = (booking, stream) => {
     doc.fillColor(mutedColor).fontSize(6.8).font("Helvetica");
     doc.text("1. All tariffs include professional verified driver charges, commercial vehicle insurance, and fuel.", 36, y);
     doc.text("2. Parking beyond complimentary airport waiting time and inter-state permits are billed per official receipts.", 36, y + 9);
-    doc.text("3. Cancellations made more than 4 hours before departure receive a full refund; a sliding fee applies closer to departure. Support: support@gorido.in • +91 9873041678", 36, y + 18);
+    doc.text("3. Cancellations made more than 4 hours before departure receive a full refund; a sliding fee applies closer to departure. Support: cs@gorido.in • +91 9873041678", 36, y + 18);
 
     y += 30;
     doc.fillColor(primaryColor).fontSize(7.5).font("Helvetica-Bold").text("GoRido • 24x7 Airport & City Driver Services • www.gorido.in", 36, y, { align: "center" });

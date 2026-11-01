@@ -412,13 +412,13 @@ const PartnerWithUs = () => {
                 </a>
 
                 <a
-                  href="mailto:support@gorido.in"
+                  href="mailto:cs@gorido.in"
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition text-slate-200"
                 >
                   <Mail size={16} className="text-teal-400 shrink-0" />
                   <div>
                     <span className="block text-[10px] text-slate-400">Fleet Operations Email</span>
-                    <span className="font-bold text-sm text-white">support@gorido.in</span>
+                    <span className="font-bold text-sm text-white">cs@gorido.in</span>
                   </div>
                 </a>
               </div>

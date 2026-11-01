@@ -156,7 +156,7 @@ const CarCard = ({ car, index = 0, activeService = 'outstation' }) => {
               alt={carName}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+              className="w-full h-full object-contain scale-[0.87] -translate-y-1.5 transition-transform duration-700 ease-out group-hover:scale-[0.92]"
             />
 
             {(() => {

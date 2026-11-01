@@ -1,6 +1,6 @@
 import cloudinaryAssets from './cloudinaryAssets.json';
 
-const imageFiles = import.meta.glob('../CarImages/*.webp', {
+const imageFiles = import.meta.glob(['../CarImages/*.webp', '../CarImages/*.png'], {
   eager: true,
   import: 'default',
   query: '?url',
@@ -20,7 +20,8 @@ const VIEW_PATTERNS = [
 // ─── Build imageGroups from local CarImages/ files ────────────────────────────
 const imageGroups = Object.entries(imageFiles).reduce((groups, [path, localFallback]) => {
   const fileNameWithExt = path.split('/').pop()
-  const fileName        = fileNameWithExt.replace(/\.webp$/i, '')
+  const isPng           = fileNameWithExt.toLowerCase().endsWith('.png')
+  const fileName        = fileNameWithExt.replace(/\.(webp|png)$/i, '')
   const normalizedName  = normalize(fileName)
 
   const hit = VIEW_PATTERNS.find(([, pattern]) => pattern.test(normalizedName))
@@ -28,14 +29,17 @@ const imageGroups = Object.entries(imageFiles).reduce((groups, [path, localFallb
 
   const [view, suffix] = hit
 
-  // Prefer Cloudinary CDN URL, fallback to local Vite asset
-  const cdnUrl         = cloudinaryAssets[`CarImages/${fileNameWithExt}`] || cloudinaryAssets[fileNameWithExt]
-  const resolvedImage  = cdnUrl || localFallback
+  // Transparent local PNG cutouts take precedence over legacy CDN URLs
+  const cdnUrl         = isPng ? null : (cloudinaryAssets[`CarImages/${fileNameWithExt}`] || cloudinaryAssets[fileNameWithExt])
+  const resolvedImage  = isPng ? localFallback : (cdnUrl || localFallback)
 
   const carKey = normalizedName.replace(suffix, '')
-  groups[carKey] = { ...groups[carKey], [view]: resolvedImage }
+  if (!groups[carKey]?.[view] || isPng) {
+    groups[carKey] = { ...groups[carKey], [view]: resolvedImage }
+  }
   return groups
 }, {})
+
 
 // ─── Post-processing fixes ────────────────────────────────────────────────────
 
@@ -72,6 +76,11 @@ if (imageGroups['mercedesgls350'] && !imageGroups['mercedesgls450']) {
   imageGroups['mercedesgls450'] = imageGroups['mercedesgls350']
 }
 
+// 6. Mercedes EQS S key: DB produces "mercedeseqss", files produce "mercedeseqs"
+if (imageGroups['mercedeseqs'] && !imageGroups['mercedeseqss']) {
+  imageGroups['mercedeseqss'] = imageGroups['mercedeseqs']
+}
+
 // ─── Manual aliases for cars that have NO local images ───────────────────────
 // These map normalised DB key → existing imageGroup key that looks similar.
 const MANUAL_ALIASES = {
@@ -96,17 +105,17 @@ const MANUAL_ALIASES = {
   // Electric vehicles
   bmwi4:                  'bmwi7ev',
   bmwix:                  'bmwx5',
-  mercedeseqss:           'bmwi7ev',
+  mercedeseqss:           'mercedeseqs',
   mgcyberster:            'bydevsuv',
 
   // SUVs
   bmwx7:                  'bmwx5',
 
   // Vans
-  mercedesvclass:         'toyotavipcommuter',
   mgm9:                   'toyotavipcommuter',
 
   // Sports
+  porsche718cayman:       'mercedeseclass',
   porshe718cayman:        'mercedeseclass',
 }
 
@@ -116,47 +125,146 @@ for (const [alias, source] of Object.entries(MANUAL_ALIASES)) {
   }
 }
 
+// 6. Land Rover Defender: fallback side view to f3qv if missing
+if (imageGroups['landroverdefender'] && !imageGroups['landroverdefender'].side && imageGroups['landroverdefender'].f3qv) {
+  imageGroups['landroverdefender'].side = imageGroups['landroverdefender'].f3qv;
+}
+
+// Dedicated Mercedes-Benz V-Class asset (with VIP van interior)
+if (!imageGroups['mercedesvclass']?.f3qv) {
+  imageGroups['mercedesvclass'] = {
+    f3qv: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
+    front: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
+    side: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
+    rear: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
+    inside: imageGroups['toyotavipcommuter']?.inside || '',
+  };
+} else {
+  imageGroups['mercedesvclass'].inside = imageGroups['toyotavipcommuter']?.inside || imageGroups['mercedesvclass'].inside || '';
+  if (!imageGroups['mercedesvclass'].front) imageGroups['mercedesvclass'].front = imageGroups['mercedesvclass'].f3qv;
+  if (!imageGroups['mercedesvclass'].side) imageGroups['mercedesvclass'].side = imageGroups['mercedesvclass'].f3qv;
+}
+
+// Dedicated Porsche 718 Cayman asset (so it uses real Cayman rather than sedan)
+if (!imageGroups['porsche718cayman']?.f3qv) {
+  imageGroups['porsche718cayman'] = {
+    f3qv: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
+    front: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
+    side: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
+    rear: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
+    inside: imageGroups['mercedeseclass']?.inside || '',
+  };
+} else {
+  imageGroups['porsche718cayman'].inside = imageGroups['mercedeseclass']?.inside || imageGroups['porsche718cayman'].inside || '';
+  if (!imageGroups['porsche718cayman'].front) imageGroups['porsche718cayman'].front = imageGroups['porsche718cayman'].f3qv;
+  if (!imageGroups['porsche718cayman'].side) imageGroups['porsche718cayman'].side = imageGroups['porsche718cayman'].f3qv;
+}
+imageGroups['porshe718cayman'] = imageGroups['porsche718cayman'];
+
 // ─── Public API ───────────────────────────────────────────────────────────────
 export const getCarViewImages = (car) => {
   if (!car) return {}
+
+  const nameLower = (car.name || `${car.brand || ''} ${car.model || ''}`).toLowerCase();
+
+  // Explicit priority for models that had wrong photos seeded in DB:
+  if (nameLower.includes('fortuner') && imageGroups['toyotafortuner']) {
+    return imageGroups['toyotafortuner'];
+  }
+  if (nameLower.includes('byd') && imageGroups['bydevsuv']) {
+    return imageGroups['bydevsuv'];
+  }
+  if (nameLower.includes('camry') && imageGroups['toyotacamry']) {
+    return imageGroups['toyotacamry'];
+  }
+  if (nameLower.includes('v class') || nameLower.includes('v-class') || nameLower.includes('vclass')) {
+    if (imageGroups['mercedesvclass']) return imageGroups['mercedesvclass'];
+  }
 
   // Prefer images uploaded directly via the owner dashboard
   const uploadedViews = car.images || {}
   if (Object.values(uploadedViews).some(Boolean)) return uploadedViews
 
-  const brandNorm = normalize(car.brand || '')
-  const modelNorm = normalize(car.model || '')
-  const key       = normalize(`${car.brand || ''}${car.model || ''}`)
+  const brandNorm = normalize(car.brand || '');
+  const modelNorm = normalize(car.model || '');
+  const nameNorm  = normalize(car.name || '');
+  const key       = normalize(`${car.brand || ''}${car.model || ''}`);
+  const cleanNorm = normalize((car.name || car.model || '').replace(/\s*\([A-Z0-9]{3,4}\)/gi, ''));
 
   // 1. Direct key match
-  if (imageGroups[key]) return imageGroups[key]
+  if (imageGroups[key]) return imageGroups[key];
+  if (imageGroups[cleanNorm]) return imageGroups[cleanNorm];
+  if (imageGroups[nameNorm]) return imageGroups[nameNorm];
+  if (imageGroups[modelNorm]) return imageGroups[modelNorm];
 
-  // 2. Fuzzy match: substring containment on brand+model composite or model alone
-  const foundKey = Object.keys(imageGroups).find(k => {
-    if (key      && (k.includes(key)       || key.includes(k)))       return true
-    if (modelNorm && (k.includes(modelNorm) || modelNorm.includes(k))) return true
-    if (brandNorm && modelNorm && k.includes(brandNorm) && k.includes(modelNorm)) return true
-    return false
-  })
+  // 2. Fuzzy match: substring containment on cleanNorm, key, or modelNorm
+  const foundKey = Object.keys(imageGroups).find((k) => {
+    if (cleanNorm && (cleanNorm.includes(k) || k.includes(cleanNorm))) return true;
+    if (key       && (key.includes(k)       || k.includes(key)))       return true;
+    if (nameNorm  && (nameNorm.includes(k)  || k.includes(nameNorm)))  return true;
+    if (modelNorm && (modelNorm.includes(k) || k.includes(modelNorm))) return true;
+    if (brandNorm && modelNorm && k.includes(brandNorm) && k.includes(modelNorm)) return true;
+    return false;
+  });
 
-  if (foundKey) return imageGroups[foundKey]
+  if (foundKey) return imageGroups[foundKey];
 
-  return {}
+  return {};
 }
 
 /**
  * Resolves the primary clean display image for any car object.
  * Priority:
- * 1. Explicit car.image (clean cut-out photo from database/seed)
- * 2. Uploaded / matched perspective view (f3qv -> front -> side -> rear)
- * 3. Empty string fallback
+ * 1. Verified genuine multi-view angle (f3qv -> front -> side) for known cars (Fortuner, BYD, Camry, V-Class)
+ * 2. Explicit car.image (if not a known corrupted/mismatched seed asset)
+ * 3. Matched perspective view
+ * 4. Empty string fallback
  */
 export const getCarDisplayImage = (car) => {
   if (!car) return ''
-  if (car.image && typeof car.image === 'string' && car.image.trim().length > 0) {
-    return car.image
+
+  const nameLower = (car.name || `${car.brand || ''} ${car.model || ''}`).toLowerCase();
+
+  // Guard against corrupted seed/database images:
+  // 1. Fortuner: must show genuine Fortuner SUV (never Corolla sedan)
+  if (nameLower.includes('fortuner')) {
+    const views = getCarViewImages(car);
+    if (views?.f3qv || views?.front) return views.f3qv || views.front;
   }
-  const views = getCarViewImages(car)
-  return views?.f3qv || views?.front || views?.side || views?.rear || ''
+
+  // 2. BYD EV: must show genuine BYD EV SUV (never Carnival van)
+  if (nameLower.includes('byd')) {
+    const views = getCarViewImages(car);
+    if (views?.f3qv || views?.front) return views.f3qv || views.front;
+  }
+
+  // 3. Toyota Camry: must show genuine Camry (never Mercedes)
+  if (nameLower.includes('camry')) {
+    const views = getCarViewImages(car);
+    if (views?.f3qv || views?.front) return views.f3qv || views.front;
+  }
+
+  // 4. Mercedes V-Class
+  if (nameLower.includes('v class') || nameLower.includes('v-class') || nameLower.includes('vclass')) {
+    const views = getCarViewImages(car);
+    if (views?.f3qv || views?.front) return views.f3qv || views.front;
+  }
+
+  const views = getCarViewImages(car);
+  if (views?.f3qv || views?.front) {
+    return views.f3qv || views.front;
+  }
+
+  if (car.image && typeof car.image === 'string' && car.image.trim().length > 0) {
+    const imgLower = car.image.toLowerCase();
+    const isCorrupted =
+      (nameLower.includes('fortuner') && (imgLower.includes('corolla') || imgLower.includes('533473359331'))) ||
+      (nameLower.includes('byd') && (imgLower.includes('carnival') || imgLower.includes('563720223185')));
+    if (!isCorrupted) {
+      return car.image;
+    }
+  }
+
+  return views?.side || views?.rear || '';
 }
 

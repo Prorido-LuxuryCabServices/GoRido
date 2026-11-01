@@ -8,8 +8,15 @@ import fleetDzire from '../assets/fleet_uniform_sedan.webp';
 import fleetErtiga from '../assets/fleet_uniform_suv.webp';
 import fleetHycross from '../assets/fleet_uniform_hycross.webp';
 import fleetLuxury from '../assets/fleet_uniform_luxury.webp';
+
+import carCamry from '../CarImages/ToyotaCamry_F3VQ.webp';
+import carCarnival from '../CarImages/KiaCarnival_F3QV.webp';
+import carCommuter from '../CarImages/ToyotaVipCommuter_F3QV.webp';
+import carVellfire from '../CarImages/ToyotaVellfire_F3QV.webp';
+const carVClass = 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png';
+
 import { getCloudinaryUrl } from '../utils/cloudinary';
-import { TIERS, GROUP_TIERS, COACH_TIERS, LUXURY_TIERS, SEDAN, AIRPORT_INCLUDED, inr } from './fares';
+import { TIERS, GROUP_TIERS, LUXURY_VAN_TIERS, COACH_TIERS, LUXURY_TIERS, SEDAN, AIRPORT_INCLUDED, inr } from './fares';
 
 // The 8 service pages. Every price is read from the client's rate sheet (fares.js), so the pages
 // always agree with the booking engine. Copy rules from the client: practical, measurable claims
@@ -17,6 +24,7 @@ import { TIERS, GROUP_TIERS, COACH_TIERS, LUXURY_TIERS, SEDAN, AIRPORT_INCLUDED,
 
 const [ECONOMY, SPACIOUS, CRYSTA, PREMIUM] = TIERS;
 const [TEMPO9, TEMPO12, URBANIA] = GROUP_TIERS;
+const [VAN_CARNIVAL, VAN_COMMUTER, VAN_VCLASS, VAN_VELLFIRE] = LUXURY_VAN_TIERS;
 const [BUS_SMALL, BUS_BIG] = COACH_TIERS;
 const [LUX_CAMRY, LUX_ECLASS, LUX_SCLASS] = LUXURY_TIERS;
 const FLEET_IMAGE = { economy: fleetDzire, spacious: fleetErtiga, crysta: fleetHycross, premium: fleetHycross, luxury: fleetLuxury };
@@ -302,15 +310,20 @@ export const servicePageList = [
       { label: "Seats", value: "8 to 18" },
     ],
     features: [
-      "Tempo Traveller and Force Urbania",
-      "Pushback seats and AC",
+      "Tempo Traveller, Urbania & Luxury Vans",
+      "Kia Carnival, Commuter, V-Class, Vellfire",
+      "Pushback luxury captain seats and dual AC",
       "Room for the whole group's bags",
-      "Round trips and city packages",
+      "Round trips and hourly city packages",
     ],
     fleet: [
       groupCard(TEMPO9, "Small groups", vanRentalImg),
       groupCard(TEMPO12, "Big families", vanRentalImg),
       groupCard(URBANIA, "More comfort", vanRentalImg),
+      groupCard(VAN_CARNIVAL, "Luxury MPV", carCarnival),
+      groupCard(VAN_COMMUTER, "Executive Van", carCommuter),
+      groupCard(VAN_VCLASS, "VIP Executive", carVClass),
+      groupCard(VAN_VELLFIRE, "Ultra Luxury Lounge", carVellfire),
     ],
     whyChooseUs: [
       { title: "Everyone in one vehicle", desc: "No convoy of cars to coordinate. One driver, one vehicle, one bill.", icon: "users" },
@@ -424,7 +437,7 @@ export const servicePageList = [
     fleet: [
       hourlyCard(ECONOMY, "Guest pickups"),
       hourlyCard(SPACIOUS, "Family"),
-      hourlyCard({ ...LUX_CAMRY, cars: 'Toyota Camry / Fortuner', bags: 3 }, "Couple", fleetLuxury),
+      hourlyCard({ ...LUX_CAMRY, cars: 'Toyota Camry / Fortuner', bags: 3 }, "Couple", carCamry),
       hourlyCard({ ...LUX_ECLASS, cars: 'Mercedes / BMW / Audi', bags: 3 }, "Couple", fleetLuxury),
     ],
     whyChooseUs: [
@@ -535,7 +548,7 @@ export const servicePageList = [
       "Booked like any other GoRido car",
     ],
     fleet: [
-      hourlyCard({ ...LUX_CAMRY, cars: 'Toyota Camry / Fortuner', bags: 3 }, "Entry luxury", fleetLuxury),
+      hourlyCard({ ...LUX_CAMRY, cars: 'Toyota Camry / Fortuner', bags: 3 }, "Entry luxury", carCamry),
       hourlyCard({ ...LUX_ECLASS, cars: 'Mercedes E / BMW 5 / Audi A4', bags: 3 }, "Luxury", fleetLuxury),
       hourlyCard({ ...LUX_SCLASS, cars: 'Mercedes S-Class', bags: 3 }, "Top end", fleetLuxury),
     ],

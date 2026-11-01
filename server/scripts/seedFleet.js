@@ -82,7 +82,7 @@ export const vehicleAssets = {
         luggage: "3 medium + 2 small"
     },
     "byd ev suv": {
-        image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/BYD_EV_SUV.png",
+        image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/views/BYD_EV_SUV_F3QV.png",
         product_url: "",
         luggage: "3 medium + 3 small"
     },
@@ -102,7 +102,7 @@ export const vehicleAssets = {
         luggage: "3 medium + 2 small"
     },
     "toyota fortuner": {
-        image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/ToyotaCorolla_F3VQ.webp",
+        image: "https://ik.imagekit.io/8ey1bwidl/gorido/fleet/views/ToyotaFortuner_F3QV.png",
         product_url: "",
         luggage: "4 medium + 4 small"
     },

@@ -15,9 +15,9 @@ import { getCarViewImages, getCarDisplayImage } from '../data/carViewImages';
 import PageFaqSection from '../components/PageFaqSection';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 import TiltCard from '../components/animations/TiltCard';
-import { FLEET_SEGMENTS, getSegmentById, getSegmentForCar } from '../data/fleetSegmentsData';
-import { CarsCatalogPattern, VehicleGuidePattern } from '../components/ContextualBgPatterns';
+import { VehicleGuidePattern } from '../components/ContextualBgPatterns';
 import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
+import { FLEET_SEGMENTS, getSegmentForCar } from '../data/fleetSegmentsData';
 
 const SEGMENT_ICONS = {
  all: Layers,
@@ -171,7 +171,6 @@ const Cars = () => {
 
  return (
  <div className="relative overflow-hidden bg-light/30 min-h-screen pb-24 sm:pb-16 transition-colors duration-200">
- <CarsCatalogPattern />
  <SEO
  title="Car Rental with Driver: 70+ Cars, Sedan to Tempo Traveller | GoRido Premium Cabs"
  description="Browse GoRido's cabs: sedans, SUVs, luxury cars, hatchbacks, and tempo travelers. Clear per-km and per-day fares with verified professional drivers."
@@ -180,7 +179,6 @@ const Cars = () => {
 
  {/* Header Banner - Clean Light/Dark Edition */}
  <div className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-20 px-4 sm:px-8 md:px-16 lg:px-24 xl:px-32 text-center border-b border-borderColor/60 ">
- <div className="absolute inset-0 bg-dot-matrix-subtle opacity-30 pointer-events-none" />
  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[280px] bg-blue-500/5 blur-3xl rounded-full pointer-events-none" />
 
  <MotionDiv
@@ -601,22 +599,20 @@ const Cars = () => {
  navigate(`/car-details/${car._id}`);
  window.scrollTo(0, 0);
  }}
- className="relative aspect-[16/10] overflow-hidden bg-gradient-to-b from-slate-50 via-slate-50 to-slate-100/70 px-4 pt-8 pb-4 flex items-end justify-center cursor-pointer"
+ className="relative aspect-[16/10] overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100/60 p-4 flex items-center justify-center cursor-pointer"
  >
- {/* Shared Ground Contact Shadow Baseline */}
- <div className="absolute bottom-5 left-1/2 -translate-x-1/2 w-3/4 h-3 bg-slate-300/35 rounded-[100%] blur-[3px] pointer-events-none" />
  <img
  src={getCarDisplayImage(car)}
  alt={cleanCarName(car)}
  loading="lazy"
  decoding="async"
- className="w-full h-[78%] max-h-[148px] object-contain object-bottom transition-transform duration-700 group-hover:scale-105 z-1 relative"
+ className="w-full h-full object-contain scale-[0.87] -translate-y-1.5 transition-transform duration-700 ease-out group-hover:scale-[0.92]"
  />
 
  {(() => {
  const CardSegmentIcon = SEGMENT_ICONS[carSeg.id] || CarIcon;
  return (
- <div className={`absolute top-3 left-3 backdrop-blur-md inline-flex items-center gap-1.5 font-medium text-[11px] px-2.5 py-1 rounded-full shadow-xs border ${carSeg.accentBg || 'bg-white/95 text-primary border-primary/20'}`}>
+ <div className={`absolute top-3.5 left-3.5 backdrop-blur-md inline-flex items-center gap-1.5 font-medium text-[11px] px-2.5 py-1 rounded-full shadow-xs border ${carSeg.accentBg || 'bg-white/95 text-primary border-primary/20'}`}>
  <CardSegmentIcon size={12} strokeWidth={2} />
  <span>{cardLabel(car, carSeg)}</span>
  </div>
@@ -624,22 +620,22 @@ const Cars = () => {
  })()}
 
  {(car.isAvailable ?? car.isAvaliable ?? true) ? (
- <div className="absolute top-3 right-3 bg-emerald-500 text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+ <div className="absolute top-3.5 right-3.5 bg-emerald-500 text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
  Available
  </div>
  ) : (
- <div className="absolute top-3 right-3 bg-slate-600 text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+ <div className="absolute top-3.5 right-3.5 bg-slate-600 text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
  On Request
  </div>
  )}
 
  {car.monthlyPromo?.active && (
- <div className="absolute top-10 left-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+ <div className="absolute top-11 left-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
  <Sparkles size={11} />
  <span>{car.monthlyPromo.badge || 'Monthly Special'}</span>
  </div>
  )}
- <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-right shadow-sm">
+ <div className="absolute bottom-3 right-3 bg-slate-900/85 backdrop-blur-md text-white px-3 py-1.5 rounded-xl text-right shadow-md border border-white/10 z-2">
  <span className="font-bold text-base">{currency}{car.pricePerDay || 5400}</span>
  <span className="text-[10px] text-gray-300"> / day</span>
  <span className="block text-[9px] text-emerald-300 font-semibold">Round trip · min 300 km</span>

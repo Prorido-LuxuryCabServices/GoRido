@@ -82,6 +82,41 @@ export const GROUP_TIERS = [
   },
 ];
 
+export const LUXURY_VAN_TIERS = [
+  {
+    id: 'carnival',
+    label: 'Kia Carnival',
+    cars: 'Kia Carnival Limousine (6–8 seater)',
+    seats: 7,
+    bags: 4,
+    rate: rate('Kia Carnival'),
+  },
+  {
+    id: 'commuter',
+    label: 'Toyota VIP Commuter',
+    cars: 'Toyota VIP Commuter / HiAce',
+    seats: 9,
+    bags: 8,
+    rate: rate('Toyota VIP Commuter'),
+  },
+  {
+    id: 'vclass',
+    label: 'Mercedes-Benz V-Class',
+    cars: 'Mercedes-Benz V-Class Executive',
+    seats: 7,
+    bags: 6,
+    rate: rate('Mercedes V Class Old Shape'),
+  },
+  {
+    id: 'vellfire',
+    label: 'Toyota Vellfire',
+    cars: 'Toyota Vellfire VIP Lounge',
+    seats: 7,
+    bags: 6,
+    rate: rate('Toyota Vellfire'),
+  },
+];
+
 export const COACH_TIERS = [
   {
     id: 'bus21',

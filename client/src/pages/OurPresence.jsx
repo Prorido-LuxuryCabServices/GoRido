@@ -113,8 +113,8 @@ const OurPresence = () => {
               <div className="p-3 text-xs text-gray-600">
                 <p className="line-clamp-1">{c.airportName}</p>
                 <p className="mt-1.5 flex items-center justify-between font-bold text-gray-900">
-                  <span>{inr(SEDAN.airport)}</span>
-                  <span className="text-primary">View <ArrowRight size={12} className="inline" /></span>
+                  <span className="text-gray-900"><span className="text-[11px] font-normal text-gray-500">Starting from </span>{inr(SEDAN.airport)}</span>
+                  <span className="text-primary flex items-center gap-0.5">View <ArrowRight size={12} className="inline" /></span>
                 </p>
               </div>
             </Link>

@@ -28,8 +28,8 @@ const About = () => {
   return (
     <main className="relative bg-light/30 pb-20">
       <SEO
-        title="About GoRido Premium Cabs: Cab Booking at a Fair Price and Transparent Pricing"
-        description={`GoRido runs cabs with a verified driver for outstation round trips, airport transfers and hourly city use in 100+ Indian cities. Sedan ${inr(SEDAN.perKm)}/km, fare breakup before you pay.`}
+        title="About GoRido: Premier Chauffeur-Driven Cabs & Transparent Outstation Travel"
+        description={`GoRido is India's trusted chauffeur-driven mobility platform for outstation round trips, airport transfers, and local hourly rentals across 100+ cities. Transparent per-km fares, verified chauffeurs, and 24x7 concierge.`}
         breadcrumbs={breadcrumbs}
       />
 
@@ -39,17 +39,25 @@ const About = () => {
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary">About GoRido</p>
             <h1 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight">
-              A cab with a driver, at a fair price and <span className="text-primary">transparent pricing</span>
+              Premier Chauffeur-Driven Mobility with <span className="text-primary">100% Transparent Fares</span>
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-              GoRido is an economy cab-with-driver service. We are not the cheapest at any cost, and we are not a luxury service either: you get a clean
-              car, a verified driver and a transparent fare.
+            <p className="mt-4 text-sm sm:text-base text-gray-700 leading-relaxed font-normal">
+              GoRido is India’s trusted chauffeur-driven mobility platform, delivering dependable outstation round trips, flat-fare airport transfers, and flexible hourly city car rentals across 100+ cities and all major airports pan-India. Engineered on the principles of trust, punctuality, and upfront clarity, GoRido eliminates surge pricing and hidden surprises with guaranteed per-kilometre rates and transparent billing.
             </p>
-            <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-              Most of our customers book outstation round trips: a family going to another city for a wedding, a pilgrimage or a weekend away. The same
-              car and driver take them there and bring them home. We also do airport runs, hourly city bookings, and Tempo Travellers and buses for
-              groups.
+            <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed font-normal">
+              Whether you are planning a multi-day family pilgrimage, a time-critical airport run, corporate team mobility, or group events requiring luxury Tempo Travellers, coaches, and executive vans (Kia Carnival, Toyota Commuter, Vellfire), GoRido pairs you with verified, background-checked professional chauffeurs and meticulously maintained vehicles. Our dedicated 24x7 concierge ensures effortless coordination from doorstep pickup to final return.
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-slate-800">
+                <ShieldCheck size={14} className="text-primary" /> Verified Professional Chauffeurs
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-slate-800">
+                <Route size={14} className="text-primary" /> 100+ Pan-India Cities & Hubs
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-slate-800">
+                <FileText size={14} className="text-primary" /> Upfront GST Billing & Zero Hidden Costs
+              </span>
+            </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/booking" className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-primary-dull">
                 Book a cab <ArrowRight size={16} />
