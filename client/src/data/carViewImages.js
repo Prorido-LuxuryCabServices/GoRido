@@ -94,9 +94,6 @@ const MANUAL_ALIASES = {
   minicoopersconvertible: 'kiacarnival',
 
   // Executive luxury sedans/SUVs without local shots
-  bmw5series:             'bmw7series',
-  audia4:                 'audiq7',
-  jaguarxf:              'mercedessclass',
   lexuses300h:            'lexuslx570',
   volvos60:              'mercedessclass',
   maseratiquattroporte:   'mercedessclass',
@@ -113,10 +110,6 @@ const MANUAL_ALIASES = {
 
   // Vans
   mgm9:                   'toyotavipcommuter',
-
-  // Sports
-  porsche718cayman:       'mercedeseclass',
-  porshe718cayman:        'mercedeseclass',
 }
 
 for (const [alias, source] of Object.entries(MANUAL_ALIASES)) {
@@ -130,32 +123,14 @@ if (imageGroups['landroverdefender'] && !imageGroups['landroverdefender'].side &
   imageGroups['landroverdefender'].side = imageGroups['landroverdefender'].f3qv;
 }
 
-// Dedicated Mercedes-Benz V-Class asset (with VIP van interior)
-if (!imageGroups['mercedesvclass']?.f3qv) {
-  imageGroups['mercedesvclass'] = {
-    f3qv: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
-    front: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
-    side: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
-    rear: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png',
-    inside: imageGroups['toyotavipcommuter']?.inside || '',
-  };
-} else {
-  imageGroups['mercedesvclass'].inside = imageGroups['toyotavipcommuter']?.inside || imageGroups['mercedesvclass'].inside || '';
+// Dedicated Mercedes-Benz V-Class asset (with genuine VIP van interior and rear view)
+if (imageGroups['mercedesvclass']) {
   if (!imageGroups['mercedesvclass'].front) imageGroups['mercedesvclass'].front = imageGroups['mercedesvclass'].f3qv;
   if (!imageGroups['mercedesvclass'].side) imageGroups['mercedesvclass'].side = imageGroups['mercedesvclass'].f3qv;
 }
 
 // Dedicated Porsche 718 Cayman asset (so it uses real Cayman rather than sedan)
-if (!imageGroups['porsche718cayman']?.f3qv) {
-  imageGroups['porsche718cayman'] = {
-    f3qv: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
-    front: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
-    side: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
-    rear: 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/Porshe_718_Cayman.png',
-    inside: imageGroups['mercedeseclass']?.inside || '',
-  };
-} else {
-  imageGroups['porsche718cayman'].inside = imageGroups['mercedeseclass']?.inside || imageGroups['porsche718cayman'].inside || '';
+if (imageGroups['porsche718cayman']) {
   if (!imageGroups['porsche718cayman'].front) imageGroups['porsche718cayman'].front = imageGroups['porsche718cayman'].f3qv;
   if (!imageGroups['porsche718cayman'].side) imageGroups['porsche718cayman'].side = imageGroups['porsche718cayman'].f3qv;
 }

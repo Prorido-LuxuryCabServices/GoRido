@@ -143,8 +143,8 @@ const CarDetails = () => {
                       activeView === 'inside'
                         ? 'object-cover rounded-2xl'
                         : activeView === 'side'
-                        ? 'object-contain scale-[1.12]'
-                        : 'object-contain'
+                        ? 'object-contain p-2 sm:p-4'
+                        : 'object-contain p-1'
                     } select-none`}
                   />
                 </div>

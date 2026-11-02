@@ -13,6 +13,8 @@ import carCamry from '../CarImages/ToyotaCamry_F3VQ.webp';
 import carCarnival from '../CarImages/KiaCarnival_F3QV.webp';
 import carCommuter from '../CarImages/ToyotaVipCommuter_F3QV.webp';
 import carVellfire from '../CarImages/ToyotaVellfire_F3QV.webp';
+import carTempo from '../CarImages/TempoTraveller_F3QV.webp';
+import carUrbania from '../CarImages/ForceUrbania_F3QV.webp';
 const carVClass = 'https://ik.imagekit.io/8ey1bwidl/gorido/fleet/MercedesVClass-1.png';
 
 import { getCloudinaryUrl } from '../utils/cloudinary';
@@ -317,9 +319,9 @@ export const servicePageList = [
       "Round trips and hourly city packages",
     ],
     fleet: [
-      groupCard(TEMPO9, "Small groups", vanRentalImg),
-      groupCard(TEMPO12, "Big families", vanRentalImg),
-      groupCard(URBANIA, "More comfort", vanRentalImg),
+      groupCard(TEMPO9, "Small groups", carTempo),
+      groupCard(TEMPO12, "Big families", carTempo),
+      groupCard(URBANIA, "More comfort", carUrbania),
       groupCard(VAN_CARNIVAL, "Luxury MPV", carCarnival),
       groupCard(VAN_COMMUTER, "Executive Van", carCommuter),
       groupCard(VAN_VCLASS, "VIP Executive", carVClass),
