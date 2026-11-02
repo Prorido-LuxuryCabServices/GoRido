@@ -39,113 +39,237 @@ const MotionDiv = ({ children, className = '', style = {}, delay = 0, yOffset = 
 
 // Card label in the client's order: Economy, Spacious, Premium ... Luxury
 const FIT_GUIDE = [
-  { title: 'Economy sedan', cars: 'Dzire, Etios, Aura, Ciaz', people: '4+1 seats', bags: '2 bags', ideal: 'Couples, small families, airport runs and budget trips.', seats: '4-5', icon: CarIcon, color: 'text-emerald-600', bg: 'bg-emerald-50/50', border: 'border-emerald-200/70' },
-  { title: 'Spacious SUV', cars: 'Ertiga, Carens, Innova', people: '6+1 seats', bags: '3 to 4 bags', ideal: 'Family outstation trips, airport runs with luggage, small groups.', seats: '6-7', icon: Users, color: 'text-blue-600', bg: 'bg-blue-50/50', border: 'border-blue-200/70' },
-  { title: 'Innova Crysta / Hycross', cars: 'Toyota Innova Crysta, Hycross', people: '7+1 seats', bags: '4 to 5 bags', ideal: 'Long highway travel, hill stations and maximum comfort.', seats: '6-7', icon: Sparkles, color: 'text-amber-600', bg: 'bg-amber-50/50', border: 'border-amber-200/70' },
-  { title: 'Tempo Traveller & bus', cars: 'Tempo Traveller, Urbania, buses', people: '8 to 54 passengers', bags: 'Large luggage space', ideal: 'Big families, pilgrimages, weddings and office outings.', seats: '8+', icon: Bus, color: 'text-violet-600', bg: 'bg-violet-50/50', border: 'border-violet-200/70' },
+  { title: 'Economy sedan', cars: 'Dzire, Etios, Aura, Ciaz', people: '4+1 seats', bags: '2 bags', ideal: 'Couples, small families, airport runs and budget trips.', seats: '4-5', category: 'sedan', icon: CarIcon, color: 'text-emerald-600', bg: 'bg-emerald-50/50', border: 'border-emerald-200/70' },
+  { title: 'Spacious SUV', cars: 'Ertiga, Carens, Innova', people: '6+1 seats', bags: '3 to 4 bags', ideal: 'Family outstation trips, airport runs with luggage, small groups.', seats: '6-7', category: 'suv', icon: Users, color: 'text-blue-600', bg: 'bg-blue-50/50', border: 'border-blue-200/70' },
+  { title: 'Innova Crysta / Hycross', cars: 'Toyota Innova Crysta, Hycross', people: '7+1 seats', bags: '4 to 5 bags', ideal: 'Long highway travel, hill stations and maximum comfort.', seats: '6-7', category: 'suv', icon: Sparkles, color: 'text-amber-600', bg: 'bg-amber-50/50', border: 'border-amber-200/70' },
+  { title: 'Tempo Traveller & bus', cars: 'Tempo Traveller, Urbania, buses', people: '8 to 54 passengers', bags: 'Large luggage space', ideal: 'Big families, pilgrimages, weddings and office outings.', seats: '8+', category: 'van', icon: Bus, color: 'text-violet-600', bg: 'bg-violet-50/50', border: 'border-violet-200/70' },
 ];
+
+export const VEHICLE_CATEGORIES = [
+  { id: 'all', label: 'All Categories' },
+  { id: 'sedan', label: 'Sedan' },
+  { id: 'suv', label: 'SUV' },
+  { id: 'van', label: 'Tempo & Van' },
+  { id: 'bus', label: 'Bus & Coach' },
+  { id: 'luxury', label: 'Luxury' },
+  { id: 'electric', label: 'Electric EV' },
+];
+
+export const isCarInCategory = (car, catId) => {
+  if (!catId || catId === 'all') return true;
+  const cat = (car.category || '').toLowerCase();
+  const name = `${car.brand || ''} ${car.model || ''} ${car.name || ''}`.toLowerCase();
+  const fuel = (car.fuel_type || '').toLowerCase();
+  const seg = (car.segment || '').toLowerCase();
+
+  switch (catId) {
+    case 'sedan':
+      return cat.includes('sedan');
+    case 'suv':
+      return cat.includes('suv');
+    case 'van':
+      return (
+        cat.includes('van') ||
+        cat.includes('tempo') ||
+        name.includes('tempo') ||
+        name.includes('urbania') ||
+        name.includes('carnival') ||
+        name.includes('hiace') ||
+        name.includes('commuter') ||
+        name.includes('vellfire') ||
+        name.includes('alphard')
+      );
+    case 'bus':
+      return (
+        cat.includes('bus') ||
+        cat.includes('coach') ||
+        name.includes('bus') ||
+        name.includes('coach') ||
+        name.includes('volvo') ||
+        name.includes('sleeper')
+      );
+    case 'luxury':
+      return (
+        seg === 'executive-luxury' ||
+        seg === 'mid-luxury' ||
+        seg === 'ultra-luxury' ||
+        cat.includes('luxury') ||
+        name.includes('mercedes') ||
+        name.includes('bmw') ||
+        name.includes('audi') ||
+        name.includes('jaguar') ||
+        name.includes('rolls royce') ||
+        name.includes('porsche') ||
+        name.includes('maserati') ||
+        name.includes('lexus') ||
+        name.includes('defender') ||
+        name.includes('range rover')
+      );
+    case 'electric':
+      return (
+        fuel.includes('electric') ||
+        name.includes('ev') ||
+        name.includes('electric') ||
+        name.includes('eqs') ||
+        name.includes('byd') ||
+        seg === 'electric-ev'
+      );
+    default:
+      return cat.includes(catId) || seg.includes(catId);
+  }
+};
 
 const cardLabel = (car, segment) => (segment.id === 'standard' && (car.seating_capacity || 4) >= 6 ? 'Spacious' : segment.badge || car.category);
 
 const Cars = () => {
- const [searchParams, setSearchParams] = useSearchParams();
- const navigate = useNavigate();
- const pickupLocationParam = searchParams.get('pickupLocation');
- const segmentParam = (searchParams.get('segment') || searchParams.get('category') || 'all').toLowerCase();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const pickupLocationParam = searchParams.get('pickupLocation');
 
- const { cars, currency, setBookingDraft } = useAppContext();
+  const rawCat = (searchParams.get('category') || '').toLowerCase();
+  const rawSeg = (searchParams.get('segment') || '').toLowerCase();
+  const isSegInCat = FLEET_SEGMENTS.some((s) => s.id === rawCat && s.id !== 'all');
+  const isCatInSeg = VEHICLE_CATEGORIES.some((c) => c.id === rawSeg && c.id !== 'all');
 
- const [input, setInput] = useState('');
- const [selectedSegment, setSelectedSegment] = useState(segmentParam);
- const [selectedSeats, setSelectedSeats] = useState('All');
- const [maxPrice, setMaxPrice] = useState(0);
- const [sortBy, setSortBy] = useState('price-low');
- const [filteredCars, setFilteredCars] = useState([]);
+  const initialCategory = isCatInSeg ? rawSeg : (!isSegInCat && rawCat ? rawCat : 'all');
+  const initialSegment = isSegInCat ? rawCat : (rawSeg ? rawSeg : 'all');
+
+  const { cars, currency, setBookingDraft } = useAppContext();
+
+  const [input, setInput] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedSegment, setSelectedSegment] = useState(initialSegment);
+  const [selectedSeats, setSelectedSeats] = useState('All');
+  const [maxPrice, setMaxPrice] = useState(0);
+  const [sortBy, setSortBy] = useState('price-low');
+  const [filteredCars, setFilteredCars] = useState([]);
 
   const PAGE_SIZE = 12;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // Sync state if URL searchParam changes
   useEffect(() => {
-    const currentParam = (searchParams.get('segment') || searchParams.get('category') || 'all').toLowerCase();
-    setSelectedSegment(currentParam);
+    const rCat = (searchParams.get('category') || '').toLowerCase();
+    const rSeg = (searchParams.get('segment') || '').toLowerCase();
+    const segInCat = FLEET_SEGMENTS.some((s) => s.id === rCat && s.id !== 'all');
+    const catInSeg = VEHICLE_CATEGORIES.some((c) => c.id === rSeg && c.id !== 'all');
+
+    setSelectedCategory(catInSeg ? rSeg : (!segInCat && rCat ? rCat : 'all'));
+    setSelectedSegment(segInCat ? rCat : (rSeg ? rSeg : 'all'));
   }, [searchParams]);
 
- // Dynamic Segment vehicle count computation
- const segmentCounts = useMemo(() => {
- const map = { all: cars.length };
- FLEET_SEGMENTS.forEach((seg) => {
- if (seg.id !== 'all') {
- map[seg.id] = cars.filter((c) => getSegmentForCar(c).id === seg.id).length;
- }
- });
- return map;
- }, [cars]);
+  // Dynamic Category vehicle count computation
+  const categoryCounts = useMemo(() => {
+    const map = { all: cars.length };
+    VEHICLE_CATEGORIES.forEach((cat) => {
+      if (cat.id !== 'all') {
+        map[cat.id] = cars.filter((c) => isCarInCategory(c, cat.id)).length;
+      }
+    });
+    return map;
+  }, [cars]);
 
- const handleSelectSegment = (segId) => {
- setSelectedSegment(segId);
- const newParams = new URLSearchParams(searchParams);
- if (segId === 'all') {
- newParams.delete('segment');
- newParams.delete('category');
- } else {
- newParams.set('segment', segId);
- newParams.delete('category');
- }
- setSearchParams(newParams, { replace: true });
- };
+  // Dynamic Segment vehicle count computation
+  const segmentCounts = useMemo(() => {
+    const map = { all: cars.length };
+    FLEET_SEGMENTS.forEach((seg) => {
+      if (seg.id !== 'all') {
+        map[seg.id] = cars.filter((c) => getSegmentForCar(c).id === seg.id).length;
+      }
+    });
+    return map;
+  }, [cars]);
 
- useEffect(() => {
- let result = [...cars];
+  const handleSelectCategory = (catId) => {
+    setSelectedCategory(catId);
+    const newParams = new URLSearchParams(searchParams);
+    if (catId === 'all') {
+      newParams.delete('category');
+    } else {
+      newParams.set('category', catId);
+    }
+    setSearchParams(newParams, { replace: true });
+  };
 
- // Search query filter
- if (input.trim()) {
- const q = input.toLowerCase();
- result = result.filter(
- (c) =>
- (c.brand && c.brand.toLowerCase().includes(q)) ||
- (c.model && c.model.toLowerCase().includes(q)) ||
- (c.name && c.name.toLowerCase().includes(q)) ||
- (c.category && c.category.toLowerCase().includes(q)) ||
- (c.segment && c.segment.toLowerCase().includes(q)) ||
- (c.segment_name && c.segment_name.toLowerCase().includes(q)) ||
- (c.location && c.location.toLowerCase().includes(q))
- );
- }
+  const handleSelectSegment = (segId) => {
+    setSelectedSegment(segId);
+    const newParams = new URLSearchParams(searchParams);
+    if (segId === 'all') {
+      newParams.delete('segment');
+    } else {
+      newParams.set('segment', segId);
+    }
+    setSearchParams(newParams, { replace: true });
+  };
 
- // 8-Segment Hierarchy Filter
- if (selectedSegment !== 'all') {
- result = result.filter((c) => getSegmentForCar(c).id === selectedSegment);
- }
+  const handleResetFilters = () => {
+    setSelectedCategory('all');
+    setSelectedSegment('all');
+    setSelectedSeats('All');
+    setMaxPrice(0);
+    setInput('');
+    const newParams = new URLSearchParams(searchParams);
+    newParams.delete('category');
+    newParams.delete('segment');
+    setSearchParams(newParams, { replace: true });
+  };
 
- // Seating Capacity filter
- if (selectedSeats !== 'All') {
- if (selectedSeats === '4-5') {
- result = result.filter((c) => (c.seating_capacity || 4) <= 5);
- } else if (selectedSeats === '6-7') {
- result = result.filter((c) => (c.seating_capacity || 4) >= 6 && (c.seating_capacity || 4) <= 7);
- } else if (selectedSeats === '8+') {
- result = result.filter((c) => (c.seating_capacity || 4) >= 8);
- }
- }
+  useEffect(() => {
+    let result = [...cars];
 
- // Max Price filter
- if (maxPrice > 0) {
- result = result.filter((c) => (c.starting_from || c.pricePerDay || c.airport_base_price || 0) <= maxPrice);
- }
+    // Search query filter
+    if (input.trim()) {
+      const q = input.toLowerCase();
+      result = result.filter(
+        (c) =>
+          (c.brand && c.brand.toLowerCase().includes(q)) ||
+          (c.model && c.model.toLowerCase().includes(q)) ||
+          (c.name && c.name.toLowerCase().includes(q)) ||
+          (c.category && c.category.toLowerCase().includes(q)) ||
+          (c.segment && c.segment.toLowerCase().includes(q)) ||
+          (c.segment_name && c.segment_name.toLowerCase().includes(q)) ||
+          (c.location && c.location.toLowerCase().includes(q))
+      );
+    }
 
- // Sort (default: price-low / economy first)
- if (sortBy === 'price-low' || sortBy === 'featured') {
- result.sort((a, b) => (a.airport_base_price || a.starting_from || a.pricePerDay || 0) - (b.airport_base_price || b.starting_from || b.pricePerDay || 0));
- } else if (sortBy === 'price-high') {
- result.sort((a, b) => (b.airport_base_price || b.starting_from || b.pricePerDay || 0) - (a.airport_base_price || a.starting_from || a.pricePerDay || 0));
- } else if (sortBy === 'seats') {
- result.sort((a, b) => (b.seating_capacity || 0) - (a.seating_capacity || 0));
- }
+    // Vehicle Category filter
+    if (selectedCategory !== 'all') {
+      result = result.filter((c) => isCarInCategory(c, selectedCategory));
+    }
 
- setFilteredCars(result);
- setVisibleCount(PAGE_SIZE);
- }, [input, selectedSegment, selectedSeats, maxPrice, sortBy, cars]);
+    // 8-Segment Hierarchy Filter
+    if (selectedSegment !== 'all') {
+      result = result.filter((c) => getSegmentForCar(c).id === selectedSegment);
+    }
+
+    // Seating Capacity filter
+    if (selectedSeats !== 'All') {
+      if (selectedSeats === '4-5') {
+        result = result.filter((c) => (c.seating_capacity || 4) <= 5);
+      } else if (selectedSeats === '6-7') {
+        result = result.filter((c) => (c.seating_capacity || 4) >= 6 && (c.seating_capacity || 4) <= 7);
+      } else if (selectedSeats === '8+') {
+        result = result.filter((c) => (c.seating_capacity || 4) >= 8);
+      }
+    }
+
+    // Max Price filter
+    if (maxPrice > 0) {
+      result = result.filter((c) => (c.starting_from || c.pricePerDay || c.airport_base_price || 0) <= maxPrice);
+    }
+
+    // Sort (default: price-low / economy first)
+    if (sortBy === 'price-low' || sortBy === 'featured') {
+      result.sort((a, b) => (a.airport_base_price || a.starting_from || a.pricePerDay || 0) - (b.airport_base_price || b.starting_from || b.pricePerDay || 0));
+    } else if (sortBy === 'price-high') {
+      result.sort((a, b) => (b.airport_base_price || b.starting_from || b.pricePerDay || 0) - (a.airport_base_price || a.starting_from || a.pricePerDay || 0));
+    } else if (sortBy === 'seats') {
+      result.sort((a, b) => (b.seating_capacity || 0) - (a.seating_capacity || 0));
+    }
+
+    setFilteredCars(result);
+    setVisibleCount(PAGE_SIZE);
+  }, [input, selectedCategory, selectedSegment, selectedSeats, maxPrice, sortBy, cars]);
 
   const handleBookNow = (car) => {
     setBookingDraft((prev) => ({
@@ -242,6 +366,7 @@ const Cars = () => {
                 type="button"
                 onClick={() => {
                   setSelectedSeats(g.seats);
+                  if (g.category) handleSelectCategory(g.category);
                   document.getElementById('fleet-list')?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 className={`text-left rounded-2xl p-4 border ${g.border} ${g.bg} hover:shadow-md transition cursor-pointer flex flex-col justify-between`}
@@ -422,15 +547,10 @@ const Cars = () => {
           </div>
 
           {/* Reset All Filters if Active */}
-          {(selectedSegment !== 'all' || selectedSeats !== 'All' || maxPrice > 0 || input) && (
+          {(selectedCategory !== 'all' || selectedSegment !== 'all' || selectedSeats !== 'All' || maxPrice > 0 || input) && (
             <button
               type="button"
-              onClick={() => {
-                handleSelectSegment('all');
-                setSelectedSeats('All');
-                setMaxPrice(0);
-                setInput('');
-              }}
+              onClick={handleResetFilters}
               className="text-primary text-xs font-bold hover:underline cursor-pointer flex items-center gap-1"
             >
               <span>Reset All Filters</span>
@@ -438,18 +558,35 @@ const Cars = () => {
           )}
         </div>
 
-        {/* Unified Single-Line Filter Row: Capacity + Budget + Sort All Together */}
+        {/* Unified Single-Line Filter Row: Category + Tier + Capacity + Budget + Sort */}
         <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            {/* Category (was the scrolling tab bar) */}
+            {/* Category Filter (Vehicle Body Types: Sedan, SUV, Van, Bus, etc.) */}
             <div className="flex items-center gap-1.5">
               <span className="font-semibold text-slate-600">Category:</span>
+              <select
+                value={selectedCategory}
+                onChange={(e) => handleSelectCategory(e.target.value)}
+                className="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50/70 focus:bg-white font-medium cursor-pointer transition hover:border-slate-300 outline-none"
+              >
+                {VEHICLE_CATEGORIES.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.label} ({categoryCounts[cat.id] ?? 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Tier / Segment Filter (Fleet Tiers: Economy, Premium, Luxury, etc.) */}
+            <div className="flex items-center gap-1.5">
+              <span className="font-semibold text-slate-600">Tier:</span>
               <select
                 value={selectedSegment}
                 onChange={(e) => handleSelectSegment(e.target.value)}
                 className="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 bg-slate-50/70 focus:bg-white font-medium cursor-pointer transition hover:border-slate-300 outline-none"
               >
-                {FLEET_SEGMENTS.filter((seg) => seg.id === 'all' || segmentCounts[seg.id]).map((seg) => (
+                <option value="all">All Tiers ({cars.length})</option>
+                {FLEET_SEGMENTS.filter((seg) => seg.id !== 'all' && segmentCounts[seg.id]).map((seg) => (
                   <option key={seg.id} value={seg.id}>
                     {seg.shortName} ({segmentCounts[seg.id] ?? 0})
                   </option>
@@ -740,15 +877,12 @@ const Cars = () => {
  <CarIcon size={44} className="mx-auto text-slate-300 mb-2" />
  <h3 className="text-lg font-bold text-gray-800 mt-3">No vehicles found</h3>
  <p className="text-sm text-gray-500 mt-1">Try adjusting your filters or search keywords.</p>
- <button
- onClick={() => {
- handleSelectSegment('all');
- setInput('');
- }}
- className="mt-4 px-5 py-2 bg-primary text-white text-xs font-semibold rounded-xl cursor-pointer"
- >
- Reset All Filters
- </button>
+            <button
+              onClick={handleResetFilters}
+              className="mt-4 px-5 py-2 bg-primary text-white text-xs font-semibold rounded-xl cursor-pointer"
+            >
+              Reset All Filters
+            </button>
  </div>
  )}
 
