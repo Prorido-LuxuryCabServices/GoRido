@@ -17,7 +17,7 @@ import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/Scrol
 import TiltCard from '../components/animations/TiltCard';
 import { VehicleGuidePattern } from '../components/ContextualBgPatterns';
 import { cleanCarName, getCarComfortUsp, getCarIdealFor, getCarLuggageBags, getSeatLabel } from '../data/carUsp';
-import { FLEET_SEGMENTS, getSegmentForCar } from '../data/fleetSegmentsData';
+import { FLEET_SEGMENTS, getSegmentForCar, getSegmentById } from '../data/fleetSegmentsData';
 
 const SEGMENT_ICONS = {
  all: Layers,
