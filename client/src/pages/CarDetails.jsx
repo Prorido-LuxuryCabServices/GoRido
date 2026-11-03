@@ -69,13 +69,24 @@ const CarDetails = () => {
 
   const viewImages = getCarViewImages(car);
   const primaryImage = viewImages?.front || viewImages?.f3qv || getCarDisplayImage(car);
-  const carViews = [
-    { key: 'front', label: 'Front' },
-    { key: 'inside', label: 'Inside' },
-    { key: 'side', label: 'Side' },
-    { key: 'rear', label: 'Rear' },
+
+  // Expose all 5 angles (0° Front, Front 3/4, Side, Rear, Inside) cleanly
+  const allCarViews = [
+    { key: 'front', label: 'Front (0°)', img: viewImages?.front || primaryImage },
+    { key: 'f3qv', label: 'Front 3/4', img: viewImages?.f3qv },
+    { key: 'side', label: 'Side', img: viewImages?.side },
+    { key: 'rear', label: 'Rear', img: viewImages?.rear },
+    { key: 'inside', label: 'Inside', img: viewImages?.inside },
   ];
-  const mainImage = (activeView === 'front' ? primaryImage : (viewImages[activeView] || primaryImage)) || primaryImage;
+
+  // Filter only views that exist for this car (avoid showing duplicate if f3qv is same as front)
+  const carViews = allCarViews.filter(
+    (v) => Boolean(v.img) && (v.key !== 'f3qv' || v.img !== viewImages?.front)
+  );
+
+  const mainImage = (activeView === 'front'
+    ? (viewImages?.front || primaryImage)
+    : (viewImages[activeView] || primaryImage)) || primaryImage;
 
   const name = cleanCarName(car);
   // Written here rather than taken from the database, whose seeded descriptions were luxury copy
@@ -152,10 +163,10 @@ const CarDetails = () => {
             </div>
 
             {/* Angle Views */}
-            <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+            <div className={`mt-3 grid gap-2 sm:gap-3 ${carViews.length >= 5 ? 'grid-cols-5' : 'grid-cols-4'}`}>
               {carViews.map(({ key, label }) => {
                 const isActive = activeView === key;
-                const image = key === 'front' ? primaryImage : viewImages[key];
+                const image = key === 'front' ? (viewImages?.front || primaryImage) : viewImages[key];
 
                 return (
                   <button

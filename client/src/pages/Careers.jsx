@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import { motion } from 'motion/react';
 import {
   Briefcase,
@@ -97,6 +99,7 @@ const PERKS = [
 ];
 
 const Careers = () => {
+  const navigate = useNavigate();
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'Careers at GoRido', url: '/careers' }

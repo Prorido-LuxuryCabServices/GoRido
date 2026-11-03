@@ -12,6 +12,19 @@ const ThankYou = () => {
 
   const info = useMemo(() => {
     switch (type) {
+      case 'career':
+        return {
+          title: 'Application Received!',
+          subtitle: 'Thank you for your interest in joining the GoRido team.',
+          description:
+            'Our talent acquisition desk will review your profile, experience, and background. Shortlisted candidates will be contacted within 48–72 business hours.',
+          badge: 'Talent Acquisition',
+          steps: [
+            { title: 'Resume Review', desc: 'Our hiring managers evaluate your background and role fit.' },
+            { title: 'Initial Screening', desc: 'Brief conversation to align on expectations and experience.' },
+            { title: 'Technical / Leadership Round', desc: 'Deep dive with team leads and founders.' },
+          ],
+        };
       case 'partner':
       case 'owner':
         return {
