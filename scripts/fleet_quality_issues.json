@@ -1,0 +1,1450 @@
+[
+  {
+    "name": "Hyundai Aura",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "HyundaiAura_F3QV.webp",
+      "inside": "HyundaiAura_InsideView.png",
+      "rear": "HyundaiAura_R3QV.webp",
+      "side": "HyundaiAura_SideView.webp",
+      "front": "HyundaiAura_F3QV.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Hyundai Amaze",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "HyundaiAmaze_F3QV.webp",
+      "inside": "HyundaiAmaze_InsideView.png",
+      "rear": "HyundaiAmaze_R3QV.webp",
+      "side": "HyundaiAmaze_SideView.webp",
+      "front": "HyundaiAmazeFront_FRONT.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Toyota Etios",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "ToyotaEtios_F3VQ.webp",
+      "front": "ToyotaEtios_FrontView.webp",
+      "inside": "ToyotaEtios_InsideView.png",
+      "rear": "ToyotaEtios_R3VQ.webp",
+      "side": "ToyotaEtios_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Swift Dzire",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "SwiftDzire_F3QV.webp",
+      "front": "SwiftDzire_FrontView.webp",
+      "inside": "SwiftDzire_INSideView.png",
+      "rear": "SwiftDzire_R3QV.webp",
+      "side": "SwiftDzire_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Hyundai Accent",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "HyundaiAccent_F3QV.webp",
+      "front": "HyundaiAccent_FRONT.webp",
+      "inside": "HyundaiAccent_InsideView.png",
+      "rear": "HyundaiAccent_R3QV.webp",
+      "side": "HyundaiAccent_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Maruti Suzuki Ertiga",
+    "category": "SUV",
+    "views": {
+      "f3qv": "MarutiSuzukiErtiga_F3QV.webp",
+      "front": "MarutiSuzukiErtiga_FrontView.webp",
+      "inside": "MarutiSuzukiErtiga_InsideView.png",
+      "rear": "MarutiSuzukiErtiga_R3QV.webp",
+      "side": "MarutiSuzukiErtiga_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Kia Carens",
+    "category": "SUV",
+    "views": {
+      "f3qv": "KiaCarens_F3QV.webp",
+      "front": "KiaCarens_FrontView.webp",
+      "inside": "KiaCarens_InsideView.png",
+      "rear": "KiaCarens_R3QV.webp",
+      "side": "KiaCarens_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Toyota Urban Crusader",
+    "category": "SUV",
+    "views": {
+      "f3qv": "ToyotaUrbanCrusader_F3QV.webp",
+      "inside": "ToyotaUrbanCrusader_InsideView.png",
+      "front": "ToyotaUrbanCrusader_F3QV.webp"
+    },
+    "issues": [
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "Toyota Innova",
+    "category": "SUV",
+    "views": {
+      "f3qv": "ToyotaInnova_F3QV.webp",
+      "front": "ToyotaInnova_FrontView.webp",
+      "inside": "ToyotaInnova_INSideView.png",
+      "rear": "ToyotaInnova_R3QV.webp",
+      "side": "ToyotaInnova_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Honda City",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "HondaCity_F3QV.webp",
+      "front": "HondaCity_FrontView.webp",
+      "inside": "HondaCity_InsideView.png",
+      "rear": "HondaCity_R3QV.webp",
+      "side": "HondaCity_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Maruti Ciaz",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "MarutiCiaz_F3QV.webp",
+      "front": "MarutiCiaz_FrontView.webp",
+      "inside": "MarutiCiaz_InsideView.png",
+      "rear": "MarutiCiaz_R3QV.webp",
+      "side": "MarutiCiaz_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Toyota Innova Crysta",
+    "category": "SUV",
+    "views": {
+      "f3qv": "ToyotaInnovaCrysta_F3QV.webp",
+      "front": "ToyotaInnovaCrysta_FrontView.webp",
+      "inside": "ToyotaInnovaCrysta_INSideView.png",
+      "rear": "ToyotaInnovaCrysta_R3QV.webp",
+      "side": "ToyotaInnovaCrysta_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "MG ZS",
+    "category": "SUV",
+    "views": {
+      "f3qv": "MG_ZS_F3QV.png",
+      "inside": "MG_ZS_InsideView.png",
+      "front": "MG_ZS_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MG_ZS_F3QV.png",
+        "origFile": "MG_ZS_F3QV.webp",
+        "origRes": "493x259",
+        "currentRes": "1024x538",
+        "reason": "Artificially upscaled from tiny 493x259 thumbnail (pixelated/soft details)"
+      },
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "Hyundai Kona",
+    "category": "SUV",
+    "views": {
+      "f3qv": "HyundaiKona_F3QV.webp",
+      "inside": "HyundaiKona_InsideView.png",
+      "front": "HyundaiKona_F3QV.webp"
+    },
+    "issues": [
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "BYD EV SUV",
+    "category": "SUV",
+    "views": {
+      "f3qv": "BYD_EV_SUV_F3QV.webp",
+      "front": "BYD_EV_SUV_FrontView.webp",
+      "inside": "BYD_EV_SUV_InsideView.png",
+      "rear": "BYD_EV_SUV_R3QV.webp",
+      "side": "BYD_EV_SUV_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "BYD_EV_SUV_FrontView.webp",
+        "res": "658x491",
+        "sizeKB": 42,
+        "reason": "Sub-optimal resolution / soft (658x491, 42KB)"
+      }
+    ]
+  },
+  {
+    "name": "Toyota Hycross",
+    "category": "SUV",
+    "views": {
+      "f3qv": "ToyotaHycross_F3VQ.webp",
+      "front": "ToyotaHycross_FrontView.webp",
+      "inside": "ToyotaHycross_InsideView.png",
+      "rear": "ToyotaHycross_R3VQ.webp",
+      "side": "ToyotaHycross_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Maruti Suzuki Invicto",
+    "category": "SUV",
+    "views": {
+      "f3qv": "MarutiSuzukiInvicto_F3QV.webp",
+      "front": "MarutiSuzukiInvicto_FrontView.webp",
+      "inside": "MarutiSuzukiInvicto_InsideView.png",
+      "rear": "MarutiSuzukiInvicto_R3QV.webp",
+      "side": "MarutiSuzukiInvicto_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Toyota Camry",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "ToyotaCamry_F3VQ.webp",
+      "front": "ToyotaCamry_FrontView.webp",
+      "inside": "ToyotaCamry_INSideView.png",
+      "rear": "ToyotaCamry_R3VQ.webp",
+      "side": "ToyotaCamry_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Toyota Fortuner",
+    "category": "SUV",
+    "views": {
+      "f3qv": "ToyotaFortuner_F3QV.webp",
+      "front": "ToyotaFortuner_FrontView.webp",
+      "inside": "ToyotaFortuner_INSideView.png",
+      "rear": "ToyotaFortuner_R3QV.webp",
+      "side": "ToyotaFortuner_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Kia Carnival",
+    "category": "VAN",
+    "views": {
+      "f3qv": "KiaCarnival_F3QV.webp",
+      "front": "KiaCarnival_FrontView.webp",
+      "inside": "KiaCarnival_InsideView.png",
+      "rear": "KiaCarnival_R3QV.webp",
+      "side": "KiaCarnival_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Kia Carnival Limousine",
+    "category": "VAN",
+    "views": {
+      "f3qv": "KiaCarnival_F3QV.webp",
+      "front": "KiaCarnival_FrontView.webp",
+      "inside": "KiaCarnival_InsideView.png",
+      "rear": "KiaCarnival_R3QV.webp",
+      "side": "KiaCarnival_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Kia Carnival Limousine Latest",
+    "category": "VAN",
+    "views": {
+      "f3qv": "KiaCarnival_F3QV.webp",
+      "front": "KiaCarnival_FrontView.webp",
+      "inside": "KiaCarnival_InsideView.png",
+      "rear": "KiaCarnival_R3QV.webp",
+      "side": "KiaCarnival_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Mini Cooper Countrymen",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "MiniCooperCountrymen_F3QV.png",
+      "inside": "MiniCooperCountrymen_InsideView.png",
+      "rear": "MiniCooperCountrymen_R3QV.png",
+      "side": "MiniCooperCountrymen_SideView.png",
+      "front": "MiniCooperCountrymen_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MiniCooperCountrymen_F3QV.png",
+        "origFile": "MiniCooperCountrymen_F3QV.webp",
+        "origRes": "471x269",
+        "currentRes": "1024x585",
+        "reason": "Artificially upscaled from tiny 471x269 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "Toyota VIP Commuter",
+    "category": "VAN",
+    "views": {
+      "f3qv": "ToyotaVipCommuter_F3QV.webp",
+      "front": "ToyotaVipCommuter_FrontView.webp",
+      "inside": "ToyotaVipCommuter_InsideView.png",
+      "rear": "ToyotaVipCommuter_R3QV.webp",
+      "side": "ToyotaVipCommuter_sideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "ToyotaVipCommuter_FrontView.webp",
+        "res": "721x693",
+        "sizeKB": 176,
+        "reason": "Sub-optimal resolution / soft (721x693, 176KB)"
+      },
+      {
+        "view": "side",
+        "status": "LOW_RES",
+        "file": "ToyotaVipCommuter_sideView.webp",
+        "res": "832x295",
+        "sizeKB": 84,
+        "reason": "Low side resolution (832x295, 84KB)"
+      },
+      {
+        "view": "inside",
+        "status": "UPSCALED_LOWRES",
+        "file": "ToyotaVipCommuter_InsideView.png",
+        "origFile": "ToyotaVipCommuter_InsideView.webp",
+        "origRes": "480x320",
+        "currentRes": "1800x1800",
+        "reason": "Artificially upscaled from tiny 480x320 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "Mini Cooper S Convertible",
+    "category": "Convertible",
+    "views": {
+      "f3qv": "MiniCooperSConvertible_F3QV.png",
+      "inside": "MiniCooperSConvertible_InsideView.png",
+      "rear": "MiniCooperSConvertible_R3QV.png",
+      "side": "MiniCooperSConvertible_SideView.png",
+      "front": "MiniCooperSConvertible_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MiniCooperSConvertible_F3QV.png",
+        "origFile": "MiniCooperSConvertible_F3QV.webp",
+        "origRes": "466x252",
+        "currentRes": "1024x554",
+        "reason": "Artificially upscaled from tiny 466x252 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "BMW 5 Series",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "BMW5Series_F3QV.webp",
+      "inside": "BMW5Series_InsideView.png",
+      "rear": "BMW5Series_R3QV.webp",
+      "side": "BMW5Series_SideView.webp",
+      "front": "BMW5Series_F3QV.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "BMW5Series_F3QV.webp",
+        "res": "684x313",
+        "sizeKB": 35,
+        "reason": "Very low resolution (684x313, 35KB)"
+      }
+    ]
+  },
+  {
+    "name": "Audi A4",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "AudiA4_F3QV.webp",
+      "inside": "AudiA4_InsideView.png",
+      "rear": "AudiA4_R3QV.webp",
+      "side": "AudiA4_SideView.webp",
+      "front": "AudiA4_F3QV.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Jaguar XF",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "JaguarXF_F3QV.png",
+      "inside": "JaguarXF_InsideView.png",
+      "rear": "JaguarXF_R3QV.webp",
+      "side": "JaguarXF_SideView.webp",
+      "front": "JaguarXF_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "JaguarXF_F3QV.png",
+        "origFile": "JaguarXF_F3QV.webp",
+        "origRes": "617x292",
+        "currentRes": "1234x584",
+        "reason": "Artificially upscaled from tiny 617x292 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "Mercedes E Class Old Shape",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "MercedesEclass_F3QV.webp",
+      "front": "MercedesEclass_FrontView.webp",
+      "inside": "MercedesEclass_InsideView (2).png",
+      "rear": "MercedesEclass_R3QV.webp",
+      "side": "MercedesEclass_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Mercedes E Class New Shape",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "MercedesEclass_F3QV.webp",
+      "front": "MercedesEclass_FrontView.webp",
+      "inside": "MercedesEclass_InsideView (2).png",
+      "rear": "MercedesEclass_R3QV.webp",
+      "side": "MercedesEclass_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Lexus ES 300H",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "LexusES300H_F3QV.webp",
+      "inside": "LexusES300H_InsideView.png",
+      "front": "LexusES300H_F3QV.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "LexusES300H_F3QV.webp",
+        "res": "904x402",
+        "sizeKB": 123,
+        "reason": "Sub-optimal resolution / soft (904x402, 123KB)"
+      },
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "VOLVO S60",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "VolvoS60_F3QV.webp",
+      "inside": "VolvoS60_InsideView.png",
+      "rear": "VolvoS60_R3QV.png",
+      "side": "VolvoS60_SideView.png",
+      "front": "VolvoS60_F3QV.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "BMW i4",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "BMWi4_F3QV.png",
+      "inside": "BMWi4_InsideView.png",
+      "front": "BMWi4_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "BMWi4_F3QV.png",
+        "origFile": "BMWi4_F3QV.webp",
+        "origRes": "485x219",
+        "currentRes": "1024x462",
+        "reason": "Artificially upscaled from tiny 485x219 thumbnail (pixelated/soft details)"
+      },
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "BMW iX",
+    "category": "SUV",
+    "views": {
+      "f3qv": "BMWiX_F3QV.png",
+      "inside": "BMWiX_InsideView.png",
+      "front": "BMWiX_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "BMWiX_F3QV.png",
+        "origFile": "BMWiX_F3QV.webp",
+        "origRes": "462x246",
+        "currentRes": "1024x545",
+        "reason": "Artificially upscaled from tiny 462x246 thumbnail (pixelated/soft details)"
+      },
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "Mercedes C 300 Cabriolet",
+    "category": "Convertible",
+    "views": {
+      "f3qv": "MercedesC300Cabriolet_F3QV.webp",
+      "inside": "MercedesC300Cabriolet_InsideView.png",
+      "rear": "MercedesC300Cabriolet_R3QV.png",
+      "side": "MercedesC300Cabriolet_SideView.png",
+      "front": "MercedesC300Cabriolet_F3QV.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "MercedesC300Cabriolet_F3QV.webp",
+        "res": "920x418",
+        "sizeKB": 108,
+        "reason": "Sub-optimal resolution / soft (920x418, 108KB)"
+      }
+    ]
+  },
+  {
+    "name": "Maserati Quattroporte",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "MaseratiQuattroporte_F3QV.png",
+      "inside": "MaseratiQuattroporte_InsideView.png",
+      "front": "MaseratiQuattroporte_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MaseratiQuattroporte_F3QV.png",
+        "origFile": "MaseratiQuattroporte_F3QV.webp",
+        "origRes": "501x231",
+        "currentRes": "1024x472",
+        "reason": "Artificially upscaled from tiny 501x231 thumbnail (pixelated/soft details)"
+      },
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "Mercedes V Class Old Shape",
+    "category": "VAN",
+    "views": {
+      "f3qv": "MercedesVClass_F3QV.png",
+      "inside": "MercedesVClass_InsideView.png",
+      "rear": "MercedesVClass_R3QV.webp",
+      "side": "MercedesVClass_SideView.png",
+      "front": "MercedesVClass_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MercedesVClass_F3QV.png",
+        "origFile": "MercedesVClass_F3QV.webp",
+        "origRes": "459x244",
+        "currentRes": "1024x544",
+        "reason": "Artificially upscaled from tiny 459x244 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "Mercedes V Class New Shape",
+    "category": "VAN",
+    "views": {
+      "f3qv": "MercedesVClass_F3QV.png",
+      "inside": "MercedesVClass_InsideView.png",
+      "rear": "MercedesVClass_R3QV.webp",
+      "side": "MercedesVClass_SideView.png",
+      "front": "MercedesVClass_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MercedesVClass_F3QV.png",
+        "origFile": "MercedesVClass_F3QV.webp",
+        "origRes": "459x244",
+        "currentRes": "1024x544",
+        "reason": "Artificially upscaled from tiny 459x244 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "Mercedes S Class",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "MercedesSclass_F3QV.webp",
+      "front": "MercedesSclass_FrontView.webp",
+      "inside": "MercedesSclass_InsideView.png",
+      "rear": "MercedesSclass_R3QV.webp",
+      "side": "MercedesSclass_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "MercedesSclass_FrontView.webp",
+        "res": "704x521",
+        "sizeKB": 140,
+        "reason": "Sub-optimal resolution / soft (704x521, 140KB)"
+      }
+    ]
+  },
+  {
+    "name": "BMW 7 Series",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "BMW_7S_F3QV.webp",
+      "front": "BMW_7S_Front.webp",
+      "inside": "BMW_7S_InsideView.png",
+      "rear": "BMW_7S_R3QV.webp",
+      "side": "BMW_7S_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "rear",
+        "status": "LOW_RES",
+        "file": "BMW_7S_R3QV.webp",
+        "res": "828x343",
+        "sizeKB": 94,
+        "reason": "Low rear resolution (828x343, 94KB)"
+      }
+    ]
+  },
+  {
+    "name": "Mercedes GLS 350",
+    "category": "SUV",
+    "views": {
+      "f3qv": "MercedesGLS350_F3QV.webp",
+      "front": "MercedesGLS350_FrontView.webp",
+      "inside": "MercedesGLS350_InsideView.png",
+      "rear": "MercedesGLS350_R3QV.webp",
+      "side": "MercedesGLS_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "BMW X5",
+    "category": "SUV",
+    "views": {
+      "f3qv": "BMW_X5_F3QV.webp",
+      "front": "BMW_X5_Front.webp",
+      "inside": "BMW_X5_InsideView.png",
+      "rear": "BMW_X5_R3QV.webp",
+      "side": "BMW_X5_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Mercedes EQS S",
+    "category": "Electric",
+    "views": {
+      "f3qv": "MercedesEQS_F3QV.png",
+      "inside": "MercedesEQS_InsideView.png",
+      "front": "MercedesEQS_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MercedesEQS_F3QV.png",
+        "origFile": "MercedesEQS_F3QV.webp",
+        "origRes": "497x236",
+        "currentRes": "1024x486",
+        "reason": "Artificially upscaled from tiny 497x236 thumbnail (pixelated/soft details)"
+      },
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "BMW i7 EV",
+    "category": "Electric",
+    "views": {
+      "f3qv": "BMW_i7_EV_F3QV.webp",
+      "front": "BMW_i7_EV_Front.webp",
+      "inside": "BMW_i7_EV_InsideView.png",
+      "rear": "BMW_i7_EV_R3QV.webp",
+      "side": "BMW_i7_EV_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "side",
+        "status": "LOW_RES",
+        "file": "BMW_i7_EV_SideView.webp",
+        "res": "837x228",
+        "sizeKB": 69,
+        "reason": "Very low side resolution (837x228, 69KB)"
+      }
+    ]
+  },
+  {
+    "name": "Land Cruiser V8",
+    "category": "SUV",
+    "views": {
+      "f3qv": "LandCruiserV8_F3QV.webp",
+      "front": "LandCruiserV8_FrontView.webp",
+      "inside": "LandCruiserV8_InsideView.png",
+      "rear": "LandCruiserV8_R3QV.webp",
+      "side": "LandCruiserV8_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Audi Q8",
+    "category": "SUV",
+    "views": {
+      "f3qv": "AudiQ8_F3QV.webp",
+      "front": "Audi_Q8Front.webp",
+      "inside": "Audi_Q8InsideView.png",
+      "rear": "Audi_Q8R3QV.webp",
+      "side": "Audi_Q8SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "Audi_Q8Front.webp",
+        "res": "676x542",
+        "sizeKB": 139,
+        "reason": "Sub-optimal resolution / soft (676x542, 139KB)"
+      },
+      {
+        "view": "side",
+        "status": "LOW_RES",
+        "file": "Audi_Q8SideView.webp",
+        "res": "833x279",
+        "sizeKB": 83,
+        "reason": "Low side resolution (833x279, 83KB)"
+      }
+    ]
+  },
+  {
+    "name": "BMW X7",
+    "category": "SUV",
+    "views": {
+      "f3qv": "BMWX7_F3QV.webp",
+      "inside": "BMWX7_InsideView.png",
+      "front": "BMWX7_F3QV.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "BMWX7_F3QV.webp",
+        "res": "624x310",
+        "sizeKB": 33,
+        "reason": "Very low resolution (624x310, 33KB)"
+      },
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "MG Cyberster",
+    "category": "Sports Car",
+    "views": {
+      "f3qv": "MGCyberster_F3QV.png",
+      "inside": "MGCyberster_InsideView.png",
+      "rear": "MGCyberster_R3QV.png",
+      "side": "MGCyberster_SideView.png",
+      "front": "MGCyberster_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "MGCyberster_F3QV.png",
+        "origFile": "MGCyberster_F3QV.webp",
+        "origRes": "497x250",
+        "currentRes": "1316x514",
+        "reason": "Artificially upscaled from tiny 497x250 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "Porsche 718 Cayman",
+    "category": "Sports Car",
+    "views": {
+      "f3qv": "Porsche718Cayman_F3QV.png",
+      "inside": "Porsche718Cayman_InsideView.png",
+      "rear": "Porsche718Cayman_R3QV.webp",
+      "side": "Porsche718Cayman_SideView.png",
+      "front": "Porsche718Cayman_F3QV.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "UPSCALED_LOWRES",
+        "file": "Porsche718Cayman_F3QV.png",
+        "origFile": "Porsche718Cayman_F3QV.webp",
+        "origRes": "460x205",
+        "currentRes": "1024x456",
+        "reason": "Artificially upscaled from tiny 460x205 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "Toyota Vellfire",
+    "category": "VAN",
+    "views": {
+      "f3qv": "ToyotaVellfire_F3QV.webp",
+      "front": "ToyotaVellfire_FrontView.webp",
+      "inside": "ToyotaVellfire_InsideView.png",
+      "rear": "ToyotaVellfire_R3QV.webp",
+      "side": "ToyotaVellfire_sideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "ToyotaVellfire_FrontView.webp",
+        "res": "643x540",
+        "sizeKB": 131,
+        "reason": "Sub-optimal resolution / soft (643x540, 131KB)"
+      },
+      {
+        "view": "side",
+        "status": "LOW_RES",
+        "file": "ToyotaVellfire_sideView.webp",
+        "res": "877x307",
+        "sizeKB": 39,
+        "reason": "Low side resolution (877x307, 39KB)"
+      },
+      {
+        "view": "inside",
+        "status": "UPSCALED_LOWRES",
+        "file": "ToyotaVellfire_InsideView.png",
+        "origFile": "ToyotaVellfire_InsideView.webp",
+        "origRes": "480x320",
+        "currentRes": "1800x1800",
+        "reason": "Artificially upscaled from tiny 480x320 thumbnail (pixelated/soft details)"
+      }
+    ]
+  },
+  {
+    "name": "MG M9",
+    "category": "VAN",
+    "views": {
+      "f3qv": "MGM9_F3QV.webp",
+      "inside": "MGM9_InsideView.png",
+      "front": "MGM9_F3QV.webp"
+    },
+    "issues": [
+      {
+        "view": "side",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      },
+      {
+        "view": "rear",
+        "status": "MISSING",
+        "reason": "View not available in assets"
+      }
+    ]
+  },
+  {
+    "name": "Mercedes GLS 450",
+    "category": "SUV",
+    "views": {
+      "f3qv": "MercedesGLS450_F3QV.webp",
+      "front": "MercedesGLS350_FrontView.webp",
+      "inside": "MercedesGLS450_InsideView.png",
+      "rear": "MercedesGLS350_R3QV.webp",
+      "side": "MercedesGLS_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Mercedes Benz Maybach",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "MercedesBenzMaybach_F3QV.webp",
+      "front": "MercedesBenzMaybach_FrontView.webp",
+      "inside": "MercedesBenzMaybach_InsideView.png",
+      "rear": "MercedesBenzMaybach_R3QV.webp",
+      "side": "MercedesBenzMaybach_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Land Rover Defender",
+    "category": "SUV",
+    "views": {
+      "f3qv": "LandRoverDefender_F3QV.webp",
+      "front": "LandRoverDefender_FrontView.webp",
+      "inside": "LandRoverDefender_InsideView.png",
+      "rear": "LandRoverDefender_R3QV.webp",
+      "side": "LandRoverDefender_SideView.png"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "LandRoverDefender_FrontView.webp",
+        "res": "735x661",
+        "sizeKB": 60,
+        "reason": "Sub-optimal resolution / soft (735x661, 60KB)"
+      }
+    ]
+  },
+  {
+    "name": "Toyota Alphard",
+    "category": "VAN",
+    "views": {
+      "f3qv": "ToyotaAlphard_F3QV.webp",
+      "front": "ToyotaAlphard_FrontView.webp",
+      "inside": "ToyotaAlphard_INSideView.png",
+      "rear": "ToyotaAlphard_R3QV.webp",
+      "side": "ToyotaAlphard_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Range Rover Sport",
+    "category": "SUV",
+    "views": {
+      "f3qv": "RangeRoverSport_F3QV.webp",
+      "front": "RangeRoverSport_FrontView.webp",
+      "inside": "RangeRoverSport_INSideView.png",
+      "rear": "RangeRoverSport_R3QV.webp",
+      "side": "RangeRoverSport_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Range Rover Velar",
+    "category": "SUV",
+    "views": {
+      "f3qv": "RangeRoverVelar_F3QV.webp",
+      "front": "RangeRoverVelar_FrontView.webp",
+      "inside": "RangeRoverVelar_INSideView.png",
+      "rear": "RangeRoverVelar_R3QV.webp",
+      "side": "RangeRoverVelar_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Mercedes G 400 Wagon",
+    "category": "SUV",
+    "views": {
+      "f3qv": "MercedesG400Wagon_F3QV.webp",
+      "front": "MercedesG400Wagon_FrontView .webp",
+      "inside": "MercedesG400Wagon_insideView .webp",
+      "rear": "MercedesG400Wagon_R3QV .webp",
+      "side": "MercedesG400wagon_SideView (2).webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "MercedesG400Wagon_FrontView .webp",
+        "res": "671x576",
+        "sizeKB": 128,
+        "reason": "Sub-optimal resolution / soft (671x576, 128KB)"
+      }
+    ]
+  },
+  {
+    "name": "Range Rover Evoque",
+    "category": "SUV",
+    "views": {
+      "f3qv": "RangeRoverEvoque_F3QV.webp",
+      "front": "RangeRoverEvoque_FrontView.webp",
+      "inside": "RangeRoverEvoque_InsideView.png",
+      "rear": "RangeRoverEvoque_R3QV.webp",
+      "side": "RangeRoverEvoque_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "RangeRoverEvoque_FrontView.webp",
+        "res": "699x548",
+        "sizeKB": 45,
+        "reason": "Sub-optimal resolution / soft (699x548, 45KB)"
+      },
+      {
+        "view": "rear",
+        "status": "LOW_RES",
+        "file": "RangeRoverEvoque_R3QV.webp",
+        "res": "705x361",
+        "sizeKB": 91,
+        "reason": "Low rear resolution (705x361, 91KB)"
+      }
+    ]
+  },
+  {
+    "name": "Rolls Royce Ghost Old Shape",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "RollsRoyce_F3QV.webp",
+      "front": "RollsRoyce_FrontView.webp",
+      "inside": "RollsRoyce_INSideView.png",
+      "rear": "RollsRoyce_R3QV.webp",
+      "side": "RollsRoyce_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "side",
+        "status": "LOW_RES",
+        "file": "RollsRoyce_SideView.webp",
+        "res": "960x274",
+        "sizeKB": 35,
+        "reason": "Low side resolution (960x274, 35KB)"
+      }
+    ]
+  },
+  {
+    "name": "Rolls Royce Ghost New Shape",
+    "category": "Sedan",
+    "views": {
+      "f3qv": "RollsRoyce_F3QV.webp",
+      "front": "RollsRoyce_FrontView.webp",
+      "inside": "RollsRoyce_INSideView.png",
+      "rear": "RollsRoyce_R3QV.webp",
+      "side": "RollsRoyce_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "side",
+        "status": "LOW_RES",
+        "file": "RollsRoyce_SideView.webp",
+        "res": "960x274",
+        "sizeKB": 35,
+        "reason": "Low side resolution (960x274, 35KB)"
+      }
+    ]
+  },
+  {
+    "name": "Tempo Traveller 9 Seater",
+    "category": "VAN",
+    "views": {
+      "f3qv": "TempoTraveller_F3QV.webp",
+      "front": "TempoTraveller_FrontView.webp",
+      "inside": "TempoTraveller_INSideView.png",
+      "rear": "TempoTraveller_R3QV.webp",
+      "side": "TempoTraveller_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "TempoTraveller_FrontView.webp",
+        "res": "746x816",
+        "sizeKB": 216,
+        "reason": "Sub-optimal resolution / soft (746x816, 216KB)"
+      }
+    ]
+  },
+  {
+    "name": "Tempo Traveller 12 Seater",
+    "category": "VAN",
+    "views": {
+      "f3qv": "TempoTraveller_F3QV.webp",
+      "front": "TempoTraveller_FrontView.webp",
+      "inside": "TempoTraveller_INSideView.png",
+      "rear": "TempoTraveller_R3QV.webp",
+      "side": "TempoTraveller_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "TempoTraveller_FrontView.webp",
+        "res": "746x816",
+        "sizeKB": 216,
+        "reason": "Sub-optimal resolution / soft (746x816, 216KB)"
+      }
+    ]
+  },
+  {
+    "name": "Tempo Traveller 15 Seater",
+    "category": "VAN",
+    "views": {
+      "f3qv": "TempoTraveller_F3QV.webp",
+      "front": "TempoTraveller_FrontView.webp",
+      "inside": "TempoTraveller_INSideView.png",
+      "rear": "TempoTraveller_R3QV.webp",
+      "side": "TempoTraveller_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "TempoTraveller_FrontView.webp",
+        "res": "746x816",
+        "sizeKB": 216,
+        "reason": "Sub-optimal resolution / soft (746x816, 216KB)"
+      }
+    ]
+  },
+  {
+    "name": "Tempo Traveller 19 Seater",
+    "category": "VAN",
+    "views": {
+      "f3qv": "TempoTraveller_F3QV.webp",
+      "front": "TempoTraveller_FrontView.webp",
+      "inside": "TempoTraveller_INSideView.png",
+      "rear": "TempoTraveller_R3QV.webp",
+      "side": "TempoTraveller_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "TempoTraveller_FrontView.webp",
+        "res": "746x816",
+        "sizeKB": 216,
+        "reason": "Sub-optimal resolution / soft (746x816, 216KB)"
+      }
+    ]
+  },
+  {
+    "name": "Force Urbania 10 Seater",
+    "category": "VAN",
+    "views": {
+      "f3qv": "ForceUrbania_F3QV.webp",
+      "front": "ForceUrbania_FrontView.webp",
+      "inside": "ForceUrbania_InsideView.png",
+      "rear": "ForceUrbania_R3QV.webp",
+      "side": "ForceUrbania_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Force Urbania 13 Seater",
+    "category": "VAN",
+    "views": {
+      "f3qv": "ForceUrbania_F3QV.webp",
+      "front": "ForceUrbania_FrontView.webp",
+      "inside": "ForceUrbania_InsideView.png",
+      "rear": "ForceUrbania_R3QV.webp",
+      "side": "ForceUrbania_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Force Urbania 16 Seater",
+    "category": "VAN",
+    "views": {
+      "f3qv": "ForceUrbania_F3QV.webp",
+      "front": "ForceUrbania_FrontView.webp",
+      "inside": "ForceUrbania_InsideView.png",
+      "rear": "ForceUrbania_R3QV.webp",
+      "side": "ForceUrbania_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Premium Coach 25 S",
+    "category": "Bus",
+    "views": {
+      "f3qv": "PremiumCoach25Seater_F3QV.webp",
+      "front": "PremiumCoach25Seater_FrontView.webp",
+      "inside": "PremiumCoach25Seater_InsideView.png",
+      "rear": "PremiumCoach25Seater_R3QV.webp",
+      "side": "PremiumCoach25Seater_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "side",
+        "status": "LOW_RES",
+        "file": "PremiumCoach25Seater_SideView.webp",
+        "res": "880x263",
+        "sizeKB": 83,
+        "reason": "Low side resolution (880x263, 83KB)"
+      }
+    ]
+  },
+  {
+    "name": "Premium Bus 21 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "PremiumBus21seaterwithotilets_F3QV.webp",
+      "front": "PremiumBus21seaterwithotilets_FrontView.webp",
+      "inside": "PremiumBus21seaterwithotilets_InsideView.png",
+      "rear": "PremiumBus21seaterwithotilets_R3QV.webp",
+      "side": "PremiumBus21seaterwithotilets_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "PremiumBus21seaterwithotilets_FrontView.webp",
+        "res": "697x769",
+        "sizeKB": 54,
+        "reason": "Sub-optimal resolution / soft (697x769, 54KB)"
+      }
+    ]
+  },
+  {
+    "name": "Premium Bus 50 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "PremiumBus50Seater_F3QV.webp",
+      "front": "PremiumBus50Seater_FrontView.webp",
+      "inside": "PremiumBus50Seater_InsideView.png",
+      "rear": "PremiumBus50Seater_R3QV.webp",
+      "side": "PremiumBus50Seater_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "PremiumBus50Seater_FrontView.webp",
+        "res": "663x686",
+        "sizeKB": 168,
+        "reason": "Sub-optimal resolution / soft (663x686, 168KB)"
+      },
+      {
+        "view": "rear",
+        "status": "LOW_RES",
+        "file": "PremiumBus50Seater_R3QV.webp",
+        "res": "825x341",
+        "sizeKB": 96,
+        "reason": "Low rear resolution (825x341, 96KB)"
+      }
+    ]
+  },
+  {
+    "name": "Premium Bus 33 Sleeper",
+    "category": "Bus",
+    "views": {
+      "f3qv": "PremiumBus33sleeper_F3QV.webp",
+      "front": "PremiumBus33sleeper_FrontView.webp",
+      "inside": "PremiumBus33sleeper_InsideView.png",
+      "rear": "PremiumBus33sleeper_R3QV.webp",
+      "side": "PremiumBus33sleeper_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "PremiumBus33sleeper_FrontView.webp",
+        "res": "698x762",
+        "sizeKB": 58,
+        "reason": "Sub-optimal resolution / soft (698x762, 58KB)"
+      }
+    ]
+  },
+  {
+    "name": "Sleeper Coach 33 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "SleeperCoach33seater_F3QV.webp",
+      "front": "SleeperCoach33seater_FrontView.webp",
+      "inside": "SleeperCoach33seater_InSideView.png",
+      "rear": "SleeperCoach33seater_R3QV.webp",
+      "side": "SleeperCoach33seater_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "SleeperCoach33seater_FrontView.webp",
+        "res": "720x682",
+        "sizeKB": 179,
+        "reason": "Sub-optimal resolution / soft (720x682, 179KB)"
+      },
+      {
+        "view": "rear",
+        "status": "LOW_RES",
+        "file": "SleeperCoach33seater_R3QV.webp",
+        "res": "786x349",
+        "sizeKB": 94,
+        "reason": "Low rear resolution (786x349, 94KB)"
+      }
+    ]
+  },
+  {
+    "name": "Volvo Bus 55 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "Volvobus55Seater_F3QV.webp",
+      "front": "Volvobus55Seater_FrontView.webp",
+      "inside": "Volvobus55Seater_InSideView.png",
+      "rear": "Volvobus55Seater_R3QV.webp",
+      "side": "Volvobus55Seater_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Volvo Bus 52 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "Volvobus52Seater_F3QV.webp",
+      "front": "Volvobus52Seater_FrontView.webp",
+      "inside": "Volvobus52Seater_InSideView.png",
+      "rear": "Volvobus52Seater_R3QV.webp",
+      "side": "Volvobus52Seater_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Volvo Bus 45 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "Volvobus45Seater_F3QV.webp",
+      "front": "Volvobus45Seater_FrontView.webp",
+      "inside": "Volvobus45Seater_InSideView.png",
+      "rear": "Volvobus45Seater_R3QV.webp",
+      "side": "Volvobus45Seater_SideView.webp"
+    },
+    "issues": []
+  },
+  {
+    "name": "Premium Bus 40 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "PremiumBus40Seater_F3QV.webp",
+      "front": "PremiumBus40Seater_FrontView.webp",
+      "inside": "PremiumBus40Seater_InsideView.png",
+      "rear": "PremiumBus40Seater_R3QV.webp",
+      "side": "PremiumBus40Seater_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "PremiumBus40Seater_FrontView.webp",
+        "res": "698x765",
+        "sizeKB": 54,
+        "reason": "Sub-optimal resolution / soft (698x765, 54KB)"
+      }
+    ]
+  },
+  {
+    "name": "Premium Bus 45 Seater",
+    "category": "Bus",
+    "views": {
+      "f3qv": "PremiumBus45Seater_F3QV.webp",
+      "front": "PremiumBus45Seater_FrontView.webp",
+      "inside": "PremiumBus45Seater_InsideView.png",
+      "rear": "PremiumBus45Seater_R3QV.webp",
+      "side": "PremiumBus45Seater_SideView.webp"
+    },
+    "issues": [
+      {
+        "view": "front",
+        "status": "LOW_RES",
+        "file": "PremiumBus45Seater_FrontView.webp",
+        "res": "699x765",
+        "sizeKB": 51,
+        "reason": "Sub-optimal resolution / soft (699x765, 51KB)"
+      }
+    ]
+  }
+]

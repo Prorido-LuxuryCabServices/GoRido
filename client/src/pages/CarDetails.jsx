@@ -68,7 +68,7 @@ const CarDetails = () => {
   ];
 
   const viewImages = getCarViewImages(car);
-  const primaryImage = viewImages?.f3qv || viewImages?.front || getCarDisplayImage(car);
+  const primaryImage = viewImages?.front || viewImages?.f3qv || getCarDisplayImage(car);
   const carViews = [
     { key: 'front', label: 'Front' },
     { key: 'inside', label: 'Inside' },

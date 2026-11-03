@@ -32,6 +32,7 @@ const AirportTransferPage = lazy(() => import('./pages/AirportTransferPage'));
 const OurPresence = lazy(() => import('./pages/OurPresence'));
 const BusinessEnquiry = lazy(() => import('./pages/BusinessEnquiry'));
 const PartnerWithUs = lazy(() => import('./pages/PartnerWithUs'));
+const Careers = lazy(() => import('./pages/Careers'));
 const Influencers = lazy(() => import('./pages/Influencers'));
 const Profile = lazy(() => import('./pages/Profile'));
 const EstimatePayment = lazy(() => import('./pages/EstimatePayment'));
@@ -131,6 +132,8 @@ const App = () => {
               <Route path="/attach-cab" element={<PartnerWithUs />} />
               <Route path="/partner-with-us" element={<PartnerWithUs />} />
               <Route path="/partner" element={<PartnerWithUs />} />
+              <Route path="/careers" element={<Careers />} />
+              <Route path="/jobs" element={<Careers />} />
               <Route path="/influencer-program" element={<Influencers />} />
               <Route path="/about" element={<About />} />
               <Route path="/faq" element={<Faq />} />

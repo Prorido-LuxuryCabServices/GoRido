@@ -217,7 +217,7 @@ function Scene({ chapter, k, p, stageW, carW, reduce, isDesktop, load }) {
   const currentSrc = load ? imageSrc : undefined;
 
   return (
-    <MotionDiv className="absolute inset-0 overflow-hidden will-change-transform" style={{ x: wrapX, opacity, zIndex: k }}>
+    <MotionDiv className="absolute inset-0 overflow-hidden will-change-transform transform-gpu [contain:paint]" style={{ x: wrapX, opacity, zIndex: k }}>
       <MotionDiv className="absolute inset-0 will-change-transform" style={{ x: innerX }}>
         <MotionImg
           src={currentSrc}
@@ -693,17 +693,11 @@ function ChapterCopy({ chapter }) {
         <span className="h-px w-8 bg-[#4C8DFF]" />
         {chapter.title}
       </MotionDiv>
-      <h3 className="mt-3 text-[28px] font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_24px_rgba(11,19,43,0.55)] md:text-[40px] lg:text-[52px]">
-        {words.map((word, i) => (
-          <React.Fragment key={`${word}-${i}`}>
-            <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
-              <MotionSpan variants={wordUp} className="inline-block">
-                {word}
-              </MotionSpan>
-            </span>{' '}
-          </React.Fragment>
-        ))}
-      </h3>
+      <MotionDiv variants={fadeUp}>
+        <h3 className="mt-3 text-[28px] font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_24px_rgba(11,19,43,0.55)] md:text-[40px] lg:text-[52px]">
+          {chapter.heading}
+        </h3>
+      </MotionDiv>
       <MotionDiv variants={fadeUp} className="mt-4">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#34D399]/30 bg-[#10B981]/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7] backdrop-blur-sm sm:text-[11px]">
           <span aria-hidden="true">{chapter.badgeIcon}</span>
@@ -833,19 +827,22 @@ export default function StoryScroller() {
     enabled: false,
   });
 
-  // Start loading every scene and the car well before the story reaches the screen: the layers
-  // are clipped or parked off-screen until their moment, so native lazy-loading would start too late
+  // Start prewarming scenes during browser idle time to eliminate scroll-time React re-renders
   const near = useInViewport(trackRef, { rootMargin: '1500px 0px', once: true });
-  const [scrolledOrIdle, setScrolledOrIdle] = useState(false);
+  const [scenesReady, setScenesReady] = useState(false);
   useEffect(() => {
-    const handleScrollOrIdle = () => setScrolledOrIdle(true);
-    window.addEventListener('scroll', handleScrollOrIdle, { passive: true, once: true });
-    window.addEventListener('touchstart', handleScrollOrIdle, { passive: true, once: true });
-    const timer = setTimeout(handleScrollOrIdle, 4000);
+    let id;
+    if ('requestIdleCallback' in window) {
+      id = window.requestIdleCallback(() => setScenesReady(true), { timeout: 1000 });
+    } else {
+      id = setTimeout(() => setScenesReady(true), 1000);
+    }
     return () => {
-      window.removeEventListener('scroll', handleScrollOrIdle);
-      window.removeEventListener('touchstart', handleScrollOrIdle);
-      clearTimeout(timer);
+      if ('cancelIdleCallback' in window && typeof id === 'number') {
+        window.cancelIdleCallback(id);
+      } else {
+        clearTimeout(id);
+      }
     };
   }, []);
   // Direct progress binding eliminates double-spring latency and rubber-banding with Lenis
@@ -979,7 +976,7 @@ export default function StoryScroller() {
                   carW={carW}
                   reduce={reduce}
                   isDesktop={isDesktop}
-                  load={k === 0 ? true : (near && scrolledOrIdle)}
+                  load={k === 0 ? true : (near && scenesReady)}
                 />
               ))}
             </div>

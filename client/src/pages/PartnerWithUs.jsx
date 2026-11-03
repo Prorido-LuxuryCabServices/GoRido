@@ -153,8 +153,8 @@ const PartnerWithUs = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#F0FDF4] via-white to-[#F8FAFC] relative overflow-x-hidden text-slate-800">
       <SEO
-        title="Partner With GoRido | Attach Your Cab & Fleet Operator Program"
-        description="Attach your commercial car, Innova, Tempo Traveller or bus with GoRido and get outstation and airport trips with the fare shown upfront."
+        title="Partner With Us (Vendors) | Attach Your Cab & Fleet Operator Program | GoRido"
+        description="Attach your commercial car, Innova, Tempo Traveller or bus with GoRido. Vendor and fleet partner onboarding with upfront fares, zero registration fees, and outstation and airport trips."
       />
 
       {/* Decorative Non-Overlapping Background Pattern */}

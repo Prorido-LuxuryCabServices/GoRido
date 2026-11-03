@@ -158,7 +158,7 @@ const Footer = () => {
                   { name: "Facebook", logo: assets.facebook_logo, url: "https://www.facebook.com/rajshekharsocial/" },
                   { name: "Instagram", logo: assets.instagram_logo, url: "https://www.instagram.com/gorido_car_rental/" },
                   { name: "X (Twitter)", logo: assets.twitter_logo, url: "https://x.com/GoRidoCarRental" },
-                  { name: "LinkedIn", logo: assets.linkedin_logo, url: "https://www.linkedin.com/company/gorido/" },
+                  { name: "LinkedIn", logo: assets.linkedin_logo, url: "https://www.linkedin.com/in/gorido/" },
                   { name: "Email Support", logo: assets.gmail_logo, url: "mailto:cs@gorido.in" },
                 ].map((item, i) => (
                   <a
@@ -324,7 +324,14 @@ const Footer = () => {
               <li>
                 <Link to="/partner-with-us" className="hover:text-white transition flex items-center gap-1">
                   <ChevronRight size={13} className="text-slate-600" />
-                  <span>Attach your cab</span>
+                  <span>Partner with Us (Vendors)</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/careers" className="hover:text-white transition flex items-center gap-1">
+                  <ChevronRight size={13} className="text-slate-600" />
+                  <span>Careers</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-md ml-1">Hiring</span>
                 </Link>
               </li>
               <li>

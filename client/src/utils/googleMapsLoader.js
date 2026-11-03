@@ -64,21 +64,26 @@ export const loadGoogleMaps = () => {
 };
 
 // Self-register passive interaction listeners to prewarm Google Maps when user interacts
+// Avoid hijacking scroll gestures by prewarming on idle or intent (focus/click/keypress)
 if (typeof window !== 'undefined') {
+  let loaded = false;
   const triggerPassiveLoad = () => {
-    loadGoogleMaps().catch(() => {});
-    window.removeEventListener('scroll', triggerPassiveLoad);
-    window.removeEventListener('touchstart', triggerPassiveLoad);
+    if (loaded) return;
+    loaded = true;
     window.removeEventListener('click', triggerPassiveLoad);
     window.removeEventListener('keydown', triggerPassiveLoad);
     window.removeEventListener('focusin', triggerPassiveLoad);
+    loadGoogleMaps().catch(() => {});
   };
 
-  window.addEventListener('scroll', triggerPassiveLoad, { passive: true, once: true });
-  window.addEventListener('touchstart', triggerPassiveLoad, { passive: true, once: true });
   window.addEventListener('click', triggerPassiveLoad, { passive: true, once: true });
   window.addEventListener('keydown', triggerPassiveLoad, { passive: true, once: true });
   window.addEventListener('focusin', triggerPassiveLoad, { passive: true, once: true });
 
-  // Listeners above will prewarm Google Maps as soon as user interacts or focuses
+  // Prewarm quietly during browser idle time so it never competes with initial scroll
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => triggerPassiveLoad(), { timeout: 3500 });
+  } else {
+    setTimeout(triggerPassiveLoad, 3500);
+  }
 }

@@ -25,6 +25,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://gorido.in/careers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://gorido.in/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

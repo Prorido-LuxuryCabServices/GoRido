@@ -315,6 +315,30 @@ const Navbar = () => {
           </Link>
 
           <Link
+            to="/partner-with-us"
+            onClick={() => setContactDropdown(false)}
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+          >
+            <Car size={15} className="text-amber-600 shrink-0" />
+            <div className="flex items-center justify-between w-full">
+              <span>Partner with Us (Vendors)</span>
+              <span className="text-[9px] font-bold px-1.5 py-0.5 bg-amber-50 text-amber-700 rounded border border-amber-200">Supply</span>
+            </div>
+          </Link>
+
+          <Link
+            to="/careers"
+            onClick={() => setContactDropdown(false)}
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
+          >
+            <Briefcase size={15} className="text-emerald-600 shrink-0" />
+            <div className="flex items-center justify-between w-full">
+              <span>Careers</span>
+              <span className="text-[9px] font-bold px-1.5 py-0.5 bg-emerald-50 text-emerald-700 rounded border border-emerald-200">Hiring</span>
+            </div>
+          </Link>
+
+          <Link
             to="/blog"
             onClick={() => setContactDropdown(false)}
             className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
@@ -794,6 +818,40 @@ const Navbar = () => {
               <div>
                 <span className="block text-xs font-bold text-slate-800">About Us</span>
                 <span className="block text-[10px] text-slate-400 mt-0.5">Our Story &amp; Trust</span>
+              </div>
+            </Link>
+
+            <Link
+              to="/partner-with-us"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50/40 border border-amber-200/70 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Car size={16} />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="block text-xs font-bold text-slate-900">Partner with Us</span>
+                  <span className="text-[9px] font-bold px-1 py-0.2 bg-amber-100 text-amber-800 rounded">Vendors</span>
+                </div>
+                <span className="block text-[10px] text-slate-500 mt-0.5">Fleet &amp; Cab Owners</span>
+              </div>
+            </Link>
+
+            <Link
+              to="/careers"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/40 border border-emerald-200/70 hover:border-primary transition"
+            >
+              <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Briefcase size={16} />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="block text-xs font-bold text-slate-900">Careers</span>
+                  <span className="text-[9px] font-bold px-1 py-0.2 bg-emerald-100 text-emerald-800 rounded">Hiring</span>
+                </div>
+                <span className="block text-[10px] text-slate-500 mt-0.5">Join Our Team</span>
               </div>
             </Link>
 

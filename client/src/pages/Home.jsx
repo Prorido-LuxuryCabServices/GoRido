@@ -35,7 +35,7 @@ const LazySection = ({ children, height = "min-h-[260px]", id = undefined, class
           observer.disconnect();
         }
       },
-      { rootMargin: '400px 0px' }
+      { rootMargin: '800px 0px' }
     );
     observer.observe(containerRef.current);
     return () => observer.disconnect();

@@ -60,26 +60,60 @@ export function useTrackProgress(trackRef, stageRef, stickyTop) {
   const entrance = useMotionValue(0);
   useEffect(() => {
     let raf = 0;
-    const update = () => {
-      raf = 0;
+    let trackTop = 0;
+    let scrollable = 1;
+    let vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+    const measure = () => {
       const track = trackRef.current;
       const stage = stageRef.current;
       if (!track || !stage) return;
       const rect = track.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
-      progress.set(clamp01((stickyTop - rect.top) / scrollable));
-      entrance.set(clamp01((vh - rect.top) / Math.max(1, vh - stickyTop)));
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      trackTop = rect.top + scrollY;
+      scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
+      vh = window.innerHeight;
     };
+
+    const update = () => {
+      raf = 0;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const rectTop = trackTop - scrollY;
+      progress.set(clamp01((stickyTop - rectTop) / scrollable));
+      entrance.set(clamp01((vh - rectTop) / Math.max(1, vh - stickyTop)));
+    };
+
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+
+    measure();
     update();
+
+    const onResize = () => {
+      measure();
+      schedule();
+    };
+
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', onResize);
+
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    let ro;
+    if (typeof ResizeObserver !== 'undefined' && track && stage) {
+      ro = new ResizeObserver(() => {
+        measure();
+        schedule();
+      });
+      ro.observe(track);
+      ro.observe(stage);
+    }
+
     return () => {
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', onResize);
+      if (ro) ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
   }, [trackRef, stageRef, stickyTop, progress, entrance]);

@@ -70,70 +70,67 @@ if (imageGroups['bmw7s'] && !imageGroups['bmw7series']) {
   imageGroups['bmw7series'] = imageGroups['bmw7s']
 }
 
-// 5. Mercedes GLS 450 key: DB produces "mercedesgls450", no matching files —
-//    alias to mercedesgls350 (closest available)
-if (imageGroups['mercedesgls350'] && !imageGroups['mercedesgls450']) {
-  imageGroups['mercedesgls450'] = imageGroups['mercedesgls350']
+// 5. Mercedes GLS 450 key: DB produces "mercedesgls450" — merge with mercedesgls350
+if (imageGroups['mercedesgls350']) {
+  imageGroups['mercedesgls450'] = {
+    ...imageGroups['mercedesgls350'],
+    ...(imageGroups['mercedesgls450'] || {})
+  };
 }
 
 // 6. Mercedes EQS S key: DB produces "mercedeseqss", files produce "mercedeseqs"
-if (imageGroups['mercedeseqs'] && !imageGroups['mercedeseqss']) {
-  imageGroups['mercedeseqss'] = imageGroups['mercedeseqs']
+if (imageGroups['mercedeseqs']) {
+  imageGroups['mercedeseqss'] = {
+    ...imageGroups['mercedeseqs'],
+    ...(imageGroups['mercedeseqss'] || {})
+  };
 }
 
-// ─── Manual aliases for cars that have NO local images ───────────────────────
-// These map normalised DB key → existing imageGroup key that looks similar.
-const MANUAL_ALIASES = {
-  // Standard / compact sedans
-  toyotaurbancrusader:    'toyotainnova',
-  mgzs:                   'bydevsuv',
-  hyundaikona:            'hyundaiaccent',
-
-  // Mini Cooper (no local images at all)
-  minicoopercountrymen:   'kiacarnival',
-  minicoopersconvertible: 'kiacarnival',
-
-  // Executive luxury sedans/SUVs without local shots
-  lexuses300h:            'lexuslx570',
-  volvos60:              'mercedessclass',
-  maseratiquattroporte:   'mercedessclass',
-  mercedesc300cabriolet:  'mercedeseclass',
-
-  // Electric vehicles
-  bmwi4:                  'bmwi7ev',
-  bmwix:                  'bmwx5',
-  mercedeseqss:           'mercedeseqs',
-  mgcyberster:            'bydevsuv',
-
-  // SUVs
-  bmwx7:                  'bmwx5',
-
-  // Vans
-  mgm9:                   'toyotavipcommuter',
+// 7. Toyota Urban Cruiser / Crusader aliases (bi-directional sync)
+if (imageGroups['toyotaurbancrusader'] || imageGroups['toyotaurbancruiser']) {
+  const mergedUrban = {
+    ...(imageGroups['toyotaurbancrusader'] || {}),
+    ...(imageGroups['toyotaurbancruiser'] || {})
+  };
+  imageGroups['toyotaurbancruiser'] = mergedUrban;
+  imageGroups['toyotaurbancrusader'] = mergedUrban;
 }
 
-for (const [alias, source] of Object.entries(MANUAL_ALIASES)) {
-  if (!imageGroups[alias] && imageGroups[source]) {
-    imageGroups[alias] = imageGroups[source]
+// 8. MG ZS / ZS EV aliases (bi-directional sync)
+if (imageGroups['mgzs'] || imageGroups['mgzsev']) {
+  const mergedMG = {
+    ...(imageGroups['mgzs'] || {}),
+    ...(imageGroups['mgzsev'] || {})
+  };
+  imageGroups['mgzs'] = mergedMG;
+  imageGroups['mgzsev'] = mergedMG;
+}
+
+// 9. Mini Cooper Countryman / Countrymen aliases (bi-directional sync)
+if (imageGroups['minicoopercountrymen'] || imageGroups['minicoopercountryman']) {
+  const mergedCountryman = {
+    ...(imageGroups['minicoopercountrymen'] || {}),
+    ...(imageGroups['minicoopercountryman'] || {})
+  };
+  imageGroups['minicoopercountrymen'] = mergedCountryman;
+  imageGroups['minicoopercountryman'] = mergedCountryman;
+}
+
+// Only fallback missing front to f3qv (never duplicate into side or rear)
+for (const [key, group] of Object.entries(imageGroups)) {
+  if (group.f3qv && !group.front) {
+    group.front = group.f3qv;
+  }
+  const fallback = group.f3qv || group.front;
+  if (!group.side && fallback) {
+    group.side = fallback;
+  }
+  if (!group.rear && fallback) {
+    group.rear = fallback;
   }
 }
 
-// 6. Land Rover Defender: fallback side view to f3qv if missing
-if (imageGroups['landroverdefender'] && !imageGroups['landroverdefender'].side && imageGroups['landroverdefender'].f3qv) {
-  imageGroups['landroverdefender'].side = imageGroups['landroverdefender'].f3qv;
-}
-
-// Dedicated Mercedes-Benz V-Class asset (with genuine VIP van interior and rear view)
-if (imageGroups['mercedesvclass']) {
-  if (!imageGroups['mercedesvclass'].front) imageGroups['mercedesvclass'].front = imageGroups['mercedesvclass'].f3qv;
-  if (!imageGroups['mercedesvclass'].side) imageGroups['mercedesvclass'].side = imageGroups['mercedesvclass'].f3qv;
-}
-
-// Dedicated Porsche 718 Cayman asset (so it uses real Cayman rather than sedan)
-if (imageGroups['porsche718cayman']) {
-  if (!imageGroups['porsche718cayman'].front) imageGroups['porsche718cayman'].front = imageGroups['porsche718cayman'].f3qv;
-  if (!imageGroups['porsche718cayman'].side) imageGroups['porsche718cayman'].side = imageGroups['porsche718cayman'].f3qv;
-}
+// Dedicated Porsche 718 Cayman asset
 imageGroups['porshe718cayman'] = imageGroups['porsche718cayman'];
 
 // ─── Public API ───────────────────────────────────────────────────────────────
