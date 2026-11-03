@@ -195,7 +195,7 @@ const CarDetails = () => {
                           />
                         </div>
                         <span
-                          className={`absolute inset-x-0 bottom-0 bg-white/90 py-0.5 text-center text-[10px] font-bold ${
+                          className={`absolute inset-x-0 bottom-0 bg-white/90 py-0.5 text-center text-[9px] sm:text-[10px] truncate px-0.5 font-bold ${
                             isActive ? 'text-primary' : 'text-gray-700'
                           }`}
                         >

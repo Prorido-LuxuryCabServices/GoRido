@@ -238,7 +238,7 @@ const ManageProfile = () => {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
-              {user?.email || 'admin@gorido.com'}
+              {user?.email || 'admin@gorido.in'}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs text-slate-600 font-semibold">

@@ -32,7 +32,7 @@ const articles = [
     
     1. **Sedan vs. SUV vs. MPV:** For couples or families of 3, a compact sedan like the Swift Dzire or Honda City provides excellent fuel economy and comfort. However, for 4 or more passengers with multiple large suitcases, an SUV like the Toyota Innova Crysta or Hyundai Creta ensures everyone has ample legroom and dedicated AC vents.
     
-    2. **Understanding Pricing Inclusions:** With GoRido, outstation round-trip bookings include 250 KM per day and driver allowances. Make sure you calculate intermediate sightseeing distances when planning your itinerary.
+    2. **Understanding Pricing Inclusions:** With GoRido, outstation round-trip bookings include 300 km per day and driver allowances. Make sure you calculate intermediate sightseeing distances when planning your itinerary.
     
     3. **Highway Safety:** GoRido vehicles undergo stringent mechanical audits and tire tread depth checks before every highway assignment, ensuring you enjoy a safe and memorable journey.`
   },

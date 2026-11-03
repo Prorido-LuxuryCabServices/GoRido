@@ -49,7 +49,7 @@ const PrivacyPolicy = () => {
           <section>
             <h2 className="text-lg font-bold text-gray-900 mb-2">5. Your Data Rights & Contact</h2>
             <p>
-              You may review, update, or request the deletion of your account and booking history at any time by contacting our Data Protection Officer at <span className="text-primary font-semibold">privacy@gorido.com</span>.
+              You may review, update, or request the deletion of your account and booking history at any time by contacting our Data Protection Officer at <span className="text-primary font-semibold">privacy@gorido.in</span>.
             </p>
           </section>
         </div>

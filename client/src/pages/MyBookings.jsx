@@ -792,7 +792,7 @@ const MyBookings = () => {
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-borderColor animate-in fade-in zoom-in-95 duration-150">
             <h3 className="text-lg font-bold text-gray-900 mb-1">Modify Trip Dates</h3>
             <p className="text-xs text-gray-500 mb-4">
-              Reschedule your booking #{modifyModalBooking._id.slice(-6).toUpperCase()} with no extra date-change fee.
+              Reschedule your booking #{modifyModalBooking._id.slice(-6).toUpperCase()} (subject to vehicle schedule availability).
             </p>
 
             <form onSubmit={handleSubmitModify} className="space-y-3">
@@ -857,7 +857,7 @@ const MyBookings = () => {
             <h3 className="text-xl font-bold text-gray-900">Cancel Reservation?</h3>
             <p className="text-sm text-gray-500 mt-2">
               Are you sure you want to cancel booking #{cancelModalBooking._id.slice(-6).toUpperCase()}?
-              According to GoRido policy, cancellations up to 2 hours before pickup receive a full refund.
+              Refunds are processed per GoRido cancellation policy (&gt;72 hrs: full refund, 48–72 hrs: 75% refund, 24–48 hrs: 50% refund, &lt;24 hrs: non-refundable).
             </p>
 
             <div className="mt-4">

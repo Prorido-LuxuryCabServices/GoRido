@@ -84,7 +84,7 @@ const faqGroups = [
     tag: 'Refunds & Policy',
     questions: [
       ['Can I cancel or reschedule my booking?', 'Yes. You can cancel or reschedule anytime from your "My Bookings" dashboard or by messaging us on WhatsApp (24x7).'],
-      ['What is the cancellation and refund policy?', 'Cancellations made up to 4 hours prior to the scheduled pickup time receive a 100% full refund with zero cancellation penalty. Refunds are credited back to your original payment method within 5-7 business days via Razorpay.'],
+      ['What is the cancellation and refund policy?', 'Cancellations made >72 hours before pickup receive a full refund (0% penalty). Between 48–72 hours incurs a 25% charge; between 24–48 hours incurs a 50% charge. Cancellations within 24 hours of pickup are non-refundable. Rescheduling is permitted up to 24 hours prior for a nominal ₹250 fee. Approved refunds are credited to your original payment method within 5–7 business days via Razorpay.'],
     ],
   },
 ];

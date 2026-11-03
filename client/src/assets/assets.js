@@ -228,7 +228,7 @@ export const ownerMenuLinks = [
 export const dummyUserData = {
   "_id": "6847f7cab3d8daecdb517095",
   "name": "GoRido Admin",
-  "email": "admin@gorido.com",
+  "email": "admin@gorido.in",
   "role": "owner",
   "image": user_profile,
 }
