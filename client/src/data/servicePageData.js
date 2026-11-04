@@ -9,7 +9,7 @@ import fleetErtiga from '../assets/fleet_uniform_suv.webp';
 import fleetHycross from '../assets/fleet_uniform_hycross.webp';
 import fleetLuxury from '../assets/fleet_uniform_luxury.webp';
 
-import carCamry from '../CarImages/ToyotaCamry_F3VQ.webp';
+import carCamry from '../CarImages/ToyotaCamry_SideView.webp';
 import carCarnival from '../CarImages/KiaCarnival_F3QV.webp';
 import carCommuter from '../CarImages/ToyotaVipCommuter_F3QV.webp';
 import carVellfire from '../CarImages/ToyotaVellfire_F3QV.webp';

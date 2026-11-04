@@ -38,7 +38,7 @@ const servicesList = [
   { name: 'Airport Cab Transfer', desc: 'Flat fare up to 50 km or 2 hours', path: '/services/airport-cab-transfer', icon: PlaneTakeoff, iconColor: 'text-blue-600 bg-blue-50' },
   { name: 'Hourly City Rental', desc: 'Up to 8 hrs, up to 12 hrs or full day', path: '/services/hourly-city-cabs', icon: Clock, iconColor: 'text-amber-600 bg-amber-50' },
   { name: 'Wedding Cars', desc: 'Cars for guests, family and the couple', path: '/services/wedding-car-rental', icon: Gem, iconColor: 'text-rose-600 bg-rose-50' },
-  { name: 'Tempo Traveller', desc: 'Vans for 8 to 18 Passengers', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
+  { name: 'Group Travel Van', desc: 'Vans for 8 to 18 Passengers', path: '/services/private-group-van-rental', icon: Users, iconColor: 'text-teal-600 bg-teal-50' },
   { name: 'Bus Hire', desc: 'Buses for 20 to 54 Passengers', path: '/services/luxury-group-charter-coach', icon: Car, iconColor: 'text-sky-600 bg-sky-50' },
 ];
 
@@ -219,65 +219,16 @@ const Navbar = () => {
     <span>Corporate</span>
   </Link>
 
-  {/* Online Payment Dropdown */}
-  <div 
-    className="relative group"
-    onMouseEnter={() => setPaymentDropdown(true)}
-    onMouseLeave={() => setPaymentDropdown(false)}
+  <Link
+    to="/pay"
+    className={`transition hover:text-primary ${
+      location.pathname === '/pay' || location.pathname === '/online-payment'
+        ? 'text-primary font-bold'
+        : ''
+    }`}
   >
-    <button
-      type="button"
-      onClick={() => setPaymentDropdown(!paymentDropdown)}
-      className={`flex items-center gap-1 transition hover:text-primary cursor-pointer py-1.5 ${
-        location.pathname === '/pay' || location.pathname === '/online-payment'
-          ? 'text-primary font-bold'
-          : ''
-      }`}
-    >
-      <span>Online Payment</span>
-      <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-500" />
-    </button>
-
-    {/* Dropdown Menu */}
-    {paymentDropdown && (
-      <div className="absolute top-full left-0 w-64 pt-1 z-50">
-        <div className="bg-white/98 backdrop-blur-md rounded-2xl shadow-xl border border-blue-100 py-2 px-2 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1">
-          <Link
-            to="/pay"
-            onClick={() => setPaymentDropdown(false)}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
-          >
-            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-              <QrCode size={15} />
-            </div>
-            <div>
-              <span className="block leading-snug">UPI/QR/Bank Transfer</span>
-              <span className="block text-[10px] text-gray-400 font-normal">Scan QR, NEFT/IMPS</span>
-            </div>
-          </Link>
-
-          <a
-            href="https://pages.razorpay.com/gorido"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setPaymentDropdown(false)}
-            className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-primary/5 transition text-xs font-bold text-gray-800 hover:text-primary group/item"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <CreditCard size={15} />
-              </div>
-              <div>
-                <span className="block leading-snug">Razorpay PG</span>
-                <span className="block text-[10px] text-gray-400 font-normal">Cards &amp; NetBanking</span>
-              </div>
-            </div>
-            <ExternalLink size={12} className="text-gray-400 group-hover/item:text-primary transition shrink-0" />
-          </a>
-        </div>
-      </div>
-    )}
-  </div>
+    Online Payment
+  </Link>
 
   {/* Contact & More Dropdown */}
   <div 
