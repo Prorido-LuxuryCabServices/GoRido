@@ -134,13 +134,13 @@ const Blog = () => {
             <h2 className="text-xl font-bold text-gray-900">Featured Travel Articles</h2>
             <p className="text-xs text-gray-400 mt-0.5">Showing {visibleArticles.length} published articles</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex sm:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-1 max-w-full -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => selectCategory(category)}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                className={`shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                   selectedCategory === category
                     ? 'bg-primary text-white shadow-sm'
                     : 'bg-white text-gray-600 border border-borderColor hover:border-primary hover:text-primary'
@@ -227,37 +227,78 @@ const Blog = () => {
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <nav className="flex items-center justify-center gap-2 mt-12">
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              disabled={currentPage === 1}
-              className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:border-primary disabled:opacity-40 transition cursor-pointer"
-            >
-              Previous
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+          <nav className="flex items-center justify-center gap-2 mt-12 select-none">
+            {/* Mobile View: Compact Prev / Page X of Y / Next */}
+            <div className="sm:hidden flex items-center justify-between w-full max-w-xs px-2 gap-2">
               <button
-                key={page}
                 type="button"
-                onClick={() => setCurrentPage(page)}
-                className={`w-9 h-9 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  page === currentPage
-                    ? 'bg-primary text-white shadow-sm'
-                    : 'border border-borderColor text-gray-600 hover:border-primary hover:text-primary'
-                }`}
+                onClick={() => {
+                  setCurrentPage((p) => Math.max(1, p - 1));
+                  window.scrollTo({ top: 400, behavior: 'smooth' });
+                }}
+                disabled={currentPage === 1}
+                className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-700 bg-white hover:border-primary disabled:opacity-30 transition cursor-pointer shadow-2xs"
               >
-                {page}
+                Previous
               </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              disabled={currentPage === totalPages}
-              className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:border-primary disabled:opacity-40 transition cursor-pointer"
-            >
-              Next
-            </button>
+              <span className="text-xs font-bold text-slate-700 px-3 py-1.5 bg-slate-100 rounded-xl">
+                {currentPage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentPage((p) => Math.min(totalPages, p + 1));
+                  window.scrollTo({ top: 400, behavior: 'smooth' });
+                }}
+                disabled={currentPage === totalPages}
+                className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-700 bg-white hover:border-primary disabled:opacity-30 transition cursor-pointer shadow-2xs"
+              >
+                Next
+              </button>
+            </div>
+
+            {/* Tablet & Desktop View: Full Numbered Buttons */}
+            <div className="hidden sm:flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentPage((p) => Math.max(1, p - 1));
+                  window.scrollTo({ top: 400, behavior: 'smooth' });
+                }}
+                disabled={currentPage === 1}
+                className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:border-primary disabled:opacity-40 transition cursor-pointer"
+              >
+                Previous
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => {
+                    setCurrentPage(page);
+                    window.scrollTo({ top: 400, behavior: 'smooth' });
+                  }}
+                  className={`w-9 h-9 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    page === currentPage
+                      ? 'bg-primary text-white shadow-sm'
+                      : 'border border-borderColor text-gray-600 hover:border-primary hover:text-primary'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentPage((p) => Math.min(totalPages, p + 1));
+                  window.scrollTo({ top: 400, behavior: 'smooth' });
+                }}
+                disabled={currentPage === totalPages}
+                className="px-4 py-2 rounded-xl border border-borderColor text-xs font-semibold text-gray-600 hover:border-primary disabled:opacity-40 transition cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
           </nav>
         )}
 
@@ -329,21 +370,22 @@ const Blog = () => {
       {/* Full Article Reading Modal */}
       <AnimatePresence>
         {selectedArticle && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-6 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6 overflow-y-auto">
             <MotionDiv
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-10 shadow-2xl border border-borderColor my-8 max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full p-4 sm:p-8 md:p-10 shadow-2xl border border-borderColor my-4 sm:my-8 max-h-[92vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between border-b border-borderColor/60 pb-4">
+              <div className="flex items-center justify-between border-b border-borderColor/60 pb-3 sm:pb-4">
                 <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold">
                   {selectedArticle.category}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
-                  className="w-8 h-8 rounded-full bg-light text-gray-500 hover:text-gray-900 font-bold flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-gray-600 hover:text-gray-900 font-bold flex items-center justify-center cursor-pointer transition shrink-0 active:scale-95"
+                  aria-label="Close article"
                 >
                   ✕
                 </button>

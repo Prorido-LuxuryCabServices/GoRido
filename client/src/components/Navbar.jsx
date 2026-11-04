@@ -661,53 +661,22 @@ const Navbar = () => {
 
         {/* Online Payment Section */}
         <div className="bg-gradient-to-r from-blue-50/80 to-indigo-50/80 rounded-2xl p-3 border border-blue-100">
-          <div className="flex items-center justify-between mb-2 px-1">
-            <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <CreditCard size={14} className="text-primary" />
-              <span>Online Payment</span>
-            </span>
-            <Link
-              to="/pay"
-              onClick={() => setMoreOpen(false)}
-              className="text-[11px] font-bold text-primary hover:underline inline-flex items-center gap-0.5"
-            >
-              <span>Pay Page</span>
-              <ArrowRight size={11} />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <Link
-              to="/pay"
-              onClick={() => setMoreOpen(false)}
-              className="p-2.5 bg-white rounded-xl border border-blue-200/60 hover:border-primary transition flex items-start gap-2.5 shadow-2xs"
-            >
-              <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <QrCode size={14} strokeWidth={2} />
+          <Link
+            to="/pay"
+            onClick={() => setMoreOpen(false)}
+            className="flex items-center justify-between p-3 bg-white rounded-xl border border-blue-200/80 hover:border-primary transition shadow-2xs group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-blue-50 text-primary flex items-center justify-center shrink-0">
+                <CreditCard size={16} strokeWidth={2} />
               </div>
               <div className="min-w-0">
-                <span className="text-xs font-bold text-slate-900 leading-snug block truncate">UPI/QR/Bank</span>
-                <span className="text-[10px] text-slate-400 mt-0.5 block truncate">Zero extra fee</span>
+                <span className="text-xs font-bold text-slate-900 block truncate">Online Payment Portal</span>
+                <span className="text-[10px] text-slate-500 mt-0.5 block truncate">Cards, UPI, QR &amp; Bank Transfer</span>
               </div>
-            </Link>
-            <a
-              href="https://pages.razorpay.com/gorido"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMoreOpen(false)}
-              className="p-2.5 bg-white rounded-xl border border-blue-200/60 hover:border-primary transition flex items-start gap-2.5 shadow-2xs"
-            >
-              <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <CreditCard size={14} strokeWidth={2} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <span className="text-xs font-bold text-slate-900 leading-snug flex items-center gap-1">
-                  <span className="truncate">Razorpay PG</span>
-                  <ExternalLink size={10} className="text-slate-400 shrink-0" />
-                </span>
-                <span className="text-[10px] text-slate-400 mt-0.5 block truncate">Cards &amp; Netbank</span>
-              </div>
-            </a>
-          </div>
+            </div>
+            <ArrowRight size={13} className="text-primary group-hover:translate-x-0.5 transition-transform shrink-0" />
+          </Link>
         </div>
 
         {/* Secondary Quick Links Grid */}
@@ -754,7 +723,7 @@ const Navbar = () => {
               </div>
               <div>
                 <span className="block text-xs font-bold text-slate-800">Our Fleet</span>
-                <span className="block text-[10px] text-slate-400 mt-0.5">Sedan, SUV, Tempo</span>
+                <span className="block text-[10px] text-slate-400 mt-0.5">Sedan, SUV, Group Vans</span>
               </div>
             </Link>
 
