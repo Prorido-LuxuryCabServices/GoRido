@@ -9,7 +9,8 @@ import {
     registerUser,
     googleAuth,
     sendPasswordResetOtp,
-    resetPasswordWithOtp
+    resetPasswordWithOtp,
+    getPublicUserProfile
 } from "../controllers/userController.js";
 import { updateUserImage } from "../controllers/ownerController.js";
 import { protect } from "../middleware/auth.js";
@@ -28,5 +29,6 @@ userRouter.put('/profile', protect, updateUserProfile);
 userRouter.post('/change-password', protect, changePassword);
 userRouter.post('/upload-avatar', protect, upload.single('image'), updateUserImage);
 userRouter.get('/cars', getCars);
+userRouter.get('/public-profile/:id', getPublicUserProfile);
 
 export default userRouter;

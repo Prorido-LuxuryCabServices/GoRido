@@ -426,3 +426,50 @@ export const googleAuth = async (req, res) => {
         res.status(500).json({ success: false, message: error.message });
     }
 };
+// Get Public User Profile by User ID (Publicly accessible with privacy protections)
+export const getPublicUserProfile = async (req, res) => {
+    try {
+        const { id } = req.params;
+        if (!id || !id.match(/^[0-9a-fA-F]{24}$/)) {
+            return res.status(404).json({ success: false, message: "User not found" });
+        }
+
+        const user = await User.findById(id).select("name image loyaltyTier loyaltyPoints createdAt isPublicProfile bio");
+        if (!user) {
+            return res.status(404).json({ success: false, message: "User profile not found" });
+        }
+
+        if (user.isPublicProfile === false) {
+            return res.status(403).json({
+                success: false,
+                message: "This profile has been set to private by the member."
+            });
+        }
+
+        // Count completed verified trips
+        const completedTrips = await Booking.countDocuments({
+            $or: [
+                { user: user._id },
+                { customerEmail: user.email?.toLowerCase().trim() }
+            ],
+            status: "completed"
+        });
+
+        res.json({
+            success: true,
+            profile: {
+                _id: user._id,
+                name: user.name,
+                image: user.image,
+                loyaltyTier: user.loyaltyTier || "Bronze",
+                bio: user.bio || "",
+                memberSince: user.createdAt,
+                completedTrips: completedTrips || 0,
+                isVerified: true
+            }
+        });
+    } catch (error) {
+        console.error("getPublicUserProfile error:", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};

@@ -35,6 +35,7 @@ const PartnerWithUs = lazy(() => import('./pages/PartnerWithUs'));
 const Careers = lazy(() => import('./pages/Careers'));
 const Influencers = lazy(() => import('./pages/Influencers'));
 const Profile = lazy(() => import('./pages/Profile'));
+const PublicProfile = lazy(() => import('./pages/PublicProfile'));
 const EstimatePayment = lazy(() => import('./pages/EstimatePayment'));
 const OnlinePayment = lazy(() => import('./pages/OnlinePayment'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -126,6 +127,8 @@ const App = () => {
               <Route path="/estimate/:token" element={<EstimateView />} />
               <Route path="/my-bookings" element={<MyBookings />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/u/:id" element={<PublicProfile />} />
+              <Route path="/user/:id" element={<PublicProfile />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/business-enquiry" element={<BusinessEnquiry />} />
               <Route path="/corporate-enquiry" element={<BusinessEnquiry />} />

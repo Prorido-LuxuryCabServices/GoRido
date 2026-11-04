@@ -17,7 +17,11 @@ const userSchema = new mongoose.Schema({
     loyaltyPoints: { type: Number, default: 100 }, // 100 welcome bonus points
     loyaltyTier: { type: String, enum: ["Bronze", "Silver", "Gold", "Platinum"], default: "Bronze" },
     referralCode: { type: String, default: "" },
-    referredBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null }
+    referredBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+
+    // Public Profile Settings
+    isPublicProfile: { type: Boolean, default: true },
+    bio: { type: String, default: "" }
 }, { timestamps: true });
 
 // Auto-generate referral code on save if not present

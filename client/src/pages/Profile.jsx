@@ -20,6 +20,7 @@ import {
   Car,
   ChevronRight,
   Sparkles,
+  Globe,
   Lock,
   Eye,
   EyeOff,
@@ -62,7 +63,10 @@ const Profile = () => {
   const [name, setName] = useState(() => user?.name || '');
   const [phone, setPhone] = useState(() => user?.phone || '');
   const [address, setAddress] = useState(() => user?.address || '');
+  const [bio, setBio] = useState(() => user?.bio || '');
+  const [isPublicProfile, setIsPublicProfile] = useState(() => user?.isPublicProfile !== false);
   const [isSaving, setIsSaving] = useState(false);
+  const [profileUrlCopied, setProfileUrlCopied] = useState(false);
 
   // Password Change State
   const [currentPassword, setCurrentPassword] = useState('');
@@ -464,6 +468,17 @@ const Profile = () => {
                   <CalendarCheck size={14} />
                   <span>View All Bookings ({stats.totalBookings})</span>
                 </Link>
+                {profileData?._id && (
+                  <Link
+                    to={`/u/${profileData._id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/80 rounded-xl text-xs font-bold transition flex items-center gap-1.5 active:scale-95"
+                  >
+                    <Globe size={14} />
+                    <span>View Public Profile</span>
+                  </Link>
+                )}
                 <Link
                   to="/booking"
                   className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5 active:scale-95"
@@ -690,6 +705,68 @@ const Profile = () => {
                 <span className="text-[10px] text-slate-400 mt-1 block">
                   Used for instant trip updates and live driver tracking links via SMS & WhatsApp.
                 </span>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">Short Bio / Travel Note</label>
+                <textarea
+                  rows={2}
+                  maxLength={300}
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-primary focus:outline-hidden transition resize-none"
+                  placeholder="e.g. Frequent business traveler between Delhi and Jaipur. Passionate about road trips!"
+                />
+                <span className="text-[10px] text-slate-400 mt-1 block">
+                  Displayed on your public profile if enabled.
+                </span>
+              </div>
+
+              {/* Public Profile Settings Card */}
+              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                      <Globe size={14} className="text-primary" />
+                      <span>Public Traveler Profile</span>
+                    </h4>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      Allow others to view your verified member badge, tier status, and completed trips via link.
+                    </p>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={isPublicProfile}
+                      onChange={(e) => setIsPublicProfile(e.target.checked)}
+                      className="sr-only peer"
+                    />
+                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+
+                {profileData?._id && (
+                  <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="text-slate-500 font-mono text-[11px] truncate max-w-xs">
+                      {window.location.origin}/u/{profileData._id}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = `${window.location.origin}/u/${profileData._id}`;
+                        navigator.clipboard.writeText(url).then(() => {
+                          setProfileUrlCopied(true);
+                          toast.success('Public profile link copied!');
+                          setTimeout(() => setProfileUrlCopied(false), 2000);
+                        });
+                      }}
+                      className="inline-flex items-center gap-1 px-3 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg font-semibold text-xs transition cursor-pointer"
+                    >
+                      {profileUrlCopied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                      <span>{profileUrlCopied ? 'Copied' : 'Copy Link'}</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               <div>
