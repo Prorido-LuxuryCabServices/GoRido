@@ -1,13 +1,14 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { BookOpen, Sparkles, Car, Route, Lightbulb, ArrowRight, Calendar, Clock } from 'lucide-react';
+import { BookOpen, Sparkles, Car, Route, Lightbulb, ArrowRight, Calendar, Clock, ShieldCheck } from 'lucide-react';
 import axios from 'axios';
 import SEO from '../components/SEO';
 import PageFaqSection from '../components/PageFaqSection';
 import { assets } from '../assets/assets';
 import { ScrollBlurReveal, BlurRevealItem } from '../components/animations/ScrollBlurReveal';
 import { BlogEditorialPattern, RoadTripCtaPattern } from '../components/ContextualBgPatterns';
+import { allBlogsData } from '../data/blogsData';
 
 const MotionMain = motion.main;
 const MotionDiv = motion.div;
@@ -16,109 +17,15 @@ const categoryIconMap = {
   'Road Trips': Car,
   'Travel Tips': Lightbulb,
   'Booking Guide': BookOpen,
+  'Fleet & Luxury': Sparkles,
+  'Company News': ShieldCheck,
 };
 
-const articles = [
-  {
-    id: 'outstation-road-trip-guide',
-    title: 'How to Choose the Perfect Outstation Cab for Family Road Trips',
-    category: 'Road Trips',
-    date: 'Aug 18, 2024',
-    author: 'GoRido Travel Desk',
-    readTime: '5 min read',
-    image: assets.blog_family_roadtrip,
-    summary: 'From budget tips to vehicle types, discover how to select the ideal SUV or sedan for a safe, comfortable, and memorable highway journey.',
-    content: `Planning a family road trip requires careful consideration of vehicle capacity, passenger comfort, and highway performance. When travelling with 4 or more family members, luggage space quickly becomes a priority.
-    
-    1. **Sedan vs. SUV vs. MPV:** For couples or families of 3, a compact sedan like the Swift Dzire or Honda City provides excellent fuel economy and comfort. However, for 4 or more passengers with multiple large suitcases, an SUV like the Toyota Innova Crysta or Hyundai Creta ensures everyone has ample legroom and dedicated AC vents.
-    
-    2. **Understanding Pricing Inclusions:** With GoRido, outstation round-trip bookings include 300 km per day and driver allowances. Make sure you calculate intermediate sightseeing distances when planning your itinerary.
-    
-    3. **Highway Safety:** GoRido vehicles undergo stringent mechanical audits and tire tread depth checks before every highway assignment, ensuring you enjoy a safe and memorable journey.`
-  },
-  {
-    id: 'outstation-roundtrip-pricing-explained',
-    title: 'How GoRido Outstation Round-Trip Pricing Works',
-    category: 'Booking Guide',
-    date: 'Aug 12, 2024',
-    author: 'GoRido Travel Desk',
-    readTime: '6 min read',
-    image: assets.blog_oneway_intercity,
-    summary: 'Outstation bookings on GoRido are always round trips. Here is how the per-km rate, kilometres and driver allowance add up.',
-    content: `GoRido outstation bookings are always round-trip — the vehicle and driver stay with you and return to the origin city. This keeps pricing simple and avoids the dead-mileage disputes that come with one-way bookings.
-
-    The fare covers the full round trip, there and back, at the per-km rate of your car with a minimum of 300 km a day. How kilometres are counted is explained in our Terms & Conditions.
-
-    **What's in your fare:**
-    - A transparent per-km rate shown before you book.
-    - Driver allowance shown separately in your breakup.
-    - Doorstep pickup from your exact address.
-    - The full breakup — base fare, per-km charges, driver allowance — shown before you pay.`
-  },
-  {
-    id: 'airport-transfer-tips',
-    title: 'Booking an Airport Cab: What to Know',
-    category: 'Travel Tips',
-    date: 'Aug 06, 2024',
-    author: 'Aviation Logistics',
-    readTime: '6 min read',
-    image: assets.blog_airport_transfer,
-    summary: 'Everything you need to know about flight scheduling, pickup timing, luggage assistance, and choosing the right cab for a stress-free airport transfer.',
-    content: `Airport transit can be stressful, especially during peak commute hours or late-night arrivals. Booking an airport transfer with GoRido means your driver is assigned in advance.
-    
-    **How Flight Tracking Works:**
-    When you provide your flight number during booking, our dispatch software monitors live radar flight statuses. If your incoming flight is delayed, your driver automatically adjusts their arrival time, with 15 minutes of complimentary terminal wait time included after touchdown.
-    
-    **Tips for Stress-Free Airport Transit:**
-    - Always schedule your pickup at least 3 hours before international departures.
-    - Select an SUV if traveling with more than 2 oversized bags or sports equipment.`
-  },
-  {
-    id: 'city-hourly-rental-secrets',
-    title: 'Maximizing Efficiency with Hourly City Driver Rentals',
-    category: 'Travel Tips',
-    date: 'Jul 29, 2024',
-    author: 'GoRido City Desk',
-    readTime: '4 min read',
-    image: assets.blog_chauffeur_city,
-    summary: 'Why booking an 8hr/80km dedicated driver cab is superior to calling multiple on-demand rides for multi-stop days.',
-    content: `When you have back-to-back client meetings, wedding shopping, or doctor appointments across town, summoning individual rides after every stop creates unnecessary friction and surge pricing.
-    
-    An hourly package (up to 8 hrs / 80 km, up to 12 hrs / 120 km or full day / 300 km) gives you a car and driver for the day. Leave your shopping bags or files securely in the car while you attend to your engagements.`
-  },
-  {
-    id: 'dynamic-pricing-explained',
-    title: 'Demystifying Dynamic Pricing: How GoRido Keeps Fares Transparent',
-    category: 'Booking Guide',
-    date: 'Jul 21, 2024',
-    author: 'GoRido Tech Team',
-    readTime: '5 min read',
-    image: assets.blog_pricing_tech,
-    summary: 'Take a peek under the hood of our pricing engine to see how base fares, extra km rates, and GST taxes are calculated with precision.',
-    content: `Transparency is at the heart of GoRido. Our dynamic pricing engine evaluates distance, package duration, vehicle category, and night allowances using deterministic formulas without arbitrary price spikes.
-    
-    Every receipt provides an itemized tax breakdown, allowing corporate clients to claim input GST credits effortlessly.`
-  },
-  {
-    id: 'top-weekend-getaways',
-    title: 'Top Scenic Weekend Road Trips You Can Take by Car This Season',
-    category: 'Road Trips',
-    date: 'Jul 14, 2024',
-    author: 'Travel & Explore',
-    readTime: '7 min read',
-    image: assets.blog_scenic_getaway,
-    summary: 'Discover hand-picked weekend scenic routes, highway food stops, and serene destination retreats best explored by private cab.',
-    content: `Nothing beats the feeling of the open road on a long weekend. Relax in the plush back seat of an executive sedan or spacious SUV while our seasoned driver navigates mountain bends and highway expressways.
-    
-    Pack your playlist, unwind, and let GoRido take care of the driving.`
-  }
-];
-
-const categories = ['All Articles', 'Road Trips', 'Travel Tips', 'Booking Guide'];
+const categories = ['All Articles', 'Road Trips', 'Travel Tips', 'Booking Guide', 'Fleet & Luxury', 'Company News'];
 const articlesPerPage = 6;
 
 const Blog = () => {
-  const [blogList, setBlogList] = useState(articles);
+  const [blogList, setBlogList] = useState(allBlogsData);
   const [selectedCategory, setSelectedCategory] = useState('All Articles');
   const [currentPage, setCurrentPage] = useState(1);
   // Each post has its own URL (/blog/:slug) so it can be shared and indexed
@@ -137,15 +44,20 @@ const Blog = () => {
             id: b.slug || b._id,
             title: b.title,
             category: b.category,
-            date: new Date(b.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' }),
+            date: b.createdAt
+              ? new Date(b.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
+              : b.date || 'Recently Updated',
             author: b.author || 'GoRido Travel Desk',
             readTime: b.readTime || '5 min read',
             image: b.image || assets.blog_family_roadtrip,
             summary: b.summary,
             content: b.content
           }));
-          // Put newest dynamic blogs at the top, followed by default guide articles
-          setBlogList([...formatted, ...articles]);
+          // Merge API blogs with static blogs by slug/id so API edits & new admin blogs are respected
+          const apiMap = new Map(formatted.map((b) => [b.id, b]));
+          const merged = allBlogsData.map((sb) => apiMap.get(sb.id) || sb);
+          const dynamicOnly = formatted.filter((fb) => !allBlogsData.some((sb) => sb.id === fb.id));
+          setBlogList([...dynamicOnly, ...merged]);
         }
       } catch (err) {
         console.error('Error fetching dynamic blogs:', err);
@@ -173,30 +85,34 @@ const Blog = () => {
     setCurrentPage(1);
   };
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "GoRido Premium Cabs Travel Blog",
-    "description": "Guides, outstation road trip advice, and dynamic pricing insights from GoRido."
-  };
+  const canonicalUrl = selectedArticle ? `https://gorido.in/blog/${selectedArticle.id}` : 'https://gorido.in/blog';
+  const pageTitle = selectedArticle
+    ? `${selectedArticle.title} | GoRido Travel Guide`
+    : 'Travel Blog & Cab Booking Guides | GoRido';
+  const pageDescription = selectedArticle
+    ? selectedArticle.summary
+    : 'Explore road trip itineraries, expressway travel tips, fleet comparisons, and transparent cab booking guides across India.';
 
   return (
-    <MotionMain initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }} className="relative overflow-hidden bg-[#F3F6FF] pb-20">
+    <MotionMain
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className="bg-white min-h-screen text-slate-900"
+    >
       <SEO
-        title={selectedArticle ? `${selectedArticle.title} | GoRido Blog` : 'Travel Guides, Road Trip Tips & Cab Fare Guides'}
-        description={
-          selectedArticle?.summary ||
-          'Read the latest articles on outstation travel, round-trip pricing explained, airport transfer tips and how cab fares are calculated.'
-        }
-        schema={schema}
+        title={pageTitle}
+        description={pageDescription}
+        canonical={canonicalUrl}
+        ogImage={selectedArticle ? selectedArticle.image : 'https://gorido.in/gorido-logo.png'}
+        ogType={selectedArticle ? 'article' : 'website'}
       />
 
-      {/* Header Banner - Clean Light Theme */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 text-slate-900 py-16 md:py-24 text-center border-b border-borderColor/60">
+      {/* Hero Header */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-white to-white py-16 sm:py-20 text-center px-4">
         <BlogEditorialPattern />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 blur-3xl rounded-full pointer-events-none" />
-
-        <ScrollBlurReveal className="relative px-6 max-w-4xl mx-auto">
+        <ScrollBlurReveal className="relative max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-primary text-xs font-bold uppercase tracking-wider">
             <BookOpen size={14} className="text-amber-500" />
             GoRido Travel Insights
@@ -258,33 +174,33 @@ const Blog = () => {
                     loading="lazy"
                   />
                   <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-[#1D61F2] text-[11px] font-bold px-3 py-1.5 rounded-full shadow-sm">
-                    <CategoryIcon size={11} className="shrink-0" />
+                    <CategoryIcon size={12} className="text-[#1D61F2]" />
                     {article.category}
                   </span>
                 </div>
 
-                {/* Body */}
+                {/* Content */}
                 <div className="flex flex-col flex-1 p-5 sm:p-6">
-                  {/* Date & Read time */}
-                  <div className="flex items-center gap-3 text-[11px] text-slate-400 font-medium mb-3">
-                    <span className="flex items-center gap-1.5">
-                      <Calendar size={11} className="shrink-0" />
+                  {/* Metadata */}
+                  <div className="flex items-center gap-3 text-[11px] font-medium text-slate-400">
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar size={11} className="text-slate-400" />
                       {article.date}
                     </span>
-                    <span className="text-slate-300">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <Clock size={11} className="shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-slate-300" />
+                    <span className="inline-flex items-center gap-1">
+                      <Clock size={11} className="text-slate-400" />
                       {article.readTime}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-[15px] sm:text-base font-bold text-slate-900 group-hover:text-[#1D61F2] transition-colors duration-200 leading-snug line-clamp-2">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#1D61F2] transition-colors duration-200 mt-2.5 line-clamp-2 leading-snug">
                     {article.title}
                   </h3>
 
                   {/* Summary */}
-                  <p className="text-xs sm:text-[13px] text-slate-500 mt-2.5 leading-relaxed line-clamp-3 flex-1">
+                  <p className="text-xs sm:text-sm text-slate-500 mt-2 line-clamp-3 leading-relaxed flex-1">
                     {article.summary}
                   </p>
 
@@ -358,23 +274,23 @@ const Blog = () => {
               <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Planning Your Next <span className="text-[#1D61F2]">Road Trip?</span>
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                Book a cab with a verified driver and see the full fare breakup before you pay.
+              <p className="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                Book a clean commercial cab with a certified highway driver. Fixed transparent per-km tariffs, zero surge multipliers, and 24x7 route support.
               </p>
             </div>
-            <div className="relative flex flex-col sm:flex-row items-center gap-3 shrink-0">
+            <div className="relative flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <Link
                 to="/booking?serviceType=outstation_roundtrip"
-                className="w-full sm:w-auto px-7 py-3.5 bg-primary hover:bg-primary-dull text-white text-xs sm:text-sm font-bold rounded-xl transition shadow-lg shadow-primary/25 inline-flex items-center justify-center gap-2"
+                className="px-6 py-3 bg-[#1D61F2] hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/20 transition flex items-center justify-center gap-2 group text-center"
               >
                 <span>Book Outstation Cab</span>
-                <ArrowRight size={15} />
+                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
-                to="/cars"
-                className="w-full sm:w-auto px-6 py-3.5 bg-white border border-slate-200 hover:border-primary text-slate-700 hover:text-primary text-xs sm:text-sm font-bold rounded-xl transition shadow-xs inline-flex items-center justify-center"
+                to="/services"
+                className="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-xl border border-slate-200 transition text-center"
               >
-                Explore Fleet
+                Explore Services
               </Link>
             </div>
           </div>
@@ -446,7 +362,7 @@ const Blog = () => {
               </div>
 
               <div className="aspect-[16/9] w-full rounded-2xl overflow-hidden mt-6 bg-light">
-                <img src={selectedArticle.image} alt="" className="w-full h-full object-cover" />
+                <img src={selectedArticle.image} alt={selectedArticle.title} className="w-full h-full object-cover" />
               </div>
 
               <div className="mt-6 text-gray-700 text-sm sm:text-base leading-relaxed whitespace-pre-line space-y-4">

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { ALL_ROUTES, ROUTE_CITIES_BY_STATE, cityPagePath } from '../src/data/routeCatalog.js';
 import { AIRPORTS, airportPath } from '../src/data/airportPages.js';
 import { CITY_SERVICE_SLUGS, cityServicePath } from '../src/data/cityServices.js';
+import { allBlogsData } from '../src/data/blogsData.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pub = path.join(here, '..', 'public');
@@ -37,10 +38,8 @@ fs.writeFileSync(path.join(pub, 'sitemap-city-services.xml'), urlset(cityService
 const airports = AIRPORTS.map((a) => url(airportPath(a.code), '0.8'));
 fs.writeFileSync(path.join(pub, 'sitemap-airports.xml'), urlset(airports));
 
-// Blogs: the built-in articles in Blog.jsx (posts added from the admin panel live in the database)
-const blogSource = fs.readFileSync(path.join(here, '..', 'src', 'pages', 'Blog.jsx'), 'utf8');
-const articleIds = [...blogSource.matchAll(/^\s{4}id: '([a-z0-9-]+)'/gm)].map((m) => m[1]);
-const blogs = [url('/blog', '0.7'), ...articleIds.map((id) => url(`/blog/${id}`, '0.6', 'monthly'))];
+// Blogs: all published blogs from authoritative blogsData
+const blogs = [url('/blog', '0.7'), ...allBlogsData.map((b) => url(`/blog/${b.id}`, '0.6', 'monthly'))];
 fs.writeFileSync(path.join(pub, 'sitemap-blogs.xml'), urlset(blogs));
 
 // Index
