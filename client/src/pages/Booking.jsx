@@ -213,6 +213,32 @@ const Booking = () => {
  const [hourlyAddress, setHourlyAddress] = useState(''); // exact address for hourly
  const hourlyAddressInputRef = useRef(null);
 
+ // Synchronize state when URL search parameters change
+ useEffect(() => {
+   const pickup = searchParams.get('pickupLocation') || searchParams.get('from');
+   if (pickup) {
+     setFromCity(pickup);
+     setHourlyCity(pickup);
+   }
+   const drop = searchParams.get('dropLocation') || searchParams.get('to');
+   if (drop) {
+     setToCity(drop);
+   }
+   const incomingService = searchParams.get('serviceType');
+   if (incomingService) {
+     const resolved = (incomingService === 'outstation_oneway' || incomingService === 'outstation_roundtrip')
+       ? 'outstation_roundtrip'
+       : incomingService;
+     setServiceType(resolved);
+   }
+   const pDate = searchParams.get('pickupDate') || searchParams.get('date');
+   if (pDate) setPickupDate(pDate);
+   const rDate = searchParams.get('returnDate');
+   if (rDate) setReturnDate(rDate);
+   const pTime = searchParams.get('pickupTime');
+   if (pTime) setPickupTime(pTime);
+ }, [searchParams]);
+
   // Step 2 Quick Edit Address & Passenger Form Google Maps input refs
   const step2FromCityRef = useRef(null);
   const step2ToCityRef = useRef(null);
@@ -1123,8 +1149,8 @@ const Booking = () => {
         if (draft.selectedCar) {
           setSelectedCar(draft.selectedCar);
           if (draft.bookingMode) setBookingMode(draft.bookingMode);
-          if (draft.fromCity && !searchParams.get('from')) setFromCity(draft.fromCity);
-          if (draft.toCity && !searchParams.get('to')) setToCity(draft.toCity);
+          if (draft.fromCity && !searchParams.get('from') && !searchParams.get('pickupLocation')) setFromCity(draft.fromCity);
+          if (draft.toCity && !searchParams.get('to') && !searchParams.get('dropLocation')) setToCity(draft.toCity);
           if (draft.pickupAddress) setPickupAddress(draft.pickupAddress);
           if (draft.cityAddress) setCityAddress(draft.cityAddress);
           if (draft.hourlyCity) setHourlyCity(draft.hourlyCity);

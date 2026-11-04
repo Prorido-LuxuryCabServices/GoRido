@@ -100,7 +100,8 @@ const Hero = () => {
  // Pause background video when scrolled offscreen to conserve GPU and eliminate scroll lag
  useEffect(() => {
    const video = heroVideoRef.current;
-   if (!video || !('IntersectionObserver' in window)) return;
+   const heroEl = document.getElementById('hero');
+   if (!video || !heroEl || !('IntersectionObserver' in window)) return;
 
    const observer = new IntersectionObserver(
      ([entry]) => {
@@ -110,10 +111,10 @@ const Hero = () => {
          video.pause();
        }
      },
-     { threshold: 0.1 }
+     { threshold: 0 }
    );
 
-   observer.observe(video);
+   observer.observe(heroEl);
    return () => observer.disconnect();
  }, [loadDesktopVideo]);
 
@@ -157,7 +158,7 @@ const Hero = () => {
          autoPickupRef.current = new window.google.maps.places.Autocomplete(pickupInputRef.current, options);
          autoPickupRef.current.addListener('place_changed', () => {
            const place = autoPickupRef.current?.getPlace();
-           const placeName = place?.name || place?.formatted_address || pickupInputRef.current?.value || '';
+           const placeName = place?.formatted_address || place?.name || pickupInputRef.current?.value || '';
            if (placeName) setPickupLocation(placeName);
          });
        }
@@ -170,7 +171,7 @@ const Hero = () => {
          autoDropRef.current = new window.google.maps.places.Autocomplete(dropInputRef.current, options);
          autoDropRef.current.addListener('place_changed', () => {
            const place = autoDropRef.current?.getPlace();
-           const placeName = place?.name || place?.formatted_address || dropInputRef.current?.value || '';
+           const placeName = place?.formatted_address || place?.name || dropInputRef.current?.value || '';
            if (placeName) setDropLocation(placeName);
          });
        }
@@ -183,7 +184,7 @@ const Hero = () => {
          autoAirportRef.current = new window.google.maps.places.Autocomplete(airportInputRef.current, options);
          autoAirportRef.current.addListener('place_changed', () => {
            const place = autoAirportRef.current?.getPlace();
-           const placeName = place?.name || place?.formatted_address || airportInputRef.current?.value || '';
+           const placeName = place?.formatted_address || place?.name || airportInputRef.current?.value || '';
            if (placeName) setAirportAddress(placeName);
          });
        }
@@ -325,6 +326,8 @@ const Hero = () => {
 
  const query = new URLSearchParams({
  serviceType: activeTab,
+ from: finalPickup,
+ to: finalDrop,
  pickupLocation: finalPickup,
  dropLocation: finalDrop,
  airport: activeTab === 'airport_transfer' ? selectedAirport : '',
@@ -364,11 +367,11 @@ const Hero = () => {
        loop
        muted
        playsInline
-       preload="none"
+       preload="auto"
        poster={assets.hero_car_banner}
        className="hidden lg:block w-full h-full object-cover object-center lg:object-right-center opacity-80 lg:opacity-95 will-change-transform"
      >
-       <source src="https://res.cloudinary.com/cke76pe7/video/upload/q_auto,f_auto/v1789305191/gorido/videos/hero_background.mp4" type="video/mp4" />
+       <source src="https://res.cloudinary.com/cke76pe7/video/upload/w_1280,c_limit,q_auto:eco,f_auto,vc_auto/v1789305191/gorido/videos/hero_background.mp4" type="video/mp4" />
      </video>
    )}
    <img
@@ -568,6 +571,7 @@ const Hero = () => {
  value={airportAddress}
  onChange={(e) => setAirportAddress(e.target.value)}
  onInput={(e) => setAirportAddress(e.target.value)}
+ onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }}
  placeholder="Search address, hotel, or locality..."
  autoComplete="off"
  autoCorrect="off"
@@ -645,6 +649,7 @@ const Hero = () => {
  value={pickupLocation}
  onChange={(e) => setPickupLocation(e.target.value)}
  onInput={(e) => setPickupLocation(e.target.value)}
+ onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }}
  placeholder="Type pickup city or area (e.g. Delhi, Gurgaon)..."
  autoComplete="off"
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400"
@@ -701,6 +706,7 @@ const Hero = () => {
  value={dropLocation}
  onChange={(e) => setDropLocation(e.target.value)}
  onInput={(e) => setDropLocation(e.target.value)}
+ onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }}
  placeholder="Type destination city (e.g. Jaipur, Agra)..."
  autoComplete="off"
  className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400"
