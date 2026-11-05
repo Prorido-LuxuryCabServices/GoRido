@@ -53,9 +53,18 @@ const Blog = () => {
             summary: b.summary,
             content: b.content
           }));
-          // Merge API blogs with static blogs by slug/id so API edits & new admin blogs are respected
+          // Merge API blogs with static blogs by slug/id so API edits & new admin blogs are respected,
+          // while preserving the curated, verified unique image from allBlogsData
           const apiMap = new Map(formatted.map((b) => [b.id, b]));
-          const merged = allBlogsData.map((sb) => apiMap.get(sb.id) || sb);
+          const merged = allBlogsData.map((sb) => {
+            const apiBlog = apiMap.get(sb.id);
+            if (!apiBlog) return sb;
+            return {
+              ...sb,
+              ...apiBlog,
+              image: sb.image // Always prioritize curated, verified unique image from blogsData
+            };
+          });
           const dynamicOnly = formatted.filter((fb) => !allBlogsData.some((sb) => sb.id === fb.id));
           setBlogList([...dynamicOnly, ...merged]);
         }

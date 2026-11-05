@@ -63,7 +63,7 @@ export const initial32Blogs = [
     "content": "The 118 km access-controlled Bengaluru-Mysuru Expressway (NH-275) has halved transit times between Karnataka's two premier cultural and commercial hubs. Starting from Kengeri in South Bangalore, pass Bidadi, Ramanagara (famous for Sholay hillocks), Channapatna toy village, and Maddur for authentic regional cuisine before reaching the royal city of Mysuru. A round-trip cab gives you seamless flexibility to visit Chamundi Hills and Brindavan Gardens on your own schedule.",
     "author": "GoRido South Team",
     "readTime": "5 min read",
-    "image": "https://images.unsplash.com/photo-1600100397608-f010f445b98e?q=80&w=1200",
+    "image": "https://gorido.in/images/blogs/bengaluru-mysore-expressway.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
@@ -171,7 +171,7 @@ export const initial32Blogs = [
     "content": "With Maharishi Valmiki International Airport (AYJ) operational and the Lucknow-Ayodhya highway expanded, over 100,000 devotees visit daily. Book a day-return cab with GoRido for doorstep darshan access, Hanuman Garhi visits, and evening Saryu Aarti attendance without the stress of navigating local parking restrictions.",
     "author": "GoRido Pilgrim Desk",
     "readTime": "6 min read",
-    "image": "https://i.pinimg.com/originals/ce/59/20/ce5920998cb6563ab5028ff3402749c9.jpg",
+    "image": "https://gorido.in/images/blogs/ayodhya-ram-mandir.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
@@ -422,7 +422,7 @@ export const initial32Blogs = [
     "content": "The 260 km road trip between Ahmedabad and Udaipur is one of Western India's smoothest interstate highways. Passing through the Aravalli hills, you cross from Gujarat into Rajasthan in approximately 4.5 hours, arriving directly on the banks of Lake Pichola.",
     "author": "GoRido Gujarat Desk",
     "readTime": "5 min read",
-    "image": "https://i.pinimg.com/originals/59/35/64/59356422a50883ea170c1d923e6d0b6d.jpg",
+    "image": "https://gorido.in/images/blogs/ahmedabad-udaipur-lake-pichola.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
@@ -584,7 +584,7 @@ export const initial32Blogs = [
     "content": "The Delhi-Meerut Expressway and expanded NH-334 have reduced Delhi to Rishikesh drive times from 7 hours to just under 4.5 hours. Starting from Delhi NCR early at 5:00 AM bypasses urban choke points. Stop at Cheetal Grand near Khatauli for legendary hot parathas and coffee. Arrive in Haridwar by lunchtime to attend the sacred evening Ganga Aarti at Har Ki Pauri before ascending to Rishikesh for riverside yoga, cafe hopping in Tapovan, and white-water river rafting in Shivpuri.",
     "author": "GoRido Pilgrim Desk",
     "readTime": "6 min read",
-    "image": "https://i.pinimg.com/originals/8e/c1/ba/8ec1ba1c4f995f7d333caa92431908b2.jpg",
+    "image": "https://gorido.in/images/blogs/delhi-rishikesh-ganga.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
@@ -640,7 +640,7 @@ export const initial32Blogs = [
     "content": "Covering over 800 km across the heart of Rajasthan, this circuit showcases the true splendor of the Thar Desert. From Jaipur's Amer Fort, take the smooth 4-lane expressway to Jodhpur to explore Mehrangarh Fort towering above blue-painted alleyways. Continue through Osian and Pokhran into Jaisalmer, where the living Golden Fort rises out of yellow sandstone. Complete the journey with sunset camel safaris at Sam Sand Dunes and authentic Rajasthani Dal Baati Churma highway dhabas.",
     "author": "GoRido Rajasthan Desk",
     "readTime": "8 min read",
-    "image": "https://i.pinimg.com/originals/e1/8f/8a/e18f8ae17e7be5a94a71c28e07d88927.jpg",
+    "image": "https://gorido.in/images/blogs/rajasthan-desert-circuit.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
@@ -678,7 +678,7 @@ export const initial32Blogs = [
     "content": "Leave the tech buzz of Bengaluru behind and cruise along the expressway past Mysuru towards the aromatic coffee plantations of Madikeri and Kushalnagar. Visit the Namdroling Monastery (Golden Temple) in Bylakuppe, walk through cardamom trails, and enjoy traditional Kodava Pandi curry. A GoRido SUV handles the winding Western Ghats hairpins with ease, delivering you safely to secluded estate homestays.",
     "author": "GoRido South Desk",
     "readTime": "6 min read",
-    "image": "https://i.pinimg.com/originals/a7/8f/42/a78f4249fd100c4c264ab4eeddb64d9e.jpg",
+    "image": "https://gorido.in/images/blogs/bengaluru-coorg-plantations.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
@@ -715,7 +715,7 @@ export const initial32Blogs = [
     "content": "Just 83 km from Mumbai, Lonavala and Khandala provide the quickest Sahyadri hill recharge for Mumbaikars. Cruise up the expressway past the Khandala viaduct and halt at iconic Maganlal Chikki stores. Explore ancient Buddhist Karla and Bhaja Caves, view cascading monsoon waterfalls at Tiger's Point, and return comfortably in the same cab the same evening or after a luxury resort stay.",
     "author": "GoRido Maharashtra Team",
     "readTime": "4 min read",
-    "image": "https://i.pinimg.com/originals/52/ec/e2/52ece2584b519ebb69262c5735531f23.jpg",
+    "image": "https://gorido.in/images/blogs/mumbai-lonavala-khandala.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
@@ -808,7 +808,7 @@ export const initial32Blogs = [
     "content": "The 340 km Purvanchal Expressway has connected Lucknow and Eastern Uttar Pradesh with world-class 6-lane asphalt. Arrive in Kashi in under 5 hours by cab. Walk through the expanded Kashi Vishwanath Corridor, take a dawn wooden boat ride across Assi and Dashashwamedh Ghats, and sample piping hot Banarasi kachoris and Malaiyyo in Godowlia.",
     "author": "GoRido Pilgrim Desk",
     "readTime": "6 min read",
-    "image": "https://i.pinimg.com/originals/c1/ab/79/c1ab79f275f857048c38cc591f6f1fd3.jpg",
+    "image": "https://gorido.in/images/blogs/lucknow-varanasi-ganga-ghats.jpg",
     "isPublished": true,
     "status": "published",
     "tags": [
