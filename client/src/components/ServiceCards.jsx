@@ -142,7 +142,7 @@ const ServiceCards = () => {
         </ScrollBlurReveal>
 
         {/* Phones: swipe sideways. Larger screens: grid. */}
-        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible">
+        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible no-scrollbar">
           {servicePageList.map((service, idx) => (
             <ServiceCard key={service.id} service={service} index={idx} />
           ))}

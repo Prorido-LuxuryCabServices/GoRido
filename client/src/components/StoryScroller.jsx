@@ -728,7 +728,7 @@ function IntroCard({ p, onBegin }) {
         id="customer-story-title"
         className="mt-4 max-w-4xl text-[40px] font-extrabold leading-[1.02] tracking-tight text-white [text-shadow:0_2px_30px_rgba(11,19,43,0.5)] md:text-[64px] lg:text-[80px]"
       >
-        There And Back, <span className="whitespace-nowrap text-[#6FA0FF]">Worry-Free.</span>
+        There And Back, <span className="sm:whitespace-nowrap text-[#6FA0FF]">Worry-Free.</span>
       </h2>
       <p className="mt-4 max-w-xl text-sm text-white/75 md:text-base">
         One family's day trip from Delhi to Agra and back, with a GoRido cab and driver. Scroll and ride along.

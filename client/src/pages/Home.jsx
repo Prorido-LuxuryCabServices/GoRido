@@ -343,7 +343,7 @@ const Home = () => {
  </div>
 
  {/* Tariff Card */}
- <div className="bg-white rounded-[32px] p-6 sm:p-8 border border-slate-100 shadow-[0_20px_50px_-15px_rgba(29,97,242,0.1)] relative z-10">
+ <div className="bg-white rounded-[24px] sm:rounded-[32px] p-4 sm:p-8 border border-slate-100 shadow-[0_20px_50px_-15px_rgba(29,97,242,0.1)] relative z-10">
  {/* Card Header */}
  <div className="flex items-center justify-between gap-4 mb-6">
  <div>
@@ -359,23 +359,68 @@ const Home = () => {
  </span>
  </div>
 
- {/* Table Column Header */}
- <div className="grid grid-cols-12 px-3 sm:px-4 py-3 rounded-2xl bg-slate-50/90 text-xs font-bold text-slate-500 tracking-wide mb-2">
- <span className="col-span-5">Vehicle Category</span>
- <span className="col-span-3 text-center">Per KM Rate</span>
- <span className="col-span-2 text-center">Day DA</span>
- <span className="col-span-2 text-right">Night DA</span>
- </div>
+          {/* Mobile View (< sm): Clean, readable vehicle rate cards */}
+          <div className="sm:hidden space-y-3">
+            {tariffData.map((item, idx) => (
+              <div key={idx} className="p-3 bg-slate-50/80 border border-slate-100 rounded-2xl flex flex-col gap-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-14 h-10 flex items-center justify-center shrink-0">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        width="70"
+                        height="38"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-xs leading-snug">{item.name}</h4>
+                      <p className="text-[10px] text-slate-400 font-medium">{item.models}</p>
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <span className="text-[#1D61F2] font-black text-sm tracking-tight">
+                      {currency}{item.rate}
+                    </span>
+                    <span className="text-[10px] font-semibold text-slate-500 block">/ km</span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/60 text-xs">
+                  <div className="bg-white px-2.5 py-1.5 rounded-xl border border-slate-100 flex items-center justify-between">
+                    <span className="text-slate-500 text-[10px]">Day DA</span>
+                    <span className="font-bold text-slate-800 text-xs">{currency}{item.dayAllowance}</span>
+                  </div>
+                  <div className="bg-white px-2.5 py-1.5 rounded-xl border border-slate-100 flex items-center justify-between">
+                    <span className="text-slate-500 text-[10px]">Night DA</span>
+                    <span className="font-bold text-indigo-600 text-xs">{currency}{item.nightAllowance}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
 
- {/* Vehicle Rows */}
- <div className="divide-y divide-slate-100 ">
- {tariffData.map((item, idx) => (
- <div
- key={idx}
- className="grid grid-cols-12 items-center px-2 sm:px-4 py-3 sm:py-3.5 hover:bg-blue-50/30 rounded-2xl transition-all"
- >
- {/* Vehicle Category with Thumbnail */}
- <div className="col-span-5 flex items-center gap-2.5 sm:gap-3">
+          {/* Desktop View (>= sm): 12-Column Grid Table */}
+          <div className="hidden sm:block">
+            {/* Table Column Header */}
+            <div className="grid grid-cols-12 px-3 sm:px-4 py-3 rounded-2xl bg-slate-50/90 text-xs font-bold text-slate-500 tracking-wide mb-2">
+              <span className="col-span-5">Vehicle Category</span>
+              <span className="col-span-3 text-center">Per KM Rate</span>
+              <span className="col-span-2 text-center">Day DA</span>
+              <span className="col-span-2 text-right">Night DA</span>
+            </div>
+
+            {/* Vehicle Rows */}
+            <div className="divide-y divide-slate-100">
+              {tariffData.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="grid grid-cols-12 items-center px-2 sm:px-4 py-3 sm:py-3.5 hover:bg-blue-50/30 rounded-2xl transition-all"
+                >
+                  {/* Vehicle Category with Thumbnail */}
+                  <div className="col-span-5 flex items-center gap-2.5 sm:gap-3">
                     <div className="w-14 sm:w-20 h-10 sm:h-11 flex items-center justify-center shrink-0">
                       <img
                         src={item.image}
@@ -387,41 +432,42 @@ const Home = () => {
                         className="w-full h-full object-contain hover:scale-105 transition-transform"
                       />
                     </div>
- <div>
- <h4 className="font-bold text-slate-900 text-xs sm:text-sm leading-snug">{item.name}</h4>
- <p className="text-[10px] sm:text-xs text-slate-400 font-medium">{item.models}</p>
- </div>
- </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm leading-snug">{item.name}</h4>
+                      <p className="text-[10px] sm:text-xs text-slate-400 font-medium">{item.models}</p>
+                    </div>
+                  </div>
 
- {/* Per KM Rate */}
- <div className="col-span-3 text-center">
- <span className="text-[#1D61F2] font-black text-xs sm:text-base tracking-tight">
- {currency}{item.rate} <span className="text-[10px] sm:text-xs font-semibold text-slate-400 ">/ km</span>
- </span>
- </div>
+                  {/* Per KM Rate */}
+                  <div className="col-span-3 text-center">
+                    <span className="text-[#1D61F2] font-black text-xs sm:text-base tracking-tight">
+                      {currency}{item.rate} <span className="text-[10px] sm:text-xs font-semibold text-slate-400">/ km</span>
+                    </span>
+                  </div>
 
- {/* Day DA */}
- <div className="col-span-2 text-center">
- <span className="text-slate-700 font-bold text-xs sm:text-sm">
- {currency}{item.dayAllowance}
- </span>
- <span className="block text-[10px] font-medium text-slate-400">/ day</span>
- </div>
+                  {/* Day DA */}
+                  <div className="col-span-2 text-center">
+                    <span className="text-slate-700 font-bold text-xs sm:text-sm">
+                      {currency}{item.dayAllowance}
+                    </span>
+                    <span className="block text-[10px] font-medium text-slate-400">/ day</span>
+                  </div>
 
- {/* Night DA */}
- <div className="col-span-2 text-right">
- <span className="text-indigo-600 font-bold text-xs sm:text-sm">
- {currency}{item.nightAllowance}
- </span>
- <span className="block text-[10px] font-medium text-slate-400">/ night</span>
- </div>
- </div>
- ))}
- </div>
+                  {/* Night DA */}
+                  <div className="col-span-2 text-right">
+                    <span className="text-indigo-600 font-bold text-xs sm:text-sm">
+                      {currency}{item.nightAllowance}
+                    </span>
+                    <span className="block text-[10px] font-medium text-slate-400">/ night</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
- {/* Footnote */}
- <p className="text-[11px] sm:text-xs text-slate-400 mt-5 leading-relaxed font-normal">
- * Minimum 300 km/day applies on outstation packages. Night driver allowance applies between 10 PM – 6 AM.
+          {/* Footnote */}
+          <p className="text-[11px] sm:text-xs text-slate-400 mt-5 leading-relaxed font-normal">
+            * Minimum 300 km/day applies on outstation packages. Night driver allowance applies between 10 PM – 6 AM.
  </p>
  </div>
  </ScrollBlurReveal>

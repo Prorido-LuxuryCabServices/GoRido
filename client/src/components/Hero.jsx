@@ -33,9 +33,9 @@ const MotionDiv = motion.div;
 
 
 const tabOptions = [
-  { id: 'outstation_roundtrip', label: 'Outstation (Round Trip)', Icon: RotateCw },
-  { id: 'airport_transfer', label: 'Airport Cabs', Icon: Plane },
-  { id: 'local_hourly', label: 'Hourly Rentals', Icon: Clock },
+  { id: 'outstation_roundtrip', label: 'Outstation (Round Trip)', midLabel: 'Outstation', shortLabel: 'Outstation', Icon: RotateCw },
+  { id: 'airport_transfer', label: 'Airport Cabs', midLabel: 'Airport Cabs', shortLabel: 'Airport Cabs', Icon: Plane },
+  { id: 'local_hourly', label: 'Hourly Rentals', midLabel: 'Hourly Rentals', shortLabel: 'Hourly', Icon: Clock },
 ];
 
 const timeSlots = [
@@ -459,27 +459,29 @@ const Hero = () => {
  >
  <div className="grid grid-cols-1 lg:grid-cols-12">
  {/* Left Tabs (Desktop: vertical, Mobile: horizontal scrollable pills) */}
- <div className="lg:col-span-3 bg-slate-50/80 p-2.5 sm:p-3.5 border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible no-scrollbar rounded-t-2xl sm:rounded-t-3xl lg:rounded-tr-none lg:rounded-l-2xl sm:lg:rounded-l-3xl">
- {tabOptions.map((tab) => {
- const isSelected = activeTab === tab.id;
- const IconComp = tab.Icon;
- return (
- <button
- key={tab.id}
- type="button"
- onClick={() => setActiveTab(tab.id)}
- className={`flex-shrink-0 lg:flex-shrink flex items-center gap-2.5 px-3.5 py-2.5 lg:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap text-left ${
- isSelected
- ? 'bg-[#1D61F2] text-white shadow-sm'
- : 'text-slate-700 hover:text-slate-900 hover:bg-white '
- }`}
- >
- <IconComp className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-slate-500'}`} />
- <span>{tab.label}</span>
- </button>
- );
- })}
- </div>
+          <div className="lg:col-span-3 bg-slate-100/90 lg:bg-slate-50/80 p-1.5 sm:p-2 lg:p-3.5 border-b lg:border-b-0 lg:border-r border-slate-200/80 grid grid-cols-3 lg:flex lg:flex-col gap-1 sm:gap-1.5 rounded-t-2xl sm:rounded-t-3xl lg:rounded-tr-none lg:rounded-l-2xl sm:lg:rounded-l-3xl">
+            {tabOptions.map((tab) => {
+              const isSelected = activeTab === tab.id;
+              const IconComp = tab.Icon;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center justify-center lg:justify-start gap-1 sm:gap-2 lg:gap-2.5 px-2 sm:px-3 lg:px-3.5 py-2 sm:py-2.5 lg:py-3 rounded-xl text-[11px] sm:text-xs lg:text-sm font-bold transition-all cursor-pointer select-none text-center lg:text-left ${
+                    isSelected
+                      ? 'bg-[#1D61F2] text-white shadow-sm'
+                      : 'text-slate-700 hover:text-slate-900 hover:bg-white/80'
+                  }`}
+                >
+                  <IconComp className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isSelected ? "text-white" : "text-slate-500"}`} />
+                  <span className="sm:hidden truncate">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline lg:hidden truncate">{tab.midLabel}</span>
+                  <span className="hidden lg:inline">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
  {/* Right Form Area */}
  <div className="lg:col-span-9 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5">

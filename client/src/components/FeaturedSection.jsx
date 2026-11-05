@@ -28,9 +28,9 @@ const pickFeatured = (cars) => {
 };
 
 const SERVICE_TABS = [
-  { id: 'outstation', label: 'Outstation (Round Trip)', icon: Route },
-  { id: 'city_package', label: 'City Package (Hourly)', icon: Clock },
-  { id: 'airport_transfer', label: 'Airport Transfer', icon: PlaneTakeoff },
+  { id: 'outstation', label: 'Outstation (Round Trip)', shortLabel: 'Outstation', icon: Route },
+  { id: 'city_package', label: 'City Package (Hourly)', shortLabel: 'Hourly', icon: Clock },
+  { id: 'airport_transfer', label: 'Airport Transfer', shortLabel: 'Airport', icon: PlaneTakeoff },
 ];
 
 const FeaturedSection = () => {
@@ -52,7 +52,7 @@ const FeaturedSection = () => {
       </ScrollBlurReveal>
 
       {/* Service Type Switcher Tabs (Outstation, City Package, Airport Transfer) */}
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-2 p-1.5 bg-slate-100/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-xs max-w-xl mx-auto z-10">
+      <div className="mt-6 grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 bg-slate-100/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-xs max-w-xl mx-auto z-10 w-full sm:w-auto">
         {SERVICE_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeService === tab.id;
@@ -61,21 +61,22 @@ const FeaturedSection = () => {
               key={tab.id}
               type="button"
               onClick={() => setActiveService(tab.id)}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer select-none text-center ${
                 isActive 
                   ? 'bg-primary text-white shadow-sm shadow-blue-500/25 scale-[1.02]' 
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
               }`}
             >
               <Icon size={14} className={isActive ? 'text-white' : 'text-slate-500'} />
-              <span>{tab.label}</span>
+              <span className="sm:hidden truncate">{tab.shortLabel}</span>
+              <span className="hidden sm:inline">{tab.label}</span>
             </button>
           );
         })}
       </div>
 
       {/* One car from each tier, cheapest first; swipe sideways on phones */}
-      <div className='mt-8 sm:mt-12 w-full max-w-7xl -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-8 sm:overflow-visible'>
+      <div className='mt-8 sm:mt-12 w-full max-w-7xl -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-8 sm:overflow-visible no-scrollbar'>
         {pickFeatured(cars).map((car, i) => (
           <div key={car._id} className='snap-start shrink-0 w-[85%] sm:w-auto'>
             <CarCard car={car} index={i} activeService={activeService} />

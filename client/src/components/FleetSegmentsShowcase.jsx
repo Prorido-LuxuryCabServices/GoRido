@@ -45,7 +45,7 @@ const FleetSegmentsShowcase = () => {
         </ScrollBlurReveal>
 
         {/* Phones: swipe sideways through the 8 types. Larger screens: grid. */}
-        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible">
+        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible no-scrollbar">
           {displaySegments.map((segment, index) => {
             const IconComp = SEGMENT_ICONS[segment.id] || CarIcon;
             return (
