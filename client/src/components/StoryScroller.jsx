@@ -21,7 +21,6 @@ import {
   useInViewport,
   useScrollAutoplay,
   useMediaQuery,
-  useScramble,
   useTrackProgress,
 } from './story/storyKit';
 import StoryCtas from './story/StoryCtas';
@@ -762,14 +761,16 @@ function IntroCard({ p, onBegin }) {
 const PROMISE = ['THERE AND BACK,', 'CLEAR EVERY RUPEE.'];
 
 function Outro({ active, reduce, onFocus }) {
-  const line1 = useScramble(PROMISE[0], active && !reduce);
-  const line2 = useScramble(PROMISE[1], active && !reduce, 220);
-  const shown = `transition-all duration-700 ease-out ${active ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`;
+  // Snappy 150ms exit so Outro immediately vanishes on reverse scroll without ghosting over scenes;
+  // smooth 500ms entrance when arriving at the promise.
+  const enterClass = 'transition-all duration-500 ease-out translate-y-0 opacity-100';
+  const exitClass = 'transition-all duration-150 ease-in translate-y-3 opacity-0 pointer-events-none';
+  const shown = active ? enterClass : exitClass;
 
   return (
     <div
-      className={`absolute inset-x-0 bottom-[118px] top-16 z-30 flex items-center justify-center px-4 md:bottom-16 md:top-20 ${
-        active ? '' : 'pointer-events-none'
+      className={`absolute inset-x-0 bottom-[118px] top-16 z-30 flex items-center justify-center px-4 md:bottom-16 md:top-20 transition-opacity ${
+        active ? 'opacity-100 pointer-events-auto duration-500' : 'opacity-0 pointer-events-none duration-150'
       }`}
       onFocus={onFocus}
     >
@@ -780,16 +781,15 @@ function Outro({ active, reduce, onFocus }) {
           <span className="h-px w-8 bg-[#4C8DFF]" />
         </p>
         <p className={`${shown} mt-4 font-black uppercase leading-[0.95] tracking-tight text-white text-[clamp(24px,6.6vw,84px)]`}>
-          <span className="sr-only">{PROMISE.join(' ')}</span>
-          <span aria-hidden="true" className="block whitespace-nowrap">
-            {line1}
+          <span className="block whitespace-nowrap">
+            {PROMISE[0]}
           </span>
-          <span aria-hidden="true" className="block whitespace-nowrap text-[#6FA0FF]">
-            {line2}
+          <span className="block whitespace-nowrap text-[#6FA0FF]">
+            {PROMISE[1]}
           </span>
         </p>
 
-        <div className={`${shown} mt-8 md:mt-12`} style={{ transitionDelay: active ? '450ms' : '0ms' }}>
+        <div className={`${shown} mt-8 md:mt-12`} style={{ transitionDelay: active ? '300ms' : '0ms' }}>
           <h3 className="text-xl font-extrabold tracking-tight text-white md:text-3xl">Convinced? Your Driver Is Waiting</h3>
           <StoryCtas bookingTargetId="hero" className="mt-6" />
           <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
@@ -961,7 +961,7 @@ export default function StoryScroller() {
       >
         <div
           ref={stageRef}
-          className="sticky top-[var(--story-top)] h-[calc(100vh-var(--story-top))] overflow-hidden supports-[height:100svh]:h-[calc(100svh-var(--story-top))]"
+          className="sticky top-[var(--story-top)] h-[calc(100vh-var(--story-top))] overflow-hidden supports-[height:100svh]:h-[calc(100svh-var(--story-top))] [contain:paint]"
         >
           <div className="absolute inset-0 overflow-hidden bg-[#0B132B] will-change-transform transform-gpu">
             {/* Scenes */}
