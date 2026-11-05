@@ -56,7 +56,7 @@ Whether commuting for business meetings in Pune's IT corridor or heading home fo
     date: "Aug 18, 2024",
     author: "GoRido South Team",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1600100397608-f010f445b98e?q=80&w=1200",
+    image: "/images/blogs/bengaluru-mysore-expressway.jpg",
     summary: "Experience the 90-minute commute on the 10-lane Bengaluru-Mysuru Expressway. Best Maddur vada stops, Mysore Palace visiting tips, and cab booking fares.",
     content: `The 118 km access-controlled Bengaluru-Mysuru Expressway (NH-275) has halved transit times between Karnataka's two premier cultural and commercial hubs.
 
@@ -146,7 +146,7 @@ Choose the Budigere Cross route during morning peaks to bypass Hebbal junction e
     date: "Aug 06, 2024",
     author: "GoRido Pilgrim Desk",
     readTime: "6 min read",
-    image: "https://i.pinimg.com/originals/ce/59/20/ce5920998cb6563ab5028ff3402749c9.jpg",
+    image: "/images/blogs/ayodhya-ram-mandir.jpg",
     summary: "Complete pilgrim travel itinerary from Lucknow Airport (LKO) or Ayodhya Airport (AYJ) to Shri Ram Janmabhoomi Mandir with VIP parking permits.",
     content: `With Maharishi Valmiki International Airport (AYJ) operational and the Lucknow-Ayodhya highway expanded, over 100,000 devotees visit daily.
 
@@ -354,7 +354,7 @@ Reach Digha or the tranquil drive-in beaches of Mandarmani in under 4 hours in a
     date: "Jul 08, 2024",
     author: "GoRido Gujarat Desk",
     readTime: "5 min read",
-    image: "https://i.pinimg.com/originals/59/35/64/59356422a50883ea170c1d923e6d0b6d.jpg",
+    image: "/images/blogs/ahmedabad-udaipur-lake-pichola.jpg",
     summary: "Drive through Gujarat and Rajasthan border highlands. Shamlaji temple stop, Lake Pichola arrival, and scenic highway views.",
     content: `The 260 km road trip between Ahmedabad and Udaipur is one of Western India's smoothest interstate highways.
 
@@ -486,7 +486,7 @@ GoRido champions fair compensation, clean highway rest partner lounges, and stri
     date: "Oct 28, 2024",
     author: "GoRido Pilgrim Desk",
     readTime: "6 min read",
-    image: "https://i.pinimg.com/originals/8e/c1/ba/8ec1ba1c4f995f7d333caa92431908b2.jpg",
+    image: "/images/blogs/delhi-rishikesh-ganga.jpg",
     summary: "Experience divine Ganga Aarti at Har Ki Pauri and adrenaline river rafting in Rishikesh. Complete 3-day cab itinerary via Delhi-Meerut Expressway.",
     content: `The Delhi-Meerut Expressway and expanded NH-334 have reduced Delhi to Rishikesh drive times from 7 hours to just under 4.5 hours.
 
@@ -531,7 +531,7 @@ Depart Chennai along the Bay of Bengal coastline to Mahabalipuram to explore Kri
     date: "Oct 22, 2024",
     author: "GoRido Rajasthan Desk",
     readTime: "8 min read",
-    image: "https://i.pinimg.com/originals/e1/8f/8a/e18f8ae17e7be5a94a71c28e07d88927.jpg",
+    image: "/images/blogs/rajasthan-desert-circuit.jpg",
     summary: "The definitive 6-day royal circuit across the Pink City, Blue City, and Golden City. Fortresses, desert camps, and highway dining secrets.",
     content: `Covering over 800 km across the heart of Rajasthan, this circuit showcases the true splendor of the Thar Desert.
 
@@ -561,7 +561,7 @@ Drive via Hapur bypass, Moradabad, and Kashipur to reach Ramnagar in approximate
     date: "Oct 18, 2024",
     author: "GoRido South Desk",
     readTime: "6 min read",
-    image: "https://i.pinimg.com/originals/a7/8f/42/a78f4249fd100c4c264ab4eeddb64d9e.jpg",
+    image: "/images/blogs/bengaluru-coorg-plantations.jpg",
     summary: "A sensory road trip from Bengaluru to the Scotland of India. Coffee plantation stays, Bylakuppe Golden Temple, and Raja's Seat sunset viewpoints.",
     content: `Leave the tech buzz of Bengaluru behind and cruise along the expressway past Mysuru towards the aromatic coffee plantations of Madikeri and Kushalnagar.
 
@@ -591,7 +591,7 @@ Rising from the Punjab plains into crisp pine-scented air, pass Kalka, Jabli, an
     date: "Oct 14, 2024",
     author: "GoRido Maharashtra Team",
     readTime: "4 min read",
-    image: "https://i.pinimg.com/originals/52/ec/e2/52ece2584b519ebb69262c5735531f23.jpg",
+    image: "/images/blogs/mumbai-lonavala-khandala.jpg",
     summary: "Quick weekend breaks to Maharashtra's twin hill retreats. Bhushi Dam, Tiger's Leap, Karla Caves, and legendary Maganlal Chikki stops.",
     content: `Just 83 km from Mumbai, Lonavala and Khandala provide the quickest Sahyadri hill recharge for Mumbaikars.
 
@@ -666,7 +666,7 @@ Enjoy quiet, vibration-free travel in modern electric vehicles like BYD Atto 3 a
     date: "Oct 04, 2024",
     author: "GoRido Pilgrim Desk",
     readTime: "6 min read",
-    image: "https://i.pinimg.com/originals/c1/ab/79/c1ab79f275f857048c38cc591f6f1fd3.jpg",
+    image: "/images/blogs/lucknow-varanasi-ganga-ghats.jpg",
     summary: "Journey from the City of Nawabs to the spiritual capital of India. Purvanchal Expressway route, Kashi Vishwanath corridor access, and evening Ganga Aarti.",
     content: `The 340 km Purvanchal Expressway has connected Lucknow and Eastern Uttar Pradesh with world-class 6-lane asphalt.
 

@@ -105,7 +105,7 @@ const Blog = () => {
         title={pageTitle}
         description={pageDescription}
         canonical={canonicalUrl}
-        ogImage={selectedArticle ? selectedArticle.image : 'https://gorido.in/gorido-logo.png'}
+        ogImage={selectedArticle ? (selectedArticle.image?.startsWith('http') ? selectedArticle.image : `https://gorido.in${selectedArticle.image}`) : 'https://gorido.in/gorido-logo.png'}
         ogType={selectedArticle ? 'article' : 'website'}
       />
 
