@@ -29,9 +29,9 @@ const imageGroups = Object.entries(imageFiles).reduce((groups, [path, localFallb
 
   const [view, suffix] = hit
 
-  // Transparent local PNG cutouts take precedence over legacy CDN URLs
+  // Serve local bundled images directly from HostArmada (zero external CDN dependency)
   const cdnUrl         = isPng ? null : (cloudinaryAssets[`CarImages/${fileNameWithExt}`] || cloudinaryAssets[fileNameWithExt])
-  const resolvedImage  = isPng ? localFallback : (cdnUrl || localFallback)
+  const resolvedImage  = localFallback || cdnUrl
 
   const carKey = normalizedName.replace(suffix, '')
   if (!groups[carKey]?.[view] || isPng) {

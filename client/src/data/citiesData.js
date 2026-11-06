@@ -20,7 +20,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502641/gorido/cities/delhi.jpg",
+    "image": "/images/cities/delhi.jpg",
     "description": "Flagship executive fleet catering to embassy delegations, multinational HQs, and Delhi-NCR."
   },
   {
@@ -41,7 +41,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502643/gorido/cities/gurgaon.jpg",
+    "image": "/images/cities/gurgaon.jpg",
     "description": "Cabs for tech hubs, financial centres and business travel."
   },
   {
@@ -61,7 +61,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502644/gorido/cities/noida.jpg",
+    "image": "/images/cities/noida.jpg",
     "description": "Seamless transit across media city, industrial zones, and corporate IT parks."
   },
   {
@@ -82,7 +82,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502645/gorido/cities/chandigarh.jpg",
+    "image": "/images/cities/chandigarh.jpg",
     "description": "Gatekeeper to Himachal hill retreats and tri-city business travel."
   },
   {
@@ -103,7 +103,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502646/gorido/cities/jaipur.jpg",
+    "image": "/images/cities/jaipur.jpg",
     "description": "Regal convoys for royal destination weddings, international tourists, and luxury palaces."
   },
   {
@@ -124,7 +124,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502647/gorido/cities/udaipur.jpg",
+    "image": "/images/cities/udaipur.jpg",
     "description": "Elite wedding fleets and lake palace drivers for sovereign celebrations and luxury getaways."
   },
   {
@@ -144,7 +144,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502648/gorido/cities/jodhpur.jpg",
+    "image": "/images/cities/jodhpur.jpg",
     "description": "Historic palace transit and desert safaris backed by vetted, polite royal drivers."
   },
   {
@@ -164,7 +164,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502649/gorido/cities/amritsar.jpg",
+    "image": "/images/cities/amritsar.jpg",
     "description": "Pilgrimage VIP handling, Wagah border protocol escorts, and airport transfers."
   },
   {
@@ -185,7 +185,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "HQ Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502650/gorido/cities/dehradun.jpg",
+    "image": "/images/cities/dehradun.jpg",
     "description": "GoRido operating headquarters. Mountain-trained drivers serving Mussoorie, Rishikesh, and Char Dham."
   },
   {
@@ -225,7 +225,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502653/gorido/cities/rishikesh.jpg",
+    "image": "/images/cities/rishikesh.jpg",
     "description": "Luxury wellness retreats, Himalayan expeditions, and adventure resort transfers."
   },
   {
@@ -245,7 +245,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502655/gorido/cities/shimla.jpg",
+    "image": "/images/cities/shimla.jpg",
     "description": "All-weather mountain drivers for luxury Himalayan retreats and Chandigarh corridors."
   },
   {
@@ -265,7 +265,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502656/gorido/cities/manali.jpg",
+    "image": "/images/cities/manali.jpg",
     "description": "Snow-equipped 4x4 luxury SUVs traversing Atal Tunnel and Rohtang Pass."
   },
   {
@@ -285,7 +285,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502657/gorido/cities/dharamshala.jpg",
+    "image": "/images/cities/dharamshala.jpg",
     "description": "Tibetan spiritual retreat transfers and international cricket stadium transit."
   },
   {
@@ -305,7 +305,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502658/gorido/cities/agra.jpg",
+    "image": "/images/cities/agra.jpg",
     "description": "Seamless Golden Triangle day tours from Delhi with verified heritage drivers."
   },
   {
@@ -325,7 +325,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502659/gorido/cities/varanasi.jpg",
+    "image": "/images/cities/varanasi.jpg",
     "description": "VIP temple corridors, Ganga Aarti protocol transit, and airport transfers."
   },
   {
@@ -346,7 +346,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502660/gorido/cities/lucknow.jpg",
+    "image": "/images/cities/lucknow.jpg",
     "description": "State secretariat transit, administrative convoys, and nawabi culinary trails."
   },
   {
@@ -386,7 +386,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502662/gorido/cities/prayagraj.jpg",
+    "image": "/images/cities/prayagraj.jpg",
     "description": "High Court judicial transit, Mahakumbh sacred bath protocol, and airport links."
   },
   {
@@ -446,7 +446,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502665/gorido/cities/nainital.jpg",
+    "image": "/images/cities/nainital.jpg",
     "description": "Scenic lake district holidays and Jim Corbett jungle safari intercity luxury transfers."
   },
   {
@@ -466,7 +466,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502666/gorido/cities/mussoorie.jpg",
+    "image": "/images/cities/mussoorie.jpg",
     "description": "Luxury heritage hill station driving with seasoned Himalayan drivers."
   },
   {
@@ -486,7 +486,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502667/gorido/cities/jammu.jpg",
+    "image": "/images/cities/jammu.jpg",
     "description": "Katra Shri Mata Vaishno Devi Shrine transfers with verified mountain drivers."
   },
   {
@@ -506,7 +506,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502668/gorido/cities/srinagar.jpg",
+    "image": "/images/cities/srinagar.jpg",
     "description": "Winter snow 4x4 transport for Gulmarg skiing resorts and Dal Lake houseboats."
   },
   {
@@ -546,7 +546,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502670/gorido/cities/jalandhar.jpg",
+    "image": "/images/cities/jalandhar.jpg",
     "description": "NRI visiting families, sports equipment manufacturers, and airport transfers."
   },
   {
@@ -566,7 +566,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502671/gorido/cities/ghaziabad.jpg",
+    "image": "/images/cities/ghaziabad.jpg",
     "description": "Expressway connectivity linking Delhi, Meerut, and Western UP industrial hubs."
   },
   {
@@ -586,7 +586,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502672/gorido/cities/faridabad.jpg",
+    "image": "/images/cities/faridabad.jpg",
     "description": "Automotive engineering and manufacturing corridor with direct airport links."
   },
   {
@@ -606,7 +606,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502673/gorido/cities/rohtak.jpg",
+    "image": "/images/cities/rohtak.jpg",
     "description": "Fast intercity transit connecting Haryana industrial corridors to Delhi Airport."
   },
   {
@@ -627,7 +627,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502674/gorido/cities/bengaluru.jpg",
+    "image": "/images/cities/bengaluru.jpg",
     "description": "Dedicated tarmac dispatches, flight tracking, and executive sedans serving Silicon Valley India."
   },
   {
@@ -648,7 +648,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502675/gorido/cities/chennai.jpg",
+    "image": "/images/cities/chennai.jpg",
     "description": "Manufacturing headquarters, coastal luxury escapes along ECR, and consular protocol."
   },
   {
@@ -669,7 +669,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502676/gorido/cities/hyderabad.jpg",
+    "image": "/images/cities/hyderabad.jpg",
     "description": "Elite corporate transfers connecting aerodrome expressways directly to Financial District."
   },
   {
@@ -690,7 +690,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Coastal",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502677/gorido/cities/kochi.jpg",
+    "image": "/images/cities/kochi.jpg",
     "description": "World's first solar airport transfer fleet serving backwaters, tech parks, and colonial luxury."
   },
   {
@@ -710,7 +710,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Coastal",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502678/gorido/cities/thiruvananthapuram.jpg",
+    "image": "/images/cities/thiruvananthapuram.jpg",
     "description": "Technopark IT delegations and Kovalam cliffside luxury resort driver escorts."
   },
   {
@@ -730,7 +730,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502679/gorido/cities/coimbatore.jpg",
+    "image": "/images/cities/coimbatore.jpg",
     "description": "Gateway to the Nilgiris (Ooty) with premium textile, healthcare, and engineering travel."
   },
   {
@@ -750,7 +750,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502680/gorido/cities/madurai.jpg",
+    "image": "/images/cities/madurai.jpg",
     "description": "Pilgrimage VIP handling and heritage hospitality with polite regional drivers."
   },
   {
@@ -770,7 +770,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502681/gorido/cities/mysore.jpg",
+    "image": "/images/cities/mysore.jpg",
     "description": "Fast 75-minute expressway sprint from Bengaluru into royal heritage retreats."
   },
   {
@@ -790,7 +790,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Port Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502682/gorido/cities/visakhapatnam.jpg",
+    "image": "/images/cities/visakhapatnam.jpg",
     "description": "Eastern Naval Command, port executive delegations, and coastal beachfront resorts."
   },
   {
@@ -810,7 +810,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502683/gorido/cities/vijayawada.jpg",
+    "image": "/images/cities/vijayawada.jpg",
     "description": "Capital region governance transit, commercial trading, and airport express services."
   },
   {
@@ -830,7 +830,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Coastal",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502684/gorido/cities/mangalore.jpg",
+    "image": "/images/cities/mangalore.jpg",
     "description": "Port executives, petrochemical corridor, and scenic coastal road trips to Udupi."
   },
   {
@@ -850,7 +850,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Coastal",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502685/gorido/cities/kozhikode.jpg",
+    "image": "/images/cities/kozhikode.jpg",
     "description": "Malabar NRI airport transfers and lush Wayanad mountain rainforest resort trips."
   },
   {
@@ -911,7 +911,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502688/gorido/cities/ooty.jpg",
+    "image": "/images/cities/ooty.jpg",
     "description": "Scenic 36-hairpin bend mountain drive handled with utmost driver precision."
   },
   {
@@ -951,7 +951,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502690/gorido/cities/warangal.jpg",
+    "image": "/images/cities/warangal.jpg",
     "description": "Historical Kakatiya capital excursions from Hyderabad via expressway."
   },
   {
@@ -971,7 +971,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502691/gorido/cities/guntur.jpg",
+    "image": "/images/cities/guntur.jpg",
     "description": "Agricultural trading, medical research corridors, and Amaravati links."
   },
   {
@@ -991,7 +991,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502692/gorido/cities/hubli.jpg",
+    "image": "/images/cities/hubli.jpg",
     "description": "North Karnataka industrial headquarters, High Court bench, and Goa highway link."
   },
   {
@@ -1011,7 +1011,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502693/gorido/cities/belgaum.jpg",
+    "image": "/images/cities/belgaum.jpg",
     "description": "Aerospace precision machining hubs and border corridor between Karnataka & Maharashtra."
   },
   {
@@ -1031,7 +1031,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502694/gorido/cities/salem.jpg",
+    "image": "/images/cities/salem.jpg",
     "description": "Industrial steel manufacturing transit and Yercaud hill resort getaway trips."
   },
   {
@@ -1051,7 +1051,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502695/gorido/cities/trichy.jpg",
+    "image": "/images/cities/trichy.jpg",
     "description": "BHEL heavy engineering executives and Srirangam island temple pilgrimage protocol."
   },
   {
@@ -1071,7 +1071,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502696/gorido/cities/thrissur.jpg",
+    "image": "/images/cities/thrissur.jpg",
     "description": "Guruvayur temple VIP pilgrimage and gold banking and finance business travel."
   },
   {
@@ -1091,7 +1091,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Coastal",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502697/gorido/cities/kollam.jpg",
+    "image": "/images/cities/kollam.jpg",
     "description": "Ashtamudi backwater luxury resorts and marine export logistics corridors."
   },
   {
@@ -1112,7 +1112,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502698/gorido/cities/mumbai.jpg",
+    "image": "/images/cities/mumbai.jpg",
     "description": "Premier corporate travel between Mumbai South, Bandra-Kurla Complex, and Sea Link corridors."
   },
   {
@@ -1133,7 +1133,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502698/gorido/cities/pune.jpg",
+    "image": "/images/cities/pune.jpg",
     "description": "Automotive manufacturing corridors, tech unicorn shuttles, and expressway connections to Mumbai."
   },
   {
@@ -1154,7 +1154,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502700/gorido/cities/ahmedabad.jpg",
+    "image": "/images/cities/ahmedabad.jpg",
     "description": "High-frequency transfers connecting AMD airport directly to GIFT City international financial zone."
   },
   {
@@ -1216,7 +1216,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502703/gorido/cities/rajkot.jpg",
+    "image": "/images/cities/rajkot.jpg",
     "description": "Brand-new international greenfield airport transfers for Saurashtra engineering industrialists."
   },
   {
@@ -1257,7 +1257,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502705/gorido/cities/nashik.jpg",
+    "image": "/images/cities/nashik.jpg",
     "description": "Sula vineyard tasting weekends, luxury winery resort villas, and Trimbakeshwar temple."
   },
   {
@@ -1277,7 +1277,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502707/gorido/cities/aurangabad.jpg",
+    "image": "/images/cities/aurangabad.jpg",
     "description": "UNESCO World Heritage Ajanta-Ellora caves and DMIC industrial corridor transit."
   },
   {
@@ -1297,7 +1297,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502707/gorido/cities/goa-north.jpg",
+    "image": "/images/cities/goa-north.jpg",
     "description": "Driver-led open-top convertibles, luxury villa transfers, and international beach clubs."
   },
   {
@@ -1317,7 +1317,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502708/gorido/cities/goa-south.jpg",
+    "image": "/images/cities/goa-south.jpg",
     "description": "Five-star beach resort transfers with guaranteed child seats and luggage clearance."
   },
   {
@@ -1337,7 +1337,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502709/gorido/cities/kolhapur.jpg",
+    "image": "/images/cities/kolhapur.jpg",
     "description": "Sugar industry titans, Mahalakshmi Temple darshan, and highway transit."
   },
   {
@@ -1357,7 +1357,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502710/gorido/cities/solapur.jpg",
+    "image": "/images/cities/solapur.jpg",
     "description": "Famous terry towel manufacturing hubs and Pandharpur pilgrimage routes."
   },
   {
@@ -1377,7 +1377,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502711/gorido/cities/shirdi.jpg",
+    "image": "/images/cities/shirdi.jpg",
     "description": "Direct VIP airport pickup for Sai Baba darshan with senior citizen escort assistance."
   },
   {
@@ -1417,7 +1417,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502713/gorido/cities/lonavala.jpg",
+    "image": "/images/cities/lonavala.jpg",
     "description": "Weekend luxury villa getaways, Aamby Valley protocol, and monsoon scenic tours."
   },
   {
@@ -1437,7 +1437,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Port Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502714/gorido/cities/jamnagar.jpg",
+    "image": "/images/cities/jamnagar.jpg",
     "description": "World-scale refining conglomerates, executive townships, and marine national park."
   },
   {
@@ -1457,7 +1457,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Port Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502715/gorido/cities/bhavnagar.jpg",
+    "image": "/images/cities/bhavnagar.jpg",
     "description": "Maritime shipping executives, Alang visits, and Palitana Jain temple pilgrimage."
   },
   {
@@ -1477,7 +1477,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502717/gorido/cities/gandhinagar.jpg",
+    "image": "/images/cities/gandhinagar.jpg",
     "description": "GIFT City global bullion, fintech delegations, and state governance diplomatic transit."
   },
   {
@@ -1497,7 +1497,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502718/gorido/cities/vapi.jpg",
+    "image": "/images/cities/vapi.jpg",
     "description": "Chemical manufacturing corridor and weekend coastal trips into Daman & Silvassa."
   },
   {
@@ -1518,7 +1518,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Metro Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502719/gorido/cities/kolkata.jpg",
+    "image": "/images/cities/kolkata.jpg",
     "description": "Gateway to eastern commercial corridors, diplomatic missions, and legacy heritage clubs."
   },
   {
@@ -1539,7 +1539,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502720/gorido/cities/bhubaneswar.jpg",
+    "image": "/images/cities/bhubaneswar.jpg",
     "description": "Smart city technology parks, mining corporate HQs, and Puri Jagannath Temple expressway."
   },
   {
@@ -1560,7 +1560,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502721/gorido/cities/patna.jpg",
+    "image": "/images/cities/patna.jpg",
     "description": "State capital administrative transport and sacred Buddhist pilgrimage circuits (Bodh Gaya, Nalanda)."
   },
   {
@@ -1581,7 +1581,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "HQ Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502722/gorido/cities/ranchi.jpg",
+    "image": "/images/cities/ranchi.jpg",
     "description": "Mineral conglomerates, state secretariat, and scenic waterfall retreats with verified drivers."
   },
   {
@@ -1602,7 +1602,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "HQ Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502723/gorido/cities/guwahati.jpg",
+    "image": "/images/cities/guwahati.jpg",
     "description": "Premier gateway to all seven sisters, Kamakhya Temple protocol, and Kaziranga wildlife tours."
   },
   {
@@ -1622,7 +1622,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "HQ Hub",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502724/gorido/cities/siliguri.jpg",
+    "image": "/images/cities/siliguri.jpg",
     "description": "Bagdogra airport transit up into Darjeeling tea estates, Kalimpong, and Sikkim hills."
   },
   {
@@ -1642,7 +1642,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502725/gorido/cities/cuttack.jpg",
+    "image": "/images/cities/cuttack.jpg",
     "description": "High Court legal delegations and twin-city expressway connectivity to Bhubaneswar."
   },
   {
@@ -1663,7 +1663,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502726/gorido/cities/puri.jpg",
+    "image": "/images/cities/puri.jpg",
     "description": "Jagannath Temple VIP darshan escorts and scenic Marine Drive trips to Konark Sun Temple."
   },
   {
@@ -1683,7 +1683,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502727/gorido/cities/jamshedpur.jpg",
+    "image": "/images/cities/jamshedpur.jpg",
     "description": "Tata Group industrial leadership, automotive manufacturing, and steel plant protocol transit."
   },
   {
@@ -1703,7 +1703,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502728/gorido/cities/dhanbad.jpg",
+    "image": "/images/cities/dhanbad.jpg",
     "description": "Energy and coal mining conglomerates, IIT-ISM executive meetings, and highway connectivity."
   },
   {
@@ -1723,7 +1723,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502729/gorido/cities/asansol.jpg",
+    "image": "/images/cities/asansol.jpg",
     "description": "Heavy industrial and steel manufacturing hubs on national highway 19."
   },
   {
@@ -1743,7 +1743,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502730/gorido/cities/durgapur.jpg",
+    "image": "/images/cities/durgapur.jpg",
     "description": "Direct flight airport pickups for steel manufacturing and power infrastructure engineers."
   },
   {
@@ -1763,7 +1763,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502731/gorido/cities/darjeeling.jpg",
+    "image": "/images/cities/darjeeling.jpg",
     "description": "Heritage tea planter estate villas and Kanchenjunga mountain view holiday transfers."
   },
   {
@@ -1783,7 +1783,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502732/gorido/cities/gangtok.jpg",
+    "image": "/images/cities/gangtok.jpg",
     "description": "Organic state mountain highways and Tsomgo Lake passes with permitted mountain drivers."
   },
   {
@@ -1803,7 +1803,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "VIP Leisure",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502733/gorido/cities/shillong.jpg",
+    "image": "/images/cities/shillong.jpg",
     "description": "Pristine living root bridges, pine hills, and high-altitude luxury lake resorts."
   },
   {
@@ -1823,7 +1823,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502733/gorido/cities/gaya.jpg",
+    "image": "/images/cities/gaya.jpg",
     "description": "International Buddhist pilgrimages and Pind Daan ancestral rites with compassionate drivers."
   },
   {
@@ -1843,7 +1843,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502735/gorido/cities/muzaffarpur.jpg",
+    "image": "/images/cities/muzaffarpur.jpg",
     "description": "North Bihar commercial hub and express highway connections to state capital Patna."
   },
   {
@@ -1863,7 +1863,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502736/gorido/cities/bhagalpur.jpg",
+    "image": "/images/cities/bhagalpur.jpg",
     "description": "Tussar silk export trade and historic Vikramshila excavation tours."
   },
   {
@@ -1884,7 +1884,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": true,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502737/gorido/cities/indore.jpg",
+    "image": "/images/cities/indore.jpg",
     "description": "7-time cleanest city champion, Pithampur automotive manufacturing, and Ujjain Mahakal protocol."
   },
   {
@@ -1925,7 +1925,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502739/gorido/cities/gwalior.jpg",
+    "image": "/images/cities/gwalior.jpg",
     "description": "Scindia royal palaces, classical music festivals, and brand new airport passenger terminal."
   },
   {
@@ -1945,7 +1945,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Heritage",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502740/gorido/cities/jabalpur.jpg",
+    "image": "/images/cities/jabalpur.jpg",
     "description": "High Court judicial protocol and Narmada river marble canyon VIP boat rides."
   },
   {
@@ -1966,7 +1966,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502741/gorido/cities/raipur.jpg",
+    "image": "/images/cities/raipur.jpg",
     "description": "Planned capital city wide expressways, mineral trade executives, and airport transfers."
   },
   {
@@ -2006,7 +2006,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502743/gorido/cities/bilaspur.jpg",
+    "image": "/images/cities/bilaspur.jpg",
     "description": "Judicial bench legal transit, South Eastern Coalfields headquarters, and railway hub."
   },
   {
@@ -2026,7 +2026,7 @@ export const allCitiesData = [
     "startingFare": 2985,
     "featured": false,
     "tag": "Clean City",
-    "image": "https://res.cloudinary.com/cke76pe7/image/upload/q_auto,f_auto/v1789502743/gorido/cities/rewa.jpg",
+    "image": "/images/cities/rewa.jpg",
     "description": "Ultra-mega solar energy park executives and Mukundpur white tiger safari visits."
   }
 ];

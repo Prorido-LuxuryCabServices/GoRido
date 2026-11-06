@@ -371,7 +371,7 @@ const Hero = () => {
        poster={assets.hero_car_banner}
        className="hidden lg:block w-full h-full object-cover object-center lg:object-right-center opacity-80 lg:opacity-95 will-change-transform"
      >
-       <source src="https://res.cloudinary.com/cke76pe7/video/upload/w_1280,c_limit,q_auto:eco,f_auto,vc_auto/v1789305191/gorido/videos/hero_background.mp4" type="video/mp4" />
+       <source src="/videos/hero_background.mp4" type="video/mp4" />
      </video>
    )}
    <img
