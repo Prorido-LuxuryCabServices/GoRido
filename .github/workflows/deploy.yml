@@ -41,7 +41,7 @@ jobs:
         run: |
           cat << 'EOF' > .env.production
           VITE_CURRENCY=${{ secrets.VITE_CURRENCY || '₹' }}
-          VITE_BASE_URL=${{ secrets.VITE_BASE_URL || 'https://gorido.onrender.com' }}
+          VITE_BASE_URL=${{ secrets.VITE_BASE_URL || 'https://gorido-m748.onrender.com' }}
           VITE_GOOGLE_MAPS_API_KEY=${{ secrets.VITE_GOOGLE_MAPS_API_KEY || 'AIzaSyCRG1J9EvKflp5GiZCGUHn4UysOtVhzT_Y' }}
           VITE_RAZORPAY_KEY_ID=${{ secrets.VITE_RAZORPAY_KEY_ID || 'rzp_live_TlKZXOou7hrGc9' }}
           VITE_GA4_ID=${{ secrets.VITE_GA4_ID || 'G-YYC5VPTBRN' }}
@@ -52,7 +52,7 @@ jobs:
         working-directory: ./client
         env:
           VITE_CURRENCY: ${{ secrets.VITE_CURRENCY || '₹' }}
-          VITE_BASE_URL: ${{ secrets.VITE_BASE_URL || 'https://gorido.onrender.com' }}
+          VITE_BASE_URL: ${{ secrets.VITE_BASE_URL || 'https://gorido-m748.onrender.com' }}
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY || 'AIzaSyCRG1J9EvKflp5GiZCGUHn4UysOtVhzT_Y' }}
           VITE_RAZORPAY_KEY_ID: ${{ secrets.VITE_RAZORPAY_KEY_ID || 'rzp_live_TlKZXOou7hrGc9' }}
           VITE_GA4_ID: ${{ secrets.VITE_GA4_ID || 'G-YYC5VPTBRN' }}
